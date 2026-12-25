@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.1</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.2</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -28,7 +28,7 @@
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.1)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.2)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화). 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -111,6 +111,7 @@ const altK3=altLayer(p=>p.alt.startsWith('K3-'),kst(AXIS['동부'],null));
 const altS=altLayer(p=>p.alt==='S0-자유',p=>({color:'#f47230',weight:2.6,dashArray:'7 4'}));
 const altB=altLayer(p=>p.alt==='B',p=>({color:'#8d96a0',weight:2.6,dashArray:'2 4'}));
 [placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3].forEach(l=>l.addTo(map));
+// 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
   '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=
@@ -127,6 +128,9 @@ function styleRx(){const z=map.getZoom();rx.eachLayer(l=>{const k=l.feature.prop
   l.setStyle({opacity:hide?0:1,fillOpacity:hide?0:.95});l.setRadius(hide?0:(z<8?Math.max(2.5,r*.6):r));});}
 map.on('zoomend',styleRx);
 map.fitBounds(rail.getBounds(),{padding:[20,20],animate:false});styleRx();
+// 노선 상세 페이지에서 map.html#west, #east로 오면 채택 경로로 확대
+const HZ={'#west':altK1,'#east':altK3}[location.hash];
+if(HZ&&HZ.getLayers().length)map.fitBounds(HZ.getBounds(),{padding:[24,24],animate:false});
 // 표
 const rows=PK.features.map(f=>f.properties);
 function render(){const a=fAxis.value,t=fTer.value,lc=fLoc.value;const tb=document.querySelector('#tbl tbody');tb.innerHTML='';let n=0;

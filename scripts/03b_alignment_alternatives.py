@@ -10,10 +10,12 @@
 
 경로 결정(2026-12-26, 사용자): 해주·함흥 미경유. K1(해주 미경유)과 K3(함흥 미경유)을 채택하고,
 K2(해주 경유)는 비교 근거로만 남긴다(decision 열: 채택/제외).
+경유역 결정(2026-12-26, 사용자): 안주 일대는 신안주(신안주청년역)에서 꺾는다. 평양–정주 직결안(K1A)은 비교용(제외).
 
 방법(선별용, 설계 아님)
   1. 축별로 Copernicus GLO-90 DEM을 300 m UTM 격자로 재표본한다. 통행 가능 범위는
-     Natural Earth 육지 ∩ OSM 북측 행정경계 내부다(바다·중국·러시아 제외).
+     Natural Earth 육지 ∩ OSM 북측 행정경계 내부 ∩ DEM 0 m 초과다(바다·중국·러시아 제외).
+     Natural Earth 해안선이 일반화되어 있어 DEM 0 m(바다) 화소가 하나라도 있는 칸을 따로 뺀다.
   2. 격자 비용 = 1 + λ × (국지 기복 m / 100). λ=0이면 지형을 무시한 육상 최단선(직선화 한계),
      λ가 클수록 계곡을 따라 돈다.
   3. 16방향 격자 최소비용 경로(Dijkstra) → 비용을 늘리지 않는 범위에서 꼭짓점을 건너뛰는 끈당기기 →
@@ -29,6 +31,8 @@ K2(해주 경유)는 비교 근거로만 남긴다(decision 열: 채택/제외).
   data/alignment_alternatives.csv       축 × 대안 요약(rep=지도·문서에 쓰는 대표안, decision=경로안 채택/제외)
   data/alignment_alternatives_legs.csv  대안 × 구간(경유 도시 사이) 상세
   data/alignment_profiles.json          종단(지반고·계획고) 1 km 간격
+  data/alignment_structures.csv         대안 × 구간별 터널·교량 후보 구간(기준 기울기, 100 m 측점)
+  data/alignment_crossings.csv          대안 × 구간별 하천 교차점(HydroRIVERS, 이름은 1 km 이내 OSM 하천)
 """
 from __future__ import annotations
 
@@ -85,7 +89,7 @@ STEP = 100.0                      # 종단·곡선 측점 간격(m)
 STATION = {  # OSM 역 노드(02와 동일 기준; 사리원은 사리원청년역, 정주는 정주청년역)
     "개성": 14472624311, "사리원": 14472624361, "평양": 32539105, "신의주": 2283935456,
     "원산": 2927856756, "함흥": 1918920175, "청진": 1994158759, "라선": 1847090508,
-    "해주": 5265331786, "안주": 4834645005, "정주": 3517453090,
+    "해주": 5265331786, "안주": 4834645005, "신안주": 3517397755, "정주": 3517453090,
     "광명": 2847440772, "서울": 5772099311, "행신": 5442185227, "문산": 1565727595, "도라산": 368636173,
     "제진": 2272337436, "고성": 5632076094, "두만강": 4260775818,
 }
@@ -95,12 +99,12 @@ AXES = [
     dict(axis="서부", segs=["SEG-W1", "SEG-W2", "SEG-W3"], bbox=(124.25, 37.80, 126.95, 40.25),
          south_from="서울", road_ref="AH1", road_wps=["서울", "개성", "평양", "신의주"], ext=None,
          variants={"자유": ["개성", "평양", "신의주"], "경유": ["개성", "사리원", "평양", "신의주"]},
-         optional=["사리원"]),
+         optional=["사리원"], report=["사리원", "안주", "신안주", "정주", "해주"]),
     dict(axis="동부", segs=["SEG-E1", "SEG-E2", "SEG-E3", "SEG-E4"], bbox=(127.15, 38.55, 130.75, 42.45),
          south_from="제진", road_ref="AH6", road_wps=["제진", "고성", "원산", "함흥", "청진", "라선", "국경"],
          ext=("라선", "국경"),
          variants={"자유": ["청진", "라선", "국경"], "경유": ["원산", "함흥", "청진", "라선", "국경"]},
-         optional=["원산", "함흥"]),
+         optional=["원산", "함흥"], report=["원산", "함흥"]),
 ]
 
 # 사용자 지정 경로안(K). south: 남측 기존선 경로 탐색 경유역, north: 북측 직선화 경유역,
@@ -108,12 +112,17 @@ AXES = [
 ROUTES = [
     dict(axis="서부", code="K1", name="경의고속철도 1안(해주 미경유)", std="hsr", decision="채택",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
-         north=["개성", "사리원", "평양", "안주", "정주", "신의주"],
-         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원·신평양은 사리원청년역·평양역 좌표로 대리"),
+         north=["개성", "사리원", "평양", "신안주", "정주", "신의주"],
+         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원·신평양은 사리원청년역·평양역 좌표로 대리. "
+              "안주는 신안주청년역에서 꺾는다(2026-12-26 결정)"),
     dict(axis="서부", code="K2", name="경의고속철도 2안(해주 경유)", std="hsr", decision="제외",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
-         north=["개성", "해주", "사리원", "평양", "안주", "정주", "신의주"],
+         north=["개성", "해주", "사리원", "평양", "신안주", "정주", "신의주"],
          note="위와 같음. 해주는 위 항목에서 괄호로 표시된 선택 경유지"),
+    dict(axis="서부", code="K1A", name="경의고속철도 비교안(평양–정주 직결, 신안주 미경유)", std="hsr", decision="제외",
+         south=["광명", "서울", "행신", "문산", "도라산", "개성"],
+         north=["개성", "사리원", "평양", "정주", "신의주"],
+         note="안주 경유 필요성 비교(2026-12-26). 사용자 결정은 신안주에서 꺾는 1안이므로 비교용"),
     dict(axis="동부", code="K3", name="동해선 축(AH6 회랑, 함흥 미경유)", std="mix", decision="채택",
          south=["제진", "고성"],
          north=["고성", "원산", "청진", "라선", "국경"],
@@ -160,6 +169,7 @@ def build_grid(dem, bbox, land_m, kp_m):
     W, H = int((xmax - xmin) / RES) + 1, int((ymax - ymin) / RES) + 1
     tr = Affine(RES, 0, xmin, 0, -RES, ymax)
     z = np.full((H, W), np.nan, "float32")
+    zmin = np.full((H, W), np.nan, "float32")
     for la in range(math.floor(s), math.floor(n) + 1):
         for lo in range(math.floor(w), math.floor(e) + 1):
             t = dem._tile(la + 0.5, lo + 0.5)
@@ -170,12 +180,19 @@ def build_grid(dem, bbox, land_m, kp_m):
             reproject(arr, tmp, src_transform=stc, src_crs=WGS84, dst_transform=tr, dst_crs=METRIC_CRS,
                       resampling=Resampling.average, dst_nodata=np.nan)
             z = np.where(np.isnan(z), tmp, z)
+            tmp = np.full((H, W), np.nan, "float32")
+            reproject(arr, tmp, src_transform=stc, src_crs=WGS84, dst_transform=tr, dst_crs=METRIC_CRS,
+                      resampling=Resampling.min, dst_nodata=np.nan)
+            zmin = np.where(np.isnan(zmin), tmp, zmin)
     land = rasterize([(land_m, 1)], out_shape=z.shape, transform=tr, fill=0).astype(bool)
     kp = rasterize([(kp_m, 1)], out_shape=z.shape, transform=tr, fill=0).astype(bool)
-    valid = land & kp & ~np.isnan(z)
+    # Natural Earth 해안선은 일반화되어 실제 바다 띠(수백 m~1 km)를 육지로 포함한다. Copernicus DEM은
+    # 바다를 0 m로 두므로, 300 m 칸 안에 0 m 이하 화소(90 m)가 하나라도 있으면 통행 불가로 한다.
+    # 평균값만 쓰면 해안선에 걸친 칸이 남아 선형이 물가를 따라 바다 위로 나간다(v0.3.2 수정).
+    valid = land & kp & ~np.isnan(z) & (zmin > 0)
     zz = np.where(np.isnan(z), 0, z)
     relief = ndimage.maximum_filter(zz, RELIEF_WIN) - ndimage.minimum_filter(zz, RELIEF_WIN)
-    print(f"  grid {z.shape}, 통행 가능 {valid.mean():.0%}")
+    print(f"  grid {z.shape}, 통행 가능 {valid.mean():.1%} (DEM 해상·해안 칸 제외 {(land & kp & ~np.isnan(z) & ~(zmin > 0)).sum():,}칸)")
     return dict(tr=tr, valid=valid, relief=relief)
 
 
@@ -373,7 +390,24 @@ def radii(line, ds, h=200.0):
     return R
 
 
-def evaluate_leg(line_m, dem, hyr, hyr_m):
+def runs(mask, ds, w, depth):
+    """연속 구간: (시작 km, 끝 km, 연장 km, 최대 깊이 m). 연장 합은 터널·교량 후보 합계와 같다."""
+    out, i, n = [], 0, len(mask)
+    while i < n:
+        if not mask[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and mask[j + 1]:
+            j += 1
+        s0 = max(ds[i] - w[i] / 2, 0.0) / 1000
+        ln = float(w[i:j + 1].sum()) / 1000
+        out.append((round(s0, 2), round(s0 + ln, 2), round(ln, 2), round(float(depth[i:j + 1].max()), 1)))
+        i = j + 1
+    return out
+
+
+def evaluate_leg(line_m, dem, hyr, hyr_m, osm=None):
     L = line_m.length
     # 지형 구분(03과 같은 방법)
     win = m03.terrain_profile(line_m, dem)
@@ -381,6 +415,16 @@ def evaluate_leg(line_m, dem, hyr, hyr_m):
     # 하천 교차(03과 같은 방법)
     xs = m03.crossings(None, line_m, hyr, hyr_m, "hyr")
     xcls = [m03.classify(float(hyr.iloc[i].UPLAND_SKM), m03.RIVER_CLASS) for _, i, _ in xs]
+    ox = m03.crossings(None, line_m, osm[0], osm[1], "osm") if osm is not None else []
+    xpts = gpd.GeoSeries([p for _, _, p in xs], crs=METRIC_CRS).to_crs(WGS84) if xs else []
+    xings = []
+    for k, ((ch, i, _), cls) in enumerate(zip(xs, xcls)):
+        near = [(abs(och - ch), osm[0].name.iloc[oi]) for och, oi, _ in ox
+                if abs(och - ch) < 1000 and osm[0].name.iloc[oi]]
+        h = hyr.iloc[i]
+        xings.append(dict(ch_km=round(ch / 1000, 2), size_class=cls, upland_km2=round(float(h.UPLAND_SKM)),
+                          name=min(near)[1] if near else "", lon=round(float(xpts.iloc[k].x), 5),
+                          lat=round(float(xpts.iloc[k].y), 5), hyriv_id=int(h.HYRIV_ID)))
     # 종단: 100 m 측점 지반고(3점 중앙값으로 건물·수목 잡음 완화)
     ds = np.linspace(0, L, max(int(L / STEP), 2) + 1)
     pts = gpd.GeoSeries([line_m.interpolate(d) for d in ds], crs=METRIC_CRS).to_crs(WGS84)
@@ -389,14 +433,18 @@ def evaluate_leg(line_m, dem, hyr, hyr_m):
     zm = pd.Series(z).rolling(3, center=True, min_periods=1).median().values
     w = np.gradient(ds)
     out = dict(length_km=L / 1000, terrain=shares, relief_median_m=float(win.relief.median()),
+               sea_km=float(w[z <= 0].sum() / 1000),
                x_large=xcls.count("대하천"), x_medium=xcls.count("중하천"), x_small=xcls.count("소하천"))
     out["profile"] = dict(ds=ds, z=zm)
+    out["xings"] = xings
     for tag, (g, g_avg) in GRADES.items():
         p = vprofile(ds, zm, g, g_avg)
         cut, fill = zm - p, p - zm
         out[f"tunnel_km_{tag}"] = float(w[cut > CUT_TUNNEL].sum() / 1000)
         out[f"bridge_km_{tag}"] = float(w[fill > FILL_BRIDGE].sum() / 1000)
         out["profile"][f"p_{tag}"] = p
+        out[f"runs_{tag}"] = {"터널 후보": runs(cut > CUT_TUNNEL, ds, w, cut),
+                              "교량 후보": runs(fill > FILL_BRIDGE, ds, w, fill)}
     # 곡선과 제한 속도
     R = radii(line_m, ds)
     vc = np.sqrt(R * CANT_SUM / 11.8)
@@ -408,7 +456,7 @@ def evaluate_leg(line_m, dem, hyr, hyr_m):
     return out
 
 
-SUM_KEYS = ("x_large", "x_medium", "x_small", *[f"{k}_km_{t}" for t in GRADES for k in ("tunnel", "bridge")],
+SUM_KEYS = ("sea_km", "x_large", "x_medium", "x_small", *[f"{k}_km_{t}" for t in GRADES for k in ("tunnel", "bridge")],
             "curve_lt_v150_km", "curve_lt_v200_km", "run_min_200", "run_min_350")
 
 
@@ -497,10 +545,13 @@ def main():
     st_m = {k: to_m(Point(v)) for k, v in st.items()}
     hyr = m03.load_hydrorivers()
     hyr_m = hyr.to_crs(METRIC_CRS)
+    osm_riv = m03.load_osm_rivers()
+    osm = (osm_riv, osm_riv.to_crs(METRIC_CRS))
     dem = m03.DEM()
     RG, rc, _ = m02.build_rail_graph()
 
     feats, rows, leg_rows, profiles = [], [], [], {}
+    struct_rows, xing_rows = [], []
     for ax in AXES:
         print(f"== {ax['axis']}축")
         w, s, e, n = ax["bbox"]
@@ -554,9 +605,10 @@ def main():
         for code, a in alts.items():
             ev = []
             for lname, lg in a["legs"]:
-                r = evaluate_leg(lg, dem, hyr, hyr_m)
+                r = evaluate_leg(lg, dem, hyr, hyr_m, osm)
                 ev.append(r)
                 leg_rows.append(dict(axis=ax["axis"], alt=code, leg=lname, length_km=round(r["length_km"], 1),
+                                     sea_km=round(r["sea_km"], 1),
                                      mount_share=round(r["terrain"]["산지"], 2),
                                      **{f"{k}_km_{t}": round(r[f"{k}_km_{t}"], 1) for t in GRADES for k in ("tunnel", "bridge")},
                                      x_large=r["x_large"], x_medium=r["x_medium"], x_small=r["x_small"],
@@ -564,7 +616,7 @@ def main():
             profiles[f"{ax['axis']}|{code}"] = [(lname, r["profile"]) for (lname, _), r in zip(a["legs"], ev)]
             agg = aggregate(ev)
             line = concat([lg for _, lg in a["legs"]])
-            near = {k: round(line.distance(st_m[k]) / 1000, 1) for k in ax["optional"]}
+            near = {k: round(line.distance(st_m[k]) / 1000, 1) for k in ax.get("report", ax["optional"])}
             row = dict(axis=ax["axis"], alt=code, name=a["name"], variant=a["variant"], lam=a["lam"], via=a["via"],
                        std=a["std"], decision=a.get("decision", ""),
                        **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in agg.items()},
@@ -578,11 +630,16 @@ def main():
             row["structure_share"] = row[f"structure_share_{bg}"]
             row["cost_terrain_tn"] = round(cost_terrain(agg), 2)
             row["cost_struct_tn"] = row[f"cost_civil_{bg}_tn"]
+            for (lname, _), r in zip(a["legs"], ev):
+                for kind, rr in r[f"runs_{bg}"].items():
+                    struct_rows += [dict(axis=ax["axis"], alt=code, leg=lname, grade=bg, kind=kind, from_km=s0,
+                                         to_km=s1, length_km=ln, max_depth_m=dm) for s0, s1, ln, dm in rr]
+                xing_rows += [dict(axis=ax["axis"], alt=code, leg=lname, **x) for x in r["xings"]]
             if "south" in a:
                 sm, sev, sv = a["south"]
                 row.update(south_via=sv, south_km=round(sev["length_km"], 1), south_run_min=round(sev["run_min"], 1))
             rows.append(row)
-            print(f"  {code:9s} {agg['length_km']:6.1f} km 산지 {agg['terrain_산지']:.0%} "
+            print(f"  {code:9s} {agg['length_km']:6.1f} km 해상 {agg['sea_km']:4.1f} km 산지 {agg['terrain_산지']:.0%} "
                   f"터널/교량 12.5‰ {agg['tunnel_km_f']:5.1f}/{agg['bridge_km_f']:5.1f} "
                   f"25‰ {agg['tunnel_km_m']:5.1f}/{agg['bridge_km_m']:5.1f} 35‰ {agg['tunnel_km_h']:5.1f}/{agg['bridge_km_h']:5.1f} "
                   f"노반 {row['cost_struct_tn']:.2f}조 "
@@ -617,6 +674,11 @@ def main():
         feats.append(dict(type="Feature", properties=dict(kind="waypoint", name=k),
                           geometry=dict(type="Point", coordinates=[lon, lat])))
     pd.DataFrame(leg_rows).to_csv(DATA / "alignment_alternatives_legs.csv", index=False, encoding="utf-8-sig")
+    sdf = pd.DataFrame(struct_rows).sort_values(["axis", "alt", "leg", "from_km"], kind="stable")
+    leg_order = {(r["axis"], r["alt"], r["leg"]): k for k, r in enumerate(leg_rows)}
+    sdf = sdf.assign(_o=[leg_order[k] for k in zip(sdf.axis, sdf.alt, sdf.leg)]).sort_values(["_o", "from_km"]).drop(columns="_o")
+    sdf.to_csv(DATA / "alignment_structures.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(xing_rows).to_csv(DATA / "alignment_crossings.csv", index=False, encoding="utf-8-sig")
     # 종단 자료(지도·도표용, 1 km 간격으로 축약)
     prof = {k: [dict(leg=ln, ch=[round(float(x) / 1000, 2) for x in p["ds"][::10]],
                      z=[round(float(x)) for x in p["z"][::10]],

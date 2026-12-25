@@ -10,10 +10,11 @@
 | `border_kp.geojson` | 군사분계선 부근 남북 경계(OSM 행정경계에서 추출) |
 | `corridor_overview.svg` | 개요도(본문 제1부) |
 | `map_west.svg`, `map_east.svg` | 축별 상세도: 공구 지형, 하천 교차 |
-| `alignment_alternatives.geojson` | 선형 대안 32개(서부 18, 동부 14)와 경유역. 속성: 대안 ID, λ, 경유 조건, 북측·남측 구분, 대표안 여부(`rep`), 경로 결정(`decision`: 채택/제외) |
+| `alignment_alternatives.geojson` | 선형 대안 36개(서부 22, 동부 14)와 경유역. 속성: 대안 ID, λ, 경유 조건, 북측·남측 구분, 대표안 여부(`rep`), 경로 결정(`decision`: 채택/제외) |
 | `alternatives_west.svg`, `alternatives_east.svg` | 축별 선형 대안 지도: 기존 철도·AH 도로 회랑, 최대 직선화, 채택 경로(경의고속철도 해주 미경유, 동해선 축 함흥 미경유) |
 | `alternatives_tradeoff.svg` | 직선화 정도(λ)에 따른 연장과 노반·궤도 공사비 |
-| `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다. 선형 대안은 레이어 목록에서 켜고 끈다 |
+| `line_west.svg`, `line_east.svg` | 채택 경로 상세도: 음영기복(Copernicus GLO-90), 터널·교량 후보 구간, 대하천 교차, 50 km 거리표, 미경유 도시 |
+| `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다. 선형 대안은 레이어 목록에서 켜고 끈다. `map.html#west`, `#east`로 열면 채택 경로로 확대한다 |
 | `map_data.js` | 대화형 지도의 주제도 데이터(참조선·공구·하천 교차·경계) |
 | `map_basemap.js` | 오프라인 배경지도: 내려받은 OSM 철도·도로·지명, HydroRIVERS 주요 하천(유역 300 km² 이상), Natural Earth 육지 |
 | `vendor/leaflet/` | Leaflet 1.9.4(BSD-2-Clause) 로컬 사본 |
@@ -26,9 +27,9 @@
 4. **하천 교차:** HydroRIVERS v1.0 하천(유역 10 km² 이상)과 참조선의 교차점이다. 같은 하천과 300 m 안에서 다시 교차하면 하나로 합쳤다. 이름은 1 km 안에서 교차하는 OSM 하천에서 가져왔다.
 5. **지형:** Copernicus GLO-90 DEM을 참조선 좌우 0, ±500, ±1,000 m에서 200 m 간격으로 읽었다. 1 km 구간 기복이 30 m 미만이면 평지, 30~100 m는 구릉, 100 m 이상은 산지다.
 6. **선형 대안(`scripts/03b_alignment_alternatives.py`):**
-   - DEM을 300 m UTM 격자로 바꾸고, 육지이면서 북측 경계 안인 셀만 통행 가능하게 했다.
+   - DEM을 300 m UTM 격자로 바꾸고, 육지이면서 북측 경계 안인 셀만 통행 가능하게 했다. Natural Earth 해안선은 일반화되어 바다가 섞이므로, 90 m DEM에 0 m(바다) 화소가 하나라도 있는 셀도 막았다(v0.3.2). 대안별 바다 구간 길이는 `sea_km`에 있다. 직선화·경로안은 모두 1 km 이하다. 동부 기존 철도·도로 회랑(OSM)은 해안에 바짝 붙어 있어 2~4 km가 나오며, 실제로 바다를 지나는 것은 아니다.
    - 셀 비용은 1 + λ × (1.5 km 창 기복 m ÷ 100)이다. 16방향 격자 그래프에서 최단경로(Dijkstra)를 찾고, 비용을 늘리지 않는 범위에서 꼭짓점을 건너뛰어 곧게 폈다. 꺾이는 점에는 원곡선(250 km/h급 2,900 m, 350 km/h급 6,100 m)을 넣었다.
-   - 100 m 간격 지반고에 최대 기울기를 지키는 종단선을 선형계획으로 맞췄다. 깎기 25 m 초과는 터널 후보, 쌓기 12 m 초과는 교량 후보다.
+   - 100 m 간격 지반고에 최대 기울기를 지키는 종단선을 선형계획으로 맞췄다. 깎기 25 m 초과는 터널 후보, 쌓기 12 m 초과는 교량 후보다. 연속 구간은 `data/alignment_structures.csv`, 하천 교차는 `data/alignment_crossings.csv`에 있다.
    - 남측 구간(경로안)과 라선–두만강 기존선은 OSM 철도망 최단경로다. 도로 회랑은 AH1·AH6 노선번호 도로를 우선했다.
 
 ## 대화형 지도의 배경
@@ -52,7 +53,7 @@ export PI_CACHE=/tmp/pi_cache    # 원본 다운로드 캐시(약 30 MB)
 .venv/bin/python scripts/02_build_alignments.py
 .venv/bin/python scripts/03_packages_rivers_terrain.py   # HydroRIVERS 90 MB 내려받은 뒤 한반도만 남김
 .venv/bin/python scripts/03b_alignment_alternatives.py    # DEM 원격 판독, 수 분 소요
-.venv/bin/python scripts/04_maps.py                      # Natural Earth 배경(5 MB) 자동 다운로드
+.venv/bin/python scripts/04_maps.py                      # Natural Earth 배경(5 MB) 자동 다운로드, 상세도 음영기복용 DEM 축소판 원격 판독
 .venv/bin/python scripts/05_build_model.py
 ```
 

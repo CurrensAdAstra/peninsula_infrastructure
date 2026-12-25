@@ -5,11 +5,15 @@
   gis/map_west.svg            서부축 공구·지형·하천 교차 상세도
   gis/map_east.svg            동부축 공구·지형·하천 교차 상세도
   gis/map.html                Leaflet + OpenStreetMap 타일 대화형 지도(데이터 내장)
+  gis/alternatives_*.svg      선형 대안 비교도, 직선화 정도와 공사비
+  gis/line_west.svg, line_east.svg  채택 경로 상세도(음영기복, 터널·교량 후보, 대하천, 거리표)
 """
 from __future__ import annotations
 
 import json
 import math
+
+import numpy as np
 
 import geopandas as gpd
 import matplotlib
@@ -20,7 +24,7 @@ import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
-from common import CACHE, DATA, GIS, OSM_ATTRIBUTION, SEGMENTS  # noqa: E402
+from common import CACHE, DATA, GIS, METRIC_CRS as METRIC, OSM_ATTRIBUTION, SEGMENTS  # noqa: E402
 
 plt.rcParams.update({"font.family": "NanumGothic", "svg.fonttype": "none",
                      "axes.unicode_minus": False})
@@ -257,7 +261,8 @@ WP_LABEL = {  # 경유역 라벨 위치(dx, dy, ha)
     "광명": (0.05, -0.03, "left"), "서울": (0.06, 0.0, "left"), "행신": (-0.05, 0.02, "right"),
     "문산": (0.05, -0.035, "left"), "도라산": (0.05, 0.035, "left"), "개성": (-0.05, 0.05, "right"),
     "해주": (-0.06, -0.03, "right"), "사리원": (0.06, 0.0, "left"), "평양": (0.07, 0.0, "left"),
-    "안주": (0.06, 0.02, "left"), "정주": (-0.05, -0.06, "right"), "신의주": (0.05, 0.05, "left"),
+    "안주": (0.06, 0.02, "left"), "신안주": (0.06, 0.03, "left"), "정주": (-0.05, -0.06, "right"),
+    "신의주": (0.05, 0.05, "left"),
     "제진": (0.06, -0.02, "left"), "고성": (0.06, 0.0, "left"), "원산": (-0.07, 0.0, "right"),
     "함흥": (-0.07, 0.03, "right"), "청진": (0.07, -0.04, "left"), "라선": (0.07, -0.04, "left"),
     "국경": (-0.05, 0.07, "right"),
@@ -286,7 +291,7 @@ def alt_maps(ne, bd):
     T = tab.set_index(["axis", "alt"])
     specs = [
         ("서부", (124.1, 127.35, 37.3, 40.3), "alternatives_west.svg", (7.0, 7.6),
-         ["광명", "서울", "행신", "문산", "도라산", "개성", "해주", "사리원", "평양", "안주", "정주", "신의주"],
+         ["광명", "서울", "행신", "문산", "도라산", "개성", "해주", "사리원", "평양", "신안주", "정주", "신의주"],
          [("중국", 124.55, 40.25), ("서해", 124.5, 38.3)]),
         ("동부", (126.95, 131.0, 38.3, 42.75), "alternatives_east.svg", (6.8, 8.0),
          ["제진", "고성", "원산", "함흥", "청진", "라선", "국경"],
@@ -405,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.1</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.2</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -432,7 +437,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.1)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.2)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화). 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -515,6 +520,7 @@ const altK3=altLayer(p=>p.alt.startsWith('K3-'),kst(AXIS['동부'],null));
 const altS=altLayer(p=>p.alt==='S0-자유',p=>({color:'#f47230',weight:2.6,dashArray:'7 4'}));
 const altB=altLayer(p=>p.alt==='B',p=>({color:'#8d96a0',weight:2.6,dashArray:'2 4'}));
 [placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3].forEach(l=>l.addTo(map));
+// 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
   '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=
@@ -531,6 +537,9 @@ function styleRx(){const z=map.getZoom();rx.eachLayer(l=>{const k=l.feature.prop
   l.setStyle({opacity:hide?0:1,fillOpacity:hide?0:.95});l.setRadius(hide?0:(z<8?Math.max(2.5,r*.6):r));});}
 map.on('zoomend',styleRx);
 map.fitBounds(rail.getBounds(),{padding:[20,20],animate:false});styleRx();
+// 노선 상세 페이지에서 map.html#west, #east로 오면 채택 경로로 확대
+const HZ={'#west':altK1,'#east':altK3}[location.hash];
+if(HZ&&HZ.getLayers().length)map.fitBounds(HZ.getBounds(),{padding:[24,24],animate:false});
 // 표
 const rows=PK.features.map(f=>f.properties);
 function render(){const a=fAxis.value,t=fTer.value,lc=fLoc.value;const tb=document.querySelector('#tbl tbody');tb.innerHTML='';let n=0;
@@ -541,6 +550,176 @@ function render(){const a=fAxis.value,t=fTer.value,lc=fLoc.value;const tb=docume
   cnt.textContent=`${n}개 공구`;}
 [fAxis,fTer,fLoc].forEach(s=>s.onchange=render);render();
 </script></body></html>"""
+
+# ---------------------------------------------------------------- 채택 경로 상세도
+STRUCT_COLOR = {"터널 후보": "#ec4647", "교량 후보": "#f2a600"}   # 축 색(토공)과 함께 validate_palette.js 통과
+DEM_URL = ("https://copernicus-dem-90m.s3.amazonaws.com/"
+           "Copernicus_DSM_COG_30_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM/"
+           "Copernicus_DSM_COG_30_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM.tif")
+LINE_LABEL = {  # 상세도 역 라벨(dx, dy, ha)
+    "신안주": (0.06, -0.03, "left"), "정주": (-0.04, -0.06, "right"), "안주": (0.06, 0.03, "left"),
+    "고성": (0.07, 0.0, "left"), "제진": (0.07, -0.03, "left"), "원산": (-0.07, 0.0, "right"),
+}
+BYPASS = {  # 상세도의 미경유 참고점: 이름 → (경도, 위도 또는 None=GeoJSON 경유점, dx, dy, ha)
+    "서부": {"해주": (None, 0.06, -0.04, "left"), "안주": ((125.6523, 39.6238), 0.06, 0.04, "left")},
+    "동부": {"함흥": (None, -0.08, 0.10, "right")},
+}
+
+
+def relief(ext, n=200):
+    """Copernicus GLO-90 타일을 n×n(약 450 m)으로 줄여 모자이크. 바다(0 m)와 타일 없는 곳은 0."""
+    import os
+    import rasterio
+    from rasterio.enums import Resampling
+    x0, x1, y0, y1 = ext
+    lo0, lo1, la0, la1 = math.floor(x0), math.ceil(x1), math.floor(y0), math.ceil(y1)
+    f = CACHE / f"relief_{lo0}_{lo1}_{la0}_{la1}_{n}.npy"
+    if f.exists():
+        return np.load(f), (lo0, lo1, la0, la1)
+    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
+    os.environ.setdefault("CPL_VSIL_CURL_ALLOWED_EXTENSIONS", ".tif")
+    Z = np.zeros(((la1 - la0) * n, (lo1 - lo0) * n), "float32")
+    for la in range(la0, la1):
+        for lo in range(lo0, lo1):
+            url = DEM_URL.format(ns="N", lat=la, ew="E", lon=lo)
+            try:
+                with rasterio.open("/vsicurl/" + url) as ds:
+                    a = ds.read(1, out_shape=(n, n), resampling=Resampling.average)
+            except Exception:
+                continue
+            r, c = (la1 - 1 - la) * n, (lo - lo0) * n
+            Z[r:r + n, c:c + n] = np.nan_to_num(a, nan=0.0)
+    np.save(f, Z)
+    return Z, (lo0, lo1, la0, la1)
+
+
+def relief_layer(ax, ext):
+    """음영기복(북서 조명)과 DEM 0 m 해안선. Natural Earth 일반화 해안선 대신 실제 육지 경계를 보인다."""
+    Z, (lo0, lo1, la0, la1) = relief(ext)
+    n = Z.shape[0] // (la1 - la0)
+    dy = 111320.0 / n
+    dx = dy * math.cos(math.radians((la0 + la1) / 2))
+    gy, gx = np.gradient(Z * 2.0, dy, dx)          # 연직 과장 2배
+    slope = np.pi / 2 - np.arctan(np.hypot(gx, gy))
+    aspect = np.arctan2(-gx, gy)
+    az, alt = math.radians(315), math.radians(45)
+    hs = np.clip(np.sin(alt) * np.sin(slope) + np.cos(alt) * np.cos(slope) * np.cos(az - np.pi / 2 - aspect), 0, 1)
+    rgba = np.zeros(Z.shape + (4,), "float32")
+    shade = 0.55 + 0.45 * hs                       # 밝은 회색 음영
+    rgba[..., 0] = shade * 0.97
+    rgba[..., 1] = shade * 0.975
+    rgba[..., 2] = shade
+    rgba[..., 3] = np.where(Z > 0, 0.55, 0.0)
+    sea = np.array([int(SEA[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+    rgba[Z <= 0, :3] = sea
+    rgba[Z <= 0, 3] = 1.0
+    ax.imshow(rgba, extent=(lo0, lo1, la0, la1), origin="upper", interpolation="bilinear", zorder=1.5)
+    ax.contour(np.linspace(lo0, lo1, Z.shape[1]), np.linspace(la1, la0, Z.shape[0]), Z, levels=[0.5],
+               colors=["#9aa6b2"], linewidths=0.45, zorder=1.6)
+
+
+def line_maps(ne, bd):
+    ln, wp, tab = load_alts()
+    if ln is None or "decision" not in tab:
+        return
+    legs = pd.read_csv(DATA / "alignment_alternatives_legs.csv")
+    st_f, x_f = DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv"
+    sts = pd.read_csv(st_f) if st_f.exists() else None
+    xs = pd.read_csv(x_f) if x_f.exists() else None
+    specs = [("서부", (124.1, 127.35, 37.3, 40.3), "line_west.svg", (7.0, 7.6), (0.05, 0.04)),
+             ("동부", (126.95, 131.0, 38.3, 42.75), "line_east.svg", (6.8, 8.0), (0.62, 0.05))]
+    from shapely.ops import substring
+    for axis, ext, fname, figsize, sbpos in specs:
+        row = tab[(tab.axis == axis) & (tab.decision == "채택") & tab.rep.astype(bool)]
+        if not len(row):
+            continue
+        row = row.iloc[0]
+        alt, col = row.alt, AXIS_COLOR[axis]
+        fig, ax = plt.subplots(figsize=figsize)
+        base(ax, ne, bd, ext)
+        relief_layer(ax, ext)
+        bd.plot(ax=ax, color=BORDER, linewidth=1.0, linestyle=(0, (4, 2)), zorder=3)
+        sub = ln[(ln.axis == axis)]
+        a = sub[sub.alt == "A"]
+        a.plot(ax=ax, color="#9aa5b1", linewidth=0.9, zorder=4)
+        k = sub[sub.alt == alt]
+        kn, ks = k[k.part == "북측"], k[k.part != "북측"]
+        ks.plot(ax=ax, color=col, linewidth=1.6, linestyle=(0, (1, 1.4)), zorder=6)
+        kn.plot(ax=ax, color="white", linewidth=5.0, zorder=5)
+        kn.plot(ax=ax, color=col, linewidth=2.8, zorder=6)
+        # 터널·교량 후보: 구간 거리(군사분계선 기준) → 선형 위치
+        L = legs[(legs.axis == axis) & (legs.alt == alt)].reset_index(drop=True)
+        off = dict(zip(L.leg, L.length_km.cumsum() - L.length_km))
+        geo = kn.to_crs(METRIC).geometry.iloc[0]
+        scale = geo.length / (L.length_km.sum() * 1000)
+        if sts is not None:
+            r = sts[(sts.axis == axis) & (sts.alt == alt)]
+            for kind, c in STRUCT_COLOR.items():
+                segs = [substring(geo, (off[q.leg] + q.from_km) * 1000 * scale, (off[q.leg] + q.to_km) * 1000 * scale)
+                        for q in r[r.kind == kind].itertuples()]
+                if segs:
+                    gpd.GeoSeries(segs, crs=METRIC).to_crs(4326).plot(ax=ax, color=c, linewidth=3.4, zorder=7)
+        # 거리표: 군사분계선 기준 50 km마다 점, 100 km마다 숫자(역 라벨 가까이는 숫자 생략)
+        names = [w for w in (str(row.get("south_via", "")).split("·") + str(row.via).split("·")) if w and w != "nan"]
+        stxy = [(w.geometry.x, w.geometry.y) for _, w in wp[wp.name.isin(names)].iterrows()]
+        for km_ in range(50, int(L.length_km.sum()), 50):
+            p = gpd.GeoSeries([geo.interpolate(km_ * 1000 * scale)], crs=METRIC).to_crs(4326).iloc[0]
+            ax.scatter([p.x], [p.y], s=9, color=INK, zorder=8, linewidths=0)
+            if km_ % 100 == 0 and not any(abs(p.x - a) < 0.12 and abs(p.y - b) < 0.12 for a, b in stxy):
+                ax.text(p.x + 0.04, p.y - 0.03, f"{km_}", fontsize=6.2, color=INK2, path_effects=HALO, zorder=9)
+        # 대하천 교차
+        if xs is not None:
+            big = xs[(xs.axis == axis) & (xs.alt == alt) & (xs.size_class == "대하천")]
+            ax.scatter(big.lon, big.lat, s=26, marker="D", color="#0e3d7e", edgecolor="white", linewidth=0.8, zorder=8)
+            placed = []   # 이름 겹침 방지: 이미 쓴 라벨 0.15° 안이면 생략(같은 강 반복 교차 포함)
+            for q in big.sort_values("lat").itertuples():
+                if not (isinstance(q.name, str) and q.name):
+                    continue
+                if any(abs(q.lon - a) < 0.15 and abs(q.lat - b) < 0.15 or (n == q.name and abs(q.lat - b) < 0.3)
+                       for a, b, n in placed):
+                    continue
+                placed.append((q.lon, q.lat, q.name))
+                ax.text(q.lon - 0.04, q.lat + 0.035, q.name, fontsize=6.6, color="#0e3d7e", ha="right",
+                        path_effects=HALO, zorder=9)
+        # 역
+        x0, x1, y0, y1 = ext
+        for _, w in wp[wp.name.isin(names)].iterrows():
+            x, y = w.geometry.x, w.geometry.y
+            if not (x0 < x < x1 and y0 < y < y1):
+                continue
+            dx, dy, ha = LINE_LABEL.get(w["name"], WP_LABEL.get(w["name"], (0.06, 0, "left")))
+            ax.scatter([x], [y], s=22, color=INK, edgecolor="white", linewidth=1.0, zorder=9)
+            ax.text(x + dx, y + dy, WP_NAME.get(w["name"], w["name"]).replace("(미경유)", ""), fontsize=7.6,
+                    color=INK, ha=ha, va="center", path_effects=HALO, zorder=10, fontweight="bold")
+        # 미경유 도시(참고)
+        for nm, (xy, dx, dy, ha) in BYPASS.get(axis, {}).items():
+            if xy is None:
+                w = wp[wp.name == nm]
+                if not len(w):
+                    continue
+                xy = (w.geometry.iloc[0].x, w.geometry.iloc[0].y)
+            ax.scatter([xy[0]], [xy[1]], s=18, facecolor="white", edgecolor="#7b8794", linewidth=1.2, zorder=9)
+            ax.text(xy[0] + dx, xy[1] + dy, f"{nm}(미경유)", fontsize=6.8, color="#5f6b78", ha=ha, va="center",
+                    path_effects=HALO, zorder=10)
+        scalebar(ax, ext, km=50, pos=sbpos)
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+        ax.set_title(f"{row['name']} — 채택 선형(λ={row.lam:g}), 북측 {row.length_km:.0f} km", fontsize=9, color=INK, loc="left")
+        handles = [Line2D([], [], color=col, lw=2.8, label="토공(일반) 구간"),
+                   Line2D([], [], color=STRUCT_COLOR["터널 후보"], lw=3.4, label="터널 후보(깎기 25 m 초과)"),
+                   Line2D([], [], color=STRUCT_COLOR["교량 후보"], lw=3.4, label="교량 후보(쌓기 12 m 초과)"),
+                   Line2D([], [], color=col, lw=1.6, ls=(0, (1, 1.4)), label="남측 기존선 구간"),
+                   Line2D([], [], color="#9aa5b1", lw=0.9, label="기존 철도(참고)"),
+                   Line2D([], [], color=INK, marker="o", ls="", ms=3, label="거리표(군사분계선 기준 50 km)"),
+                   Line2D([], [], color="#0e3d7e", marker="D", ls="", ms=5, label="대하천 교차(유역 1,000 km² 이상)"),
+                   Line2D([], [], color=INK, marker="o", ls="", ms=4.5, mec="white", label="경유역"),
+                   Line2D([], [], color="white", marker="o", ls="", ms=4.5, mec="#7b8794", label="미경유 도시(참고)"),
+                   Line2D([], [], color=BORDER, lw=1.0, ls=(0, (4, 2)), label="남북 경계")]
+        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.035), ncol=2, fontsize=6.8, frameon=False)
+        footer(fig, " 배경: Copernicus GLO-90 음영기복(해안선=DEM 0 m). 채택 선형은 선별용이며 시공선형 아님.")
+        fig.tight_layout(rect=(0, 0.16, 1, 1))
+        fig.savefig(GIS / fname)
+        plt.close(fig)
 
 
 def _rnd(o, nd=4):
@@ -653,6 +832,7 @@ def main():
            "map_east.svg", (7.2, 6.4), label_side=lambda r: 1)
     alt_maps(ne, bd)
     alt_tradeoff()
+    line_maps(ne, bd)
     html(ne, ref, pk, rx, bd, pts)
     print("maps written")
 

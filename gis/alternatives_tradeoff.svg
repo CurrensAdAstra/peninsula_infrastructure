@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-26T01:57:28.211760</dc:date>
+    <dc:date>2026-12-26T02:50:45.718017</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -31,8 +31,8 @@ z
   <g id="axes_1">
    <g id="patch_2">
     <path d="M 36.975 213.80688 
-L 264.5896 213.80688 
-L 264.5896 24.88875 
+L 261.3496 213.80688 
+L 261.3496 24.88875 
 L 36.975 24.88875 
 z
 " style="fill: #ffffff"/>
@@ -40,80 +40,80 @@ z
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
-      <path d="M 43.075333 213.80688 
-L 43.075333 24.88875 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 42.988497 213.80688 
+L 42.988497 24.88875 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="43.075333" y="223.29888" transform="rotate(-0 43.075333 223.29888)">320</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="42.988497" y="223.29888" transform="rotate(-0 42.988497 223.29888)">320</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
-      <path d="M 81.227691 213.80688 
-L 81.227691 24.88875 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 80.597772 213.80688 
+L 80.597772 24.88875 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="81.227691" y="223.29888" transform="rotate(-0 81.227691 223.29888)">340</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="80.597772" y="223.29888" transform="rotate(-0 80.597772 223.29888)">340</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_5">
-      <path d="M 119.380048 213.80688 
-L 119.380048 24.88875 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 118.207046 213.80688 
+L 118.207046 24.88875 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="119.380048" y="223.29888" transform="rotate(-0 119.380048 223.29888)">360</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="118.207046" y="223.29888" transform="rotate(-0 118.207046 223.29888)">360</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_7">
-      <path d="M 157.532406 213.80688 
-L 157.532406 24.88875 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 155.816321 213.80688 
+L 155.816321 24.88875 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="157.532406" y="223.29888" transform="rotate(-0 157.532406 223.29888)">380</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="155.816321" y="223.29888" transform="rotate(-0 155.816321 223.29888)">380</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_9">
-      <path d="M 195.684764 213.80688 
-L 195.684764 24.88875 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 193.425596 213.80688 
+L 193.425596 24.88875 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="195.684764" y="223.29888" transform="rotate(-0 195.684764 223.29888)">400</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="193.425596" y="223.29888" transform="rotate(-0 193.425596 223.29888)">400</text>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_11">
-      <path d="M 233.837121 213.80688 
-L 233.837121 24.88875 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 231.03487 213.80688 
+L 231.03487 24.88875 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_6">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="233.837121" y="223.29888" transform="rotate(-0 233.837121 223.29888)">420</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="231.03487" y="223.29888" transform="rotate(-0 231.03487 223.29888)">420</text>
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 7.5px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="150.7823" y="234.72688" transform="rotate(-0 150.7823 234.72688)">남북 경계 이북 연장(km)</text>
+     <text style="font-size: 7.5px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="149.1623" y="234.72688" transform="rotate(-0 149.1623 234.72688)">남북 경계 이북 연장(km)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_13">
       <path d="M 36.975 201.872536 
-L 264.5896 201.872536 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 201.872536 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_8">
@@ -123,8 +123,8 @@ L 264.5896 201.872536
     <g id="ytick_2">
      <g id="line2d_15">
       <path d="M 36.975 176.480314 
-L 264.5896 176.480314 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 176.480314 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_9">
@@ -134,8 +134,8 @@ L 264.5896 176.480314
     <g id="ytick_3">
      <g id="line2d_17">
       <path d="M 36.975 151.088092 
-L 264.5896 151.088092 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 151.088092 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_10">
@@ -145,8 +145,8 @@ L 264.5896 151.088092
     <g id="ytick_4">
      <g id="line2d_19">
       <path d="M 36.975 125.69587 
-L 264.5896 125.69587 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 125.69587 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_20"/>
      <g id="text_11">
@@ -156,8 +156,8 @@ L 264.5896 125.69587
     <g id="ytick_5">
      <g id="line2d_21">
       <path d="M 36.975 100.303649 
-L 264.5896 100.303649 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 100.303649 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_22"/>
      <g id="text_12">
@@ -167,8 +167,8 @@ L 264.5896 100.303649
     <g id="ytick_6">
      <g id="line2d_23">
       <path d="M 36.975 74.911427 
-L 264.5896 74.911427 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 74.911427 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_24"/>
      <g id="text_13">
@@ -178,8 +178,8 @@ L 264.5896 74.911427
     <g id="ytick_7">
      <g id="line2d_25">
       <path d="M 36.975 49.519205 
-L 264.5896 49.519205 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+L 261.3496 49.519205 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_26"/>
      <g id="text_14">
@@ -196,53 +196,53 @@ L 36.975 24.88875
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 264.5896 213.80688 
-L 264.5896 24.88875 
+    <path d="M 261.3496 213.80688 
+L 261.3496 24.88875 
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 36.975 213.80688 
-L 264.5896 213.80688 
+L 261.3496 213.80688 
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
     <path d="M 36.975 24.88875 
-L 264.5896 24.88875 
+L 261.3496 24.88875 
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_27">
-    <path d="M 52.672559 40.631928 
-L 57.163091 96.494815 
-L 70.245535 158.705759 
-L 131.184388 192.985258 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #f47230; stroke-width: 1.6; stroke-linecap: square"/>
+    <path d="M 52.44911 40.631928 
+L 56.875722 96.494815 
+L 69.745616 156.166537 
+L 131.107028 191.715647 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #f47230; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_28">
-    <path d="M 73.919607 43.17115 
-L 79.163648 123.156648 
-L 96.110925 198.063703 
-L 130.627363 195.52448 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke-dasharray: 4.8,3.2; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 1.6"/>
+    <path d="M 73.393715 43.17115 
+L 78.56311 123.156648 
+L 95.240943 194.254869 
+L 130.557932 194.254869 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke-dasharray: 4.8,3.2; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 1.6"/>
    </g>
    <g id="line2d_29">
-    <path d="M 100.557583 69.832983 
-L 107.655829 134.583148 
-L 127.321462 187.906814 
-L 169.367267 179.019536 
-" clip-path="url(#p2c0966a5ae)" style="fill: none; stroke: #5b3fd1; stroke-width: 1.6; stroke-linecap: square"/>
+    <path d="M 90.346096 96.494815 
+L 95.30864 162.514592 
+L 107.3925 198.063703 
+L 155.940432 187.906814 
+" clip-path="url(#pce8777a246)" style="fill: none; stroke: #5b3fd1; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="text_16">
-    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: end; fill: #191919" x="248.892042" y="141.774315" transform="rotate(-0 248.892042 141.774315)">기존 철도 회랑</text>
+    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: end; fill: #191919" x="245.87549" y="141.774315" transform="rotate(-0 245.87549 141.774315)">기존 철도 회랑</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: end; fill: #191919" x="193.344117" y="121.235093" transform="rotate(-0 193.344117 121.235093)">도로(AH) 회랑</text>
+    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: end; fill: #191919" x="191.118267" y="121.235093" transform="rotate(-0 191.118267 121.235093)">도로(AH) 회랑</text>
    </g>
    <g id="text_18">
     <text style="font-size: 9px; font-family: 'NanumGothic'; text-anchor: start; fill: #191919" x="36.975" y="18.88875" transform="rotate(-0 36.975 18.88875)">서부축</text>
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="m32ec61afd2" d="M 0 2.915476 
+     <path id="m1b8a8cfe95" d="M 0 2.915476 
 C 0.773193 2.915476 1.514823 2.608283 2.061553 2.061553 
 C 2.608283 1.514823 2.915476 0.773193 2.915476 0 
 C 2.915476 -0.773193 2.608283 -1.514823 2.061553 -2.061553 
@@ -254,16 +254,16 @@ C -1.514823 2.608283 -0.773193 2.915476 0 2.915476
 z
 " style="stroke: #f47230; stroke-width: 1.4"/>
     </defs>
-    <g clip-path="url(#p2c0966a5ae)">
-     <use xlink:href="#m32ec61afd2" x="52.672559" y="40.631928" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#m32ec61afd2" x="57.163091" y="96.494815" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#m32ec61afd2" x="70.245535" y="158.705759" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#m32ec61afd2" x="131.184388" y="192.985258" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+    <g clip-path="url(#pce8777a246)">
+     <use xlink:href="#m1b8a8cfe95" x="52.44911" y="40.631928" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m1b8a8cfe95" x="56.875722" y="96.494815" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m1b8a8cfe95" x="69.745616" y="156.166537" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m1b8a8cfe95" x="131.107028" y="191.715647" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_2">
     <defs>
-     <path id="mf26da73dae" d="M 0 2.915476 
+     <path id="m40e67e51f0" d="M 0 2.915476 
 C 0.773193 2.915476 1.514823 2.608283 2.061553 2.061553 
 C 2.608283 1.514823 2.915476 0.773193 2.915476 0 
 C 2.915476 -0.773193 2.608283 -1.514823 2.061553 -2.061553 
@@ -275,266 +275,277 @@ C -1.514823 2.608283 -0.773193 2.915476 0 2.915476
 z
 " style="stroke: #f47230; stroke-width: 1.4"/>
     </defs>
-    <g clip-path="url(#p2c0966a5ae)">
-     <use xlink:href="#mf26da73dae" x="73.919607" y="43.17115" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#mf26da73dae" x="79.163648" y="123.156648" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#mf26da73dae" x="96.110925" y="198.063703" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#mf26da73dae" x="130.627363" y="195.52448" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+    <g clip-path="url(#pce8777a246)">
+     <use xlink:href="#m40e67e51f0" x="73.393715" y="43.17115" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m40e67e51f0" x="78.56311" y="123.156648" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m40e67e51f0" x="95.240943" y="194.254869" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m40e67e51f0" x="130.557932" y="194.254869" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_3">
     <defs>
-     <path id="m7a448c58ab" d="M -0 4.123106 
+     <path id="mb2e289fa2d" d="M -0 4.123106 
 L 4.123106 0 
 L 0 -4.123106 
 L -4.123106 -0 
 z
 " style="stroke: #5b3fd1; stroke-width: 1.4"/>
     </defs>
-    <g clip-path="url(#p2c0966a5ae)">
-     <use xlink:href="#m7a448c58ab" x="100.557583" y="69.832983" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
-     <use xlink:href="#m7a448c58ab" x="107.655829" y="134.583148" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
-     <use xlink:href="#m7a448c58ab" x="127.321462" y="187.906814" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
-     <use xlink:href="#m7a448c58ab" x="169.367267" y="179.019536" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
+    <g clip-path="url(#pce8777a246)">
+     <use xlink:href="#mb2e289fa2d" x="90.346096" y="96.494815" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
+     <use xlink:href="#mb2e289fa2d" x="95.30864" y="162.514592" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
+     <use xlink:href="#mb2e289fa2d" x="107.3925" y="198.063703" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
+     <use xlink:href="#mb2e289fa2d" x="155.940432" y="187.906814" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_4">
     <defs>
-     <path id="m04920f40a8" d="M -2.915476 2.915476 
+     <path id="mfe00bcdef7" d="M -2.915476 2.915476 
 L 2.915476 2.915476 
 L 2.915476 -2.915476 
 L -2.915476 -2.915476 
 z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
-    <g clip-path="url(#p2c0966a5ae)">
-     <use xlink:href="#m04920f40a8" x="248.892042" y="130.774315" style="fill: #637080; stroke: #ffffff; stroke-width: 0.8"/>
+    <g clip-path="url(#pce8777a246)">
+     <use xlink:href="#mfe00bcdef7" x="245.87549" y="130.774315" style="fill: #637080; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="PathCollection_5">
     <defs>
-     <path id="m15536dcffe" d="M -2.915476 2.915476 
+     <path id="m0028203d6a" d="M -2.915476 2.915476 
 L 2.915476 2.915476 
 L 2.915476 -2.915476 
 L -2.915476 -2.915476 
 z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
-    <g clip-path="url(#p2c0966a5ae)">
-     <use xlink:href="#m15536dcffe" x="193.344117" y="128.235093" style="fill: #a8afb5; stroke: #ffffff; stroke-width: 0.8"/>
+    <g clip-path="url(#pce8777a246)">
+     <use xlink:href="#m0028203d6a" x="191.118267" y="128.235093" style="fill: #a8afb5; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="legend_1">
     <g id="PathCollection_6">
      <g>
-      <use xlink:href="#m32ec61afd2" x="75.2883" y="255.481362" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+      <use xlink:href="#m1b8a8cfe95" x="73.6683" y="255.481362" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
      </g>
     </g>
     <g id="text_19">
-     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="86.8083" y="257.161362" transform="rotate(-0 86.8083 257.161362)">직선화(경유 자유)</text>
+     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="85.1883" y="257.161362" transform="rotate(-0 85.1883 257.161362)">직선화(경유 자유)</text>
     </g>
     <g id="PathCollection_7">
      <g>
-      <use xlink:href="#mf26da73dae" x="75.2883" y="265.081362" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+      <use xlink:href="#m40e67e51f0" x="73.6683" y="265.081362" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
      </g>
     </g>
     <g id="text_20">
-     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="86.8083" y="266.761362" transform="rotate(-0 86.8083 266.761362)">직선화(사리원 경유)</text>
+     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="85.1883" y="266.761362" transform="rotate(-0 85.1883 266.761362)">직선화(사리원 경유)</text>
     </g>
     <g id="PathCollection_8">
      <g>
-      <use xlink:href="#m7a448c58ab" x="160.5743" y="255.481362" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
+      <use xlink:href="#mb2e289fa2d" x="158.9543" y="255.481362" style="fill: #5b3fd1; stroke: #5b3fd1; stroke-width: 1.4"/>
      </g>
     </g>
     <g id="text_21">
-     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="172.0943" y="257.161362" transform="rotate(-0 172.0943 257.161362)">경의고속(해주 미경유)</text>
+     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="170.4743" y="257.161362" transform="rotate(-0 170.4743 257.161362)">경의고속(해주 미경유)</text>
     </g>
    </g>
    <g id="text_22">
     <g id="patch_7">
-     <path d="M 56.357559 37.235474 
-L 72.154809 37.235474 
-L 72.154809 29.924128 
-L 56.357559 29.924128 
+     <path d="M 56.13411 37.235474 
+L 71.93136 37.235474 
+L 71.93136 29.924128 
+L 56.13411 29.924128 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="56.672559" y="35.631928" transform="rotate(-0 56.672559 35.631928)">λ=0</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="56.44911" y="35.631928" transform="rotate(-0 56.44911 35.631928)">λ=0</text>
    </g>
    <g id="text_23">
     <g id="patch_8">
-     <path d="M 60.848091 93.098362 
-L 82.371451 93.098362 
-L 82.371451 85.787015 
-L 60.848091 85.787015 
+     <path d="M 60.560722 93.098362 
+L 82.084081 93.098362 
+L 82.084081 85.787015 
+L 60.560722 85.787015 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="61.163091" y="91.494815" transform="rotate(-0 61.163091 91.494815)">λ=0.1</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="60.875722" y="91.494815" transform="rotate(-0 60.875722 91.494815)">λ=0.1</text>
    </g>
    <g id="text_24">
     <g id="patch_9">
-     <path d="M 73.930535 155.309306 
-L 95.453894 155.309306 
-L 95.453894 147.997959 
-L 73.930535 147.997959 
+     <path d="M 73.430616 152.770083 
+L 94.953975 152.770083 
+L 94.953975 145.458737 
+L 73.430616 145.458737 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="74.245535" y="153.705759" transform="rotate(-0 74.245535 153.705759)">λ=0.3</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="73.745616" y="151.166537" transform="rotate(-0 73.745616 151.166537)">λ=0.3</text>
    </g>
    <g id="text_25">
     <g id="patch_10">
-     <path d="M 134.869388 189.588805 
-L 150.666638 189.588805 
-L 150.666638 182.277458 
-L 134.869388 182.277458 
+     <path d="M 134.792028 188.319194 
+L 150.589278 188.319194 
+L 150.589278 181.007847 
+L 134.792028 181.007847 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="135.184388" y="187.985258" transform="rotate(-0 135.184388 187.985258)">λ=1</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="135.107028" y="186.715647" transform="rotate(-0 135.107028 186.715647)">λ=1</text>
    </g>
   </g>
   <g id="axes_2">
    <g id="patch_11">
-    <path d="M 287.5296 213.80688 
+    <path d="M 290.7696 213.80688 
 L 515.144201 213.80688 
 L 515.144201 24.88875 
-L 287.5296 24.88875 
+L 290.7696 24.88875 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_7">
      <g id="line2d_30">
-      <path d="M 289.786379 213.80688 
-L 289.786379 24.88875 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 323.309131 213.80688 
+L 323.309131 24.88875 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_31"/>
      <g id="text_26">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="289.786379" y="223.29888" transform="rotate(-0 289.786379 223.29888)">550</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="323.309131" y="223.29888" transform="rotate(-0 323.309131 223.29888)">600</text>
      </g>
     </g>
     <g id="xtick_8">
      <g id="line2d_32">
-      <path d="M 330.779364 213.80688 
-L 330.779364 24.88875 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 366.171992 213.80688 
+L 366.171992 24.88875 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_33"/>
      <g id="text_27">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="330.779364" y="223.29888" transform="rotate(-0 330.779364 223.29888)">600</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="366.171992" y="223.29888" transform="rotate(-0 366.171992 223.29888)">650</text>
      </g>
     </g>
     <g id="xtick_9">
      <g id="line2d_34">
-      <path d="M 371.77235 213.80688 
-L 371.77235 24.88875 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 409.034854 213.80688 
+L 409.034854 24.88875 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_35"/>
      <g id="text_28">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="371.77235" y="223.29888" transform="rotate(-0 371.77235 223.29888)">650</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="409.034854" y="223.29888" transform="rotate(-0 409.034854 223.29888)">700</text>
      </g>
     </g>
     <g id="xtick_10">
      <g id="line2d_36">
-      <path d="M 412.765335 213.80688 
-L 412.765335 24.88875 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 451.897716 213.80688 
+L 451.897716 24.88875 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_37"/>
      <g id="text_29">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="412.765335" y="223.29888" transform="rotate(-0 412.765335 223.29888)">700</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="451.897716" y="223.29888" transform="rotate(-0 451.897716 223.29888)">750</text>
      </g>
     </g>
     <g id="xtick_11">
      <g id="line2d_38">
-      <path d="M 453.75832 213.80688 
-L 453.75832 24.88875 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 494.760578 213.80688 
+L 494.760578 24.88875 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_39"/>
      <g id="text_30">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="453.75832" y="223.29888" transform="rotate(-0 453.75832 223.29888)">750</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="494.760578" y="223.29888" transform="rotate(-0 494.760578 223.29888)">800</text>
      </g>
     </g>
-    <g id="xtick_12">
-     <g id="line2d_40">
-      <path d="M 494.751305 213.80688 
-L 494.751305 24.88875 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_41"/>
-     <g id="text_31">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="494.751305" y="223.29888" transform="rotate(-0 494.751305 223.29888)">800</text>
-     </g>
-    </g>
-    <g id="text_32">
-     <text style="font-size: 7.5px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="401.3369" y="234.72688" transform="rotate(-0 401.3369 234.72688)">남북 경계 이북 연장(km)</text>
+    <g id="text_31">
+     <text style="font-size: 7.5px; font-family: 'NanumGothic'; text-anchor: middle; fill: #637080" x="402.9569" y="234.72688" transform="rotate(-0 402.9569 234.72688)">남북 경계 이북 연장(km)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
     <g id="ytick_8">
-     <g id="line2d_42">
-      <path d="M 287.5296 206.786835 
-L 515.144201 206.786835 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+     <g id="line2d_40">
+      <path d="M 290.7696 195.540757 
+L 515.144201 195.540757 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_43"/>
-     <g id="text_33">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="284.0296" y="209.782835" transform="rotate(-0 284.0296 209.782835)">9</text>
+     <g id="line2d_41"/>
+     <g id="text_32">
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="198.536757" transform="rotate(-0 287.2696 198.536757)">10.5</text>
      </g>
     </g>
     <g id="ytick_9">
-     <g id="line2d_44">
-      <path d="M 287.5296 165.248108 
-L 515.144201 165.248108 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+     <g id="line2d_42">
+      <path d="M 290.7696 170.311306 
+L 515.144201 170.311306 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_45"/>
-     <g id="text_34">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="284.0296" y="168.244108" transform="rotate(-0 284.0296 168.244108)">10</text>
+     <g id="line2d_43"/>
+     <g id="text_33">
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="173.307306" transform="rotate(-0 287.2696 173.307306)">11.0</text>
      </g>
     </g>
     <g id="ytick_10">
-     <g id="line2d_46">
-      <path d="M 287.5296 123.709381 
-L 515.144201 123.709381 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+     <g id="line2d_44">
+      <path d="M 290.7696 145.081855 
+L 515.144201 145.081855 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_47"/>
-     <g id="text_35">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="284.0296" y="126.705381" transform="rotate(-0 284.0296 126.705381)">11</text>
+     <g id="line2d_45"/>
+     <g id="text_34">
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="148.077855" transform="rotate(-0 287.2696 148.077855)">11.5</text>
      </g>
     </g>
     <g id="ytick_11">
-     <g id="line2d_48">
-      <path d="M 287.5296 82.170654 
-L 515.144201 82.170654 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+     <g id="line2d_46">
+      <path d="M 290.7696 119.852404 
+L 515.144201 119.852404 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_49"/>
-     <g id="text_36">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="284.0296" y="85.166654" transform="rotate(-0 284.0296 85.166654)">12</text>
+     <g id="line2d_47"/>
+     <g id="text_35">
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="122.848404" transform="rotate(-0 287.2696 122.848404)">12.0</text>
      </g>
     </g>
     <g id="ytick_12">
+     <g id="line2d_48">
+      <path d="M 290.7696 94.622953 
+L 515.144201 94.622953 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_49"/>
+     <g id="text_36">
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="97.618953" transform="rotate(-0 287.2696 97.618953)">12.5</text>
+     </g>
+    </g>
+    <g id="ytick_13">
      <g id="line2d_50">
-      <path d="M 287.5296 40.631928 
-L 515.144201 40.631928 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 290.7696 69.393502 
+L 515.144201 69.393502 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_51"/>
      <g id="text_37">
-      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="284.0296" y="43.627927" transform="rotate(-0 284.0296 43.627927)">13</text>
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="72.389502" transform="rotate(-0 287.2696 72.389502)">13.0</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_52">
+      <path d="M 290.7696 44.164051 
+L 515.144201 44.164051 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #dce2e7; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_53"/>
+     <g id="text_38">
+      <text style="font-size: 7px; font-family: 'NanumGothic'; text-anchor: end; fill: #637080" x="287.2696" y="47.160051" transform="rotate(-0 287.2696 47.160051)">13.5</text>
      </g>
     </g>
    </g>
    <g id="patch_12">
-    <path d="M 287.5296 213.80688 
-L 287.5296 24.88875 
+    <path d="M 290.7696 213.80688 
+L 290.7696 24.88875 
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_13">
@@ -543,169 +554,169 @@ L 515.144201 24.88875
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_14">
-    <path d="M 287.5296 213.80688 
+    <path d="M 290.7696 213.80688 
 L 515.144201 213.80688 
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_15">
-    <path d="M 287.5296 24.88875 
+    <path d="M 290.7696 24.88875 
 L 515.144201 24.88875 
 " style="fill: none; stroke: #dce2e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_52">
-    <path d="M 303.227159 46.862737 
-L 315.345505 117.478572 
-L 335.221364 182.278986 
-L 355.723596 198.063703 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #f47230; stroke-width: 1.6; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_53">
-    <path d="M 307.001793 40.631928 
-L 321.391971 100.447694 
-L 341.794999 175.217403 
-L 362.846537 183.525148 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke-dasharray: 4.8,3.2; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 1.6"/>
-   </g>
    <g id="line2d_54">
-    <path d="M 304.458588 48.108898 
-L 315.743137 110.416989 
-L 336.186339 180.20205 
-L 357.091942 196.817541 
-" clip-path="url(#p8e729eb0fe)" style="fill: none; stroke: #008f75; stroke-width: 1.6; stroke-linecap: square"/>
+    <path d="M 306.243711 42.650284 
+L 320.681637 97.650487 
+L 336.230569 161.228704 
+L 360.80299 186.458155 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #f47230; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="text_38">
-    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: middle; fill: #191919" x="491.04144" y="157.555681" transform="rotate(-0 491.04144 157.555681)">기존 철도 회랑</text>
+   <g id="line2d_55">
+    <path d="M 306.277144 40.631927 
+L 321.362299 94.622953 
+L 336.277718 154.669047 
+L 364.688937 192.008634 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke-dasharray: 4.8,3.2; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_56">
+    <path d="M 306.713488 47.191585 
+L 320.981677 101.687199 
+L 336.174847 160.724115 
+L 360.118899 186.458155 
+" clip-path="url(#pb9c2152f3c)" style="fill: none; stroke: #008f75; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="text_39">
-    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: middle; fill: #191919" x="499.446642" y="85.970723" transform="rotate(-0 499.446642 85.970723)">도로(AH) 회랑</text>
+    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: middle; fill: #191919" x="490.881489" y="209.063703" transform="rotate(-0 490.881489 209.063703)">기존 철도 회랑</text>
    </g>
    <g id="text_40">
-    <text style="font-size: 9px; font-family: 'NanumGothic'; text-anchor: start; fill: #191919" x="287.5296" y="18.88875" transform="rotate(-0 287.5296 18.88875)">동부축</text>
+    <text style="font-size: 6.6px; font-family: 'NanumGothic'; text-anchor: middle; fill: #191919" x="499.67009" y="125.971719" transform="rotate(-0 499.67009 125.971719)">도로(AH) 회랑</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 9px; font-family: 'NanumGothic'; text-anchor: start; fill: #191919" x="290.7696" y="18.88875" transform="rotate(-0 290.7696 18.88875)">동부축</text>
    </g>
    <g id="PathCollection_9">
-    <g clip-path="url(#p8e729eb0fe)">
-     <use xlink:href="#m32ec61afd2" x="303.227159" y="46.862737" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#m32ec61afd2" x="315.345505" y="117.478572" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#m32ec61afd2" x="335.221364" y="182.278986" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#m32ec61afd2" x="355.723596" y="198.063703" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+    <g clip-path="url(#pb9c2152f3c)">
+     <use xlink:href="#m1b8a8cfe95" x="306.243711" y="42.650284" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m1b8a8cfe95" x="320.681637" y="97.650487" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m1b8a8cfe95" x="336.230569" y="161.228704" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m1b8a8cfe95" x="360.80299" y="186.458155" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_10">
-    <g clip-path="url(#p8e729eb0fe)">
-     <use xlink:href="#mf26da73dae" x="307.001793" y="40.631928" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#mf26da73dae" x="321.391971" y="100.447694" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#mf26da73dae" x="341.794999" y="175.217403" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
-     <use xlink:href="#mf26da73dae" x="362.846537" y="183.525148" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+    <g clip-path="url(#pb9c2152f3c)">
+     <use xlink:href="#m40e67e51f0" x="306.277144" y="40.631927" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m40e67e51f0" x="321.362299" y="94.622953" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m40e67e51f0" x="336.277718" y="154.669047" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+     <use xlink:href="#m40e67e51f0" x="364.688937" y="192.008634" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_11">
     <defs>
-     <path id="mbe4eb269e3" d="M -0 4.123106 
+     <path id="m5b3153bf89" d="M -0 4.123106 
 L 4.123106 0 
 L 0 -4.123106 
 L -4.123106 -0 
 z
 " style="stroke: #008f75; stroke-width: 1.4"/>
     </defs>
-    <g clip-path="url(#p8e729eb0fe)">
-     <use xlink:href="#mbe4eb269e3" x="304.458588" y="48.108898" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
-     <use xlink:href="#mbe4eb269e3" x="315.743137" y="110.416989" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
-     <use xlink:href="#mbe4eb269e3" x="336.186339" y="180.20205" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
-     <use xlink:href="#mbe4eb269e3" x="357.091942" y="196.817541" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
+    <g clip-path="url(#pb9c2152f3c)">
+     <use xlink:href="#m5b3153bf89" x="306.713488" y="47.191585" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
+     <use xlink:href="#m5b3153bf89" x="320.981677" y="101.687199" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
+     <use xlink:href="#m5b3153bf89" x="336.174847" y="160.724115" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
+     <use xlink:href="#m5b3153bf89" x="360.118899" y="186.458155" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_12">
-    <g clip-path="url(#p8e729eb0fe)">
-     <use xlink:href="#m04920f40a8" x="491.04144" y="146.555681" style="fill: #637080; stroke: #ffffff; stroke-width: 0.8"/>
+    <g clip-path="url(#pb9c2152f3c)">
+     <use xlink:href="#mfe00bcdef7" x="490.881489" y="198.063702" style="fill: #637080; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="PathCollection_13">
-    <g clip-path="url(#p8e729eb0fe)">
-     <use xlink:href="#m15536dcffe" x="499.446642" y="92.970723" style="fill: #a8afb5; stroke: #ffffff; stroke-width: 0.8"/>
+    <g clip-path="url(#pb9c2152f3c)">
+     <use xlink:href="#m0028203d6a" x="499.67009" y="132.971719" style="fill: #a8afb5; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="legend_2">
     <g id="PathCollection_14">
      <g>
-      <use xlink:href="#m32ec61afd2" x="312.5534" y="255.481362" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
-     </g>
-    </g>
-    <g id="text_41">
-     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="324.0734" y="257.161362" transform="rotate(-0 324.0734 257.161362)">직선화(경유 자유)</text>
-    </g>
-    <g id="PathCollection_15">
-     <g>
-      <use xlink:href="#mf26da73dae" x="312.5534" y="265.081362" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
+      <use xlink:href="#m1b8a8cfe95" x="314.1734" y="255.481362" style="fill: #f47230; stroke: #f47230; stroke-width: 1.4"/>
      </g>
     </g>
     <g id="text_42">
-     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="324.0734" y="266.761362" transform="rotate(-0 324.0734 266.761362)">직선화(원산·함흥 경유)</text>
+     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="325.6934" y="257.161362" transform="rotate(-0 325.6934 257.161362)">직선화(경유 자유)</text>
     </g>
-    <g id="PathCollection_16">
+    <g id="PathCollection_15">
      <g>
-      <use xlink:href="#mbe4eb269e3" x="405.7114" y="255.481362" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
+      <use xlink:href="#m40e67e51f0" x="314.1734" y="265.081362" style="fill: #ffffff; stroke: #f47230; stroke-width: 1.4"/>
      </g>
     </g>
     <g id="text_43">
-     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="417.2314" y="257.161362" transform="rotate(-0 417.2314 257.161362)">동해선 축(AH6, 함흥 미경유)</text>
+     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="325.6934" y="266.761362" transform="rotate(-0 325.6934 266.761362)">직선화(원산·함흥 경유)</text>
     </g>
-   </g>
-   <g id="text_44">
-    <g id="patch_16">
-     <path d="M 306.912159 43.466283 
-L 322.709409 43.466283 
-L 322.709409 36.154937 
-L 306.912159 36.154937 
-z
-" style="fill: #ffffff; opacity: 0.85"/>
+    <g id="PathCollection_16">
+     <g>
+      <use xlink:href="#m5b3153bf89" x="407.3314" y="255.481362" style="fill: #008f75; stroke: #008f75; stroke-width: 1.4"/>
+     </g>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="307.227159" y="41.862737" transform="rotate(-0 307.227159 41.862737)">λ=0</text>
+    <g id="text_44">
+     <text style="font-size: 6.4px; font-family: 'NanumGothic'; text-anchor: start" x="418.8514" y="257.161362" transform="rotate(-0 418.8514 257.161362)">동해선 축(AH6, 함흥 미경유)</text>
+    </g>
    </g>
    <g id="text_45">
-    <g id="patch_17">
-     <path d="M 319.030505 114.082119 
-L 340.553865 114.082119 
-L 340.553865 106.770772 
-L 319.030505 106.770772 
+    <g id="patch_16">
+     <path d="M 309.928711 39.25383 
+L 325.725961 39.25383 
+L 325.725961 31.942484 
+L 309.928711 31.942484 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="319.345505" y="112.478572" transform="rotate(-0 319.345505 112.478572)">λ=0.1</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="310.243711" y="37.650284" transform="rotate(-0 310.243711 37.650284)">λ=0</text>
    </g>
    <g id="text_46">
-    <g id="patch_18">
-     <path d="M 338.906364 178.882533 
-L 360.429723 178.882533 
-L 360.429723 171.571186 
-L 338.906364 171.571186 
+    <g id="patch_17">
+     <path d="M 324.366637 94.254034 
+L 345.889996 94.254034 
+L 345.889996 86.942687 
+L 324.366637 86.942687 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="339.221364" y="177.278986" transform="rotate(-0 339.221364 177.278986)">λ=0.3</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="324.681637" y="92.650487" transform="rotate(-0 324.681637 92.650487)">λ=0.1</text>
    </g>
    <g id="text_47">
-    <g id="patch_19">
-     <path d="M 359.408596 194.667249 
-L 375.205846 194.667249 
-L 375.205846 187.355902 
-L 359.408596 187.355902 
+    <g id="patch_18">
+     <path d="M 339.915569 157.832251 
+L 361.438928 157.832251 
+L 361.438928 150.520904 
+L 339.915569 150.520904 
 z
 " style="fill: #ffffff; opacity: 0.85"/>
     </g>
-    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="359.723596" y="193.063702" transform="rotate(-0 359.723596 193.063702)">λ=1</text>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="340.230569" y="156.228704" transform="rotate(-0 340.230569 156.228704)">λ=0.3</text>
+   </g>
+   <g id="text_48">
+    <g id="patch_19">
+     <path d="M 364.48799 183.061702 
+L 380.28524 183.061702 
+L 380.28524 175.750355 
+L 364.48799 175.750355 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+    </g>
+    <text style="font-size: 6.3px; font-family: 'NanumGothic'; text-anchor: start; fill: #637080" x="364.80299" y="181.458155" transform="rotate(-0 364.80299 181.458155)">λ=1</text>
    </g>
   </g>
-  <g id="text_48">
+  <g id="text_49">
    <text style="font-size: 5.6px; font-family: 'NanumGothic'; fill: #637080" transform="translate(5.328 304.781025)">노반·궤도 공사비: KDI 예타 세부지침(2021) 복선 일반부 공종 단가(토공 105, 교량 317, 터널 194, 궤도 20.1억 원/km). 전력·신호·역사·용지비 제외.</text>
    <text style="font-size: 5.6px; font-family: 'NanumGothic'; fill: #637080" transform="translate(5.328 311.786625)">터널·교량: DEM 종단 선형계획(혼용 12.5‰, 고속 35‰·10 km 평균 25‰)에서 깎기 &gt;25 m, 쌓기 &gt;12 m 구간. λ: 지형 가중치(0=지형 무시).</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p2c0966a5ae">
-   <rect x="36.975" y="24.88875" width="227.6146" height="188.91813"/>
+  <clipPath id="pce8777a246">
+   <rect x="36.975" y="24.88875" width="224.3746" height="188.91813"/>
   </clipPath>
-  <clipPath id="p8e729eb0fe">
-   <rect x="287.5296" y="24.88875" width="227.6146" height="188.91813"/>
+  <clipPath id="pb9c2152f3c">
+   <rect x="290.7696" y="24.88875" width="224.3746" height="188.91813"/>
   </clipPath>
  </defs>
 </svg>
