@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.2</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.2: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<style>
+:root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
+      --west:#5b3fd1;--east:#008f75}
+body{font-family:"NanumGothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.65}
+h1{color:var(--head);letter-spacing:-.01em}
+h2{color:var(--head);border-bottom:1px solid var(--line);padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1.1em}
+th{background:var(--th);color:#fff;font-weight:700;text-align:left;padding:.45em .6em}
+td{border-bottom:1px solid var(--line);padding:.4em .6em;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--th)}
+td[style*="right"],th[style*="right"]{font-variant-numeric:tabular-nums}
+code{background:var(--soft);padding:.05em .3em;border-radius:3px;font-size:.92em}
+pre{background:var(--soft);padding:.8em;border-radius:6px;overflow:auto}
+img{max-width:100%}
+a{color:#1b64be}
+
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-size:16px}
+.top{background:var(--head);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
+.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+.hero h1{font-size:30px;margin:.2em 0 .1em}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
+.warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card:hover{border-color:#9fb2c3;background:#fafcfd}
+.card b{display:block;color:var(--head);margin-bottom:4px}
+.card span{font-size:13px;color:var(--ink2)}
+table{font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc{max-width:860px}
+.doc table{font-size:13.5px;display:block;overflow-x:auto}
+.doc h1{font-size:26px;margin-top:1.6em}
+.doc h1:first-child{margin-top:.2em}
+.doc img{border:1px solid var(--line);border-radius:8px;margin:.4em 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.dl li{margin:.35em 0}
+.dl code{font-size:13px}
+</style></head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.2</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
+<main><article class="doc"><h1 id="북한-지역-국가-기간-인프라-구축-기본계획">북한 지역 국가 기간 인프라 구축 기본계획</h1>
+<p><strong>개념계획 v0.2 | 2026-12-25 | 민간 재건·공공서비스</strong></p>
+<p>이 문서는 통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 독립 프로젝트 초안이다. 기존 북한 시설의 재사용 기여도는 0으로 가정한다. 이는 기존 시설 전체의 안전성 조사 결과가 아니다. 교통·전력·통신의 통합 기간망을 우선 검토하고 신규 생산공장 건설을 제외한다. 실제 시행 전 독립적인 타당성 조사 및 안전·환경·인권 검토가 필요하다.</p>
+<h2 id="v02에서-바뀐-점">v0.2에서 바뀐 점</h2>
+<ul>
+<li><strong>지도:</strong> 도시 사이 직선 연결선을 OpenStreetMap(OSM)의 기존 철도·도로를 따른 <strong>참조선</strong>으로 대체했다. 참조선은 지형상 성립하는 기존 통로의 위치와 연장을 보여 줄 뿐, 신규 시공선형이 아니다.</li>
+<li><strong>V01 남측 중복:</strong> 남북 경계를 기준으로 남측 연장 110.0 km(철도 참조선)를 산정하고, 남측 기존·진행 시설 현황을 조사했다.</li>
+<li><strong>공구:</strong> 61개 공구 ID를 구간 기준으로 다시 매기고(<code>W1-01</code> 형식), 참조선 위 위치(km), 남북 위치, 지형 구분, 하천 교차 후보 수를 부여했다.</li>
+<li><strong>하천 교차:</strong> HydroRIVERS로 유역 10 km² 이상 하천과의 교차 후보 294곳을 선별했다. 근거가 없던 교량 후보 1,678개를 대체하며, 교량 수량이 아니다.</li>
+<li><strong>사업비:</strong> 국내 사업 벤치마크로 지형별 단가를 설정하고 연장 시나리오 3개를 비교한다. 기본 시나리오는 160.85조 원이다.</li>
+<li><strong>검증 실행계획:</strong> 단계 승인 체계(G0~G5)와 과제별 실행계획을 <code>02_validation_plan.md</code>에 정리했다.</li>
+</ul>
+<h2 id="핵심-계획-지표">핵심 계획 지표</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">v0.2 개념계획 값</th>
+<th style="text-align: right;">v0.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서부축 서울–신의주</td>
+<td style="text-align: right;">420 km / 22개 공구</td>
+<td style="text-align: right;">동일</td>
+</tr>
+<tr>
+<td>동부축 속초–라선</td>
+<td style="text-align: right;">740 km / 39개 공구</td>
+<td style="text-align: right;">동일</td>
+</tr>
+<tr>
+<td>합계 회랑(계획 연장)</td>
+<td style="text-align: right;">1,160 km / 61개</td>
+<td style="text-align: right;">동일</td>
+</tr>
+<tr>
+<td>OSM 철도 참조선 연장</td>
+<td style="text-align: right;">1,282.5 km</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td>남측 연장(철도 참조선)</td>
+<td style="text-align: right;">110.0 km, 공구 5개 + 경계 통과 2개</td>
+<td style="text-align: right;">미산정</td>
+</tr>
+<tr>
+<td>북측 신설 검토 연장</td>
+<td style="text-align: right;">1,050 km</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td>하천 교차 후보(철도 참조선)</td>
+<td style="text-align: right;">294곳: 대 12 / 중 58 / 소 224</td>
+<td style="text-align: right;">1,678(폐기)</td>
+</tr>
+<tr>
+<td>개략 투자비(예비비 포함)</td>
+<td style="text-align: right;">160.85조 원 (비교 174.10 / 188.70)</td>
+<td style="text-align: right;">148.32조 원</td>
+</tr>
+<tr>
+<td>국제 연결</td>
+<td style="text-align: right;">라선–블라디보스토크 별도</td>
+<td style="text-align: right;">동일</td>
+</tr>
+<tr>
+<td>국내 조달률</td>
+<td style="text-align: right;">30%, 70%, 100% 비교</td>
+<td style="text-align: right;">동일</td>
+</tr>
+</tbody>
+</table>
+<p>노선 연장과 공구 수는 기존 대화에서 정한 개념 가정이다. 총사업비는 단가 가정의 산술 결과이며 예산 승인 또는 재원 약정이 아니다.</p>
+<h2 id="기본-원칙">기본 원칙</h2>
+<ul>
+<li>서울–신의주 우선, 속초–라선 병행 검토. 서울–원산은 후순위. 남포·해주 및 중부 종단축은 기본망에서 제외한다.</li>
+<li>도로·철도·전력·통신의 통합 계획, 민간 인프라의 수명주기 안전성 확보.</li>
+<li>남한 기존 제조시설과 해상물류 활용. 북한 내 영구 생산공장 신설 제외.</li>
+<li>A형·C형 표준화 및 공장제작 우선. 속도 목표는 안전·환경·노동권보다 우선하지 않는다.</li>
+<li>주민의 자발적 유급 고용, 기본생활 지원과 고용 분리, 주민 재산권 및 적법절차 보장. 토지보상비는 별도 계정으로 관리하며 무보상 수용을 가정하지 않는다.</li>
+</ul>
+<h1 id="제1부-국가-기간망-노선">제1부. 국가 기간망 노선</h1>
+<h2 id="노선-체계">노선 체계</h2>
+<p><img alt="개념 회랑 개요도: OSM 참조선, 개념 공구 경계, 대하천 교차" src="assets/corridor_overview.svg" /></p>
+<p>철도 참조선은 OSM 철도망에서 구간별 시점역과 종점역을 잇는 최단 경로다. 운영·건설 중·폐선 선로를 사용했고 군용 선로는 제외했다. 시종점은 각 도시의 대표 역이다(청진은 청진청년역, 라선은 라진역). 속초에는 역이 없어 도시 중심점을 쓰고, 약 3 km 떨어진 동해북부선 건설 선형에 연결했다. 도로 참조선은 고속도로·간선도로·주요 도로망의 최단 경로다. DMZ 안처럼 OSM에 연결 정보가 없는 짧은 구간(철도 3.7 km, 도로 1.7 km)은 직선으로 보간했다.</p>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th style="text-align: right;">v0.1 계획(km)</th>
+<th style="text-align: right;">직선거리</th>
+<th style="text-align: right;">OSM 철도 참조선</th>
+<th style="text-align: right;">남측(철도)</th>
+<th style="text-align: right;">OSM 도로 참조선</th>
+<th style="text-align: right;">공구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울–개성</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">59.5</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">58.2</td>
+<td style="text-align: right;">72.3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>개성–평양</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">134.9</td>
+<td style="text-align: right;">186.7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">160.1</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>평양–신의주</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">167.6</td>
+<td style="text-align: right;">225.8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">226.5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>속초–원산</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">147.5</td>
+<td style="text-align: right;">188.2</td>
+<td style="text-align: right;">51.8</td>
+<td style="text-align: right;">179.7</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>원산–함흥</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">84.1</td>
+<td style="text-align: right;">121.9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">111.1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>함흥–청진</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">282.2</td>
+<td style="text-align: right;">404.9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">425.5</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>청진–라선</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">65.0</td>
+<td style="text-align: right;">81.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>합계</td>
+<td style="text-align: right;">1,160</td>
+<td style="text-align: right;">940.8</td>
+<td style="text-align: right;">1,282.5</td>
+<td style="text-align: right;">110.0</td>
+<td style="text-align: right;">1,269.2</td>
+<td style="text-align: right;">61</td>
+</tr>
+</tbody>
+</table>
+<p>철도 참조선 연장은 공개된 노선 연장과 1~2% 이내에서 맞는다. 평부선은 186.7 km와 187.3 km, 평의선은 225.8 km와 225.1 km, 원산–함흥은 121.9 km와 123.9 km, 함흥–청진청년은 404.9 km와 407.1 km, 경의선 서울역–군사분계선은 58.2 km와 약 58.3 km다.</p>
+<p>v0.1의 계획 연장은 직선거리와 기존 철도 사이에 있다. 기존 철도는 계곡을 따라 굽어 직선거리의 1.24~1.45배이고, 계획 연장은 1.13~1.31배다. 신규 고규격 선형이 기존선보다 곧다는 가정과 맞는 범위다. 다만 직선화하면 터널·교량 비율이 높아질 수 있다. 개성–평양의 계획 연장 160 km는 기존 평양–개성 고속도로 참조선(160.1 km)과 같다.</p>
+<p>부산–강릉 기존 철도 및 강릉–속초–제진 연계 사업은 신규 사업과 중복 계산하지 않는다. 라선–블라디보스토크는 국경·외국 관할권·궤간·통관·협정에 따른 별도 사업이다. 서울–원산은 1차 범위에서 제외한다.</p>
+<h2 id="남측-구간과-v01">남측 구간과 V01</h2>
+<p>서울–개성 참조선 73.6 km 중 58.2 km, 속초–원산 188.2 km 중 51.8 km가 남측에 있다. 이 구간은 남측의 기존·진행 사업과 겹친다. v0.2 기본 시나리오는 이 연장을 북측 신설 사업비에서 빼고, 연결부의 규격 차이를 V01 과제로 넘긴다.</p>
+<table>
+<thead>
+<tr>
+<th>축</th>
+<th>시설</th>
+<th>현황(2026-12 웹 조사)</th>
+<th>계획과의 관계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서부 철도</td>
+<td>경의선 서울–도라산</td>
+<td>운영 중. 영업거리 56.1 km. 문산까지 복선, 문산–도라산 단선. 전철화는 도라산까지 완료</td>
+<td>단선 구간의 복선화 필요성을 수요 검토(V02)와 연계</td>
+</tr>
+<tr>
+<td>서부 도로</td>
+<td>서울–문산 고속도로</td>
+<td>35.2 km, 2020.11 개통</td>
+<td>중복. 신규 사업에서 제외</td>
+</tr>
+<tr>
+<td>서부 도로</td>
+<td>문산–도라산 고속도로</td>
+<td>10.75 km, 착공 전(예산 미집행 보도)</td>
+<td>남측 국내 사업으로 별도 추진</td>
+</tr>
+<tr>
+<td>서부 도로</td>
+<td>경의선 남북연결도로</td>
+<td>통일대교 북단–군사분계선 5.1 km, 4차로, 2004 완공</td>
+<td>연결 지점 후보</td>
+</tr>
+<tr>
+<td>동부 철도</td>
+<td>동해북부선 강릉–제진</td>
+<td>단선전철 110.9 km, 공사 중(공정 23.4%), 2029.12 목표</td>
+<td>규격 차이(단선 대 복선) 확인</td>
+</tr>
+<tr>
+<td>동부 철도</td>
+<td>동해선 제진–군사분계선</td>
+<td>7.0 km, 2005 완공</td>
+<td>연결 지점 후보</td>
+</tr>
+<tr>
+<td>동부 도로</td>
+<td>동해고속도로 속초–고성</td>
+<td>41.4 km, 제3차 고속도로 건설계획(2026.12) 반영, 예타 전</td>
+<td>남측 국내 사업으로 별도 추진</td>
+</tr>
+<tr>
+<td>동부 도로</td>
+<td>국도 7호선·동해선 남북연결도로</td>
+<td>제진 이북까지 4차로. 연결도로는 4.2 km 2차로(2004)</td>
+<td>연결 지점 후보</td>
+</tr>
+</tbody>
+</table>
+<p>2024년 10월 북측은 군사분계선 북쪽의 경의선·동해선 연결도로를 폭파했고, 그 전에 철도 레일과 침목도 제거했다고 보도됐다. 이는 기존 북측 시설의 재사용 기여를 0으로 보는 본 계획의 가정과 맞는다. 위 현황은 언론·공공기관 자료를 조사한 결과이므로 V01에서 공식 자료로 확정한다.</p>
+<h2 id="공구-관리">공구 관리</h2>
+<p>61개 공구는 철도 참조선을 구간별 공구 수로 균등하게 나눈 개념 공구다. 공구 하나는 참조선 기준 16~25 km다. 공구 경계는 지질·환경·토지권·주민 접근성·안전 검토를 거쳐 발주 구간으로 다시 정한다.</p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th style="text-align: right;">공구 수</th>
+<th>공구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>남측</td>
+<td style="text-align: right;">5</td>
+<td>W1-01, W1-02, W1-03, E1-01, E1-02</td>
+</tr>
+<tr>
+<td>경계 통과</td>
+<td style="text-align: right;">2</td>
+<td>W1-04, E1-03</td>
+</tr>
+<tr>
+<td>북측</td>
+<td style="text-align: right;">54</td>
+<td>나머지</td>
+</tr>
+</tbody>
+</table>
+<p>ID 체계를 바꿨다. 구간은 <code>SEG-W1</code>~<code>SEG-E4</code>, 공구는 <code>W1-01</code>처럼 구간 번호와 구간 내 순번으로 쓴다. v0.1에서는 구간 ID(<code>W01</code>)와 공구 ID(<code>W01</code>)가 겹쳤다. 대응표는 부록 A와 <code>data/package_register.csv</code>의 <code>legacy_id</code> 열에 있다. 공구별 상세 정보는 대화형 지도(<code>gis/map.html</code>)에서 확인할 수 있다.</p>
+<p><img alt="서부축 상세도: 공구별 지형과 하천 교차 후보" src="assets/map_west.svg" /></p>
+<p><img alt="동부축 상세도: 공구별 지형과 하천 교차 후보" src="assets/map_east.svg" /></p>
+<h1 id="제2부-통합-교통전력통신-설계">제2부. 통합 교통·전력·통신 설계</h1>
+<table>
+<thead>
+<tr>
+<th>시설</th>
+<th>초기 설계 가정</th>
+<th>검증 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>고속도로</td>
+<td>왕복 4차로 기본</td>
+<td>수요, 기하구조, 방재</td>
+</tr>
+<tr>
+<td>일반철도</td>
+<td>복선·표준궤 1,435 mm</td>
+<td>차량한계, 경사, 하중</td>
+</tr>
+<tr>
+<td>전철</td>
+<td>AC 25 kV 검토</td>
+<td>계통·급전·전력품질</td>
+</tr>
+<tr>
+<td>송전</td>
+<td>345/154 kV 검토</td>
+<td>계통해석·입지·공급능력</td>
+</tr>
+<tr>
+<td>배전</td>
+<td>22.9 kV 검토</td>
+<td>수요·보호협조</td>
+</tr>
+<tr>
+<td>통신</td>
+<td>단일 광 백본 및 통합관로</td>
+<td>용량·경로 다양성·보안</td>
+</tr>
+</tbody>
+</table>
+<p>교통 회랑을 공유하되 특고압 송전과 통신·운영전력 시설에는 독립 안전구획을 적용한다. 광백본은 하나의 서비스 기반으로 운영하되 동일 물리 경로의 단일 장애점을 피하고 철도 신호·전력 제어는 요구되는 수준으로 분리한다. 지하구조물은 배수, 방화, 점검, 침수 위험 및 유지보수를 고려한다. 전력 생산시설과 광역 계통 연결은 별도 사업이다.</p>
+<p>도로 참조선을 보면 기존 고속도로가 이어지는 구간이 있다. 평양–개성 고속도로가 145 km, 원산–금강산 고속도로가 115 km다. 이 구간은 도로·철도 회랑을 함께 쓰는 대안과 기존 도로 축을 따로 개량하는 대안을 V02에서 비교한다. 동해안 함흥–청진의 도로 참조선(425.5 km)은 철도보다 길다. 해안 산지 구간의 도로 선형 확보가 동부축 공기의 핵심 변수가 될 수 있다.</p>
+<p>기준은 국가건설기준과 철도건설기준의 최신 적용 판본을 확인한다 [R1, R2]. 표준안은 시공승인 도면이 아니다.</p>
+<h1 id="제3부-토목-및-구조물-표준화">제3부. 토목 및 구조물 표준화</h1>
+<h2 id="a형c형-기본-계열">A형·C형 기본 계열</h2>
+<table>
+<thead>
+<tr>
+<th>분류</th>
+<th>개념</th>
+<th>제한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A형</td>
+<td>프리캐스트 박스 암거·소규모 횡단시설</td>
+<td>수리조건·통수능력·세굴 검토</td>
+</tr>
+<tr>
+<td>C형</td>
+<td>공장제작 강재 또는 강합성 거더 및 상판</td>
+<td>경간·피로·처짐·기초 검토</td>
+</tr>
+<tr>
+<td>특수 구조</td>
+<td>장대교·특수 지질·터널</td>
+<td>독립 설계 및 검증</td>
+</tr>
+</tbody>
+</table>
+<p>공장제작 부재를 활용하는 급속 교량 건설(PBES)은 현장 작업을 줄일 수 있다 [R3]. A형은 교량 수량과 구분한다. 모든 현장에 동일 형식을 강제하지 않으며, 철도와 도로 하중에 맞는 독립 설계가 필요하다. 민간용 인증 가설교량은 별도 안전검토를 거쳐 임시 접근시설로 활용할 수 있다. 군용 자산의 재고·배치·소진은 본 계획 범위가 아니다.</p>
+<h2 id="하천-교차-선별">하천 교차 선별</h2>
+<p>참조선과 HydroRIVERS 하천망(유역 10 km² 이상)의 교차점을 하천 교차 후보로 뽑았다 [R4]. 같은 하천과 300 m 안에서 다시 교차하면 하나로 합쳤다. 규모는 상류 유역면적으로 나눴고, 각 규모를 구조 형식 후보에 대응시켰다. 구조 형식은 V04에서 수리 검토 후 결정한다.</p>
+<table>
+<thead>
+<tr>
+<th>규모</th>
+<th>상류 유역면적</th>
+<th>대응 후보</th>
+<th style="text-align: right;">철도 참조선</th>
+<th style="text-align: right;">도로 참조선</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대하천</td>
+<td>1,000 km² 이상</td>
+<td>특수 구조(장대교)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>중하천</td>
+<td>100–1,000 km²</td>
+<td>C형 교량</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr>
+<td>소하천</td>
+<td>10–100 km²</td>
+<td>A형 암거 또는 소교량</td>
+<td style="text-align: right;">224</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr>
+<td>합계</td>
+<td></td>
+<td></td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">306</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th style="text-align: right;">철도: 대/중/소</th>
+<th style="text-align: right;">합계</th>
+<th style="text-align: right;">도로 합계</th>
+<th>주요 대하천(공구)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울–개성</td>
+<td style="text-align: right;">1/3/16</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">14</td>
+<td>임진강(W1-03)</td>
+</tr>
+<tr>
+<td>개성–평양</td>
+<td style="text-align: right;">2/7/36</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">31</td>
+<td>례성강(W2-02), 대동강(W2-08)</td>
+</tr>
+<tr>
+<td>평양–신의주</td>
+<td style="text-align: right;">3/7/42</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">51</td>
+<td>청천강·대령강(W3-04), 삼교천(W3-10)</td>
+</tr>
+<tr>
+<td>속초–원산</td>
+<td style="text-align: right;">0/7/33</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">48</td>
+<td>–</td>
+</tr>
+<tr>
+<td>원산–함흥</td>
+<td style="text-align: right;">2/7/31</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">31</td>
+<td>금야강(E2-03), 성천강(E2-05)</td>
+</tr>
+<tr>
+<td>함흥–청진</td>
+<td style="text-align: right;">4/25/57</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">111</td>
+<td>남대강(E3-09), 수성천(E3-19), 이름 미확인 2곳(E3-06, E3-10)</td>
+</tr>
+<tr>
+<td>청진–라선</td>
+<td style="text-align: right;">0/2/9</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">20</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>이 수치는 교량이나 암거의 수량이 아니다. 유역 10 km² 미만의 배수로, 도로·철도 교차, 계곡 횡단은 포함하지 않으므로 실제 A형 수요는 이보다 훨씬 많을 수 있다. 반대로 하나의 교량이 여러 하천을 함께 건너거나, 선형을 옮겨 교차를 줄일 수도 있다. v0.1 이전의 교량 후보 1,678개는 근거가 없어 폐기한다. 영구 도로교, 철도교, 암거, 가설교량은 V04에서 따로 집계한다.</p>
+<h2 id="지형-구분">지형 구분</h2>
+<p>Copernicus GLO-90 DEM으로 참조선 좌우 ±1 km를 200 m 간격으로 표본추출했다 [R7]. 1 km 구간마다 표고 차이(기복)를 재서 기복 30 m 미만은 평지, 30~100 m는 구릉, 100 m 이상은 산지로 나눴다.</p>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th style="text-align: right;">평지</th>
+<th style="text-align: right;">구릉</th>
+<th style="text-align: right;">산지</th>
+<th style="text-align: right;">기복 중앙값(m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울–개성</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>개성–평양</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">54%</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr>
+<td>평양–신의주</td>
+<td style="text-align: right;">33%</td>
+<td style="text-align: right;">53%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>속초–원산</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">47%</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr>
+<td>원산–함흥</td>
+<td style="text-align: right;">48%</td>
+<td style="text-align: right;">36%</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>함흥–청진</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">28%</td>
+<td style="text-align: right;">56%</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr>
+<td>청진–라선</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">76%</td>
+<td style="text-align: right;">131</td>
+</tr>
+</tbody>
+</table>
+<p>서부축은 구릉 중심이고, 동부축은 속초–원산, 함흥–청진, 청진–라선이 산지 중심이다. v0.1의 "서부 평야·구릉, 동부 산악·해안"이라는 가정과 방향이 같다. 기존 철도는 계곡을 따라가므로, 더 곧은 신규 선형은 이 표보다 산지 비중이 클 수 있다. 실제 토공량과 터널·교량 비율은 고해상 DEM과 지질조사로 산출한다.</p>
+<h1 id="제4부-산업생산-및-해상물류">제4부. 산업생산 및 해상물류</h1>
+<p>남한 기존 생산시설을 활용하고 북한 내 영구 제조공장을 별도 건설하지 않는 것이 기본 가정이다. 제철·시멘트 등 연속공정은 이미 교대제를 사용하므로 24시간 가동만으로 생산량이 세 배가 된다고 보지 않는다. 여유설비·수요·인력·정비와 품질인증을 확인한다.</p>
+<table>
+<thead>
+<tr>
+<th>분야</th>
+<th>민간 조달 검토 대상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>철강·철도</td>
+<td>레일·구조용 강재·침목</td>
+</tr>
+<tr>
+<td>콘크리트</td>
+<td>프리캐스트 암거·상판 등</td>
+</tr>
+<tr>
+<td>전기·통신</td>
+<td>변전설비·케이블·통신관로</td>
+</tr>
+<tr>
+<td>해상운송</td>
+<td>일반 화물·중량화물·벌크 운송</td>
+</tr>
+<tr>
+<td>현장</td>
+<td>인증된 하역·보관·조립 및 임시 시공설비</td>
+</tr>
+</tbody>
+</table>
+<p>부재별 운송성 및 하역능력을 확인하고, 임시 하역시설은 항만 안전·수심·조석·환경 검토를 거친다. 현장 타설 콘크리트 등 운송 불가능한 재료는 현장 시공설비의 적합성을 검토한다. 특정 선박 수·장비 배치·하역 지점은 검증 전 확정하지 않는다.</p>
+<h2 id="철도-자재-산술-참고">철도 자재 산술 참고</h2>
+<p>기본 시나리오의 북측 신설 검토 연장 1,050 km를 모두 복선으로 신규 건설한다고 가정했다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">기본 시나리오(1,050 km)</th>
+<th style="text-align: right;">v0.1(1,160 km)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>궤도 연장</td>
+<td style="text-align: right;">2,100 track-km</td>
+<td style="text-align: right;">2,320 track-km</td>
+</tr>
+<tr>
+<td>60 kg/m 레일</td>
+<td style="text-align: right;">252,000톤</td>
+<td style="text-align: right;">278,400톤</td>
+</tr>
+<tr>
+<td>침목(0.6 m 간격)</td>
+<td style="text-align: right;">약 350만 개</td>
+<td style="text-align: right;">약 387만 개</td>
+</tr>
+</tbody>
+</table>
+<p>교량·슬래브궤도·분기기·예비분을 반영하지 않은 단순 모형이며 발주량이 아니다.</p>
+<h1 id="제5부-일정-및-사업관리">제5부. 일정 및 사업관리</h1>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>판단 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>준비</td>
+<td>행정·법적 권한, 안전조사, 기본생활 공급</td>
+</tr>
+<tr>
+<td>설계</td>
+<td>노선 대안, 구조 안전, 지반·수리, 환경·사회 영향</td>
+</tr>
+<tr>
+<td>조달</td>
+<td>공장 능력 및 품질, 운송·하역 적합성</td>
+</tr>
+<tr>
+<td>건설</td>
+<td>승인된 설계, 적법 고용, 공정별 독립 품질검사</td>
+</tr>
+<tr>
+<td>개통</td>
+<td>시설별 시운전, 독립 안전검증, 운영·유지보수 준비</td>
+</tr>
+</tbody>
+</table>
+<p>서부축 3~5년, 동부축 5~7년은 기존 논의에서 설정한 검증 전 정책적 시간 범위이며 확정 공기가 아니다. v0.2 모델은 각 범위의 상한인 서부 5년, 동부 7년으로 연평균 투자액을 계산한다. 공구 병행이라는 원칙은 유지하되, 단계 승인(G0~G5)을 통과한 공구만 시행한다. v0.2 기준 61개 공구는 모두 G0(개념) 단계다. 단계별 통과 기준과 검증 과제 순서는 <code>02_validation_plan.md</code>에 있다. 일정표는 임계경로, 계절성, 구조물 기초·양생·검사, 장비 정비와 공급능력을 실증한 후 작성한다.</p>
+<h2 id="정보관리">정보관리</h2>
+<p>GIS·BIM으로 공간 및 수량을 관리하고, ERP·SCM으로 계약·조달 및 비용을 관리한다. PMO는 단계별 승인과 변경관리, 위험등록부, 재정 집행 및 독립 감사를 수행한다. 안전검사 및 민원 처리의 독립성을 확보한다. v0.2의 GIS 자료는 공구 ID를 키로 <code>data/</code>의 표, <code>gis/</code>의 공간자료, <code>models/</code>의 사업비 모델을 연결한다. 모든 산출물은 <code>scripts/</code>의 스크립트로 다시 만들 수 있다.</p>
+<h1 id="제6부-사업비-및-국제자본">제6부. 사업비 및 국제자본</h1>
+<h2 id="단가-근거">단가 근거</h2>
+<p>v0.1은 지형과 관계없이 도로 400억 원/km, 철도 450억 원/km를 썼다. 국내 사업의 총사업비를 연장으로 나눠 보면, 고속도로는 평지·구릉 사업이 407~521억 원/km, 산악 사업이 574~799억 원/km다. 복선전철은 299~493억 원/km다. v0.2는 이 범위를 바탕으로 지형별 단가를 정하고, 구간마다 지형 비율로 가중평균한다.</p>
+<table>
+<thead>
+<tr>
+<th>지형</th>
+<th style="text-align: right;">도로(억 원/km)</th>
+<th style="text-align: right;">철도 복선전철(억 원/km)</th>
+<th>근거 사례</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평지</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">400</td>
+<td>완도–강진 407, 강진–광주 423 / 울산–포항 350, 대구–경북 454</td>
+</tr>
+<tr>
+<td>구릉</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">450</td>
+<td>새만금–전주 498, 포항–영덕 521 / 서해선 458</td>
+</tr>
+<tr>
+<td>산지</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">550</td>
+<td>제천–영월 574 ~ 영월–삼척 799 / 여주–원주 493 + 산악 가산</td>
+</tr>
+</tbody>
+</table>
+<p>벤치마크는 언론·공공기관 자료에서 수집한 명목 총사업비이며, 기준년도와 보상비 포함 여부가 다르다. 예를 들어 서울–문산 고속도로는 보상비가 51%를 차지해, 보상비를 빼면 약 294억 원/km다. 본 계획은 토지보상을 별도 계정으로 두므로, 벤치마크에 섞인 보상비만큼 단가가 과대평가됐을 수 있다. Excel의 보상비 차감률 입력(기본 0%)으로 민감도를 볼 수 있다. 사례별 출처는 Excel <code>단가근거</code> 시트와 <code>03_sources.md</code>에 있다.</p>
+<h2 id="기본-시나리오-사업비">기본 시나리오 사업비</h2>
+<table>
+<thead>
+<tr>
+<th>비용 항목</th>
+<th>가정</th>
+<th style="text-align: right;">금액(조 원)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>고속도로</td>
+<td>1,050 km × 지형 가중 559억 원/km</td>
+<td style="text-align: right;">58.69</td>
+</tr>
+<tr>
+<td>일반철도</td>
+<td>1,050 km × 지형 가중 479억 원/km</td>
+<td style="text-align: right;">50.35</td>
+</tr>
+<tr>
+<td>전력·통신·가설·물류</td>
+<td>일괄 가정</td>
+<td style="text-align: right;">25.00</td>
+</tr>
+<tr>
+<td>소계</td>
+<td></td>
+<td style="text-align: right;">134.04</td>
+</tr>
+<tr>
+<td>예비비</td>
+<td>소계의 20%</td>
+<td style="text-align: right;">26.81</td>
+</tr>
+<tr>
+<td>총계</td>
+<td></td>
+<td style="text-align: right;">160.85</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th style="text-align: right;">적용 연장(km)</th>
+<th style="text-align: right;">도로 단가</th>
+<th style="text-align: right;">철도 단가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울–개성(북측 구간)</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">493</td>
+<td style="text-align: right;">447</td>
+</tr>
+<tr>
+<td>개성–평양</td>
+<td style="text-align: right;">160.0</td>
+<td style="text-align: right;">533</td>
+<td style="text-align: right;">466</td>
+</tr>
+<tr>
+<td>평양–신의주</td>
+<td style="text-align: right;">190.0</td>
+<td style="text-align: right;">495</td>
+<td style="text-align: right;">448</td>
+</tr>
+<tr>
+<td>속초–원산(북측 구간)</td>
+<td style="text-align: right;">138.2</td>
+<td style="text-align: right;">584</td>
+<td style="text-align: right;">492</td>
+</tr>
+<tr>
+<td>원산–함흥</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">485</td>
+<td style="text-align: right;">443</td>
+</tr>
+<tr>
+<td>함흥–청진</td>
+<td style="text-align: right;">365.0</td>
+<td style="text-align: right;">596</td>
+<td style="text-align: right;">498</td>
+</tr>
+<tr>
+<td>청진–라선</td>
+<td style="text-align: right;">85.0</td>
+<td style="text-align: right;">646</td>
+<td style="text-align: right;">523</td>
+</tr>
+</tbody>
+</table>
+<h2 id="연장-시나리오-비교">연장 시나리오 비교</h2>
+<table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th style="text-align: right;">적용 연장(km)</th>
+<th style="text-align: right;">총계(조 원)</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. v0.1 계획 연장</td>
+<td style="text-align: right;">1,160.0</td>
+<td style="text-align: right;">174.10</td>
+<td>남측 포함, 지형 가중 단가</td>
+</tr>
+<tr>
+<td>2. OSM 철도 참조선</td>
+<td style="text-align: right;">1,282.5</td>
+<td style="text-align: right;">188.70</td>
+<td>기존선 연장을 그대로 적용한 상한</td>
+</tr>
+<tr>
+<td><strong>3. 계획 연장 − 남측(기본)</strong></td>
+<td style="text-align: right;"><strong>1,050.0</strong></td>
+<td style="text-align: right;"><strong>160.85</strong></td>
+<td>남측 기존·진행 사업 제외</td>
+</tr>
+<tr>
+<td>(참고) v0.1</td>
+<td style="text-align: right;">1,160.0</td>
+<td style="text-align: right;">148.32</td>
+<td>단일 단가</td>
+</tr>
+</tbody>
+</table>
+<p>기본 시나리오는 v0.1보다 12.53조 원 많다. 연장을 110 km 줄였지만, 동부축 산지 구간의 단가 상승이 그보다 크기 때문이다. 축별로는 서부축이 361.8 km에 52.34조 원(5년 기준 연평균 10.47조 원), 동부축이 688.2 km에 108.50조 원(7년 기준 연평균 15.50조 원)이다. 두 축을 동시에 착수하면 연간 최대 약 25.97조 원이 필요하다.</p>
+<p>토지보상, 신규 발전소, 차량, 러시아 구간, 금융비용, 주민 복지 및 운영비는 별도다. 남측 국내 사업(문산–도라산 고속도로, 동해북부선, 속초–고성 고속도로)도 포함하지 않는다. 비용 항목의 중복과 교량·터널 비율은 V07에서 검증한다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">국내 조달률</th>
+<th style="text-align: right;">국내(조 원)</th>
+<th style="text-align: right;">해외(조 원)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">160.85</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">112.59</td>
+<td style="text-align: right;">48.25</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">48.25</td>
+<td style="text-align: right;">112.59</td>
+</tr>
+</tbody>
+</table>
+<p>외국 자본 조달은 투자약정이 아니며, 투자원금·수익·이자·정부보증 등을 고려해야 한다. 국내 조달액과 정부 직접 재정 부담은 동일하지 않다. 중국·러시아 및 기타 국제 금융 참여는 적법한 국제협정·제재 검토, 투자자 보호, 수익성 및 국가 핵심시설의 공공관리 원칙을 전제로 한다.</p>
+<h1 id="제7부-사회경제적-안정-및-검증">제7부. 사회경제적 안정 및 검증</h1>
+<p>급격한 명목임금·화폐 통합과 공급 부족은 물가·고용 충격을 유발할 수 있다. 별도의 거시경제 연구와 적법한 제도 검토가 필요하다. 식량·의료·주거 등 필수지원은 노동 참여와 연계하지 않는다. 강제노동·무보수 동원·주민 통제를 사업수단으로 포함하지 않는다. 대한민국은 ILO 제29호 강제노동 협약을 비준했다 [R6].</p>
+<h2 id="핵심-미검증-항목">핵심 미검증 항목</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>v0.1 상태</th>
+<th>v0.2 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>남측 중복 구간</td>
+<td>미확인</td>
+<td>남측 연장 산정, 시설 현황 1차 조사</td>
+</tr>
+<tr>
+<td>실제 신규 노선 및 공구 경계</td>
+<td>미측량</td>
+<td>참조선 기반 개념 등분, 미측량</td>
+</tr>
+<tr>
+<td>하천 횡단 및 A/C 수량</td>
+<td>미산정</td>
+<td>교차 후보 선별(294곳), 수량 미산정</td>
+</tr>
+<tr>
+<td>토공량·교량 경간·터널 비율</td>
+<td>미산정</td>
+<td>지형 구분 선별, 비율 미산정</td>
+</tr>
+<tr>
+<td>건설장비·자재 실제 소요량</td>
+<td>미산정</td>
+<td>미산정</td>
+</tr>
+<tr>
+<td>제조 여유능력 및 해상운송</td>
+<td>실사 필요</td>
+<td>실사 필요</td>
+</tr>
+<tr>
+<td>공기·비용·사업수익</td>
+<td>타당성 검토 필요</td>
+<td>단가 벤치마크 1차 수집, 독립 견적 필요</td>
+</tr>
+<tr>
+<td>투자약정 및 법적 권한</td>
+<td>미확정</td>
+<td>미확정</td>
+</tr>
+</tbody>
+</table>
+<p>OSM, DEM, 하천 자료는 공개 자료라 예비 조사에만 쓸 수 있다 [R4, R5, R7, R8]. 소하천이 빠질 수 있고, 시설 상태를 알 수 없으며, 현장 검증을 대신하지 못한다. 세부 수량은 허가된 민간 사업의 전문 설계 및 수리·지질조사 이후 산출한다.</p>
+<h2 id="다음-버전의-승인-조건">다음 버전의 승인 조건</h2>
+<p>민간 재건 목적, 주민 권리·안전 보장, 공공시설 적법성, 실제 교통 수요, 환경·사회영향 평가 및 사업비 검증을 충족해야 한다. v0.3에서는 V01을 공식 자료로 마치고, 서부축 회랑 대안 2개 이상을 비교하는 것을 목표로 한다. 이 프로젝트의 모든 숫자는 기획용이며 군사적 배치나 주민 강제동원 계획으로 사용하지 않는다.</p>
+<h1 id="참고자료">참고자료</h1>
+<ul>
+<li>[R1] <a href="https://www.kr.or.kr/sub/info.do?m=04130101" target="_blank" rel="noopener">국가철도공단 철도건설기준 운영체계</a></li>
+<li>[R2] <a href="https://www.kcsc.re.kr/standardCode/viewer/KDS%2047%2090%2010%3A2024-12-31" target="_blank" rel="noopener">국가건설기준센터 철도시설 설치 및 유지관리 설계</a></li>
+<li>[R3] <a href="https://www.fhwa.dot.gov/bridge/prefab/index.cfm" target="_blank" rel="noopener">FHWA Prefabricated Bridge Elements and Systems</a></li>
+<li>[R4] <a href="https://www.hydrosheds.org/products/hydrorivers" target="_blank" rel="noopener">HydroRIVERS: 하천 벡터 데이터</a></li>
+<li>[R5] <a href="https://www.hydrosheds.org/hydrosheds-core-downloads" target="_blank" rel="noopener">HydroSHEDS Core Products</a></li>
+<li>[R6] <a href="https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103123" target="_blank" rel="noopener">ILO 대한민국 비준 협약 목록(C029 포함)</a></li>
+<li>[R7] <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM GLO-90 (AWS Open Data)</a></li>
+<li>[R8] <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 저작권 및 라이선스(ODbL)</a></li>
+<li>단가 벤치마크와 남측 시설 현황의 개별 출처: <code>03_sources.md</code></li>
+</ul>
+<h1 id="부록-a-개념-공구-레지스터">부록 A. 개념 공구 레지스터</h1>
+<p>철도 참조선을 균등하게 나눈 개념 공구다. 참조선 구간은 각 구간의 시점역에서 잰 거리(km)다. 기복은 1 km 구간 기복의 중앙값이다. 하천 수는 철도 참조선 기준 교차 후보(대/중/소)다. 전체 열은 <code>data/package_register.csv</code>에 있다.</p>
+<table>
+<thead>
+<tr>
+<th>공구</th>
+<th>v0.1</th>
+<th>구간</th>
+<th>참조선(km)</th>
+<th>위치</th>
+<th>지형</th>
+<th style="text-align: right;">기복(m)</th>
+<th style="text-align: right;">하천 대/중/소</th>
+<th>주요 하천</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1-01</td>
+<td>W01</td>
+<td>서울–개성</td>
+<td>0.0–18.4</td>
+<td>남측</td>
+<td>구릉</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0/0/5</td>
+<td></td>
+</tr>
+<tr>
+<td>W1-02</td>
+<td>W02</td>
+<td>서울–개성</td>
+<td>18.4–36.8</td>
+<td>남측</td>
+<td>구릉</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0/1/5</td>
+<td>공릉천</td>
+</tr>
+<tr>
+<td>W1-03</td>
+<td>W03</td>
+<td>서울–개성</td>
+<td>36.8–55.2</td>
+<td>남측</td>
+<td>구릉</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">1/0/3</td>
+<td>임진강</td>
+</tr>
+<tr>
+<td>W1-04</td>
+<td>W04</td>
+<td>서울–개성</td>
+<td>55.2–73.6</td>
+<td>경계 통과</td>
+<td>구릉</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">0/2/3</td>
+<td>사천; 삼봉천</td>
+</tr>
+<tr>
+<td>W2-01</td>
+<td>W05</td>
+<td>개성–평양</td>
+<td>0.0–23.3</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">0/0/3</td>
+<td></td>
+</tr>
+<tr>
+<td>W2-02</td>
+<td>W06</td>
+<td>개성–평양</td>
+<td>23.3–46.7</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">1/1/5</td>
+<td>례성강; 오조천</td>
+</tr>
+<tr>
+<td>W2-03</td>
+<td>W07</td>
+<td>개성–평양</td>
+<td>46.7–70.0</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0/1/6</td>
+<td></td>
+</tr>
+<tr>
+<td>W2-04</td>
+<td>W08</td>
+<td>개성–평양</td>
+<td>70.0–93.3</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0/0/9</td>
+<td></td>
+</tr>
+<tr>
+<td>W2-05</td>
+<td>W09</td>
+<td>개성–평양</td>
+<td>93.3–116.7</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">0/1/6</td>
+<td>서흥강</td>
+</tr>
+<tr>
+<td>W2-06</td>
+<td>W10</td>
+<td>개성–평양</td>
+<td>116.7–140.0</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0/0/3</td>
+<td></td>
+</tr>
+<tr>
+<td>W2-07</td>
+<td>W11</td>
+<td>개성–평양</td>
+<td>140.0–163.4</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0/2/2</td>
+<td>황주천; 흑교천</td>
+</tr>
+<tr>
+<td>W2-08</td>
+<td>W12</td>
+<td>개성–평양</td>
+<td>163.4–186.7</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1/2/2</td>
+<td>곤양강; 대동강</td>
+</tr>
+<tr>
+<td>W3-01</td>
+<td>W13</td>
+<td>평양–신의주</td>
+<td>0.0–22.6</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0/2/5</td>
+<td>보통강</td>
+</tr>
+<tr>
+<td>W3-02</td>
+<td>W14</td>
+<td>평양–신의주</td>
+<td>22.6–45.1</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0/1/1</td>
+<td>보통강</td>
+</tr>
+<tr>
+<td>W3-03</td>
+<td>W15</td>
+<td>평양–신의주</td>
+<td>45.1–67.7</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">0/0/3</td>
+<td></td>
+</tr>
+<tr>
+<td>W3-04</td>
+<td>W16</td>
+<td>평양–신의주</td>
+<td>67.7–90.3</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">2/0/4</td>
+<td>대령강; 청천강</td>
+</tr>
+<tr>
+<td>W3-05</td>
+<td>W17</td>
+<td>평양–신의주</td>
+<td>90.3–112.9</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0/1/2</td>
+<td>장수탄강</td>
+</tr>
+<tr>
+<td>W3-06</td>
+<td>W18</td>
+<td>평양–신의주</td>
+<td>112.9–135.4</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0/1/9</td>
+<td>달천강</td>
+</tr>
+<tr>
+<td>W3-07</td>
+<td>W19</td>
+<td>평양–신의주</td>
+<td>135.4–158.0</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0/1/4</td>
+<td></td>
+</tr>
+<tr>
+<td>W3-08</td>
+<td>W20</td>
+<td>평양–신의주</td>
+<td>158.0–180.6</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">0/1/8</td>
+<td>청강</td>
+</tr>
+<tr>
+<td>W3-09</td>
+<td>W21</td>
+<td>평양–신의주</td>
+<td>180.6–203.1</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>W3-10</td>
+<td>W22</td>
+<td>평양–신의주</td>
+<td>203.1–225.7</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1/0/2</td>
+<td>삼교천</td>
+</tr>
+<tr>
+<td>E1-01</td>
+<td>E01</td>
+<td>속초–원산</td>
+<td>0.0–18.8</td>
+<td>남측</td>
+<td>구릉</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-02</td>
+<td>E02</td>
+<td>속초–원산</td>
+<td>18.8–37.6</td>
+<td>남측</td>
+<td>산지</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">0/1/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-03</td>
+<td>E03</td>
+<td>속초–원산</td>
+<td>37.6–56.4</td>
+<td>경계 통과</td>
+<td>산지</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-04</td>
+<td>E04</td>
+<td>속초–원산</td>
+<td>56.4–75.3</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">0/1/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-05</td>
+<td>E05</td>
+<td>속초–원산</td>
+<td>75.3–94.1</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">188</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-06</td>
+<td>E06</td>
+<td>속초–원산</td>
+<td>94.1–112.9</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">0/1/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-07</td>
+<td>E07</td>
+<td>속초–원산</td>
+<td>112.9–131.7</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">0/0/5</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-08</td>
+<td>E08</td>
+<td>속초–원산</td>
+<td>131.7–150.5</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">0/1/3</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-09</td>
+<td>E09</td>
+<td>속초–원산</td>
+<td>150.5–169.3</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">0/0/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E1-10</td>
+<td>E10</td>
+<td>속초–원산</td>
+<td>169.3–188.2</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0/3/3</td>
+<td>갈마천; 남대천</td>
+</tr>
+<tr>
+<td>E2-01</td>
+<td>E11</td>
+<td>원산–함흥</td>
+<td>0.0–24.4</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">0/2/8</td>
+<td>남천강</td>
+</tr>
+<tr>
+<td>E2-02</td>
+<td>E12</td>
+<td>원산–함흥</td>
+<td>24.4–48.7</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0/2/10</td>
+<td>구룡천; 덕지강</td>
+</tr>
+<tr>
+<td>E2-03</td>
+<td>E13</td>
+<td>원산–함흥</td>
+<td>48.7–73.1</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">1/0/5</td>
+<td>금야강</td>
+</tr>
+<tr>
+<td>E2-04</td>
+<td>E14</td>
+<td>원산–함흥</td>
+<td>73.1–97.5</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0/1/4</td>
+<td>금진천</td>
+</tr>
+<tr>
+<td>E2-05</td>
+<td>E15</td>
+<td>원산–함흥</td>
+<td>97.5–121.8</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1/2/4</td>
+<td>성천강; 수완천; 주이천</td>
+</tr>
+<tr>
+<td>E3-01</td>
+<td>E16</td>
+<td>함흥–청진</td>
+<td>0.0–21.3</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0/1/2</td>
+<td>호련천</td>
+</tr>
+<tr>
+<td>E3-02</td>
+<td>E17</td>
+<td>함흥–청진</td>
+<td>21.3–42.6</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">0/0/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-03</td>
+<td>E18</td>
+<td>함흥–청진</td>
+<td>42.6–63.9</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">0/1/3</td>
+<td>서대천</td>
+</tr>
+<tr>
+<td>E3-04</td>
+<td>E19</td>
+<td>함흥–청진</td>
+<td>63.9–85.2</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">0/1/6</td>
+<td>동대천</td>
+</tr>
+<tr>
+<td>E3-05</td>
+<td>E20</td>
+<td>함흥–청진</td>
+<td>85.2–106.5</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-06</td>
+<td>E21</td>
+<td>함흥–청진</td>
+<td>106.5–127.8</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">1/0/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-07</td>
+<td>E22</td>
+<td>함흥–청진</td>
+<td>127.8–149.1</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-08</td>
+<td>E23</td>
+<td>함흥–청진</td>
+<td>149.1–170.4</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">0/1/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-09</td>
+<td>E24</td>
+<td>함흥–청진</td>
+<td>170.4–191.7</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">1/1/1</td>
+<td>남대강; 복대천</td>
+</tr>
+<tr>
+<td>E3-10</td>
+<td>E25</td>
+<td>함흥–청진</td>
+<td>191.7–213.0</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">1/0/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-11</td>
+<td>E26</td>
+<td>함흥–청진</td>
+<td>213.0–234.3</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-12</td>
+<td>E27</td>
+<td>함흥–청진</td>
+<td>234.3–255.6</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">0/5/1</td>
+<td>갈파천; 쌍포천; 임명천</td>
+</tr>
+<tr>
+<td>E3-13</td>
+<td>E28</td>
+<td>함흥–청진</td>
+<td>255.6–276.9</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">0/4/5</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-14</td>
+<td>E29</td>
+<td>함흥–청진</td>
+<td>276.9–298.2</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">0/0/4</td>
+<td></td>
+</tr>
+<tr>
+<td>E3-15</td>
+<td>E30</td>
+<td>함흥–청진</td>
+<td>298.2–319.5</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">0/3/4</td>
+<td>명간천; 우사천</td>
+</tr>
+<tr>
+<td>E3-16</td>
+<td>E31</td>
+<td>함흥–청진</td>
+<td>319.5–340.8</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">0/3/0</td>
+<td>어랑천</td>
+</tr>
+<tr>
+<td>E3-17</td>
+<td>E32</td>
+<td>함흥–청진</td>
+<td>340.8–362.1</td>
+<td>북측</td>
+<td>구릉</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0/2/1</td>
+<td>주북천</td>
+</tr>
+<tr>
+<td>E3-18</td>
+<td>E33</td>
+<td>함흥–청진</td>
+<td>362.1–383.5</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">0/2/4</td>
+<td>오촌천; 주을온천</td>
+</tr>
+<tr>
+<td>E3-19</td>
+<td>E34</td>
+<td>함흥–청진</td>
+<td>383.5–404.8</td>
+<td>북측</td>
+<td>평지</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">1/1/6</td>
+<td>라북천; 수성천</td>
+</tr>
+<tr>
+<td>E4-01</td>
+<td>E35</td>
+<td>청진–라선</td>
+<td>0.0–16.3</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">0/0/2</td>
+<td></td>
+</tr>
+<tr>
+<td>E4-02</td>
+<td>E36</td>
+<td>청진–라선</td>
+<td>16.3–32.5</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">0/0/3</td>
+<td></td>
+</tr>
+<tr>
+<td>E4-03</td>
+<td>E37</td>
+<td>청진–라선</td>
+<td>32.5–48.8</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">0/1/1</td>
+<td>부거천</td>
+</tr>
+<tr>
+<td>E4-04</td>
+<td>E38</td>
+<td>청진–라선</td>
+<td>48.8–65.1</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0/1/0</td>
+<td>소청천</td>
+</tr>
+<tr>
+<td>E4-05</td>
+<td>E39</td>
+<td>청진–라선</td>
+<td>65.1–81.3</td>
+<td>북측</td>
+<td>산지</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">0/0/3</td>
+<td></td>
+</tr>
+</tbody>
+</table></article></main>
+<footer><div class="in">개념계획 v0.2 · 2026-12-25 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
+</body></html>

@@ -1,5 +1,50 @@
 # 공간정보
 
-`corridors.geojson`은 WGS84 경위도 순서(경도, 위도)로 주요 도시의 개략 중심점과 도시 간 개념 연결선을 제공합니다. 실제 노선, 하천 횡단점, 공구 경계 또는 시공 좌표는 아닙니다. QGIS에서 열 수 있습니다. 도시 위치는 기존 논의의 개략 좌표를 사용했으며 정밀 검증을 거치지 않았습니다. 라선은 라진 중심점으로 표현했습니다. 직선은 해상이나 산악을 지나갈 수 있어 실제 건설선형으로 사용할 수 없습니다.
+모든 레이어는 WGS84 경위도(EPSG:4326)다. QGIS에서 바로 열 수 있다. 길이와 면적은 UTM 52N(EPSG:32652)에서 계산했다.
 
-DEM·수문·지질 데이터는 포함되지 않습니다. `docs/02_validation_plan.md`의 검증을 수행하기 전에는 수량 산출 또는 착공 판단에 사용하지 마십시오.
+| 파일 | 내용 |
+|---|---|
+| `reference_alignments.geojson` | 구간별 철도·도로 참조선(14개). 속성: 연장, 남측 연장, 보간 연장, 구성 노선 |
+| `packages.geojson` | 61개 개념 공구(철도 참조선 균등 등분). 속성은 `data/package_register.csv`와 같다 |
+| `river_crossings.geojson` | 하천 교차 후보 600곳(철도 294, 도로 306). 유역면적·Strahler 차수·평균유량·규모 구분 |
+| `border_kp.geojson` | 군사분계선 부근 남북 경계(OSM 행정경계에서 추출) |
+| `corridor_overview.svg` | 개요도(본문 제1부) |
+| `map_west.svg`, `map_east.svg` | 축별 상세도: 공구 지형, 하천 교차 |
+| `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다 |
+| `map_data.js` | 대화형 지도의 주제도 데이터(참조선·공구·하천 교차·경계) |
+| `map_basemap.js` | 오프라인 배경지도: 내려받은 OSM 철도·도로·지명, HydroRIVERS 주요 하천(유역 300 km² 이상), Natural Earth 육지 |
+| `vendor/leaflet/` | Leaflet 1.9.4(BSD-2-Clause) 로컬 사본 |
+
+## 만든 방법
+
+1. **참조선:** OSM 철도망(운영·건설 중·폐선, 군용 제외)과 도로망(motorway·trunk·primary)에서 시점역과 종점역 사이 최단 경로를 찾았다. DMZ처럼 OSM에 연결이 없는 짧은 틈은 직선으로 보간했고, 그 길이를 `gap_km`에 기록했다.
+2. **남측 연장:** OSM의 북한 행정경계(admin_level=2) 다각형 밖에 있는 길이다.
+3. **공구:** 철도 참조선을 구간별 공구 수로 균등하게 나눴다.
+4. **하천 교차:** HydroRIVERS v1.0 하천(유역 10 km² 이상)과 참조선의 교차점이다. 같은 하천과 300 m 안에서 다시 교차하면 하나로 합쳤다. 이름은 1 km 안에서 교차하는 OSM 하천에서 가져왔다.
+5. **지형:** Copernicus GLO-90 DEM을 참조선 좌우 0, ±500, ±1,000 m에서 200 m 간격으로 읽었다. 1 km 구간 기복이 30 m 미만이면 평지, 30~100 m는 구릉, 100 m 이상은 산지다.
+
+## 대화형 지도의 배경
+
+OpenStreetMap 타일 서버는 Referer 헤더가 없는 요청을 막는다. 그래서 `map.html`을 파일(file://)로 열면 OSM 타일이 403 오류를 낸다. OSM 이용 정책은 타일 대량 다운로드도 금지한다. 그래서 `map.html`은 이미 Overpass API로 내려받은 OSM 벡터 데이터로 만든 **오프라인 기본도**를 기본으로 쓴다. 웹(https)으로 배포한 경우에는 OSM 타일을 기본으로 쓰고, 타일이 실패하면 오프라인 기본도로 자동 전환한다. 우상단 레이어 선택에서 바꿀 수 있다.
+
+## 한계
+
+참조선은 기존 선로·도로를 따른 기준선이다. 신규 시공선형, 하천 횡단 위치, 공구 경계, 시공 좌표로 쓸 수 없다. OSM은 북한 지역을 주로 위성영상으로 그렸으므로 시설 상태와 규격은 알 수 없다. 하천 교차 후보는 교량·암거 수량이 아니다. `docs/02_validation_plan.md`의 검증을 수행하기 전에는 수량 산출이나 착공 판단에 사용하지 않는다.
+
+## 라이선스
+
+참조선, 공구, 교차점, 경계는 OpenStreetMap 자료에서 만든 파생 데이터베이스다. **© OpenStreetMap contributors, ODbL 1.0**을 따른다. 하천 속성은 HydroRIVERS(Lehner & Grill, 2013), 지형은 Copernicus DEM GLO-90, 지도 배경은 Natural Earth(퍼블릭 도메인)를 썼다.
+
+## 다시 만들기
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
+export PI_CACHE=/tmp/pi_cache    # 원본 다운로드 캐시(약 30 MB)
+.venv/bin/python scripts/01_fetch_osm.py
+.venv/bin/python scripts/02_build_alignments.py
+.venv/bin/python scripts/03_packages_rivers_terrain.py   # HydroRIVERS 90 MB 내려받은 뒤 한반도만 남김
+.venv/bin/python scripts/04_maps.py                      # Natural Earth 배경(5 MB) 자동 다운로드
+.venv/bin/python scripts/05_build_model.py
+```
+
+`05_build_model.py`는 LibreOffice가 있으면 수식을 재계산해 저장한다. OSM은 계속 편집되므로 다시 추출하면 값이 조금 달라질 수 있다.

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>참고자료 및 출처 — v0.2</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.2: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<style>
+:root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
+      --west:#5b3fd1;--east:#008f75}
+body{font-family:"NanumGothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.65}
+h1{color:var(--head);letter-spacing:-.01em}
+h2{color:var(--head);border-bottom:1px solid var(--line);padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1.1em}
+th{background:var(--th);color:#fff;font-weight:700;text-align:left;padding:.45em .6em}
+td{border-bottom:1px solid var(--line);padding:.4em .6em;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--th)}
+td[style*="right"],th[style*="right"]{font-variant-numeric:tabular-nums}
+code{background:var(--soft);padding:.05em .3em;border-radius:3px;font-size:.92em}
+pre{background:var(--soft);padding:.8em;border-radius:6px;overflow:auto}
+img{max-width:100%}
+a{color:#1b64be}
+
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-size:16px}
+.top{background:var(--head);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
+.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+.hero h1{font-size:30px;margin:.2em 0 .1em}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
+.warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card:hover{border-color:#9fb2c3;background:#fafcfd}
+.card b{display:block;color:var(--head);margin-bottom:4px}
+.card span{font-size:13px;color:var(--ink2)}
+table{font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc{max-width:860px}
+.doc table{font-size:13.5px;display:block;overflow-x:auto}
+.doc h1{font-size:26px;margin-top:1.6em}
+.doc h1:first-child{margin-top:.2em}
+.doc img{border:1px solid var(--line);border-radius:8px;margin:.4em 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.dl li{margin:.35em 0}
+.dl code{font-size:13px}
+</style></head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.2</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="on">출처</a><a href="index.html#data" class="">데이터</a>
+<a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
+<main><article class="doc"><h1 id="참고자료-및-출처">참고자료 및 출처</h1>
+<p>확인일: 2026-12-25. 기술 기준의 최신 적용 판본은 착공 전 재확인한다. 단가와 시설 현황은 언론·공공기관 2차 자료를 포함하므로 V01·V07에서 공식 자료로 다시 확인한다.</p>
+<h2 id="기준방법">기준·방법</h2>
+<ul>
+<li><strong>R1</strong> 국가철도공단 철도건설기준 운영체계: https://www.kr.or.kr/sub/info.do?m=04130101</li>
+<li><strong>R2</strong> 국가건설기준센터 철도시설 설치 및 유지관리 설계: https://www.kcsc.re.kr/standardCode/viewer/KDS%2047%2090%2010%3A2024-12-31</li>
+<li><strong>R3</strong> FHWA Prefabricated Bridge Elements and Systems: https://www.fhwa.dot.gov/bridge/prefab/index.cfm</li>
+<li><strong>R6</strong> ILO 대한민국 비준 협약 목록(C029 포함): https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103123</li>
+</ul>
+<h2 id="공간-데이터">공간 데이터</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>자료</th>
+<th>용도</th>
+<th>라이선스·표기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R8</td>
+<td>OpenStreetMap (Overpass API, 2026-12-25 추출)</td>
+<td>철도·도로 참조선, 역, 하천명, 남북 경계</td>
+<td>© OpenStreetMap contributors, ODbL 1.0. 파생 자료(<code>gis/*.geojson</code>, <code>data/*.csv</code>)도 ODbL을 따른다. https://www.openstreetmap.org/copyright</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>HydroRIVERS v1.0 (Lehner &amp; Grill, 2013)</td>
+<td>하천 교차 후보와 유역 규모</td>
+<td>출처 표기 조건으로 무료 사용. https://www.hydrosheds.org/products/hydrorivers</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>HydroSHEDS Core Products</td>
+<td>유역 자료 후보</td>
+<td>https://www.hydrosheds.org/hydrosheds-core-downloads</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Copernicus DEM GLO-90 (AWS Open Data)</td>
+<td>지형 구분</td>
+<td>© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. https://registry.opendata.aws/copernicus-dem/</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Natural Earth 1:10m Admin 0</td>
+<td>지도 배경</td>
+<td>퍼블릭 도메인. https://www.naturalearthdata.com/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="단가-벤치마크">단가 벤치마크</h2>
+<p>km당 단가는 총사업비를 연장으로 나눈 명목값이다. 가격 기준년도와 보상비 포함 여부가 사업마다 다르다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>사업</th>
+<th style="text-align: right;">연장(km)</th>
+<th style="text-align: right;">총사업비(억 원)</th>
+<th style="text-align: right;">억 원/km</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>도로</td>
+<td>영월–삼척</td>
+<td style="text-align: right;">70.3</td>
+<td style="text-align: right;">56,167</td>
+<td style="text-align: right;">799</td>
+<td>https://www.fnnews.com/news/202501231409020582</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>제천–영월</td>
+<td style="text-align: right;">29.9</td>
+<td style="text-align: right;">17,165</td>
+<td style="text-align: right;">574</td>
+<td>https://www.hankookilbo.com/News/Read/A2024120911030005462</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>완도–강진</td>
+<td style="text-align: right;">38.9</td>
+<td style="text-align: right;">15,849</td>
+<td style="text-align: right;">407</td>
+<td>https://www.newspim.com/news/view/20240822000963</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>강진–광주</td>
+<td style="text-align: right;">51.1</td>
+<td style="text-align: right;">21,601</td>
+<td style="text-align: right;">423</td>
+<td>https://www.fnnews.com/news/202612220813300246</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>새만금–전주</td>
+<td style="text-align: right;">55.1</td>
+<td style="text-align: right;">27,424</td>
+<td style="text-align: right;">498</td>
+<td>https://www.khan.co.kr/article/202511201338001</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>포항–영덕</td>
+<td style="text-align: right;">30.92</td>
+<td style="text-align: right;">16,115</td>
+<td style="text-align: right;">521</td>
+<td>https://www.koit.co.kr/news/articleView.html?idxno=203412</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>서울–문산(민자)</td>
+<td style="text-align: right;">35.2</td>
+<td style="text-align: right;">21,190</td>
+<td style="text-align: right;">602(보상비 제외 약 294)</td>
+<td>https://www.paju.go.kr/news/user/BD_newsView.do?q_ctgCd=1001&amp;newsSeq=350</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>문산–도라산(계획)</td>
+<td style="text-align: right;">10.75</td>
+<td style="text-align: right;">5,683</td>
+<td style="text-align: right;">529</td>
+<td>https://biz.newdaily.co.kr/site/data/html/2021/09/06/2021090600005.html</td>
+</tr>
+<tr>
+<td>도로</td>
+<td>제3차 고속도로 건설계획 강원 노선(속초–고성 등)</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">566–754</td>
+<td>https://www.kado.net/news/articleView.html?idxno=2091809</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>서해선 홍성–서화성</td>
+<td style="text-align: right;">90.01</td>
+<td style="text-align: right;">41,217</td>
+<td style="text-align: right;">458</td>
+<td>https://www.korea.kr/briefing/policyBriefingView.do?newsId=148703972</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>중앙선 도담–영천</td>
+<td style="text-align: right;">145.1</td>
+<td style="text-align: right;">43,413</td>
+<td style="text-align: right;">299</td>
+<td>https://www.korea.kr/news/policyNewsView.do?newsId=148937707</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>원주–강릉</td>
+<td style="text-align: right;">120.7</td>
+<td style="text-align: right;">37,597</td>
+<td style="text-align: right;">311</td>
+<td>https://www.hankookilbo.com/news/article/201711271567147071</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>동해선 울산–포항</td>
+<td style="text-align: right;">76.5</td>
+<td style="text-align: right;">26,765</td>
+<td style="text-align: right;">350</td>
+<td>http://m.ksmnews.co.kr/view.php?idx=363079</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>경강선 여주–원주</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">10,935</td>
+<td style="text-align: right;">493</td>
+<td>https://www.kyeongin.com/article/1673249</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>대구–경북 광역철도</td>
+<td style="text-align: right;">70.06</td>
+<td style="text-align: right;">31,813</td>
+<td style="text-align: right;">454</td>
+<td>https://www.hankyung.com/article/2026082647991</td>
+</tr>
+<tr>
+<td>철도</td>
+<td>동해북부선 강릉–제진(단선)</td>
+<td style="text-align: right;">110.9</td>
+<td style="text-align: right;">35,463</td>
+<td style="text-align: right;">320</td>
+<td>https://www.kr.or.kr/sub/info.do?m=05010301</td>
+</tr>
+</tbody>
+</table>
+<h2 id="남측-시설-현황v01">남측 시설 현황(V01)</h2>
+<ul>
+<li>경의선 노선·영업거리: https://ko.wikipedia.org/wiki/경의선 , https://www.kr.or.kr/boardCnts/view.do?boardID=52&amp;page=29&amp;boardSeq=1115856</li>
+<li>서울–문산 고속도로 개통: https://zdnet.co.kr/view/?no=20201106110947</li>
+<li>문산–도라산 고속도로 예산 미집행: https://biz.heraldcorp.com/article/10533741</li>
+<li>경의선 남북연결도로: https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=010264&amp;sitePage=</li>
+<li>동해선 철도 제진–군사분계선: https://ko.wikipedia.org/wiki/동해선</li>
+<li>동해북부선 강릉–제진 공정·예산: https://www.kado.net/news/articleView.html?idxno=2092371 , https://www.kwnews.co.kr/article/20261130501337</li>
+<li>동해고속도로 속초–고성: https://www.kwnews.co.kr/article/202511160010283</li>
+<li>국도 7호선: https://ko.wikipedia.org/wiki/국도_제7호선</li>
+<li>동해선 남북연결도로: https://www.hankookilbo.com/news/article/200412010092596219</li>
+<li>2018 착공식과 2024 연결도로 폭파: https://www.etnews.com/20181226000321 , https://www.khan.co.kr/article/202410151744001</li>
+</ul>
+<h2 id="북측-노선-연장-대조">북측 노선 연장 대조</h2>
+<p>참조선 검증에 쓴 공개 연장이다. 출처마다 1~5% 차이가 있다.</p>
+<ul>
+<li>평부선 187.3 km, 평의선 225.1 km, 평라선 역표: https://en.wikipedia.org/wiki/Rail_transport_in_North_Korea , https://en.wikipedia.org/wiki/Pyongra_Line</li>
+<li>강원선, 금강산청년선: https://en.wikipedia.org/wiki/Kangwon_Line , https://en.wikipedia.org/wiki/Kumgangsan_Chongnyon_Line</li>
+<li>2018 남북 철도 공동조사: https://m.korea.kr/briefing/pressReleaseView.do?newsId=156306049</li>
+</ul>
+<p>기존 대화의 수량·공기·단가는 검증된 공식 통계가 아니므로 보고서에서는 개념 가정으로만 취급한다.</p></article></main>
+<footer><div class="in">개념계획 v0.2 · 2026-12-25 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
+</body></html>

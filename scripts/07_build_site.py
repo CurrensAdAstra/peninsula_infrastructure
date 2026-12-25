@@ -1,0 +1,164 @@
+"""GitHub Pages용 정적 사이트(site/) 생성.
+
+index.html(개요·지표·지도·다운로드), plan/validation/sources.html(문서), map.html(대화형 지도)
+수치는 data/model_summary_v02.json, data/segments.csv에서 읽는다.
+"""
+from __future__ import annotations
+
+import html as H
+import json
+import shutil
+
+import pandas as pd
+
+from common import DATA, GIS, ROOT
+from render import BASE_CSS, DATE, VERSION, md_to_html
+
+SITE = ROOT / "site"
+REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
+
+NAV = [("index.html", "개요"), ("map.html", "지도"), ("plan.html", "기본계획"),
+       ("validation.html", "검증 실행계획"), ("sources.html", "출처"), ("index.html#data", "데이터")]
+
+SITE_CSS = """
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-size:16px}
+.top{background:var(--head);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
+.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+.hero h1{font-size:30px;margin:.2em 0 .1em}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
+.warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card:hover{border-color:#9fb2c3;background:#fafcfd}
+.card b{display:block;color:var(--head);margin-bottom:4px}
+.card span{font-size:13px;color:var(--ink2)}
+table{font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc{max-width:860px}
+.doc table{font-size:13.5px;display:block;overflow-x:auto}
+.doc h1{font-size:26px;margin-top:1.6em}
+.doc h1:first-child{margin-top:.2em}
+.doc img{border:1px solid var(--line);border-radius:8px;margin:.4em 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.dl li{margin:.35em 0}
+.dl code{font-size:13px}
+"""
+
+
+def page(title, body, active, extra_head=""):
+    nav = "".join(f'<a href="{h}" class="{"on" if h == active else ""}">{t}</a>' for h, t in NAV)
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{H.escape(title)}</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<style>{BASE_CSS}{SITE_CSS}</style>{extra_head}</head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 {VERSION}</a>{nav}
+<a href="{REPO}">GitHub</a></div></div>
+<main>{body}</main>
+<footer><div class="in">개념계획 {VERSION} · {DATE} · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
+</body></html>"""
+
+
+def index():
+    sm = json.loads((DATA / "model_summary_v02.json").read_text(encoding="utf-8"))
+    seg = pd.read_csv(DATA / "segments.csv")
+    sc = sm["scenarios"][str(sm["scenario"])]
+    x = seg[["rail_x_large", "rail_x_medium", "rail_x_small"]].sum()
+    kpis = [
+        (f"{int(seg.plan_km_v01.sum()):,} km", "계획 회랑 · 61개 개념 공구", "서부 420 km(22) · 동부 740 km(39)"),
+        (f"{sc['length_km']:,.0f} km", "북측 신설 검토 연장", f"남측 {seg.rail_south_km.sum():.1f} km는 남측 기존·진행 사업과 중복"),
+        (f"{sc['total']:,.2f}조 원", "개략 투자비(예비비 포함)", f"v0.1 {sm['v01_total']:.2f}조 원 · 비교 {sm['scenarios']['1']['total']:.2f} / {sm['scenarios']['2']['total']:.2f}"),
+        (f"{int(x.sum())}곳", "하천 교차 후보(철도 참조선)", f"대 {int(x.rail_x_large)} · 중 {int(x.rail_x_medium)} · 소 {int(x.rail_x_small)} — 교량 수량 아님"),
+    ]
+    kp = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>'
+                 for v, l, s in kpis)
+    rows = "".join(
+        f"<tr><td>{r.segment}</td><td>{r.axis}</td><td class='n'>{r.plan_km_v01:,}</td><td class='n'>{r.rail_km:,.1f}</td>"
+        f"<td class='n'>{r.rail_south_km:,.1f}</td><td class='n'>{r.packages}</td>"
+        f"<td class='n'>{r.rail_terrain_산지_share:.0%}</td><td class='n'>{int(r.rail_x_total)}</td></tr>"
+        for r in seg.itertuples())
+    data_files = [
+        ("downloads/01_master_plan.pdf", "기본계획 PDF", "인쇄·열람용 전체 보고서"),
+        ("downloads/planning_model.xlsx", "사업비 모델(Excel)", "파란색 가정을 바꾸면 사업비·재원·자재가 다시 계산됨"),
+        ("downloads/segments.csv", "구간 표", "계획·직선·OSM 참조선 연장, 남측 연장, 지형 비율, 하천 교차 수"),
+        ("downloads/package_register.csv", "공구 레지스터", "61개 공구: 위치(km), 남북 위치, 지형, 하천 교차, v0.1 ID 대응"),
+        ("downloads/river_crossings.csv", "하천 교차 후보", "600곳: 유역면적, Strahler 차수, 평균유량, 규모, 공구"),
+        ("downloads/reference_alignments.geojson", "참조선(GeoJSON)", "구간별 철도·도로 참조선 — QGIS에서 열기"),
+        ("downloads/packages.geojson", "공구(GeoJSON)", "참조 철도선 균등 등분"),
+        ("downloads/river_crossings.geojson", "하천 교차(GeoJSON)", "교차 후보 점"),
+    ]
+    dl = "".join(f'<li><a href="{f}">{t}</a> — {d} <code>{f.split("/")[-1]}</code></li>' for f, t, d in data_files)
+    body = f"""
+<section class="hero">
+<h1>북한 지역 국가 기간 인프라 구축 기본계획</h1>
+<p class="meta">개념계획 {VERSION} · {DATE} · 교통·전력·통신 통합 기간망 · 민간 재건·공공서비스</p>
+<p class="warn">통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 개념계획입니다. 모든 수치는 기획용 가정이며,
+지도의 선은 기존 OSM 선로·도로를 따른 <b>참조선</b>일 뿐 신규 시공선형이 아닙니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 포함되지 않습니다.</p>
+</section>
+<div class="kpis">{kp}</div>
+<h2>개념 회랑 지도</h2>
+<p>공구를 누르면 위치·지형·하천 교차 정보가 나옵니다. 아래 표에서 공구를 고르면 지도가 이동합니다. <a href="map.html">전체 화면으로 열기</a></p>
+<iframe class="mapframe" src="map.html" title="개념 회랑 대화형 지도" loading="lazy"></iframe>
+<h2>구간 요약</h2>
+<table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
+<th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
+<h2>문서</h2>
+<div class="cards">
+<a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선·공구, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
+<a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5), V01~V08 세부 작업·완료 기준·선후관계</span></a>
+<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 단가 벤치마크, 남측 시설 현황</span></a>
+<a class="card" href="downloads/01_master_plan.pdf"><b>PDF 내려받기</b><span>인쇄용 기본계획 전체</span></a>
+</div>
+<h2 id="data">데이터 내려받기</h2>
+<ul class="dl">{dl}</ul>
+<p class="meta">GIS·표 데이터는 OpenStreetMap 파생 데이터로 ODbL 1.0을 따릅니다. 원본과 재현 스크립트는 <a href="{REPO}">GitHub 저장소</a>에 있습니다.</p>
+"""
+    return page(f"국가 기간 인프라 개념계획 {VERSION}", body, "index.html")
+
+
+def doc(md_name, out_name):
+    title, body = md_to_html(ROOT / "docs" / md_name)
+    body = body.replace('src="../gis/', 'src="assets/')
+    return out_name, page(f"{title} — {VERSION}", f'<article class="doc">{body}</article>', out_name)
+
+
+def main():
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    (SITE / "assets").mkdir(parents=True)
+    (SITE / "downloads").mkdir()
+    (SITE / "index.html").write_text(index(), encoding="utf-8")
+    for md, out in (("01_master_plan.md", "plan.html"), ("02_validation_plan.md", "validation.html"),
+                    ("03_sources.md", "sources.html")):
+        name, htmltext = doc(md, out)
+        (SITE / name).write_text(htmltext, encoding="utf-8")
+    for f in ("map.html", "map_data.js", "map_basemap.js"):
+        shutil.copy(GIS / f, SITE / f)
+    shutil.copytree(GIS / "vendor", SITE / "vendor")
+    for f in GIS.glob("*.svg"):
+        shutil.copy(f, SITE / "assets" / f.name)
+    for f in [ROOT / "docs" / "01_master_plan.pdf", ROOT / "models" / "planning_model.xlsx",
+              DATA / "segments.csv", DATA / "package_register.csv", DATA / "river_crossings.csv",
+              GIS / "reference_alignments.geojson", GIS / "packages.geojson", GIS / "river_crossings.geojson"]:
+        shutil.copy(f, SITE / "downloads" / f.name)
+    (SITE / ".nojekyll").write_text("")
+    n = sum(1 for _ in SITE.rglob("*") if _.is_file())
+    print(f"site/: {n} files")
+
+
+if __name__ == "__main__":
+    main()

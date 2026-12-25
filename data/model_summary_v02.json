@@ -1,0 +1,118 @@
+{
+ "scenario": 3,
+ "scenarios": {
+  "1": {
+   "length_km": 1160,
+   "road": 64.59,
+   "rail": 55.49,
+   "other": 25,
+   "subtotal": 145.08,
+   "contingency": 29.02,
+   "total": 174.1
+  },
+  "2": {
+   "length_km": 1282.5,
+   "road": 71.06,
+   "rail": 61.18,
+   "other": 25,
+   "subtotal": 157.25,
+   "contingency": 31.45,
+   "total": 188.7
+  },
+  "3": {
+   "length_km": 1050.0,
+   "road": 58.69,
+   "rail": 50.35,
+   "other": 25,
+   "subtotal": 134.04,
+   "contingency": 26.81,
+   "total": 160.85
+  }
+ },
+ "by_axis": {
+  "서부": {
+   "length_km": 361.8,
+   "total": 52.34,
+   "period": 5,
+   "annual": 10.47
+  },
+  "동부": {
+   "length_km": 688.2,
+   "total": 108.5,
+   "period": 7,
+   "annual": 15.5
+  }
+ },
+ "peak_annual": 25.97,
+ "v01_total": 148.32,
+ "segments": [
+  {
+   "seg_id": "SEG-W1",
+   "segment": "서울–개성",
+   "road_unit": 493,
+   "rail_unit": 447,
+   "applied_km": 11.8
+  },
+  {
+   "seg_id": "SEG-W2",
+   "segment": "개성–평양",
+   "road_unit": 533,
+   "rail_unit": 466,
+   "applied_km": 160.0
+  },
+  {
+   "seg_id": "SEG-W3",
+   "segment": "평양–신의주",
+   "road_unit": 495,
+   "rail_unit": 448,
+   "applied_km": 190.0
+  },
+  {
+   "seg_id": "SEG-E1",
+   "segment": "속초–원산",
+   "road_unit": 584,
+   "rail_unit": 492,
+   "applied_km": 138.2
+  },
+  {
+   "seg_id": "SEG-E2",
+   "segment": "원산–함흥",
+   "road_unit": 485,
+   "rail_unit": 443,
+   "applied_km": 100.0
+  },
+  {
+   "seg_id": "SEG-E3",
+   "segment": "함흥–청진",
+   "road_unit": 596,
+   "rail_unit": 498,
+   "applied_km": 365.0
+  },
+  {
+   "seg_id": "SEG-E4",
+   "segment": "청진–라선",
+   "road_unit": 646,
+   "rail_unit": 523,
+   "applied_km": 85.0
+  }
+ ],
+ "funding": {
+  "100%": {
+   "domestic": 160.85,
+   "foreign": 0.0
+  },
+  "70%": {
+   "domestic": 112.59,
+   "foreign": 48.26
+  },
+  "30%": {
+   "domestic": 48.25,
+   "foreign": 112.59
+  }
+ },
+ "rail_material": {
+  "track_km": 2100.0,
+  "rail_t": 252000.0,
+  "sleepers": 3500000
+ }
+}

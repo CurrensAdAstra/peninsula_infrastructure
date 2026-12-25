@@ -1,0 +1,9 @@
+# 원본 다운로드 캐시·가상환경
+gis/_cache/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+~$*.xlsx
+.~lock.*

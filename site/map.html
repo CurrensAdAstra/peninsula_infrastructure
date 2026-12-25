@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국가 기간망 개념 회랑 지도 v0.2</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="map_basemap.js"></script>
+<script src="map_data.js"></script>
+<style>
+  :root{--ink:#191919;--ink2:#637080;--line:#dce2e7;--head:#142f43}
+  body{margin:0;font-family:"NanumGothic","Apple SD Gothic Neo",sans-serif;color:var(--ink)}
+  header{padding:10px 16px;background:var(--head);color:#fff}
+  header h1{font-size:17px;margin:0}
+  header p{margin:4px 0 0;font-size:12px;opacity:.85}
+  #map{height:68vh;border-bottom:1px solid var(--line);background:#dbe7f0}
+  .city{font-size:12px;font-weight:700;color:#191919;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+  .town{font-size:10.5px;color:#4a5560;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+  .notice{background:#fff8e6;border:1px solid #f2c46b;padding:6px 10px;border-radius:6px;font-size:12px;max-width:320px}
+  .legend{background:#fff;padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.6;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .sw{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px}
+  .dot{display:inline-block;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff}
+  .wrap{padding:10px 16px}
+  table{border-collapse:collapse;font-size:12px;width:100%}
+  th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+  th{background:#f6f8fa;position:sticky;top:0}
+  td.n{text-align:right}
+  tr:hover{background:#f2f6fa;cursor:pointer}
+  .note{font-size:11px;color:var(--ink2)}
+  .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
+</style></head><body>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.2)</h1>
+<p>기존 OSM 선로·도로를 따른 참조선과 61개 개념 공구(균등 등분). 신규 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
+<div id="map"></div>
+<div class="wrap">
+  <div class="filters">
+    <label>축 <select id="fAxis"><option value="">전체</option><option>서부</option><option>동부</option></select></label>
+    <label>지형 <select id="fTer"><option value="">전체</option><option>평지</option><option>구릉</option><option>산지</option></select></label>
+    <label>위치 <select id="fLoc"><option value="">전체</option><option>남측</option><option>경계 통과</option><option>북측</option></select></label>
+    <span class="note" id="cnt"></span>
+  </div>
+  <div style="max-height:40vh;overflow:auto">
+  <table id="tbl"><thead><tr><th>공구</th><th>v0.1 ID</th><th>구간</th><th class="n">시점(km)</th><th class="n">종점(km)</th>
+  <th>위치</th><th>지형</th><th class="n">기복 중앙값(m)</th><th class="n">하천 대/중/소</th><th>주요 하천</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="note">참조선: © OpenStreetMap contributors (ODbL 1.0) · 하천 교차: HydroRIVERS v1.0(유역 10 km² 이상) · 지형: Copernicus GLO-90 ·
+  지형 구분은 참조선 ±1 km, 1 km 구간 기복 기준(평지 &lt;30 m, 구릉 30–100 m, 산지 ≥100 m) 선별값.</p>
+</div>
+<script>
+const {REF,PK,RX,BD,CITIES}=window.MAPDATA, B=window.BASEMAP;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AXIS={"서부":"#5b3fd1","동부":"#008f75"}, TER={"평지":"#e99a66","구릉":"#cf5f22","산지":"#8f3812"};
+const RIV={"소하천":["#84b9f3",3],"중하천":["#257de0",5],"대하천":["#0e3d7e",8]};
+const map=L.map('map',{preferCanvas:false}).setView([39.6,127.4],7);
+map.createPane('basemap').style.zIndex=250;   // 오프라인 기본도는 주제도 아래
+const baseR=L.canvas({pane:'basemap'});
+// 배경 1: 오프라인 기본도(내려받은 OSM 데이터 + Natural Earth + HydroRIVERS) — 인터넷·타일 서버 불필요
+const ATTR_OFF='기본도: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL) · Natural Earth · HydroRIVERS';
+const bo={interactive:false,pane:'basemap',renderer:baseR};
+const offline=L.layerGroup([
+  L.geoJSON(B.land,{...bo,style:f=>({color:'#b5bec7',weight:.8,fillColor:f.properties.k?'#fbfaf7':'#eceff2',fillOpacity:1})}),
+  L.geoJSON(B.river,{...bo,style:f=>({color:'#8dbbe3',weight:f.properties.w})}),
+  L.geoJSON(B.road,{...bo,style:f=>({color:f.properties.c==='m'?'#e2a463':'#d8c7a6',weight:f.properties.c==='m'?1.8:1})}),
+  L.geoJSON(B.rail,{...bo,style:{color:'#8d96a0',weight:1,dashArray:'4 3'}}),
+]);
+const mk=p=>L.marker([p[2],p[1]],{interactive:false,keyboard:false,
+  icon:L.divIcon({className:p[3]?'city':'town',html:esc(p[0]),iconSize:null,iconAnchor:[-4,8]})});
+const placeLayer=L.layerGroup(B.places.filter(p=>p[3]).map(mk));      // 시(city)
+const townLayer=L.layerGroup(B.places.filter(p=>!p[3]).map(mk));      // 읍(town): 확대 시
+function syncTowns(){const on=map.hasLayer(placeLayer)&&map.getZoom()>=9;
+  if(on&&!map.hasLayer(townLayer))townLayer.addTo(map); if(!on&&map.hasLayer(townLayer))map.removeLayer(townLayer);}
+offline.attribution=ATTR_OFF; offline.getAttribution=()=>ATTR_OFF;
+// 배경 2: OSM 타일 — 웹(https)으로 배포했을 때만 사용 가능. file:// 로 열면 OSM 서버가 403을 돌려준다.
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+const online=location.protocol.startsWith('http');
+(online?osm:offline).addTo(map);
+function showNotice(t){const n=L.control({position:'topright'});n.onAdd=()=>{const d=L.DomUtil.create('div','notice');d.innerHTML=t;return d};n.addTo(map);setTimeout(()=>n.remove(),9000)}
+let tileErr=0;
+osm.on('tileerror',()=>{if(++tileErr===3&&map.hasLayer(osm)){map.removeLayer(osm);offline.addTo(map);
+  showNotice('OSM 타일을 불러오지 못해(예: 403) 오프라인 기본도로 바꿨습니다.')}});
+map.on('zoomend overlayadd overlayremove',syncTowns);
+const road=L.geoJSON(REF,{filter:f=>f.properties.mode==='road',style:{color:'#6b7480',weight:2,dashArray:'4 3',opacity:.8},
+  onEachFeature:(f,l)=>l.bindTooltip(`도로 참조선 · ${esc(f.properties.segment)} ${f.properties.length_km} km`,{sticky:true})});
+const rail=L.geoJSON(REF,{filter:f=>f.properties.mode==='rail',style:f=>({color:AXIS[f.properties.axis],weight:2.2,opacity:1}),
+  onEachFeature:(f,l)=>l.bindTooltip(`철도 참조선 · ${esc(f.properties.segment)} ${f.properties.length_km} km (남측 ${f.properties.south_km} km)<br>${esc(f.properties.composition)}`,{sticky:true})});
+const pkIdx={};
+const pk=L.geoJSON(PK,{style:f=>({color:TER[f.properties.terrain_class]||'#999',weight:7,opacity:.85,lineCap:'butt'}),
+  onEachFeature:(f,l)=>{const p=f.properties;pkIdx[p.package_id]=l;
+    l.bindPopup(`<b>${p.package_id}</b> (v0.1 ${p.legacy_id}) · ${esc(p.segment)}<br>참조선 ${p.ch_start_km}–${p.ch_end_km} km (${p.ref_length_km} km)<br>
+    위치: ${esc(p.location)} · 지형: ${esc(p.terrain_class)} (기복 중앙값 ${p.relief_median_m} m, 평균표고 ${p.elev_mean_m} m)<br>
+    하천 교차 후보 대/중/소: ${p.x_large}/${p.x_medium}/${p.x_small}${p.major_rivers?'<br>주요 하천: '+esc(p.major_rivers):''}<br>
+    <span style="color:#637080">균등 등분 개념 공구 — 실제 경계 아님</span>`);
+    l.bindTooltip(p.package_id,{sticky:true});}});
+const rx=L.geoJSON(RX,{filter:f=>f.properties.mode==='rail',pointToLayer:(f,ll)=>{const [c,r]=RIV[f.properties.size_class];
+  return L.circleMarker(ll,{radius:r,color:'#fff',weight:1,fillColor:c,fillOpacity:.95});},
+  onEachFeature:(f,l)=>{const p=f.properties;l.bindPopup(`<b>${esc(p.river_name)||'(무명 하천)'}</b> · ${p.size_class}<br>
+    상류 유역 ${p.upland_km2} km² · Strahler ${p.strahler} · 평균유량 ${p.dis_avg_cms} m³/s<br>${p.package_id} · 참조선 ${p.chainage_km} km<br>
+    <span style="color:#637080">교차 후보(선별) — 교량·암거 수량 아님</span>`)}});
+const bd=L.geoJSON(BD,{style:{color:'#8a6c45',weight:2,dashArray:'6 4'}});
+const ct=L.layerGroup(CITIES.map(c=>L.circleMarker([c[2],c[1]],{radius:5,color:'#fff',weight:1.5,fillColor:'#191919',fillOpacity:1})
+  .bindTooltip(c[0],{permanent:true,direction:'right',className:''})));
+[placeLayer,road,pk,rail,rx,bd,ct].forEach(l=>l.addTo(map));
+L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct},{collapsed:false}).addTo(map);
+const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=
+  Object.entries(AXIS).map(([k,c])=>`<span class="sw" style="background:${c}"></span>${k}축 철도 참조선`).join('<br>')+
+  '<br><span class="sw" style="background:#6b7480"></span>도로 참조선<br>'+
+  Object.entries(TER).map(([k,c])=>`<span class="sw" style="background:${c};height:7px"></span>공구 지형: ${k}`).join('<br>')+'<br>'+
+  [['대하천','≥1,000 km²'],['중하천','100–1,000 km²'],['소하천','10–100 km²']].map(([k,t])=>{const [c,r]=RIV[k];
+   return `<span class="dot" style="background:${c};width:${r*2}px;height:${r*2}px"></span>${k} 교차(${t})`}).join('<br>');return d};lg.addTo(map);
+// 축소 시 하천 점이 선형을 덮지 않도록: 줌 8 미만에서는 소하천 숨김, 나머지 축소
+function styleRx(){const z=map.getZoom();rx.eachLayer(l=>{const k=l.feature.properties.size_class,[c,r]=RIV[k],hide=k==='소하천'&&z<8;
+  l.setStyle({opacity:hide?0:1,fillOpacity:hide?0:.95});l.setRadius(hide?0:(z<8?Math.max(2.5,r*.6):r));});}
+map.on('zoomend',styleRx);
+map.fitBounds(rail.getBounds(),{padding:[20,20],animate:false});styleRx();
+// 표
+const rows=PK.features.map(f=>f.properties);
+function render(){const a=fAxis.value,t=fTer.value,lc=fLoc.value;const tb=document.querySelector('#tbl tbody');tb.innerHTML='';let n=0;
+  rows.filter(p=>(!a||p.axis===a)&&(!t||p.terrain_class===t)&&(!lc||p.location===lc)).forEach(p=>{n++;const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${p.package_id}</td><td>${p.legacy_id}</td><td>${esc(p.segment)}</td><td class="n">${p.ch_start_km}</td><td class="n">${p.ch_end_km}</td>
+  <td>${esc(p.location)}</td><td>${esc(p.terrain_class)}</td><td class="n">${p.relief_median_m}</td><td class="n">${p.x_large}/${p.x_medium}/${p.x_small}</td><td>${esc(p.major_rivers)}</td>`;
+  tr.onclick=()=>{const l=pkIdx[p.package_id];map.fitBounds(l.getBounds(),{padding:[60,60]});l.openPopup();};tb.appendChild(tr);});
+  cnt.textContent=`${n}개 공구`;}
+[fAxis,fTer,fLoc].forEach(s=>s.onchange=render);render();
+</script></body></html>
