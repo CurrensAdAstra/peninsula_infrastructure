@@ -18,14 +18,14 @@ body {{ font-size: 9.6pt; line-height: 1.62; }}
 h1 {{ font-size: 19pt; margin: 0 0 .5em; page-break-before: always; }}
 h1:first-of-type {{ page-break-before: avoid; font-size: 22pt; margin-top: 4mm; }}
 h2 {{ font-size: 12.5pt; margin: 1.3em 0 .5em; page-break-after: avoid; }}
-table {{ font-size: 8.4pt; page-break-inside: auto; }}
+table {{ font-size: 8.4pt; break-inside: avoid; }}
 tr {{ page-break-inside: avoid; }}
 thead {{ display: table-header-group; }}
 p {{ margin: .45em 0 .7em; text-align: justify; }}
 ul {{ padding-left: 1.2em; }} li {{ margin: .2em 0; }}
 p:has(> img) {{ text-align: center; margin: .4em 0 .2em; page-break-inside: avoid; }}
 img {{ width: 100%; max-height: 205mm; object-fit: contain; }}
-h1#부록-a-개념-공구-레지스터 ~ table {{ font-size: 7.2pt; }}
+h1#부록-a-개념-공구-레지스터 ~ table {{ font-size: 7.2pt; break-inside: auto; }}
 h1#부록-a-개념-공구-레지스터 ~ table td {{ padding: .22em .4em; }}
 """
 

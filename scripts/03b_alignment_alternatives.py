@@ -1,0 +1,634 @@
+"""선형 대안 비교: 기존 철도 회랑(A), 도로 회랑(B), 지형 가중 최소비용 직선화 선형(S0~S3).
+
+질문
+  1. 기존 선형을 얼마나 더 직선화할 수 있는가? 직선화하면 무엇이 늘어나는가?
+  2. 사리원(서부), 원산·함흥(동부)은 반드시 지나야 하는 지점인가?
+  3. 경의고속철도 예상 경로(광명–서울–행신–문산–도라산/판문점–개성–(해주)–신사리원–신평양–안주–정주–신의주)
+     로 그으면 어떻게 되는가? (출처: 나무위키 '경의선' 고속화 항목의 예상 경로, 근거 보도 동아일보 2018-04-30.
+     정부 확정 노선 아님. 신사리원·신평양은 위치 미정이라 기존 사리원청년역·평양역 좌표로 대신한다.)
+
+방법(선별용, 설계 아님)
+  1. 축별로 Copernicus GLO-90 DEM을 300 m UTM 격자로 재표본한다. 통행 가능 범위는
+     Natural Earth 육지 ∩ OSM 북측 행정경계 내부다(바다·중국·러시아 제외).
+  2. 격자 비용 = 1 + λ × (국지 기복 m / 100). λ=0이면 지형을 무시한 육상 최단선(직선화 한계),
+     λ가 클수록 계곡을 따라 돈다.
+  3. 16방향 격자 최소비용 경로(Dijkstra) → 비용을 늘리지 않는 범위에서 꼭짓점을 건너뛰는 끈당기기 →
+     원곡선(반경 R_FILLET, 고속철도 경로안은 R_FILLET_HSR) 삽입.
+  4. 경유 조건: '자유'는 시종점과 고정 도시만, '경유'는 사리원 또는 원산·함흥을 추가로 지난다.
+  5. 모든 대안을 같은 방법으로 평가한다: 남북 경계 이북 연장, 지형 구분(03과 동일), 하천 교차(03과 동일),
+     종단 선형(최대 기울기 GRADES: 혼용 12.5‰ 기본·25‰ 민감도, 여객전용 35‰, 선형계획)으로 구한
+     깎기·쌓기 깊이 → 터널·교량 후보 연장,
+     곡선 반경에 따른 제한 속도와 주행시간, 개략 사업비(지형 단가, 구조물 보정).
+
+산출
+  gis/alignment_alternatives.geojson    대안 선형(북측·남측 구분)과 경유역
+  data/alignment_alternatives.csv       축 × 대안 요약(rep=지도·문서에 쓰는 대표안)
+  data/alignment_alternatives_legs.csv  대안 × 구간(경유 도시 사이) 상세
+  data/alignment_profiles.json          종단(지반고·계획고) 1 km 간격
+"""
+from __future__ import annotations
+
+import gzip
+import importlib.util
+import json
+import math
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from affine import Affine
+from shapely.geometry import LineString, Point
+from shapely.ops import polygonize, substring, unary_union
+
+from common import CACHE, DATA, GIS, METRIC_CRS, OSM_ATTRIBUTION, WGS84
+
+HERE = Path(__file__).resolve().parent
+
+
+def _module(fname, name):
+    spec = importlib.util.spec_from_file_location(name, HERE / fname)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+m02 = _module("02_build_alignments.py", "m02")          # OSM 철도·도로 그래프와 경로 탐색
+m03 = _module("03_packages_rivers_terrain.py", "m03")   # DEM, 지형 구분, 하천 교차
+m05 = _module("05_build_model.py", "m05")               # 단가·예비비 가정(엑셀 모형과 동일 값)
+
+# ---------------------------------------------------------------- 선별용 가정
+RES = 300.0                       # 경로 탐색 격자(m)
+LAMBDAS = [0.0, 0.1, 0.3, 1.0]    # 지형 가중치. 셀 비용 = 1 + λ × 국지 기복(m)/100
+RELIEF_WIN = 5                    # 국지 기복 창(격자 5×5 = 1.5 km)
+# 선형 기준: 국토교통부고시 「철도의 건설기준에 관한 규정」(제2025-244호) 제6조·제10조
+R_FILLET = 2900.0                 # 직선화 선형(S·K3) 원곡선 반경: 설계속도 250 km/h 자갈도상 최소 곡선반경
+R_FILLET_HSR = 6100.0             # 고속철도 경로안(K1·K2): 설계속도 350 km/h 자갈도상 최소 곡선반경
+GRADES = {                        # 종단 최대 기울기(선형계획 제약)
+    "f": (0.0125, None),          # 여객·화물 혼용, 화물 운행 고려 설계 가정(법정 상한보다 완만) — 기본
+    "m": (0.025, None),           # 여객·화물 혼용 법정 최대 25‰ — 민감도
+    "h": (0.035, 0.025),          # 여객전용 35‰, 연속 10 km 평균 25‰ 이하
+}
+BASE_GRADE = {"mix": "f", "hsr": "h"}
+CUT_TUNNEL = 25.0                 # 깎기 깊이가 이 값을 넘으면 터널 후보(m)
+FILL_BRIDGE = 12.0                # 쌓기 높이가 이 값을 넘으면 교량 후보(m)
+VMAX = 200.0                      # 주행시간 산정 최고속도(km/h): 여객·화물 혼용 간선
+VMAX_HSR = 350.0                  # 고속철도 최고속도(km/h)
+VMAX_SOUTH = 150.0                # 경의고속철도 경로안의 남측 기존선 구간 최고속도 가정
+CANT_SUM = 260.0                  # 설정캔트 160 + 부족캔트 100 mm: R = 11.8 V²/합 (고시 표값과 3% 이내 일치)
+STEP = 100.0                      # 종단·곡선 측점 간격(m)
+
+STATION = {  # OSM 역 노드(02와 동일 기준; 사리원은 사리원청년역, 정주는 정주청년역)
+    "개성": 14472624311, "사리원": 14472624361, "평양": 32539105, "신의주": 2283935456,
+    "원산": 2927856756, "함흥": 1918920175, "청진": 1994158759, "라선": 1847090508,
+    "해주": 5265331786, "안주": 4834645005, "정주": 3517453090,
+    "광명": 2847440772, "서울": 5772099311, "행신": 5442185227, "문산": 1565727595, "도라산": 368636173,
+    "제진": 2272337436, "고성": 5632076094, "두만강": 4260775818,
+}
+POINT = {"국경": (130.6430, 42.4160)}  # 두만강 조러 친선교(OSM way 42510186) 북측 끝
+
+AXES = [
+    dict(axis="서부", segs=["SEG-W1", "SEG-W2", "SEG-W3"], bbox=(124.25, 37.80, 126.95, 40.25),
+         south_from="서울", road_ref="AH1", road_wps=["서울", "개성", "평양", "신의주"], ext=None,
+         variants={"자유": ["개성", "평양", "신의주"], "경유": ["개성", "사리원", "평양", "신의주"]},
+         optional=["사리원"]),
+    dict(axis="동부", segs=["SEG-E1", "SEG-E2", "SEG-E3", "SEG-E4"], bbox=(127.15, 38.55, 130.75, 42.45),
+         south_from="제진", road_ref="AH6", road_wps=["제진", "고성", "원산", "함흥", "청진", "라선", "국경"],
+         ext=("라선", "국경"),
+         variants={"자유": ["청진", "라선", "국경"], "경유": ["원산", "함흥", "청진", "라선", "국경"]},
+         optional=["원산", "함흥"]),
+]
+
+# 사용자 지정 경로안(K). south: 남측 기존선 경로 탐색 경유역, north: 북측 직선화 경유역
+ROUTES = [
+    dict(axis="서부", code="K1", name="경의고속철도 1안(해주 미경유)", std="hsr",
+         south=["광명", "서울", "행신", "문산", "도라산", "개성"],
+         north=["개성", "사리원", "평양", "안주", "정주", "신의주"],
+         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원·신평양은 사리원청년역·평양역 좌표로 대리"),
+    dict(axis="서부", code="K2", name="경의고속철도 2안(해주 경유)", std="hsr",
+         south=["광명", "서울", "행신", "문산", "도라산", "개성"],
+         north=["개성", "해주", "사리원", "평양", "안주", "정주", "신의주"],
+         note="위와 같음. 해주 경유는 같은 항목의 2안"),
+    dict(axis="동부", code="K3", name="동해선 축(AH6 회랑)", std="mix",
+         south=["제진", "고성"],
+         north=["고성", "원산", "함흥", "청진", "라선", "국경"],
+         note="AH6(UNESCAP 협정 부속서 I: 간성–고성–원산–청진–선봉–하산)과 같은 회랑. 러시아 구간 제외"),
+]
+
+STD = {"mix": dict(R=R_FILLET, label="여객·화물 혼용(250 km/h 곡선 2,900 m, 기울기 12.5‰ 기본·25‰ 민감도)"),
+       "hsr": dict(R=R_FILLET_HSR, label="여객전용 고속(350 km/h 곡선 6,100 m, 기울기 35‰·10 km 평균 25‰)")}
+
+
+# ---------------------------------------------------------------- 공통 자료
+def kp_polygon():
+    with gzip.open(CACHE / "osm_border.json.gz", "rt", encoding="utf-8") as f:
+        rel = json.load(f)["elements"][0]
+    lines = [LineString([(g["lon"], g["lat"]) for g in m["geometry"]]) for m in rel["members"]
+             if m["type"] == "way" and "geometry" in m and m.get("role") in ("outer", "")]
+    return unary_union(list(polygonize(unary_union(lines))))
+
+
+def stations():
+    with gzip.open(CACHE / "osm_stations.json.gz", "rt", encoding="utf-8") as f:
+        els = {e["id"]: e for e in json.load(f)["elements"]}
+    out = {k: (els[v]["lon"], els[v]["lat"]) for k, v in STATION.items()}
+    out.update(POINT)
+    return out
+
+
+def to_m(geom):
+    return gpd.GeoSeries([geom], crs=WGS84).to_crs(METRIC_CRS).iloc[0]
+
+
+def to_wgs(geom):
+    return gpd.GeoSeries([geom], crs=METRIC_CRS).to_crs(WGS84).iloc[0]
+
+
+# ---------------------------------------------------------------- 격자
+def build_grid(dem, bbox, land_m, kp_m):
+    from rasterio.features import rasterize
+    from rasterio.warp import Resampling, reproject, transform_bounds
+    from scipy import ndimage
+
+    w, s, e, n = bbox
+    xmin, ymin, xmax, ymax = transform_bounds(WGS84, METRIC_CRS, w, s, e, n)
+    W, H = int((xmax - xmin) / RES) + 1, int((ymax - ymin) / RES) + 1
+    tr = Affine(RES, 0, xmin, 0, -RES, ymax)
+    z = np.full((H, W), np.nan, "float32")
+    for la in range(math.floor(s), math.floor(n) + 1):
+        for lo in range(math.floor(w), math.floor(e) + 1):
+            t = dem._tile(la + 0.5, lo + 0.5)
+            if t is None:
+                continue
+            arr, stc = t
+            tmp = np.full((H, W), np.nan, "float32")
+            reproject(arr, tmp, src_transform=stc, src_crs=WGS84, dst_transform=tr, dst_crs=METRIC_CRS,
+                      resampling=Resampling.average, dst_nodata=np.nan)
+            z = np.where(np.isnan(z), tmp, z)
+    land = rasterize([(land_m, 1)], out_shape=z.shape, transform=tr, fill=0).astype(bool)
+    kp = rasterize([(kp_m, 1)], out_shape=z.shape, transform=tr, fill=0).astype(bool)
+    valid = land & kp & ~np.isnan(z)
+    zz = np.where(np.isnan(z), 0, z)
+    relief = ndimage.maximum_filter(zz, RELIEF_WIN) - ndimage.minimum_filter(zz, RELIEF_WIN)
+    print(f"  grid {z.shape}, 통행 가능 {valid.mean():.0%}")
+    return dict(tr=tr, valid=valid, relief=relief)
+
+
+def rc_of(grid, xy):
+    tr, valid = grid["tr"], grid["valid"]
+    c, r = ~tr * xy
+    r, c = int(r), int(c)
+    if 0 <= r < valid.shape[0] and 0 <= c < valid.shape[1] and valid[r, c]:
+        return r, c
+    k = 30  # 가장 가까운 통행 가능 셀로 이동(역이 해안·경계에 붙은 경우)
+    r0, c0 = max(r - k, 0), max(c - k, 0)
+    rr, cc = np.nonzero(valid[r0:r + k + 1, c0:c + k + 1])
+    i = np.argmin((rr + r0 - r) ** 2 + (cc + c0 - c) ** 2)
+    return int(rr[i] + r0), int(cc[i] + c0)
+
+
+# ---------------------------------------------------------------- 최소비용 경로와 평활화
+OFFSETS = [(0, 1), (1, -1), (1, 0), (1, 1), (1, -2), (1, 2), (2, -1), (2, 1)]  # 16방향(무향 그래프의 절반)
+
+
+def grid_graph(grid):
+    """통행 가능 셀을 노드로 하는 16방향 격자 그래프. 2칸 이동은 사이 셀 두 곳도 통행 가능해야 한다."""
+    valid = grid["valid"]
+    H, W = valid.shape
+    idx = -np.ones((H, W), np.int64)
+    idx[valid] = np.arange(int(valid.sum()))
+    rows, cols = np.nonzero(valid)
+
+    def ok_at(r, c):
+        inside = (r >= 0) & (r < H) & (c >= 0) & (c < W)
+        out = np.zeros(len(r), bool)
+        out[inside] = valid[r[inside], c[inside]]
+        return out
+
+    I, J, D = [], [], []
+    for dr, dc in OFFSETS:
+        r2, c2 = rows + dr, cols + dc
+        ok = ok_at(r2, c2)
+        if abs(dc) == 2:
+            ok &= ok_at(rows, cols + dc // 2) & ok_at(rows + dr, cols + dc // 2)
+        if abs(dr) == 2:
+            ok &= ok_at(rows + dr // 2, cols) & ok_at(rows + dr // 2, cols + dc)
+        I.append(idx[rows[ok], cols[ok]])
+        J.append(idx[r2[ok], c2[ok]])
+        D.append(np.full(int(ok.sum()), RES * math.hypot(dr, dc)))
+    grid.update(idx=idx, rows=rows, cols=cols, I=np.concatenate(I), J=np.concatenate(J), D=np.concatenate(D), csr={})
+
+
+def least_cost_leg(grid, lam, cost, a_xy, b_xy):
+    from scipy import sparse
+    from scipy.sparse.csgraph import dijkstra
+
+    if "idx" not in grid:
+        grid_graph(grid)
+    if lam not in grid["csr"]:
+        c = cost[grid["rows"], grid["cols"]]
+        data = grid["D"] * (c[grid["I"]] + c[grid["J"]]) / 2
+        n = len(grid["rows"])
+        grid["csr"][lam] = sparse.coo_matrix((data, (grid["I"], grid["J"])), shape=(n, n)).tocsr()
+    s, e = rc_of(grid, a_xy), rc_of(grid, b_xy)
+    si, ei = int(grid["idx"][s]), int(grid["idx"][e])
+    _, pred = dijkstra(grid["csr"][lam], directed=False, indices=si, return_predecessors=True)
+    path, k = [ei], ei
+    while k != si:
+        k = int(pred[k])
+        if k < 0:
+            raise RuntimeError("경로 없음")
+        path.append(k)
+    path = path[::-1]
+    rc = np.stack([grid["rows"][path], grid["cols"][path]], axis=1)
+    return string_pull(rc, cost, grid["tr"], a_xy, b_xy)
+
+
+def string_pull(path, cost, tr, a_xy, b_xy):
+    """경로 비용을 늘리지 않는 범위에서 꼭짓점을 건너뛴다(8방향 격자의 계단 효과 제거)."""
+    pts = np.array([tr * (c + 0.5, r + 0.5) for r, c in path])
+    pts[0], pts[-1] = a_xy, b_xy
+    cc = cost[path[:, 0], path[:, 1]]
+    seg = np.hypot(*np.diff(pts, axis=0).T) * (cc[:-1] + cc[1:]) / 2
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+
+    def line_cost(p, q):
+        L = math.hypot(q[0] - p[0], q[1] - p[1])
+        m = max(int(L / (RES / 3)), 2)
+        t = (np.arange(m) + 0.5) / m
+        cols = ((p[0] + (q[0] - p[0]) * t - tr.c) / tr.a).astype(int)
+        rows = ((p[1] + (q[1] - p[1]) * t - tr.f) / tr.e).astype(int)
+        ok = (rows >= 0) & (rows < cost.shape[0]) & (cols >= 0) & (cols < cost.shape[1])
+        if not ok.all():
+            return math.inf
+        v = cost[rows, cols]
+        if not np.isfinite(v).all():
+            return math.inf
+        return float(v.mean()) * L
+
+    def fits(i, j):
+        return line_cost(pts[i], pts[j]) <= (cum[j] - cum[i]) * (1 + 1e-9)
+
+    out, i, n = [0], 0, len(pts)
+    while i < n - 1:
+        step = max(1, (n - 1 - i) // 120)
+        best = i + 1
+        for j in range(n - 1, i + 1, -step):       # 먼 점부터 성긴 탐색
+            if fits(i, j):
+                best = j
+                break
+        for j in range(min(best + step, n - 1), best, -1):  # 찾은 점 너머 세밀 탐색
+            if fits(i, j):
+                best = j
+                break
+        out.append(best)
+        i = best
+    return [tuple(pts[k]) for k in out]
+
+
+def fillet(coords, R, step=100.0):
+    """꺾인 점마다 반경 R 원곡선 삽입(인접 직선 길이가 부족하면 반경 축소)."""
+    P = [np.array(c, float) for c in coords]
+    out = [P[0]]
+    for k in range(1, len(P) - 1):
+        a, b, c = P[k - 1], P[k], P[k + 1]
+        la, lc = np.linalg.norm(a - b), np.linalg.norm(c - b)
+        if la < 1 or lc < 1:
+            continue
+        u, v = (a - b) / la, (c - b) / lc
+        th = math.acos(max(-1.0, min(1.0, float(u @ v))))  # 내각
+        dfl = math.pi - th
+        if dfl < 1e-3:
+            out.append(b)
+            continue
+        T = min(R * math.tan(dfl / 2), 0.49 * la, 0.49 * lc)
+        Re = T / math.tan(dfl / 2)
+        p1, p2 = b + u * T, b + v * T
+        bis = (u + v) / np.linalg.norm(u + v)
+        ctr = b + bis * (Re / math.sin(th / 2))
+        a1, a2 = math.atan2(*(p1 - ctr)[::-1]), math.atan2(*(p2 - ctr)[::-1])
+        da = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
+        m = max(int(abs(da) * Re / step), 2)
+        for t in np.linspace(0, 1, m + 1):
+            ang = a1 + da * t
+            out.append(ctr + Re * np.array([math.cos(ang), math.sin(ang)]))
+    out.append(P[-1])
+    return LineString([tuple(p) for p in out])
+
+
+# ---------------------------------------------------------------- 평가
+def vprofile(ds, z, g, g_avg=None, avg_len=10000.0):
+    """최대 기울기 g(와 연속 avg_len 평균 기울기 g_avg)를 지키며 지반고와의 차이(깎기+쌓기 깊이 합)를
+    최소로 하는 종단선(선형계획)."""
+    from scipy import sparse
+    from scipy.optimize import linprog
+
+    n = len(z)
+    dd = np.diff(ds)
+    wgt = np.zeros(n)
+    wgt[:-1] += dd / 2
+    wgt[1:] += dd / 2
+    I = sparse.identity(n, format="csr")
+    D = sparse.diags([-np.ones(n - 1), np.ones(n - 1)], [0, 1], shape=(n - 1, n), format="csr")
+    Z = sparse.csr_matrix((n - 1, n))
+    A_eq = sparse.hstack([I, I, -I], format="csr")          # p + u − v = z
+    A_ub = sparse.vstack([sparse.hstack([D, Z, Z]), sparse.hstack([-D, Z, Z])], format="csr")
+    b_ub = np.concatenate([g * dd, g * dd])
+    k = int(round(avg_len / max(float(np.median(dd)), 1.0)))
+    if g_avg is not None and n > k:
+        m = n - k
+        Dk = sparse.coo_matrix((np.r_[-np.ones(m), np.ones(m)], (np.r_[np.arange(m), np.arange(m)],
+                                np.r_[np.arange(m), np.arange(m) + k])), shape=(m, n)).tocsr()
+        Zk = sparse.csr_matrix((m, n))
+        span = ds[k:] - ds[:m]
+        A_ub = sparse.vstack([A_ub, sparse.hstack([Dk, Zk, Zk]), sparse.hstack([-Dk, Zk, Zk])], format="csr")
+        b_ub = np.concatenate([b_ub, g_avg * span, g_avg * span])
+    c = np.concatenate([np.zeros(n), wgt, wgt])
+    bounds = [(None, None)] * n + [(0, None)] * (2 * n)
+    bounds[0] = (z[0], z[0])
+    bounds[n - 1] = (z[-1], z[-1])
+    res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=z, bounds=bounds, method="highs")
+    if res.status != 0:
+        raise RuntimeError(res.message)
+    return res.x[:n]
+
+
+def radii(line, ds, h=200.0):
+    L = line.length
+
+    def xy(d):
+        return np.array([(p.x, p.y) for p in (line.interpolate(v) for v in np.clip(d, 0, L))])
+    P, A, B = xy(ds), xy(ds - h), xy(ds + h)
+    a = np.linalg.norm(P - A, axis=1)
+    b = np.linalg.norm(B - P, axis=1)
+    c = np.linalg.norm(B - A, axis=1)
+    cross = np.abs((P[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]) - (P[:, 1] - A[:, 1]) * (B[:, 0] - A[:, 0]))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        R = np.where(cross > 1e-6, a * b * c / (2 * cross), np.inf)
+    return R
+
+
+def evaluate_leg(line_m, dem, hyr, hyr_m):
+    L = line_m.length
+    # 지형 구분(03과 같은 방법)
+    win = m03.terrain_profile(line_m, dem)
+    shares = {c: float((win.cls == c).mean()) for c in ("평지", "구릉", "산지")}
+    # 하천 교차(03과 같은 방법)
+    xs = m03.crossings(None, line_m, hyr, hyr_m, "hyr")
+    xcls = [m03.classify(float(hyr.iloc[i].UPLAND_SKM), m03.RIVER_CLASS) for _, i, _ in xs]
+    # 종단: 100 m 측점 지반고(3점 중앙값으로 건물·수목 잡음 완화)
+    ds = np.linspace(0, L, max(int(L / STEP), 2) + 1)
+    pts = gpd.GeoSeries([line_m.interpolate(d) for d in ds], crs=METRIC_CRS).to_crs(WGS84)
+    z = dem.sample(pts.x.values, pts.y.values).astype(float)
+    z = np.where(np.isnan(z), 0.0, z)
+    zm = pd.Series(z).rolling(3, center=True, min_periods=1).median().values
+    w = np.gradient(ds)
+    out = dict(length_km=L / 1000, terrain=shares, relief_median_m=float(win.relief.median()),
+               x_large=xcls.count("대하천"), x_medium=xcls.count("중하천"), x_small=xcls.count("소하천"))
+    out["profile"] = dict(ds=ds, z=zm)
+    for tag, (g, g_avg) in GRADES.items():
+        p = vprofile(ds, zm, g, g_avg)
+        cut, fill = zm - p, p - zm
+        out[f"tunnel_km_{tag}"] = float(w[cut > CUT_TUNNEL].sum() / 1000)
+        out[f"bridge_km_{tag}"] = float(w[fill > FILL_BRIDGE].sum() / 1000)
+        out["profile"][f"p_{tag}"] = p
+    # 곡선과 제한 속도
+    R = radii(line_m, ds)
+    vc = np.sqrt(R * CANT_SUM / 11.8)
+    for tag, vmax in (("200", VMAX), ("350", VMAX_HSR)):
+        v = np.minimum(vmax, vc)
+        out[f"run_min_{tag}"] = float((w / 1000 / v).sum() * 60)
+    out["curve_lt_v150_km"] = float(w[vc < 150].sum() / 1000)
+    out["curve_lt_v200_km"] = float(w[vc < 200].sum() / 1000)
+    return out
+
+
+SUM_KEYS = ("x_large", "x_medium", "x_small", *[f"{k}_km_{t}" for t in GRADES for k in ("tunnel", "bridge")],
+            "curve_lt_v150_km", "curve_lt_v200_km", "run_min_200", "run_min_350")
+
+
+def aggregate(legs):
+    L = sum(x["length_km"] for x in legs)
+    out = dict(length_km=L)
+    for c in ("평지", "구릉", "산지"):
+        out[f"terrain_{c}"] = sum(x["terrain"][c] * x["length_km"] for x in legs) / L
+    for k in SUM_KEYS:
+        out[k] = sum(x[k] for x in legs)
+    out["relief_median_m"] = float(np.median([x["relief_median_m"] for x in legs]))
+    return out
+
+
+# ---------------------------------------------------------------- 사업비
+def cost_terrain(row):
+    """v0.2 모형과 같은 방법: 연장 × 지형 구분별 철도 단가 × (1+예비비). 철도만(대안 비교 대상)."""
+    V = m05.VAL
+    unit = {"평지": V["rail_flat"], "구릉": V["rail_hill"], "산지": V["rail_mount"]}
+    eok = row["length_km"] * sum(row[f"terrain_{c}"] * unit[c] for c in unit)
+    return eok * (1 + V["contingency"]) / V["eok"]
+
+
+# 공종 단가법(노반+궤도): KDI 공공투자관리센터 「예비타당성조사 수행을 위한 세부지침 도로·철도부문 연구」
+# (2021.5) 복선 일반부, 2019년 가격, 억 원/km. 교량은 직접기초(말뚝기초 425), 터널은 NATM.
+# 전력·신호·통신·역사·용지비 제외 → 연장에 비례하는 항목이 빠지므로 짧은 대안에 불리한(보수적) 비교값.
+STRUCT_UNIT = dict(earth=m05.VAL["civ_earth"], bridge=m05.VAL["civ_bridge"], tunnel=m05.VAL["civ_tunnel"],
+                   track=m05.VAL["civ_track"])   # 값은 05의 가정(엑셀 '가정' 시트)과 같다
+
+
+def cost_structure(row, tag):
+    t, b = row[f"tunnel_km_{tag}"], row[f"bridge_km_{tag}"]
+    e = max(row["length_km"] - t - b, 0.0)
+    U = STRUCT_UNIT
+    eok = e * U["earth"] + b * U["bridge"] + t * U["tunnel"] + row["length_km"] * U["track"]
+    return eok / m05.VAL["eok"]
+
+
+# ---------------------------------------------------------------- 실행
+def concat(lines):
+    coords = []
+    for ln in lines:
+        c = list(ln.coords)
+        if coords and Point(coords[-1]).distance(Point(c[-1])) < Point(coords[-1]).distance(Point(c[0])):
+            c = c[::-1]
+        coords += c if not coords else c[1:]
+    return LineString(coords)
+
+
+def first_crossing(line, kp_m):
+    inter = line.intersection(kp_m.boundary)
+    pts = [inter] if inter.geom_type == "Point" else list(getattr(inter, "geoms", []))
+    return min(line.project(p) for p in pts)
+
+
+def graph_route(G, cc, st, names):
+    """그래프(OSM 철도·도로) 위에서 경유역을 차례로 잇는 최단경로(미터 좌표)."""
+    coords = []
+    for a, b in zip(names, names[1:]):
+        na, _ = m02.nearest_node(G, cc, *st[a])
+        nb, _ = m02.nearest_node(G, cc, *st[b])
+        line, _ = m02.route(G, cc, na, nb)
+        c = list(line.coords)
+        coords += c if not coords else c[1:]
+    return to_m(LineString(coords))
+
+
+def straight_line(grid, lam, nodes, R):
+    """경유점(이름, xy) 목록 → 지형 가중 최소비용 직선화 선형과 경유점 사이 다리(leg)."""
+    cost = np.where(grid["valid"], 1.0 + lam * grid["relief"] / 100.0, np.inf)
+    verts = []
+    for (_, pa), (_, pb) in zip(nodes, nodes[1:]):
+        v = least_cost_leg(grid, lam, cost, pa, pb)
+        verts += v if not verts else v[1:]
+    line = fillet(verts, R)
+    cuts = [0.0] + [line.project(Point(p)) for _, p in nodes[1:-1]] + [line.length]
+    return line, [(f"{na}–{nb}", substring(line, d1, d2))
+                  for (na, _), (nb, _), d1, d2 in zip(nodes, nodes[1:], cuts, cuts[1:])]
+
+
+def main():
+    ref = gpd.read_file(GIS / "reference_alignments.geojson").to_crs(METRIC_CRS)
+    kp_m = to_m(kp_polygon())
+    ne = gpd.read_file(f"zip://{CACHE}/ne_10m_admin_0_countries.zip")
+    st = stations()
+    st_m = {k: to_m(Point(v)) for k, v in st.items()}
+    hyr = m03.load_hydrorivers()
+    hyr_m = hyr.to_crs(METRIC_CRS)
+    dem = m03.DEM()
+    RG, rc, _ = m02.build_rail_graph()
+
+    feats, rows, leg_rows, profiles = [], [], [], {}
+    for ax in AXES:
+        print(f"== {ax['axis']}축")
+        w, s, e, n = ax["bbox"]
+        land_m = to_m(ne.clip((w - 0.5, s - 0.5, e + 0.5, n + 0.5)).union_all())
+        grid = build_grid(dem, ax["bbox"], land_m, kp_m)
+        DG, dc, _ = m02.build_road_graph(prefer_ref=ax["road_ref"])
+        alts = {}
+
+        # A: 기존 철도 참조선(v0.2)의 경계 이북 부분 + (동부) 라선–국경 연장
+        segl = [ref[(ref.seg_id == sid) & (ref["mode"] == "rail")].geometry.iloc[0] for sid in ax["segs"]]
+        d0 = first_crossing(segl[0], kp_m)
+        legs = [(ax["segs"][0], substring(segl[0], d0, segl[0].length))] + list(zip(ax["segs"][1:], segl[1:]))
+        if ax["ext"]:
+            legs.append(("–".join(ax["ext"]), graph_route(RG, rc, st, list(ax["ext"]))))
+        mdl = segl[0].interpolate(d0)
+        alts["A"] = dict(name="기존 철도 회랑", lam=None, variant="기존", via="–", std="mix", legs=legs)
+
+        # B: 아시안 하이웨이(AH1·AH6) 도로 회랑을 따르는 선형
+        rl = graph_route(DG, dc, st, ax["road_wps"])
+        rd0 = first_crossing(rl, kp_m)
+        alts["B"] = dict(name=f"도로 회랑({ax['road_ref']})", lam=None, variant="도로", via="–", std="mix",
+                         legs=[(f"{ax['road_ref']} 경계 이북", substring(rl, rd0, rl.length))])
+
+        # S: 지형 가중 최소비용 직선화(경유 자유 / 경유 고정)
+        for vname, wps in ax["variants"].items():
+            nodes = [("MDL", (mdl.x, mdl.y))] + [(k, (st_m[k].x, st_m[k].y)) for k in wps]
+            for li, lam in enumerate(LAMBDAS):
+                line, legs = straight_line(grid, lam, nodes, R_FILLET)
+                via = "·".join(k for k in wps if k in ax["optional"]) or "고정 도시만"
+                alts[f"S{li}-{vname}"] = dict(name=f"직선화 S{li}({vname})", lam=lam, variant=vname, via=via,
+                                              std="mix", legs=legs)
+
+        # K: 사용자 지정 경로안
+        for rt in [r for r in ROUTES if r["axis"] == ax["axis"]]:
+            south = graph_route(RG, rc, st, rt["south"])
+            sd0 = first_crossing(south, kp_m)
+            south_m = substring(south, 0, sd0)
+            sev = dict(length_km=south_m.length / 1000)
+            R = radii(south_m, np.linspace(0, south_m.length, max(int(south_m.length / STEP), 2) + 1))
+            dd = south_m.length / max(len(R) - 1, 1)
+            sev["run_min"] = float((dd / 1000 / np.minimum(VMAX_SOUTH, np.sqrt(R * CANT_SUM / 11.8))).sum() * 60)
+            kmdl = south.interpolate(sd0)
+            nodes = [("MDL", (kmdl.x, kmdl.y))] + [(k, (st_m[k].x, st_m[k].y)) for k in rt["north"]]
+            for li, lam in enumerate(LAMBDAS):
+                line, legs = straight_line(grid, lam, nodes, STD[rt["std"]]["R"])
+                alts[f"{rt['code']}-S{li}"] = dict(name=rt["name"], lam=lam, variant=rt["code"],
+                                                    via="·".join(rt["north"]), std=rt["std"], legs=legs,
+                                                    south=(south_m, sev, "·".join(rt["south"])), note=rt["note"])
+
+        for code, a in alts.items():
+            ev = []
+            for lname, lg in a["legs"]:
+                r = evaluate_leg(lg, dem, hyr, hyr_m)
+                ev.append(r)
+                leg_rows.append(dict(axis=ax["axis"], alt=code, leg=lname, length_km=round(r["length_km"], 1),
+                                     mount_share=round(r["terrain"]["산지"], 2),
+                                     **{f"{k}_km_{t}": round(r[f"{k}_km_{t}"], 1) for t in GRADES for k in ("tunnel", "bridge")},
+                                     x_large=r["x_large"], x_medium=r["x_medium"], x_small=r["x_small"],
+                                     run_min_200=round(r["run_min_200"], 1), run_min_350=round(r["run_min_350"], 1)))
+            profiles[f"{ax['axis']}|{code}"] = [(lname, r["profile"]) for (lname, _), r in zip(a["legs"], ev)]
+            agg = aggregate(ev)
+            line = concat([lg for _, lg in a["legs"]])
+            near = {k: round(line.distance(st_m[k]) / 1000, 1) for k in ax["optional"]}
+            row = dict(axis=ax["axis"], alt=code, name=a["name"], variant=a["variant"], lam=a["lam"], via=a["via"],
+                       std=a["std"], **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in agg.items()},
+                       **{f"dist_{k}_km": v for k, v in near.items()})
+            for tag in GRADES:
+                row[f"structure_share_{tag}"] = round((agg[f"tunnel_km_{tag}"] + agg[f"bridge_km_{tag}"]) / agg["length_km"], 3)
+                row[f"cost_civil_{tag}_tn"] = round(cost_structure(agg, tag), 2)
+            bg = BASE_GRADE[a["std"]]
+            row["base_grade"] = bg
+            row["tunnel_km"], row["bridge_km"] = round(agg[f"tunnel_km_{bg}"], 1), round(agg[f"bridge_km_{bg}"], 1)
+            row["structure_share"] = row[f"structure_share_{bg}"]
+            row["cost_terrain_tn"] = round(cost_terrain(agg), 2)
+            row["cost_struct_tn"] = row[f"cost_civil_{bg}_tn"]
+            if "south" in a:
+                sm, sev, sv = a["south"]
+                row.update(south_via=sv, south_km=round(sev["length_km"], 1), south_run_min=round(sev["run_min"], 1))
+            rows.append(row)
+            print(f"  {code:9s} {agg['length_km']:6.1f} km 산지 {agg['terrain_산지']:.0%} "
+                  f"터널/교량 12.5‰ {agg['tunnel_km_f']:5.1f}/{agg['bridge_km_f']:5.1f} "
+                  f"25‰ {agg['tunnel_km_m']:5.1f}/{agg['bridge_km_m']:5.1f} 35‰ {agg['tunnel_km_h']:5.1f}/{agg['bridge_km_h']:5.1f} "
+                  f"노반 {row['cost_struct_tn']:.2f}조 "
+                  f"교차 {agg['x_large']}/{agg['x_medium']}/{agg['x_small']} "
+                  f"시간 {agg['run_min_200']:5.1f}/{agg['run_min_350']:5.1f}분 "
+                  f"지형단가 {row['cost_terrain_tn']:.2f}조 | " + ", ".join(f"{k} {v}km" for k, v in near.items()))
+            props = dict(axis=ax["axis"], alt=code, name=a["name"], variant=a["variant"], lam=a["lam"], via=a["via"],
+                         std=a["std"], length_km=round(agg["length_km"], 1), part="북측",
+                         warning="선별용 대안 선형. 시공선형 아님.",
+                         source="Copernicus GLO-90 / HydroRIVERS / " + OSM_ATTRIBUTION)
+            feats.append(dict(type="Feature", properties=props,
+                              geometry=json.loads(gpd.GeoSeries([to_wgs(line).simplify(0.0002)]).to_json())["features"][0]["geometry"]))
+            if "south" in a:
+                feats.append(dict(type="Feature", properties=dict(props, part="남측(기존선)", length_km=row["south_km"]),
+                                  geometry=json.loads(gpd.GeoSeries([to_wgs(a["south"][0]).simplify(0.0002)]).to_json())["features"][0]["geometry"]))
+
+    # 대표안: 같은 계열(S-자유, S-경유, K1…) 안에서 구조물 보정 사업비가 가장 작은 λ(단가 미정이면 λ=0.3)
+    df = pd.DataFrame(rows)
+    df["family"] = df.alt.str.replace(r"^S\d-", "S-", regex=True).str.replace(r"-S\d$", "", regex=True)
+    df["rep"] = df.alt.isin(["A", "B"])
+    for (axn, fam), g in df[~df.alt.isin(["A", "B"])].groupby(["axis", "family"]):
+        key = "cost_struct_tn" if g.cost_struct_tn.notna().all() else None
+        best = g.loc[g[key].idxmin()] if key else g.loc[(g.lam - 0.3).abs().idxmin()]
+        df.loc[best.name, "rep"] = True
+    df.to_csv(DATA / "alignment_alternatives.csv", index=False, encoding="utf-8-sig")
+    reps = set(zip(df[df.rep].axis, df[df.rep].alt))
+    for f in feats:
+        f["properties"]["rep"] = (f["properties"]["axis"], f["properties"]["alt"]) in reps
+    for k in sorted({w for ax in AXES for w in ax["road_wps"] + sum(ax["variants"].values(), [])}
+                    | {w for r in ROUTES for w in r["south"] + r["north"]}):
+        lon, lat = st[k]
+        feats.append(dict(type="Feature", properties=dict(kind="waypoint", name=k),
+                          geometry=dict(type="Point", coordinates=[lon, lat])))
+    pd.DataFrame(leg_rows).to_csv(DATA / "alignment_alternatives_legs.csv", index=False, encoding="utf-8-sig")
+    # 종단 자료(지도·도표용, 1 km 간격으로 축약)
+    prof = {k: [dict(leg=ln, ch=[round(float(x) / 1000, 2) for x in p["ds"][::10]],
+                     z=[round(float(x)) for x in p["z"][::10]],
+                     **{f"p_{t}": [round(float(x)) for x in p[f"p_{t}"][::10]] for t in GRADES})
+                for ln, p in v] for k, v in profiles.items()}
+    (DATA / "alignment_profiles.json").write_text(json.dumps(prof, ensure_ascii=False), encoding="utf-8")
+
+    def rnd(o):
+        if isinstance(o, float):
+            return round(o, 5)
+        if isinstance(o, list):
+            return [rnd(x) for x in o]
+        if isinstance(o, dict):
+            return {k: rnd(v) for k, v in o.items()}
+        return o
+    (GIS / "alignment_alternatives.geojson").write_text(json.dumps(rnd(dict(
+        type="FeatureCollection", name="alignment_alternatives", attribution=OSM_ATTRIBUTION,
+        features=feats)), ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

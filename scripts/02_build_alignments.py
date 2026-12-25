@@ -130,13 +130,11 @@ def kp_polygon():
     return unary_union(polys)
 
 
-def main():
-    rail = load("rail")
-    stations = {e["id"]: e for e in load("stations")}
-    places = load("places")
+def build_rail_graph():
+    """철도 그래프: 운영(rail)·건설중(construction)·폐선(disused, 가중 1.5).
 
-    # 철도 그래프: 운영(rail)·건설중(construction)·폐선(disused, 가중 1.5)
-    # 군용 선로·협궤는 제외, 역 구내선(yard/siding 등)은 연결성 확보용으로 가중 1.3
+    군용 선로·협궤는 제외, 역 구내선(yard/siding 등)은 연결성 확보용으로 가중 1.3.
+    """
     def keep_rail(t):
         if t.get("usage") == "military":
             return False
@@ -146,9 +144,43 @@ def main():
         p = {"rail": 1.0, "construction": 1.05, "disused": 1.5}[t.get("railway")]
         return p * (1.3 if t.get("service") else 1.0)
 
-    RG, rc = build_graph(rail, keep_rail, pen_rail)
-    print(f"rail graph: {RG.number_of_nodes()} nodes, {RG.number_of_edges()} edges, "
-          f"gap links +{bridge_gaps(RG, rc)}")
+    RG, rc = build_graph(load("rail"), keep_rail, pen_rail)
+    added = bridge_gaps(RG, rc)
+    return RG, rc, added
+
+
+def build_road_graph(prefer_ref=None, bonus=0.85):
+    """도로 그래프: 고속·간선·주요 도로. prefer_ref(예: "AH6")가 주어지면 해당 노선번호 도로를 가중 bonus로 우선."""
+    def keep_road(t):
+        return t.get("highway") in ("motorway", "trunk", "primary", "motorway_link", "trunk_link")
+
+    def pen_road(t):
+        # 고속·간선 우선(동일 거리라면 고속도로 선택), primary는 소폭 가중
+        p = {"motorway": 1.0, "motorway_link": 1.0, "trunk": 1.0, "trunk_link": 1.0,
+             "primary": 1.1}[t["highway"]]
+        if prefer_ref and prefer_ref in [r.strip() for r in (t.get("ref") or "").replace(",", ";").split(";")]:
+            p *= bonus
+        return p
+
+    DG, dc = build_graph(load("road"), keep_road, pen_road)
+    added = bridge_gaps(DG, dc, max_m=6000.0)
+    # 수동 보간: 남북 도로망이 서부(판문점)에서 이미 하나로 이어져 있어 자동 보간이
+    # 적용되지 않는 동해선 도로 DMZ 구간(남측 7번 국도 북단 ↔ 북측 원산–금강산 고속도로 남단)
+    MANUAL_ROAD_GAPS = [((128.3559, 38.6139), (128.3422, 38.6292))]
+    for p, q in MANUAL_ROAD_GAPS:
+        u, _ = nearest_node(DG, dc, *p)
+        v, _ = nearest_node(DG, dc, *q)
+        d = hav_m(*dc[u], *dc[v])
+        DG.add_edge(u, v, w=d * 1.5, d=d, name=GAP_NAME, kind="gap")
+    return DG, dc, added
+
+
+def main():
+    stations = {e["id"]: e for e in load("stations")}
+    places = load("places")
+
+    RG, rc, added = build_rail_graph()
+    print(f"rail graph: {RG.number_of_nodes()} nodes, {RG.number_of_edges()} edges, gap links +{added}")
 
     # 시종점: OSM 역 노드 (속초는 역이 없어 도시 중심점 사용)
     ANCHOR_STATION = {
@@ -167,28 +199,8 @@ def main():
             return (s["lon"], s["lat"]), f"OSM 역 {s['tags'].get('name')}"
         return ANCHOR_POINT[name], "도시 중심점"
 
-    # 도로 그래프
-    road = load("road")
-
-    def keep_road(t):
-        return t.get("highway") in ("motorway", "trunk", "primary", "motorway_link", "trunk_link")
-
-    def pen_road(t):
-        # 고속·간선 우선(동일 거리라면 고속도로 선택), primary는 소폭 가중
-        return {"motorway": 1.0, "motorway_link": 1.0, "trunk": 1.0, "trunk_link": 1.0,
-                "primary": 1.1}[t["highway"]]
-
-    DG, dc = build_graph(road, keep_road, pen_road)
-    print(f"road graph: {DG.number_of_nodes()} nodes, {DG.number_of_edges()} edges, "
-          f"gap links +{bridge_gaps(DG, dc, max_m=6000.0)}")
-    # 수동 보간: 남북 도로망이 서부(판문점)에서 이미 하나로 이어져 있어 자동 보간이
-    # 적용되지 않는 동해선 도로 DMZ 구간(남측 7번 국도 북단 ↔ 북측 원산–금강산 고속도로 남단)
-    MANUAL_ROAD_GAPS = [((128.3559, 38.6139), (128.3422, 38.6292))]
-    for p, q in MANUAL_ROAD_GAPS:
-        u, _ = nearest_node(DG, dc, *p)
-        v, _ = nearest_node(DG, dc, *q)
-        d = hav_m(*dc[u], *dc[v])
-        DG.add_edge(u, v, w=d * 1.5, d=d, name=GAP_NAME, kind="gap")
+    DG, dc, added = build_road_graph()
+    print(f"road graph: {DG.number_of_nodes()} nodes, {DG.number_of_edges()} edges, gap links +{added}")
 
     kp = kp_polygon()
     kp_m = gpd.GeoSeries([kp], crs=WGS84).to_crs(METRIC_CRS).iloc[0]

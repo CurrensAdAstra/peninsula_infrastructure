@@ -1,7 +1,7 @@
 """기획 모델(models/planning_model.xlsx) v0.2 생성.
 
 파란색 = 수정 가능한 가정, 회색 = GIS 산출값(스크립트 02·03), 검정 = 수식.
-수식과 같은 계산을 파이썬으로도 수행해 data/model_summary_v02.json 에 기록한다(문서 수치 출처).
+수식과 같은 계산을 파이썬으로도 수행해 data/model_summary.json 에 기록한다(문서 수치 출처).
 """
 from __future__ import annotations
 
@@ -47,6 +47,11 @@ ASSUMPTIONS = [
     ("kg_t", "kg/톤", 1000, "kg/t", "단위 환산"),
     ("t_flat", "지형 기준: 평지 상한(기복)", 30, "m", "참조선 ±1 km, 1 km 구간 기복. 분석 기준(참고 표시; 변경 시 스크립트 03 재실행)"),
     ("t_mount", "지형 기준: 산지 하한(기복)", 100, "m", "위와 같음"),
+    ("civ_earth", "공종 단가 – 토공(복선)", 105, "억 원/km",
+     "KDI 공공투자관리센터 예타 세부지침 도로·철도부문(2021.5) 표 Ⅲ-65, 일반부, 2019년 가격, 노반만"),
+    ("civ_bridge", "공종 단가 – 교량(복선)", 317, "억 원/km", "같은 지침 표 Ⅲ-72 직접기초(말뚝기초 425)"),
+    ("civ_tunnel", "공종 단가 – 터널(복선)", 194, "억 원/km", "같은 지침 표 Ⅲ-76 NATM(10 km 이상 초장대터널 별도)"),
+    ("civ_track", "공종 단가 – 궤도(복선)", 20.1, "억 원/km", "같은 지침 표 Ⅲ-83"),
 ]
 REF = {k: f"'가정'!$B${i + 2}" for i, (k, *_) in enumerate(ASSUMPTIONS)}
 VAL = {k: v for k, _, v, *_ in ASSUMPTIONS}
@@ -61,7 +66,7 @@ ROAD_BENCH = [
     ("새만금–전주", 55.1, 27424, "개통 2025.11 (2018 착공)", "지형 미기재", "https://www.khan.co.kr/article/202511201338001"),
     ("포항–영덕", 30.92, 16115, "개통 2025.11 (2016 착공)", "터널 14·교량 37개소(보도)", "https://www.koit.co.kr/news/articleView.html?idxno=203412"),
     ("서울–문산(민자)", 35.2, 21190, "개통 2020.11", "보상비 1조847억(51%) 포함; 제외 시 약 294억/km", "https://www.paju.go.kr/news/user/BD_newsView.do?q_ctgCd=1001&newsSeq=350"),
-    ("문산–도라산(계획)", 10.75, 5683, "착공 전(예타 면제 2018)", "보상비 900억 포함; 임진강 교량", "https://biz.newdaily.co.kr/site/data/html/2021/09/06/2021090600005.html"),
+    ("문산–도라산(계획)", 10.75, 5683, "착공 확인 공식자료 없음(2020 설계 보완·순연)", "보상비 900억 포함(보도); 연장은 환경영향평가 사업규모", "https://biz.newdaily.co.kr/site/data/html/2021/09/06/2021090600005.html"),
 ]
 RAIL_BENCH = [
     ("서해선 홍성–서화성(복선)", 90.01, 41217, "개통 2024.11 (2015 착공)", "교량 43 km + 터널 16 km(65%)", "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148703972"),
@@ -70,7 +75,7 @@ RAIL_BENCH = [
     ("동해선 울산–포항(복선)", 76.5, 26765, "개통 2021.12 (2003~)", "200 km/h급", "http://m.ksmnews.co.kr/view.php?idx=363079"),
     ("경강선 여주–원주(복선)", 22.2, 10935, "공사 중(공정 35%)", "단선안 241억/km → 복선 변경", "https://www.kyeongin.com/article/1673249"),
     ("대구–경북 광역철도(복선)", 70.06, 31813, "예타 통과 2026.8", "180 km/h", "https://www.hankyung.com/article/2026082647991"),
-    ("동해북부선 강릉–제진(단선)", 110.9, 35463, "공사 중(공정 23.4%), 2029.12 목표", "단선전철; 참고용", "https://www.kr.or.kr/sub/info.do?m=05010301"),
+    ("동해북부선 강릉–제진(단선)", 110.9, 35436, "공사 중(공정 23.4%, 2026.9), 사업기간 2021–2029", "단선전철; 국가철도공단 사업현황 총사업비", "https://www.kr.or.kr/sub/info.do?m=05010302"),
 ]
 
 
@@ -263,6 +268,46 @@ def main():
     put(ws, rr + 3, 1, "HydroRIVERS v1.0(유역 10 km² 이상 하천)과 참조선의 교차 후보. 300 m 이내 중복 병합. "
                        "교량·암거 수량이 아니며, 유역 10 km² 미만 배수로·소규모 암거는 포함하지 않음.", align=WRAP)
 
+    # ---------------- 노선대안(03b 산출)
+    alt_rows = []
+    alt_csv = DATA / "alignment_alternatives.csv"
+    if alt_csv.exists():
+        alt = pd.read_csv(alt_csv)
+        ws = wb.create_sheet("노선대안")
+        cols = ["축", "ID", "대안", "λ", "경유", "대표안", "북측 연장(km)", "평지 비율", "구릉 비율", "산지 비율",
+                "터널 후보(km)", "교량 후보(km)", "토공(km)", "노반·궤도 공사비(조 원, 2019)",
+                "지형 단가 철도 사업비(조 원, 예비비 포함)", "주행시간 최고 200(분)", "주행시간 최고 350(분)",
+                "남측 기존선(km)", "종단 기준"]
+        header(ws, cols, [6, 9, 28, 6, 30, 7, 11, 8, 8, 8, 10, 10, 9, 16, 18, 12, 12, 11, 18])
+        A_ = REF
+        for i, r in enumerate(alt.itertuples(index=False), start=2):
+            vals = [r.axis, r.alt, r.name, None if pd.isna(r.lam) else r.lam, r.via, "예" if r.rep else "",
+                    round(r.length_km, 1), round(r.terrain_평지, 3), round(r.terrain_구릉, 3), round(r.terrain_산지, 3),
+                    r.tunnel_km, r.bridge_km]
+            for j, v in enumerate(vals, start=1):
+                put(ws, i, j, v, GIS_F if j >= 7 else BASE, "0.0%" if j in (8, 9, 10) else ("#,##0.0" if j >= 7 else None))
+            put(ws, i, 13, f"=MAX(G{i}-K{i}-L{i},0)", fmt="#,##0.0")
+            put(ws, i, 14, f"=(M{i}*{A_['civ_earth']}+L{i}*{A_['civ_bridge']}+K{i}*{A_['civ_tunnel']}"
+                           f"+G{i}*{A_['civ_track']})/{A_['eok']}", fmt="#,##0.00")
+            put(ws, i, 15, f"=G{i}*(H{i}*{A_['rail_flat']}+I{i}*{A_['rail_hill']}+J{i}*{A_['rail_mount']})"
+                           f"*(1+{A_['contingency']})/{A_['eok']}", fmt="#,##0.00")
+            put(ws, i, 16, round(r.run_min_200, 1), GIS_F, "#,##0.0")
+            put(ws, i, 17, round(r.run_min_350, 1), GIS_F, "#,##0.0")
+            put(ws, i, 18, None if pd.isna(r.south_km) else r.south_km, GIS_F, "#,##0.0")
+            put(ws, i, 19, {"f": "혼용 12.5‰(화물 고려)", "h": "여객전용 35‰(10 km 평균 25‰)"}[r.base_grade])
+            # 파이썬 검산용(엑셀 수식과 동일)
+            civ = ((max(r.length_km - r.tunnel_km - r.bridge_km, 0) * VAL["civ_earth"] + r.bridge_km * VAL["civ_bridge"]
+                    + r.tunnel_km * VAL["civ_tunnel"] + r.length_km * VAL["civ_track"]) / VAL["eok"])
+            alt_rows.append(dict(axis=r.axis, alt=r.alt, name=r.name, lam=None if pd.isna(r.lam) else r.lam,
+                                 rep=bool(r.rep), length_km=round(r.length_km, 1), tunnel_km=r.tunnel_km,
+                                 bridge_km=r.bridge_km, civil_tn=round(civ, 2),
+                                 run_min_200=round(r.run_min_200, 1), run_min_350=round(r.run_min_350, 1),
+                                 south_km=None if pd.isna(r.south_km) else r.south_km))
+        n = len(alt) + 1
+        put(ws, n + 2, 1, "회색 값은 scripts/03b_alignment_alternatives.py 산출(GIS). 공사비 수식은 가정 시트의 공종 단가를 참조. "
+                          "노반·궤도 공사비는 전력·신호·통신·역사·용지비를 제외한 비교용 값. 터널·교량 후보는 DEM 90 m 종단 "
+                          "선형계획에서 깎기 25 m·쌓기 12 m 초과 구간으로, 구조물 수량이 아님.", align=WRAP)
+
     # ---------------- 단가근거
     ws = wb.create_sheet("단가근거")
     header(ws, ["구분", "사업", "연장(km)", "총사업비(억 원)", "억 원/km", "시점", "비고", "출처"],
@@ -281,16 +326,28 @@ def main():
             r += 1
     put(ws, r + 1, 1, "km당 단가는 총사업비÷연장으로 계산한 명목값이며 가격 기준년도·보상비 포함 여부가 사업마다 다름. "
                       "웹 조사 2026-12-25(언론·공공기관 2차 출처 포함), 독립 검증 필요.", align=WRAP)
+    r += 3
+    put(ws, r, 1, "공종 단가(노선대안 비교용)", BOLD)
+    for k, (name, url) in {"civ_earth": ("토공", ""), "civ_bridge": ("교량(직접기초)", ""), "civ_tunnel": ("터널(NATM)", ""),
+                           "civ_track": ("궤도", "")}.items():
+        r += 1
+        put(ws, r, 1, "철도")
+        put(ws, r, 2, f"복선 {name}")
+        put(ws, r, 5, f"={REF[k]}", fmt="#,##0.0")
+        put(ws, r, 6, "2019년 가격")
+        put(ws, r, 7, "노반·궤도만; 용지·전력·신호·통신·역사 별도")
+        put(ws, r, 8, "https://pimac.kdi.re.kr/study/study_view.jsp?pub_no=17190&pageNo=2&classcd=F7")
 
     # ---------------- 검증
     ws = wb.create_sheet("검증")
-    header(ws, ["검증 항목", "상태(v0.2)", "자료 / 출처"], [26, 40, 70])
+    header(ws, ["검증 항목", "상태(v0.3)", "자료 / 출처"], [26, 40, 70])
     checks = [
-        ("V01 남측 중복 구간", "1차 산정: 철도 참조선 남측 110.0 km", "OSM 남북 경계 기준. 남측 시설 현황은 단가근거·02 문서"),
+        ("V01 남측 중복 구간", "남측 연장 철도 110.0 km(OSM). 시설 현황 공식 자료 대조 완료(일부 미확인)", "03 문서 '남측 시설 현황(V01)' — 국토부·국가철도공단·코레일·통일부·국가기록원"),
+        ("회랑 대안(G1 조건)", "축별 대안 비교 완료: 기존 철도·AH 도로·직선화(λ 4단계×경유 2)·경로안", "노선대안 시트, data/alignment_alternatives.csv"),
         ("노선·공구 경계", "참조선 기반 균등 등분(개념)", "gis/packages.geojson; 측량 전"),
         ("하천 교차(A형·C형 후보)", "선별 완료, 수량 미산정", "HydroRIVERS v1.0 + OSM 하천명"),
         ("지형 구분", "선별 완료(DEM 90 m)", "Copernicus GLO-90; 신규 선형 미반영"),
-        ("단가", "벤치마크 1차 수집", "단가근거 시트; 기준년도·보상비 정리 필요"),
+        ("단가", "벤치마크 1차 수집 + KDI 공종 단가(노선대안 비교용)", "단가근거 시트; 기준년도·보상비 정리 필요"),
         ("장비·해상운송", "미산정", "공급사 실사 필요"),
         ("교량 후보 1,678(v0.1 이전)", "폐기", "하천 교차 후보 294(철도 참조선)로 대체, 수량 아님"),
         ("OpenStreetMap", "참고", "https://www.openstreetmap.org/copyright"),
@@ -330,12 +387,13 @@ def main():
                        rail_unit=round(r["rail_unit"]), applied_km=round(r["L"][sc], 1)) for r in py_rows],
         funding={lab: dict(domestic=round(totals(sc)["total"] * d, 2), foreign=round(totals(sc)["total"] * (1 - d), 2))
                  for lab, d in (("100%", 1.0), ("70%", 0.7), ("30%", 0.3))},
+        alternatives=alt_rows,
         rail_material=dict(track_km=round(totals(sc)["length_km"] * 2, 1),
                            rail_t=round(totals(sc)["length_km"] * 2 * 2 * 60, 0),
                            sleepers=int(math.ceil(round(totals(sc)["length_km"] * 2 * 1000 / 0.6, 6)))),
     )
-    (DATA / "model_summary_v02.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    (DATA / "model_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in summary.items() if k != "alternatives"}, ensure_ascii=False, indent=1))
 
 
 def recalc_with_libreoffice():

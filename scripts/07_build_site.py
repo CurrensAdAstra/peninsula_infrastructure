@@ -1,7 +1,7 @@
 """GitHub Pages용 정적 사이트(site/) 생성.
 
 index.html(개요·지표·지도·다운로드), plan/validation/sources.html(문서), map.html(대화형 지도)
-수치는 data/model_summary_v02.json, data/segments.csv에서 읽는다.
+수치는 data/model_summary.json, data/segments.csv에서 읽는다.
 """
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ body{margin:0;background:#fff;font-size:16px}
 .top a{color:#dfe8ef;text-decoration:none;font-size:14px}
 .top a:hover,.top a.on{color:#fff;text-decoration:underline}
 main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
 .hero h1{font-size:30px;margin:.2em 0 .1em}
 .meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
 .warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
@@ -62,7 +63,7 @@ def page(title, body, active, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(title)}</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
 <style>{BASE_CSS}{SITE_CSS}</style>{extra_head}</head><body>
 <div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 {VERSION}</a>{nav}
 <a href="{REPO}">GitHub</a></div></div>
@@ -73,7 +74,7 @@ def page(title, body, active, extra_head=""):
 
 
 def index():
-    sm = json.loads((DATA / "model_summary_v02.json").read_text(encoding="utf-8"))
+    sm = json.loads((DATA / "model_summary.json").read_text(encoding="utf-8"))
     seg = pd.read_csv(DATA / "segments.csv")
     sc = sm["scenarios"][str(sm["scenario"])]
     x = seg[["rail_x_large", "rail_x_medium", "rail_x_small"]].sum()
@@ -90,6 +91,14 @@ def index():
         f"<td class='n'>{r.rail_south_km:,.1f}</td><td class='n'>{r.packages}</td>"
         f"<td class='n'>{r.rail_terrain_산지_share:.0%}</td><td class='n'>{int(r.rail_x_total)}</td></tr>"
         for r in seg.itertuples())
+    alt = [a for a in sm["alternatives"] if a["rep"] or a["alt"] == "S0-자유"]
+    def num(v, f="{:,.1f}"):
+        return "–" if v is None else f.format(v)
+    arows = "".join(
+        f"<tr><td>{a['axis']}</td><td>{a['alt']}</td><td>{H.escape(a['name'])}</td><td class='n'>{num(a['lam'], '{:g}')}</td>"
+        f"<td class='n'>{a['length_km']:,.1f}</td><td class='n'>{a['tunnel_km']:,.1f}</td><td class='n'>{a['bridge_km']:,.1f}</td>"
+        f"<td class='n'>{a['run_min_350' if a['alt'][:2] in ('K1', 'K2') else 'run_min_200']:,.0f}</td>"
+        f"<td class='n'>{a['civil_tn']:,.2f}</td></tr>" for a in alt)
     data_files = [
         ("downloads/01_master_plan.pdf", "기본계획 PDF", "인쇄·열람용 전체 보고서"),
         ("downloads/planning_model.xlsx", "사업비 모델(Excel)", "파란색 가정을 바꾸면 사업비·재원·자재가 다시 계산됨"),
@@ -97,6 +106,9 @@ def index():
         ("downloads/package_register.csv", "공구 레지스터", "61개 공구: 위치(km), 남북 위치, 지형, 하천 교차, v0.1 ID 대응"),
         ("downloads/river_crossings.csv", "하천 교차 후보", "600곳: 유역면적, Strahler 차수, 평균유량, 규모, 공구"),
         ("downloads/reference_alignments.geojson", "참조선(GeoJSON)", "구간별 철도·도로 참조선 — QGIS에서 열기"),
+        ("downloads/alignment_alternatives.csv", "선형 대안 표", "32개 대안: 연장, 지형, 하천 교차, 터널·교량 후보, 주행시간, 노반·궤도 공사비"),
+        ("downloads/alignment_alternatives_legs.csv", "선형 대안 구간 표", "대안별 경유역 사이 구간 값"),
+        ("downloads/alignment_alternatives.geojson", "선형 대안(GeoJSON)", "대안 선형과 경유역 — QGIS에서 열기"),
         ("downloads/packages.geojson", "공구(GeoJSON)", "참조 철도선 균등 등분"),
         ("downloads/river_crossings.geojson", "하천 교차(GeoJSON)", "교차 후보 점"),
     ]
@@ -116,11 +128,23 @@ def index():
 <table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
 <th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
+<h2>선형 대안: 얼마나 곧게 펼 수 있나</h2>
+<p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
+λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
+표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
+<table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
+<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th></tr></thead><tbody>{arows}</tbody></table>
+<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
+시스템·역사·용지비를 뺀 선별용 값으로, 사업비 합계에는 반영하지 않았습니다. 터널·교량 후보는 90 m DEM 종단 선별 결과이며 구조물 수량이 아닙니다.</p>
+<p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도"></p>
+<p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도"></p>
+<p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비"></p>
+<p>방법·한계와 경유 도시(사리원·원산·함흥) 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
 <h2>문서</h2>
 <div class="cards">
-<a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선·공구, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
+<a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선·공구, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
 <a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5), V01~V08 세부 작업·완료 기준·선후관계</span></a>
-<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 단가 벤치마크, 남측 시설 현황</span></a>
+<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준·공종 단가, 남측 시설 현황(공식 자료 대조)</span></a>
 <a class="card" href="downloads/01_master_plan.pdf"><b>PDF 내려받기</b><span>인쇄용 기본계획 전체</span></a>
 </div>
 <h2 id="data">데이터 내려받기</h2>
@@ -153,7 +177,9 @@ def main():
         shutil.copy(f, SITE / "assets" / f.name)
     for f in [ROOT / "docs" / "01_master_plan.pdf", ROOT / "models" / "planning_model.xlsx",
               DATA / "segments.csv", DATA / "package_register.csv", DATA / "river_crossings.csv",
-              GIS / "reference_alignments.geojson", GIS / "packages.geojson", GIS / "river_crossings.geojson"]:
+              GIS / "reference_alignments.geojson", GIS / "packages.geojson", GIS / "river_crossings.geojson",
+              DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
+              GIS / "alignment_alternatives.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())
