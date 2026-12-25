@@ -1,0 +1,320 @@
+{
+  "type": "FeatureCollection",
+  "name": "Civil infrastructure conceptual corridors",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "서울",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.978,
+          37.5665
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "개성",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.55,
+          37.97
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "평양",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.762,
+          39.039
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "신의주",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.4,
+          40.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "부산",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.075,
+          35.18
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "강릉",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.876,
+          37.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "속초",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.591,
+          38.207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "원산",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.44,
+          39.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "함흥",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.536,
+          39.918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "청진",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.79,
+          41.78
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "라선(라진)",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.3113,
+          42.2497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "블라디보스토크",
+        "kind": "city_reference",
+        "accuracy": "approximate city center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.886,
+          43.115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "서부 종단축",
+        "priority": "최우선",
+        "kind": "schematic_connection",
+        "warning": "도시 간 개념 연결선. 실제 노선·공구 경계가 아님."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            126.978,
+            37.5665
+          ],
+          [
+            126.55,
+            37.97
+          ],
+          [
+            125.762,
+            39.039
+          ],
+          [
+            124.4,
+            40.1
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "동부 종단축",
+        "priority": "2순위",
+        "kind": "schematic_connection",
+        "warning": "도시 간 개념 연결선. 실제 노선·공구 경계가 아님."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.591,
+            38.207
+          ],
+          [
+            127.44,
+            39.15
+          ],
+          [
+            127.536,
+            39.918
+          ],
+          [
+            129.79,
+            41.78
+          ],
+          [
+            130.3113,
+            42.2497
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "남한 연계",
+        "priority": "기존·별도사업 연계",
+        "kind": "schematic_connection",
+        "warning": "도시 간 개념 연결선. 실제 노선·공구 경계가 아님."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            129.075,
+            35.18
+          ],
+          [
+            128.876,
+            37.75
+          ],
+          [
+            128.591,
+            38.207
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "국제 연계",
+        "priority": "별도 협의",
+        "kind": "schematic_connection",
+        "warning": "도시 간 개념 연결선. 실제 노선·공구 경계가 아님."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.3113,
+            42.2497
+          ],
+          [
+            131.886,
+            43.115
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "직결축",
+        "priority": "후순위",
+        "kind": "schematic_connection",
+        "warning": "도시 간 개념 연결선. 실제 노선·공구 경계가 아님."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            126.978,
+            37.5665
+          ],
+          [
+            127.44,
+            39.15
+          ]
+        ]
+      }
+    }
+  ]
+}
