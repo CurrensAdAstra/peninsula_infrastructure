@@ -6,6 +6,10 @@
   3. 경의고속철도 예상 경로(광명–서울–행신–문산–도라산/판문점–개성–(해주)–신사리원–신평양–안주–정주–신의주)
      로 그으면 어떻게 되는가? (출처: 나무위키 '경의선' 고속화 항목의 예상 경로, 근거 보도 동아일보 2018-04-30.
      정부 확정 노선 아님. 신사리원·신평양은 위치 미정이라 기존 사리원청년역·평양역 좌표로 대신한다.)
+  4. 동해안 축(고성–원산–청진–라선–두만강 국경, AH6 회랑)은 어떻게 되는가?
+
+경로 결정(2026-12-26, 사용자): 해주·함흥 미경유. K1(해주 미경유)과 K3(함흥 미경유)을 채택하고,
+K2(해주 경유)는 비교 근거로만 남긴다(decision 열: 채택/제외).
 
 방법(선별용, 설계 아님)
   1. 축별로 Copernicus GLO-90 DEM을 300 m UTM 격자로 재표본한다. 통행 가능 범위는
@@ -22,7 +26,7 @@
 
 산출
   gis/alignment_alternatives.geojson    대안 선형(북측·남측 구분)과 경유역
-  data/alignment_alternatives.csv       축 × 대안 요약(rep=지도·문서에 쓰는 대표안)
+  data/alignment_alternatives.csv       축 × 대안 요약(rep=지도·문서에 쓰는 대표안, decision=경로안 채택/제외)
   data/alignment_alternatives_legs.csv  대안 × 구간(경유 도시 사이) 상세
   data/alignment_profiles.json          종단(지반고·계획고) 1 km 간격
 """
@@ -99,20 +103,21 @@ AXES = [
          optional=["원산", "함흥"]),
 ]
 
-# 사용자 지정 경로안(K). south: 남측 기존선 경로 탐색 경유역, north: 북측 직선화 경유역
+# 사용자 지정 경로안(K). south: 남측 기존선 경로 탐색 경유역, north: 북측 직선화 경유역,
+# decision: 사용자 경로 결정(2026-12-26, 해주·함흥 미경유)
 ROUTES = [
-    dict(axis="서부", code="K1", name="경의고속철도 1안(해주 미경유)", std="hsr",
+    dict(axis="서부", code="K1", name="경의고속철도 1안(해주 미경유)", std="hsr", decision="채택",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
          north=["개성", "사리원", "평양", "안주", "정주", "신의주"],
          note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원·신평양은 사리원청년역·평양역 좌표로 대리"),
-    dict(axis="서부", code="K2", name="경의고속철도 2안(해주 경유)", std="hsr",
+    dict(axis="서부", code="K2", name="경의고속철도 2안(해주 경유)", std="hsr", decision="제외",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
          north=["개성", "해주", "사리원", "평양", "안주", "정주", "신의주"],
-         note="위와 같음. 해주 경유는 같은 항목의 2안"),
-    dict(axis="동부", code="K3", name="동해선 축(AH6 회랑)", std="mix",
+         note="위와 같음. 해주는 위 항목에서 괄호로 표시된 선택 경유지"),
+    dict(axis="동부", code="K3", name="동해선 축(AH6 회랑, 함흥 미경유)", std="mix", decision="채택",
          south=["제진", "고성"],
-         north=["고성", "원산", "함흥", "청진", "라선", "국경"],
-         note="AH6(UNESCAP 협정 부속서 I: 간성–고성–원산–청진–선봉–하산)과 같은 회랑. 러시아 구간 제외"),
+         north=["고성", "원산", "청진", "라선", "국경"],
+         note="AH6(UNESCAP 협정 부속서 I: 간성–고성–원산–청진–선봉–하산)과 같은 회랑. 함흥은 경유 조건 없음. 러시아 구간 제외"),
 ]
 
 STD = {"mix": dict(R=R_FILLET, label="여객·화물 혼용(250 km/h 곡선 2,900 m, 기울기 12.5‰ 기본·25‰ 민감도)"),
@@ -543,6 +548,7 @@ def main():
                 line, legs = straight_line(grid, lam, nodes, STD[rt["std"]]["R"])
                 alts[f"{rt['code']}-S{li}"] = dict(name=rt["name"], lam=lam, variant=rt["code"],
                                                     via="·".join(rt["north"]), std=rt["std"], legs=legs,
+                                                    decision=rt["decision"],
                                                     south=(south_m, sev, "·".join(rt["south"])), note=rt["note"])
 
         for code, a in alts.items():
@@ -560,7 +566,8 @@ def main():
             line = concat([lg for _, lg in a["legs"]])
             near = {k: round(line.distance(st_m[k]) / 1000, 1) for k in ax["optional"]}
             row = dict(axis=ax["axis"], alt=code, name=a["name"], variant=a["variant"], lam=a["lam"], via=a["via"],
-                       std=a["std"], **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in agg.items()},
+                       std=a["std"], decision=a.get("decision", ""),
+                       **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in agg.items()},
                        **{f"dist_{k}_km": v for k, v in near.items()})
             for tag in GRADES:
                 row[f"structure_share_{tag}"] = round((agg[f"tunnel_km_{tag}"] + agg[f"bridge_km_{tag}"]) / agg["length_km"], 3)
@@ -583,7 +590,7 @@ def main():
                   f"시간 {agg['run_min_200']:5.1f}/{agg['run_min_350']:5.1f}분 "
                   f"지형단가 {row['cost_terrain_tn']:.2f}조 | " + ", ".join(f"{k} {v}km" for k, v in near.items()))
             props = dict(axis=ax["axis"], alt=code, name=a["name"], variant=a["variant"], lam=a["lam"], via=a["via"],
-                         std=a["std"], length_km=round(agg["length_km"], 1), part="북측",
+                         std=a["std"], decision=a.get("decision", ""), length_km=round(agg["length_km"], 1), part="북측",
                          warning="선별용 대안 선형. 시공선형 아님.",
                          source="Copernicus GLO-90 / HydroRIVERS / " + OSM_ATTRIBUTION)
             feats.append(dict(type="Feature", properties=props,

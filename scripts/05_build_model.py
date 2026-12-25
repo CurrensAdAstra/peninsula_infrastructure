@@ -277,8 +277,8 @@ def main():
         cols = ["축", "ID", "대안", "λ", "경유", "대표안", "북측 연장(km)", "평지 비율", "구릉 비율", "산지 비율",
                 "터널 후보(km)", "교량 후보(km)", "토공(km)", "노반·궤도 공사비(조 원, 2019)",
                 "지형 단가 철도 사업비(조 원, 예비비 포함)", "주행시간 최고 200(분)", "주행시간 최고 350(분)",
-                "남측 기존선(km)", "종단 기준"]
-        header(ws, cols, [6, 9, 28, 6, 30, 7, 11, 8, 8, 8, 10, 10, 9, 16, 18, 12, 12, 11, 18])
+                "남측 기존선(km)", "종단 기준", "경로 결정"]
+        header(ws, cols, [6, 9, 28, 6, 30, 7, 11, 8, 8, 8, 10, 10, 9, 16, 18, 12, 12, 11, 18, 9])
         A_ = REF
         for i, r in enumerate(alt.itertuples(index=False), start=2):
             vals = [r.axis, r.alt, r.name, None if pd.isna(r.lam) else r.lam, r.via, "예" if r.rep else "",
@@ -295,18 +295,21 @@ def main():
             put(ws, i, 17, round(r.run_min_350, 1), GIS_F, "#,##0.0")
             put(ws, i, 18, None if pd.isna(r.south_km) else r.south_km, GIS_F, "#,##0.0")
             put(ws, i, 19, {"f": "혼용 12.5‰(화물 고려)", "h": "여객전용 35‰(10 km 평균 25‰)"}[r.base_grade])
+            dec = "" if pd.isna(r.decision) else r.decision
+            put(ws, i, 20, dec or None)
             # 파이썬 검산용(엑셀 수식과 동일)
             civ = ((max(r.length_km - r.tunnel_km - r.bridge_km, 0) * VAL["civ_earth"] + r.bridge_km * VAL["civ_bridge"]
                     + r.tunnel_km * VAL["civ_tunnel"] + r.length_km * VAL["civ_track"]) / VAL["eok"])
             alt_rows.append(dict(axis=r.axis, alt=r.alt, name=r.name, lam=None if pd.isna(r.lam) else r.lam,
-                                 rep=bool(r.rep), length_km=round(r.length_km, 1), tunnel_km=r.tunnel_km,
+                                 rep=bool(r.rep), decision=dec, length_km=round(r.length_km, 1), tunnel_km=r.tunnel_km,
                                  bridge_km=r.bridge_km, civil_tn=round(civ, 2),
                                  run_min_200=round(r.run_min_200, 1), run_min_350=round(r.run_min_350, 1),
                                  south_km=None if pd.isna(r.south_km) else r.south_km))
         n = len(alt) + 1
         put(ws, n + 2, 1, "회색 값은 scripts/03b_alignment_alternatives.py 산출(GIS). 공사비 수식은 가정 시트의 공종 단가를 참조. "
                           "노반·궤도 공사비는 전력·신호·통신·역사·용지비를 제외한 비교용 값. 터널·교량 후보는 DEM 90 m 종단 "
-                          "선형계획에서 깎기 25 m·쌓기 12 m 초과 구간으로, 구조물 수량이 아님.", align=WRAP)
+                          "선형계획에서 깎기 25 m·쌓기 12 m 초과 구간으로, 구조물 수량이 아님. "
+                          "경로 결정(2026-12-26): 해주·함흥 미경유 — K1·K3 채택, K2(해주 경유) 제외.", align=WRAP)
 
     # ---------------- 단가근거
     ws = wb.create_sheet("단가근거")
@@ -340,10 +343,11 @@ def main():
 
     # ---------------- 검증
     ws = wb.create_sheet("검증")
-    header(ws, ["검증 항목", "상태(v0.3)", "자료 / 출처"], [26, 40, 70])
+    header(ws, ["검증 항목", "상태(v0.3.1)", "자료 / 출처"], [26, 40, 70])
     checks = [
         ("V01 남측 중복 구간", "남측 연장 철도 110.0 km(OSM). 시설 현황 공식 자료 대조 완료(일부 미확인)", "03 문서 '남측 시설 현황(V01)' — 국토부·국가철도공단·코레일·통일부·국가기록원"),
-        ("회랑 대안(G1 조건)", "축별 대안 비교 완료: 기존 철도·AH 도로·직선화(λ 4단계×경유 2)·경로안", "노선대안 시트, data/alignment_alternatives.csv"),
+        ("회랑 대안(G1 조건)", "축별 대안 비교 완료: 기존 철도·AH 도로·직선화(λ 4단계×경유 2)·경로안. "
+         "경로 결정: 경의고속철도 해주 미경유, 동해선 축 함흥 미경유", "노선대안 시트, data/alignment_alternatives.csv"),
         ("노선·공구 경계", "참조선 기반 균등 등분(개념)", "gis/packages.geojson; 측량 전"),
         ("하천 교차(A형·C형 후보)", "선별 완료, 수량 미산정", "HydroRIVERS v1.0 + OSM 하천명"),
         ("지형 구분", "선별 완료(DEM 90 m)", "Copernicus GLO-90; 신규 선형 미반영"),

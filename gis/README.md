@@ -10,8 +10,8 @@
 | `border_kp.geojson` | 군사분계선 부근 남북 경계(OSM 행정경계에서 추출) |
 | `corridor_overview.svg` | 개요도(본문 제1부) |
 | `map_west.svg`, `map_east.svg` | 축별 상세도: 공구 지형, 하천 교차 |
-| `alignment_alternatives.geojson` | 선형 대안 32개(서부 18, 동부 14)와 경유역. 속성: 대안 ID, λ, 경유 조건, 북측·남측 구분, 대표안 여부(`rep`) |
-| `alternatives_west.svg`, `alternatives_east.svg` | 축별 선형 대안 지도: 기존 철도·AH 도로 회랑, 최대 직선화, 경의고속철도·동해선 축 경로안 |
+| `alignment_alternatives.geojson` | 선형 대안 32개(서부 18, 동부 14)와 경유역. 속성: 대안 ID, λ, 경유 조건, 북측·남측 구분, 대표안 여부(`rep`), 경로 결정(`decision`: 채택/제외) |
+| `alternatives_west.svg`, `alternatives_east.svg` | 축별 선형 대안 지도: 기존 철도·AH 도로 회랑, 최대 직선화, 채택 경로(경의고속철도 해주 미경유, 동해선 축 함흥 미경유) |
 | `alternatives_tradeoff.svg` | 직선화 정도(λ)에 따른 연장과 노반·궤도 공사비 |
 | `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다. 선형 대안은 레이어 목록에서 켜고 끈다 |
 | `map_data.js` | 대화형 지도의 주제도 데이터(참조선·공구·하천 교차·경계) |

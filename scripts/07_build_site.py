@@ -98,7 +98,7 @@ def index():
         f"<tr><td>{a['axis']}</td><td>{a['alt']}</td><td>{H.escape(a['name'])}</td><td class='n'>{num(a['lam'], '{:g}')}</td>"
         f"<td class='n'>{a['length_km']:,.1f}</td><td class='n'>{a['tunnel_km']:,.1f}</td><td class='n'>{a['bridge_km']:,.1f}</td>"
         f"<td class='n'>{a['run_min_350' if a['alt'][:2] in ('K1', 'K2') else 'run_min_200']:,.0f}</td>"
-        f"<td class='n'>{a['civil_tn']:,.2f}</td></tr>" for a in alt)
+        f"<td class='n'>{a['civil_tn']:,.2f}</td><td>{a.get('decision') or ''}</td></tr>" for a in alt)
     data_files = [
         ("downloads/01_master_plan.pdf", "기본계획 PDF", "인쇄·열람용 전체 보고서"),
         ("downloads/planning_model.xlsx", "사업비 모델(Excel)", "파란색 가정을 바꾸면 사업비·재원·자재가 다시 계산됨"),
@@ -131,9 +131,10 @@ def index():
 <h2>선형 대안: 얼마나 곧게 펼 수 있나</h2>
 <p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
 λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
+<b>경로 결정: 해주와 함흥은 경유하지 않습니다.</b> 경의고속철도는 해주 미경유안(K1), 동해선 축은 함흥 미경유안(K3)을 채택했고, 해주 경유안(K2)은 비교 근거로만 표에 남겼습니다.
 표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
 <table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
-<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th></tr></thead><tbody>{arows}</tbody></table>
+<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table>
 <p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
 시스템·역사·용지비를 뺀 선별용 값으로, 사업비 합계에는 반영하지 않았습니다. 터널·교량 후보는 90 m DEM 종단 선별 결과이며 구조물 수량이 아닙니다.</p>
 <p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도"></p>

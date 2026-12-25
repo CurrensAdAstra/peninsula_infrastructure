@@ -263,7 +263,7 @@ WP_LABEL = {  # 경유역 라벨 위치(dx, dy, ha)
     "국경": (-0.05, 0.07, "right"),
 }
 WP_NAME = {"국경": "두만강 국경(→ 하산)", "사리원": "사리원(신사리원)", "평양": "평양(신평양)", "고성": "고성(북)",
-           "제진": "제진(고성)", "라선": "라선(라진)"}
+           "제진": "제진(고성)", "라선": "라선(라진)", "해주": "해주(미경유)", "함흥": "함흥(미경유)"}
 
 
 def load_alts():
@@ -282,12 +282,13 @@ def alt_maps(ne, bd):
     if ln is None:
         return
     rep = ln[ln.rep.astype(bool) | ln.alt.eq("S0-자유")]   # 대표안 + 직선화 한계(λ=0)
+    rep = rep[rep.decision.fillna("") != "제외"]           # 경로 결정에서 제외된 경로안(K2 해주 경유)은 그리지 않음
     T = tab.set_index(["axis", "alt"])
     specs = [
         ("서부", (124.1, 127.35, 37.3, 40.3), "alternatives_west.svg", (7.0, 7.6),
          ["광명", "서울", "행신", "문산", "도라산", "개성", "해주", "사리원", "평양", "안주", "정주", "신의주"],
          [("중국", 124.55, 40.25), ("서해", 124.5, 38.3)]),
-        ("동부", (127.25, 131.0, 38.3, 42.75), "alternatives_east.svg", (6.6, 8.0),
+        ("동부", (126.95, 131.0, 38.3, 42.75), "alternatives_east.svg", (6.8, 8.0),
          ["제진", "고성", "원산", "함흥", "청진", "라선", "국경"],
          [("러시아", 130.75, 42.62), ("중국", 129.6, 42.65), ("동해", 129.6, 39.6)]),
     ]
@@ -312,7 +313,7 @@ def alt_maps(ne, bd):
         sf.plot(ax=ax, color=ALT_S, linewidth=1.9, linestyle=(0, (5, 2)), zorder=6)
         handles.append(Line2D([], [], color=ALT_S, lw=1.9, ls=(0, (5, 2)),
                               label=f"최대 직선화(지형 무시 λ=0, 경유 자유) {km('S0-자유'):.0f} km"))
-        for alt, ls, lw in (("K1", "-", 2.6), ("K2", (0, (6, 2.5)), 2.0), ("K3", "-", 2.6)):
+        for alt, ls, lw in (("K1", "-", 2.6), ("K3", "-", 2.6)):
             k = sub[sub.alt.str.startswith(alt + "-")]
             if not len(k):
                 continue
@@ -323,8 +324,9 @@ def alt_maps(ne, bd):
             ka = kn.alt.iloc[0]
             r = T.loc[(axis, ka)]
             sk = f" + 남측 기존선 {r.south_km:.0f}" if pd.notna(r.get("south_km")) else ""
+            tag = "채택: " if r.get("decision") == "채택" else ""
             handles.append(Line2D([], [], color=col, lw=lw, ls=ls,
-                                  label=f"{r['name']} {r.length_km:.0f}{sk} km (λ={r.lam:g})"))
+                                  label=f"{tag}{r['name']} {r.length_km:.0f}{sk} km (λ={r.lam:g})"))
         if axis == "서부" or len(sub[sub.alt.str.startswith("K")]):
             handles.append(Line2D([], [], color=col, lw=1.2, ls=(0, (1, 1.5)), label="남측 기존선 구간(경로안)"))
         x0, x1, y0, y1 = ext
@@ -366,8 +368,8 @@ def alt_tradeoff():
             s_.set_color(GRID)
         series = [(r"S\d-자유", ALT_S, "o", "-", "직선화(경유 자유)", True),
                   (r"S\d-경유", ALT_S, "o", (0, (3, 2)), "직선화(사리원 경유)" if axis == "서부" else "직선화(원산·함흥 경유)", False),
-                  (r"K1-S\d", col, "D", "-", "경의고속 1안", True), (r"K2-S\d", col, "D", (0, (3, 2)), "경의고속 2안(해주)", False),
-                  (r"K3-S\d", col, "D", "-", "동해선 축(AH6)", True)]
+                  (r"K1-S\d", col, "D", "-", "경의고속(해주 미경유)", True),
+                  (r"K3-S\d", col, "D", "-", "동해선 축(AH6, 함흥 미경유)", True)]
         for pat, c, mk, ls, lab, filled in series:
             q = t[t.alt.str.match(pat)].sort_values("lam")
             if not len(q):
@@ -378,7 +380,8 @@ def alt_tradeoff():
             if pat.startswith("S") and filled:
                 for _, r in q.iterrows():
                     ax.annotate(f"λ={r.lam:g}", (r.length_km, r.cost_struct_tn), xytext=(4, 5),
-                                textcoords="offset points", fontsize=6.3, color=INK2)
+                                textcoords="offset points", fontsize=6.3, color=INK2, zorder=6,
+                                bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.85))
         for alt, lab in (("A", "기존 철도 회랑"), ("B", "도로(AH) 회랑")):
             r = t[t.alt == alt].iloc[0]
             ax.scatter([r.length_km], [r.cost_struct_tn], s=34, marker="s", color=INK2 if alt == "A" else ROAD,
@@ -402,7 +405,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.1</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -429,8 +432,8 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3)</h1>
-<p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도 경로안·동해선 축·직선화). 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.1)</h1>
+<p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화). 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
   <div class="filters">
@@ -501,25 +504,24 @@ const bd=L.geoJSON(BD,{style:{color:'#8a6c45',weight:2,dashArray:'6 4'}});
 const ct=L.layerGroup(CITIES.map(c=>L.circleMarker([c[2],c[1]],{radius:5,color:'#fff',weight:1.5,fillColor:'#191919',fillOpacity:1})
   .bindTooltip(c[0],{permanent:true,direction:'right',className:''})));
 // 선형 대안(v0.3): 대표안만. 북측은 실선·굵게, 경로안의 남측 기존선 구간은 점선
-const HSR=p=>/^K[12]-/.test(p.alt);
+const HSR=p=>/^K1-/.test(p.alt);
 function altLayer(test,style){return L.geoJSON(ALT||{type:'FeatureCollection',features:[]},{filter:f=>test(f.properties),
   style:f=>style(f.properties),onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${esc(p.name)}</b> · ${esc(p.part)} ${p.length_km} km`+
   (p.part==='북측'?`<br>터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km<br>곡선 제한 주행시간 ${HSR(p)?p.run_min_350+'분(최고 350 km/h)':p.run_min_200+'분(최고 200 km/h)'}<br>노반·궤도 공사비 ${p.cost_struct_tn}조 원(2019년 가격)${p.lam!=null?' · 지형 가중 λ='+p.lam:''}`:'<br>남측 기존선(경부고속선·경의선·동해선) 경로')
   +'<br><span style="color:#637080">선별용 대안 선형 — 시공선형 아님</span>',{sticky:true})}})}
 const kst=(c,dash)=>p=>({color:c,weight:p.part==='북측'?3.4:2,opacity:1,dashArray:p.part==='북측'?dash:'1 5',lineCap:'round'});
 const altK1=altLayer(p=>p.alt.startsWith('K1-'),kst(AXIS['서부'],null));
-const altK2=altLayer(p=>p.alt.startsWith('K2-'),kst(AXIS['서부'],'9 6'));
 const altK3=altLayer(p=>p.alt.startsWith('K3-'),kst(AXIS['동부'],null));
 const altS=altLayer(p=>p.alt==='S0-자유',p=>({color:'#f47230',weight:2.6,dashArray:'7 4'}));
 const altB=altLayer(p=>p.alt==='B',p=>({color:'#8d96a0',weight:2.6,dashArray:'2 4'}));
 [placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3].forEach(l=>l.addTo(map));
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
-  '대안: 경의고속철도 1안':altK1,'대안: 경의고속철도 2안(해주)':altK2,'대안: 동해선 축(AH6)':altK3,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
+  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=
   Object.entries(AXIS).map(([k,c])=>`<span class="sw" style="background:${c}"></span>${k}축 철도 참조선`).join('<br>')+
   '<br><span class="sw" style="background:#6b7480"></span>도로 참조선<br>'+
-  `<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도 경로안(2안은 파선)<br>`+
-  `<span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축(AH6) 경로안<br>`+
+  `<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도 경로안(해주 미경유)<br>`+
+  `<span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축(AH6) 경로안(함흥 미경유)<br>`+
   '<span class="sw" style="background:repeating-linear-gradient(90deg,#f47230 0 7px,transparent 7px 11px)"></span>최대 직선화(λ=0, 레이어에서 켜기)<br>'+
   Object.entries(TER).map(([k,c])=>`<span class="sw" style="background:${c};height:7px"></span>공구 지형: ${k}`).join('<br>')+'<br>'+
   [['대하천','≥1,000 km²'],['중하천','100–1,000 km²'],['소하천','10–100 km²']].map(([k,t])=>{const [c,r]=RIV[k];
@@ -608,6 +610,7 @@ def alt_json():
     ln, _, tab = load_alts()
     if ln is None:
         return None
+    ln = ln[ln.decision.fillna("") != "제외"]
     r = ln[ln.rep.astype(bool) | ln.alt.eq("S0-자유")].drop(columns=["length_km"]).merge(
         tab[["axis", "alt", "length_km", "south_km", "tunnel_km", "bridge_km", "run_min_200", "run_min_350",
              "cost_struct_tn"]], on=["axis", "alt"], how="left")

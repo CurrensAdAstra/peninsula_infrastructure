@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>검증 실행계획 — v0.3</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
+<title>검증 실행계획 — v0.3.1</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.1: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -53,11 +53,11 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="on">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.1</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="on">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="검증-실행계획">검증 실행계획</h1>
-<p><strong>v0.3 | 2026-12-26 | 기본계획 v0.3의 수치를 확정 수치로 바꾸기 위한 작업 계획</strong></p>
-<p>v0.1은 V01~V08 검증 과제의 이름과 산출물만 정했다. v0.2에서는 과제별 세부 작업, 입력 자료, 완료 기준, 선후관계와 계획용 기간을 정하고, 공개 자료로 먼저 수행할 수 있는 데스크 검증을 진행했다. v0.3에서는 V01을 공식 자료와 대조했고, G1 조건인 회랑 대안 비교를 데스크 수준에서 수행했다. 기간은 착수 여건(접근 허가, 조사 인력, 예산)이 갖춰졌다고 가정한 계획용 값이며 확정 일정이 아니다.</p>
+<p><strong>v0.3.1 | 2026-12-26 | 기본계획 v0.3.1의 수치를 확정 수치로 바꾸기 위한 작업 계획</strong></p>
+<p>v0.1은 V01~V08 검증 과제의 이름과 산출물만 정했다. v0.2에서는 과제별 세부 작업, 입력 자료, 완료 기준, 선후관계와 계획용 기간을 정하고, 공개 자료로 먼저 수행할 수 있는 데스크 검증을 진행했다. v0.3에서는 V01을 공식 자료와 대조했고, G1 조건인 회랑 대안 비교를 데스크 수준에서 수행했다. v0.3.1에서는 경유 도시를 정했다(해주·함흥 미경유). 기간은 착수 여건(접근 허가, 조사 인력, 예산)이 갖춰졌다고 가정한 계획용 값이며 확정 일정이 아니다.</p>
 <h2 id="1-단계-승인-체계">1. 단계 승인 체계</h2>
 <p>모든 공구는 아래 단계를 순서대로 통과해야 다음 단계로 간다. 공구 레지스터(<code>data/package_register.csv</code>)의 <code>gate</code> 열이 현재 단계를 기록한다. v0.3 기준 61개 공구는 모두 G0이다. G1 조건 중 '회랑 대안 2개 이상'은 데스크 수준에서 충족했고, 공식 지형·수문 자료 확보는 남아 있다.</p>
 <table>
@@ -141,8 +141,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>V02·V03</td>
 <td>(v0.3) 축별 선형 대안 비교: 기존 철도 회랑, AH1·AH6 도로 회랑, 지형 가중 최소비용 직선화(λ 4단계 × 경유 조건 2), 경의고속철도 경로안 2개, 동해선 축 경로안. 철도 건설기준의 곡선반경·기울기로 DEM 종단을 구해 터널·교량 후보 산정</td>
-<td>서부: 사리원 경유 직선화 347.8 km, 노반·궤도 4.83조 원(기존 회랑 427.9 km, 5.36조 원). 동부(국경까지): 직선화 630.4 km, 9.21조 원(기존 회랑 795.5 km, 10.45조 원). 지형 무시 최대 직선화는 기존 회랑보다 비쌈</td>
-<td>수요·편익 비교(V02), 고해상 DEM·지질로 대안 재평가(V03), 대표안 기준 공구 재분할</td>
+<td>서부: 사리원 경유 직선화 347.8 km, 노반·궤도 4.83조 원(기존 회랑 427.9 km, 5.36조 원). 동부(국경까지): 직선화 630.4 km, 9.21조 원(기존 회랑 795.5 km, 10.45조 원). 지형 무시 최대 직선화는 기존 회랑보다 비쌈. (v0.3.1) 경로 결정: 해주·함흥 미경유. 채택 경로는 경의고속철도 364.2 km·4.91조 원, 동해선 축 632.1 km·9.24조 원</td>
+<td>채택 경로의 수요·편익과 역 위치(V02: 신사리원·신평양, 함흥 쪽 역, 해주 연결), 고해상 DEM·지질로 재평가(V03), 채택 경로 기준 공구 재분할</td>
 </tr>
 <tr>
 <td>V07</td>
@@ -291,6 +291,10 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><strong>교량 후보 1,678개:</strong> 폐기한다. v0.2의 하천 교차 후보 294곳(철도 참조선)은 선별값이며 교량 수량이 아니다.</li>
 <li><strong>사업비:</strong> 148.32조 원(v0.1, 단일 단가)에서 160.85조 원(v0.2 기본 시나리오, 지형 가중 단가, 남측 차감)으로 바뀌었다. 비교 시나리오는 계획 연장 174.10조 원, OSM 참조선 188.70조 원이다.</li>
 <li><strong>투자기간:</strong> v0.1의 단일 5년을 서부 5년, 동부 7년으로 나눴다. 둘 다 정책 범위의 상한이다.</li>
+<li><strong>v0.3.1 변경:</strong></li>
+<li>경로 결정: 해주·함흥 미경유. 경의고속철도는 해주 미경유안(364.2 km)을, 동해선 축은 함흥 미경유안(632.1 km)을 채택했다. 해주 경유안은 비교용으로만 남긴다.</li>
+<li>동해선 축 경로안이 함흥역 경유에서 미경유로 바뀌어 639.5 km·9.57조 원에서 632.1 km·9.24조 원이 됐다(λ=1).</li>
+<li>기본 사업비, 구간, 공구는 바뀌지 않았다.</li>
 <li><strong>v0.3 변경:</strong></li>
 <li>경의선 영업거리를 56.1 km에서 56.0 km(코레일)로 고쳤다.</li>
 <li>경의선 남북연결도로 완공을 "2004"에서 "남측 2003-10 완공, 2004-12 이용 개시"로 고쳤다.</li>
@@ -304,6 +308,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </ul>
 <h2 id="7-사업-범위">7. 사업 범위</h2>
 <p>민간 재건 및 생활 서비스 사업만 포함한다. 강제노동, 무보상 수용, 군용 장비 재고 및 배치 계획은 제외한다. OSM 수집 단계에서도 군용 선로(<code>usage=military</code>)는 경로 탐색에서 제외했다.</p></article></main>
-<footer><div class="in">개념계획 v0.3 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.1 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

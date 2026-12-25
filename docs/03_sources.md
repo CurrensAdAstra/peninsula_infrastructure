@@ -93,7 +93,7 @@ v0.3에서 아래 공식 자료를 직접 열어 대조했다(2026-12-26).
 
 ## 선형 대안 경로(v0.3)
 
-- **경의고속철도 예상 경로:** 나무위키 '경의선' 문서의 고속화 항목. 사용자가 편집하는 위키의 예상 경로이며 정부 확정 노선이 아니다. 해주 경유 여부는 같은 항목의 1안·2안이다. 근거로 인용된 보도는 동아일보 2018-04-30 「서울~신의주 고속철 신설 등 '한반도 통합철도망' 구상 단계」다. https://namu.wiki/w/%EA%B2%BD%EC%9D%98%EC%84%A0
+- **경의고속철도 예상 경로:** 나무위키 '경의선' 문서의 고속화 항목. 사용자가 편집하는 위키의 예상 경로이며 정부 확정 노선이 아니다. 해주는 같은 항목에서 괄호로 표시된 선택 경유지다. 이 계획은 해주 경유안(2안)과 미경유안(1안)을 비교한 뒤 미경유로 정했다(v0.3.1). 근거로 인용된 보도는 동아일보 2018-04-30 「서울~신의주 고속철 신설 등 '한반도 통합철도망' 구상 단계」다. https://namu.wiki/w/%EA%B2%BD%EC%9D%98%EC%84%A0
 - **아시안 하이웨이(AH1·AH6):** UNESCAP 「Intergovernmental Agreement on the Asian Highway Network」 부속서 I. AH6은 Busan – Gyeongju – Gangneung – Ganseong – Kosong – Wonsan (– Pyongyang) – Chongjin – Sonbong – Khasan이다. https://www.unescap.org/sites/default/d8files/AH%20Agreement%20with%20Amended%20Annex%20I-%202020_EN.pdf , Asian Highway Handbook https://www.unescap.org/sites/default/files/Full%20version.pdf
 - **OSM 노선번호:** 도로 회랑은 OSM `ref` 태그에 AH1·AH6이 있는 도로를 우선해 찾았다(가중 0.85). 두만강 철교(조러 친선교, OSM way 42510186)는 궤간 `1435;1520`으로 표시되어 있다.
 
