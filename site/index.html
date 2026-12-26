@@ -39,6 +39,11 @@ main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
 .warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
 .badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
+.premise{border:1.5px solid var(--head);border-left-width:6px;border-radius:10px;padding:14px 20px 10px;margin:16px 0 6px;background:#f7fafc}
+.premise h2{font-size:20px;margin:0 0 .35em;border:0;padding:0}
+.premise p{margin:.2em 0 .5em;max-width:880px}
+.premise ul{margin:.3em 0 .4em;padding-left:1.2em;font-size:14.5px;max-width:880px}
+.premise li{margin:.3em 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
@@ -116,6 +121,19 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 서쪽의 경의고속철도와 동쪽의 동해선 축, 두 노선으로 이루어지며 개략 사업비는 <b>153조 원</b>입니다.</p>
 <div class="badges"><span>v0.3.8 · 2026-12-26</span><span>단계: 개념(G0), 승인·설계 전</span><span>선형: 90 m 지형자료로 만든 선별용</span><span>민간 재건·공공서비스 목적</span></div>
 </section>
+<div class="premise">
+<h2>전제: 기존 시설은 쓰지 않고 전부 새로 짓습니다</h2>
+<p>북한의 기존 철도·도로와 터널·교량 같은 지하·구조물은 상태가 나빠 고쳐 쓸 대상으로 보지 않습니다.
+이 계획은 기존 시설을 없는 것으로 치고 노반, 터널, 교량, 궤도, 전력·통신을 모두 새로 구축합니다. 사업비에도 기존 시설의 재활용이나 개량은 넣지 않았습니다.</p>
+<ul>
+<li><b>근거.</b> 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 시설·시스템 전반이 "노후화가 심각한 상태"라고 평가했습니다.
+운행 속도는 시속 30~50 km였고, 교량은 지은 지 60~110년 된 것이 그대로 쓰였으며, 터널에는 균열·누수·배수 문제가 겹쳐 있었습니다
+(<a href="https://www.hankookilbo.com/news/article/201903291571047929" target="_blank" rel="noopener">한국일보 2019-03-29</a>,
+<a href="https://www.tongilnews.com/news/articleView.html?idxno=128274" target="_blank" rel="noopener">통일뉴스 2019-03-29</a>).</li>
+<li><b>선형.</b> 그래서 기존 선로를 따라가지 않고 지형을 보고 곧게 편 새 선형을 씁니다. 기존 철도·도로는 지도에서 위치를 견주는 참조선으로만 나옵니다.</li>
+<li><b>남은 확인.</b> 공동조사는 두 간선만 봤고, 통일부는 보고서가 문제 구간 위주라고 설명했습니다. 개별 시설의 상태는 이 계획에서 조사하지 않았습니다.</li>
+</ul>
+</div>
 <div class="big3">
 <div><b>992.1 km</b><span>북측 신설 연장</span><small>경의고속철도 353.8 km + 동해선 축 638.2 km</small></div>
 <div><b>153.31조 원</b><span>개략 사업비(예비비 포함)</span><small>서부 53.31 + 동부 100.00조 원 · 동시 착수 시 연 최대 24.95조 원</small></div>
@@ -154,6 +172,7 @@ v0.1의 단일 단가 계산은 148.32조 원이었습니다.</p>
 <li><b>시공선형이 아닙니다.</b> 90 m 지형자료로 만든 선별용 선형이라 좌표, 공구 경계, 터널·교량 위치는 측량과 지질조사 뒤에 다시 정합니다.</li>
 <li><b>터널·교량은 후보입니다.</b> 깎기 25 m, 쌓기 12 m를 넘는 구간을 고른 것이며 구조물 수량이 아닙니다.</li>
 <li><b>사업비는 기획용 가정입니다.</b> 국내 사업의 km당 사업비를 지형별로 적용했습니다. 곧게 편 선형은 터널·교량이 많아 실제보다 낮게 잡혔을 수 있습니다.</li>
+<li><b>기존 시설은 계산에 없습니다.</b> 기존 선로·터널·교량을 재활용해 줄어들 비용이나, 철거·이설에 드는 비용은 넣지 않았습니다.</li>
 <li><b>전제가 있습니다.</b> 민간 행정과 안전한 건설이 가능한 상황을 가정했습니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 없습니다.</li>
 </ul>
 
