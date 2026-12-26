@@ -47,7 +47,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 from affine import Affine
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, Polygon, shape
 from shapely.ops import polygonize, substring, unary_union
 
 from common import CACHE, DATA, GIS, METRIC_CRS, OSM_ATTRIBUTION, WGS84
@@ -95,7 +95,21 @@ STATION = {  # OSM 역 노드(02와 동일 기준; 사리원은 사리원청년�
     "해주": 5265331786, "안주": 4834645005, "신안주": 3517397755, "정주": 3517453090,
     "광명": 2847440772, "서울": 5772099311, "행신": 5442185227, "문산": 1565727595, "도라산": 368636173,
     "제진": 2272337436, "고성": 5632076094, "두만강": 4260775818,
+    "력포": 14472624441, "순안": 2927398756, "숙천": 1874780196, "곽산": 343230557, "로하": 343230586,
 }
+BUILT_JOIN_M, BUILT_MIN_HA = 100.0, 100.0   # 시가지: 주거지를 이 거리로 묶은 덩어리 가운데 넓이가 이만큼(ha) 넘는 것
+PLACE_R_M = {"city": 2500.0, "town": 1000.0}   # 지명점 둘레를 시가지로 보는 반경(m)
+WATER_PEN, WATER_MIN_HA = 10.0, 5.0   # 수면 칸 비용 배수와 대상 넓이(ha). 수면은 01b가 직전 선형 3 km 안에서 받은 것만 안다
+BUILT_PEN = 10.0                  # 시가지 칸을 지날 때 비용 배수(신설 구간이 읍·시가지를 돌아가게 한다)
+BUILT_MARGIN_M = 300.0            # 시가지 둘레에 두는 여유(곡선을 맞추다 시가지를 스치지 않게)
+# 역이 있는 도시: 역 앞뒤로 시가지를 벗어날 때까지 기존 철도 자리를 따른다(v0.3.17). 길이는 시가지 다각형에서 자동으로 잡는다
+URBAN_CAP_M, URBAN_GAP_M, URBAN_OUT_M = 8000.0, 500.0, 300.0     # 최대 길이, 시가지가 끊겼다고 보는 틈, 시가지를 벗어난 뒤 더 가는 길이
+# 최소 길이(m, 앞·뒤): 순안 읍내는 다각형이 작아 직접 준다. 신안주는 역 서쪽 3 km의 청천강을 기존 철교 자리에서 곧게 건너도록 4 km까지 따른다
+URBAN_MIN = {"순안": (0.0, 3500.0), "신안주": (0.0, 4000.0)}
+KWAKSAN_HALF_M = 3500.0           # 곽산 시가지: 곽산역 앞뒤로 기존 철도를 따르는 길이(m)
+JOIN_LEN, JOIN_R = 800.0, 1500.0  # 신설 구간과 기존 회랑 구간이 만나는 곳을 잇는 곡선(접속부 길이 m, 반경 상한 m)
+AVOID_HA, AVOID_MIN_M, AVOID_NEAR_M, AVOID_PIN_GAP_M, AVOID_TRIES = 20.0, 100.0, 3000.0, 1500.0, 6   # 도로 회랑 구간이 피할 수면(넓이 ha 이상)과 고정점 규칙
+ROAD_TOL = 300.0                  # 도로 회랑을 따를 때 도로 중심선에서 허용하는 단순화 폭(m)
 POINT = {"국경": (130.6430, 42.4160)}  # 두만강 조러 친선교(OSM way 42510186) 북측 끝
 
 AXES = [
@@ -115,9 +129,13 @@ AXES = [
 ROUTES = [
     dict(axis="서부", code="K1", name="경의고속철도 1안(해주 미경유)", std="hsr", decision="채택",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
-         north=["개성", "사리원", "평양", "신안주", "정주", "신의주"],
-         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원·신평양은 사리원청년역·평양역 좌표로 대리. "
-              "안주는 신안주청년역에서 꺾는다(2026-12-26 결정)"),
+         north=["개성", "사리원", "평양", "순안", "신안주", "정주", "신의주"],
+         # plan(v0.3.17, 사용자 결정): (이름, 역 st / 통과점 pt, 다음 점까지 가는 방법 lcp 신설 / rail 기존 철도 / road AH1 도로 회랑)
+         #   평양 시내는 기존 철도 자리에 다시 짓는다(건물 철거를 줄임). 순안에 평양국제공항 역. 순안–숙천은 댐을 피해 AH1 회랑. 곽산 시가지도 기존 철도 자리.
+         plan=[("개성", "st", "lcp"), ("사리원", "st", "lcp"), ("력포", "pt", "rail"), ("평양", "st", "rail"),
+               ("순안", "st", "road"), ("신안주", "st", "lcp"), ("정주", "st", "lcp"), ("곽산동", "pt", "rail"), ("곽산서", "pt", "lcp"), ("신의주", "st", None)],
+         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원은 사리원청년역 좌표로 대리. 평양 시내(력포–평양–순안)와 곽산 시가지는 기존 철도 자리, "
+              "순안–숙천은 AH1 도로 회랑(v0.3.17). 안주는 신안주청년역에서 꺾는다(2026-12-26 결정)"),
     dict(axis="서부", code="K2", name="경의고속철도 2안(해주 경유)", std="hsr", decision="제외",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
          north=["개성", "해주", "사리원", "평양", "신안주", "정주", "신의주"],
@@ -129,6 +147,7 @@ ROUTES = [
     dict(axis="동부", code="K3", name="동해선 축(AH6 회랑, 함흥 미경유)", std="mix", decision="채택",
          south=["제진", "고성"],
          north=["고성", "원산", "청진", "라선", "국경"],
+         plan=[("고성", "st", "lcp"), ("원산", "st", "lcp"), ("청진", "st", "lcp"), ("라선", "st", "lcp"), ("국경", "st", None)],
          note="AH6(UNESCAP 협정 부속서 I: 간성–고성–원산–청진–선봉–하산)과 같은 회랑. 함흥은 경유 조건 없음. 러시아 구간 제외"),
 ]
 
@@ -162,7 +181,7 @@ def to_wgs(geom):
 
 
 # ---------------------------------------------------------------- 격자
-def build_grid(dem, bbox, land_m, kp_m):
+def build_grid(dem, bbox, land_m, kp_m, built=None, water=None):
     from rasterio.features import rasterize
     from rasterio.warp import Resampling, reproject, transform_bounds
     from scipy import ndimage
@@ -196,7 +215,48 @@ def build_grid(dem, bbox, land_m, kp_m):
     zz = np.where(np.isnan(z), 0, z)
     relief = ndimage.maximum_filter(zz, RELIEF_WIN) - ndimage.minimum_filter(zz, RELIEF_WIN)
     print(f"  grid {z.shape}, 통행 가능 {valid.mean():.1%} (DEM 해상·해안 칸 제외 {(land & kp & ~np.isnan(z) & ~(zmin > 0)).sum():,}칸)")
-    return dict(tr=tr, valid=valid, relief=relief)
+    bu = [(p.buffer(BUILT_MARGIN_M), 1) for p in (built or []) if not p.is_empty]
+    bl = rasterize(bu, out_shape=z.shape, transform=tr, fill=0).astype("float32") if bu else np.zeros(z.shape, "float32")
+    print(f"  시가지 칸 {int(bl.sum()):,}개")
+    wa = [(p, 1) for p in (water or []) if not p.is_empty]
+    wl = rasterize(wa, out_shape=z.shape, transform=tr, fill=0).astype("float32") if wa else np.zeros(z.shape, "float32")
+    print(f"  수면 칸 {int(wl.sum()):,}개")
+    return dict(tr=tr, valid=valid, relief=relief, built=bl, water=wl)
+
+
+def cost_grid(grid, lam):
+    """경로 탐색 비용: 지형 기복 가중에, 시가지(OSM landuse=residential을 묶은 100 ha 이상 덩어리) 칸은 BUILT_PEN배를,
+    수면(호수·저수지·넓은 하천) 칸은 WATER_PEN배를 더한다(v0.3.17: 시가지는 돌아가고 강은 짧게 건넌다)."""
+    return np.where(grid["valid"], (1.0 + lam * grid["relief"] / 100.0) * (1.0 + BUILT_PEN * grid["built"]) * (1.0 + WATER_PEN * grid["water"]), np.inf)
+
+
+def builtup_polygons():
+    """시가지 다각형(미터 좌표). 01_fetch_osm.py builtup → osm_builtup.json.gz"""
+    f = CACHE / "osm_builtup.json.gz"
+    els = []
+    if f.exists():
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            els = json.load(fh)["elements"]
+    else:
+        print("  osm_builtup.json.gz 없음: 지명점만으로 시가지를 잡음")
+    out = []
+    for el in els:
+        rings = [el.get("geometry", [])] if el["type"] == "way" else [m.get("geometry", []) for m in el.get("members", []) if m.get("role") != "inner"]
+        for g in rings:
+            c = [(p["lon"], p["lat"]) for p in g]
+            if len(c) >= 4 and c[0] == c[-1]:
+                out.append(Polygon(c))
+    geoms = list(gpd.GeoSeries(out, crs=WGS84).to_crs(METRIC_CRS).buffer(BUILT_JOIN_M)) if out else []   # 가까운 주거지를 한 덩어리로
+    # 큰 도시는 OSM에 주거지 면이 빠진 곳이 많다(개성·함흥 등). 도시·읍 지명점 둘레의 원도 시가지로 본다
+    pl = [(e["lon"], e["lat"], PLACE_R_M.get(e.get("tags", {}).get("place"), 0.0)) for e in m02.load("places")]
+    pl = [x for x in pl if x[2]]
+    if pl:
+        pp = gpd.GeoSeries([Point(x[0], x[1]) for x in pl], crs=WGS84).to_crs(METRIC_CRS)
+        geoms += [g.buffer(r) for g, (_, _, r) in zip(pp, pl)]
+    if not geoms:
+        return []
+    u = unary_union(geoms)
+    return [g for g in getattr(u, "geoms", [u]) if g.area >= BUILT_MIN_HA * 1e4]                       # 읍·시 크기만 남긴다(마을은 제외)
 
 
 def rc_of(grid, xy):
@@ -587,7 +647,7 @@ def graph_route(G, cc, st, names):
 
 def straight_line(grid, lam, nodes, R):
     """경유점(이름, xy) 목록 → 지형 가중 최소비용 직선화 선형과 경유점 사이 다리(leg)."""
-    cost = np.where(grid["valid"], 1.0 + lam * grid["relief"] / 100.0, np.inf)
+    cost = cost_grid(grid, lam)
     verts = []
     for (_, pa), (_, pb) in zip(nodes, nodes[1:]):
         v = least_cost_leg(grid, lam, cost, pa, pb)
@@ -597,6 +657,147 @@ def straight_line(grid, lam, nodes, R):
     cuts = [0.0] + [line.project(Point(p)) for _, p in nodes[1:-1]] + [line.length]
     return line, [(f"{na}–{nb}", substring(line, d1, d2))
                   for (na, _), (nb, _), d1, d2 in zip(nodes, nodes[1:], cuts, cuts[1:])]
+
+
+def blend(line, dj, L0=JOIN_LEN, R=JOIN_R):
+    """선형의 dj 지점(신설 구간과 기존 회랑 구간의 접속부)을 앞뒤 L0 구간의 원곡선으로 바꾼다."""
+    if dj - L0 <= 0 or dj + L0 >= line.length:
+        return line
+    a, j, b = (line.interpolate(d).coords[0] for d in (dj - L0, dj, dj + L0))
+    arc = fillet([a, j, b], R)
+    c = list(substring(line, 0, dj - L0).coords)[:-1] + list(arc.coords) + list(substring(line, dj + L0, line.length).coords)[1:]
+    return LineString(c)
+
+
+def planned_line(grid, lam, mdl_xy, plan, R, st, st_m, RG, rc, DG, dc, avoid=()):
+    """경유점 사이를 신설(lcp)·기존 철도(rail)·도로 회랑(road)으로 이어 붙인 선형과 역 사이 다리(leg).
+
+    avoid(넓은 수면 다각형)를 도로 회랑 구간이 AVOID_MIN_M 넘게 가로지르면, 그 수면에 가장 가까운 도로 위의 점을
+    고정점으로 더해 다시 맞춘다. 도로 자체가 수면을 건너는 곳(교량)은 그대로 둔다.
+    """
+    cost = cost_grid(grid, lam)
+    nodes = [("MDL", "st", "lcp", mdl_xy)] + [(n, k, m, (st_m[n].x, st_m[n].y)) for n, k, m in plan]
+    rail, raw, lcp = {}, {}, {}
+    for i, (n, _, m, _) in enumerate(nodes[:-1]):
+        if m == "rail":                              # 기존 철도 자리 그대로
+            rail[i] = graph_route(RG, rc, st, [n, nodes[i + 1][0]]).simplify(15.0)
+        elif m == "road":                            # 도로 회랑: 중심선을 단순화한 꼭짓점만 쓰고 곡선은 신설 구간과 함께 맞춘다
+            raw[i] = graph_route(DG, dc, st, [n, nodes[i + 1][0]])
+    spans = []                                       # (종류, 시작 좌표, 끝 좌표): 기존 철도 자리·도로 회랑을 따르는 구간
+    pins = {i: [] for i in raw}                      # 도로 구간마다 더한 고정점(도로 위)
+
+    def build():
+        coords, joins, i = [], [], 0
+        spans.clear()
+
+        def add(c):
+            c = [tuple(x) for x in c]
+            if coords:
+                joins.append(len(coords) - 1)
+                c = c[(1 if c[0] == coords[-1] else 0):]
+            coords.extend(c)
+        while i < len(nodes) - 1:
+            if i in rail:
+                add(list(rail[i].coords))
+                spans.append(("기존 철도 자리", rail[i].coords[0], rail[i].coords[-1]))
+                i += 1
+                continue
+            j = i
+            while j < len(nodes) - 1 and j not in rail:
+                j += 1                                   # i..j: 신설(lcp)·도로 회랑으로 잇는 점들
+            start = coords[-1] if coords else nodes[i][3]                    # 앞 구간이 끝난 자리에서 출발
+            end = tuple(rail[j].coords[0]) if j in rail else nodes[j][3]     # 다음 기존 철도 구간이 시작하는 자리까지
+            verts, keep = [start], [start, end]
+            for k in range(i, j):
+                pb = end if k == j - 1 else nodes[k + 1][3]
+                if k in raw:
+                    rd = sorted(set(list(raw[k].simplify(ROAD_TOL).coords) + pins[k]), key=lambda c: raw[k].project(Point(c)))
+                    v = [verts[-1]] + rd[1:-1] + [pb if nodes[k + 1][1] == "st" or k == j - 1 else rd[-1]]
+                    keep += pins[k]
+                    spans.append(("도로 회랑", raw[k].coords[0], raw[k].coords[-1]))
+                else:
+                    if (k, verts[-1], pb) not in lcp:
+                        lcp[(k, verts[-1], pb)] = least_cost_leg(grid, lam, cost, verts[-1], pb)
+                    v = lcp[(k, verts[-1], pb)]
+                verts += [tuple(x) for x in v[1:]]
+                if nodes[k + 1][1] == "st":
+                    keep.append(tuple(verts[-1]))
+            verts = fit_radius(verts, R, keep=keep)
+            add(list(fillet(verts, R).coords))
+            i = j
+        line = LineString(coords)
+        for d in sorted((line.project(Point(coords[k])) for k in joins), reverse=True):
+            line = blend(line, d)
+        return line
+
+    line = build()
+    for _ in range(AVOID_TRIES if raw else 0):
+        hit = False
+        for w in avoid:
+            if w.intersection(line).length <= AVOID_MIN_M:
+                continue
+            for i, rd in raw.items():
+                if rd.distance(w) > AVOID_NEAR_M or rd.intersection(w).length > AVOID_MIN_M:
+                    continue                             # 이 도로 구간과 먼 수면이거나 도로가 건너는 수면
+                c = w.intersection(line).centroid
+                q = tuple(rd.interpolate(rd.project(c)).coords[0])
+                if all(Point(q).distance(Point(o)) > AVOID_PIN_GAP_M for o in pins[i]):
+                    pins[i].append(q)
+                    hit = True
+        if not hit:
+            break
+        line = build()
+    sn = [(n, xy) for n, k, _, xy in nodes if k == "st"]
+    cuts = [0.0] + [line.project(Point(xy)) for _, xy in sn[1:-1]] + [line.length]
+    assert all(b > a for a, b in zip(cuts, cuts[1:])), cuts
+    sect = [(kind, line.project(Point(a)) / 1000, line.project(Point(b)) / 1000) for kind, a, b in spans]
+    return line, [(f"{na}–{nb}", substring(line, d1, d2)) for (na, _), (nb, _), d1, d2 in zip(sn, sn[1:], cuts, cuts[1:])], sect
+
+
+def urban_plan(plan, south_prev, st, st_m, RG, rc, towns):
+    """역이 시가지 안에 있으면 역 앞뒤로 시가지를 벗어날 때까지 기존 철도 자리를 따르도록 계획에 통과점(역이름+앞/뒤)을 끼운다."""
+    names = [south_prev] + [n for n, k, _ in plan if k == "st"]
+    out, prev_mode = [], "lcp"
+    for n, k, m in plan:
+        bef = aft = 0.0
+        if k == "st" and n in STATION:
+            i = names.index(n)
+            ur = graph_route(RG, rc, st, [x for x in (names[i - 1], n, names[i + 1] if i + 1 < len(names) else None) if x])
+            s0 = ur.project(st_m[n])
+            near = [t for t in towns if t.distance(ur.interpolate(s0)) < 1000.0]
+            U = unary_union(near).buffer(100.0) if near else None
+
+            def ext(sign):
+                if U is None:
+                    return 0.0
+                d, last = 0.0, 0.0
+                while d <= URBAN_CAP_M and 0 < s0 + sign * d < ur.length:
+                    if U.contains(ur.interpolate(s0 + sign * d)):
+                        last = d
+                    elif d - last > URBAN_GAP_M:
+                        break
+                    d += 100.0
+                return min(last + URBAN_OUT_M, URBAN_CAP_M) if last > 0 else 0.0
+            bef, aft = ext(-1), ext(1)
+            bef, aft = max(bef, URBAN_MIN.get(n, (0, 0))[0]), max(aft, URBAN_MIN.get(n, (0, 0))[1])
+            if prev_mode == "rail" or s0 - bef <= 0:
+                bef = 0.0
+            if m in (None, "rail") or s0 + aft >= ur.length:
+                aft = 0.0
+            for tag, off in (("앞", -bef), ("뒤", aft)):
+                if off:
+                    st_m[n + tag] = ur.interpolate(s0 + off)
+                    w_ = to_wgs(st_m[n + tag])
+                    st[n + tag] = (w_.x, w_.y)
+            print(f"  {n}: 기존 철도 자리 앞 {bef / 1000:.1f} km, 뒤 {aft / 1000:.1f} km")
+        if bef:
+            out.append((n + "앞", "pt", "rail"))
+        if aft:
+            out += [(n, k, "rail"), (n + "뒤", "pt", m)]
+        else:
+            out.append((n, k, m))
+        prev_mode = m
+    return out
 
 
 def main():
@@ -611,14 +812,25 @@ def main():
     osm = (osm_riv, osm_riv.to_crs(METRIC_CRS))
     dem = m03.DEM()
     RG, rc, _ = m02.build_rail_graph()
+    wf = GIS / "water_corridor.geojson"                        # 01b가 직전 선형 둘레에서 받아 둔 수면. 도로 회랑 구간이 넓은 저수지를 피하는 데 쓴다
+    all_water = list(gpd.GeoSeries([shape(f["geometry"]).buffer(0) for f in json.loads(wf.read_text(encoding="utf-8"))["features"]], crs=WGS84).to_crs(METRIC_CRS)) if wf.exists() else []
+    all_water = [w for w in all_water if w.area >= WATER_MIN_HA * 1e4]      # 경로 탐색에서 가중을 주는 수면
+    big_water = [w for w in all_water if w.area >= AVOID_HA * 1e4]          # 도로 회랑 구간이 피하는 넓은 저수지
+    kw = graph_route(RG, rc, st, ["정주", "로하"])              # 곽산 시가지: 곽산역 앞뒤 기존 철도 구간의 양 끝
+    ks = kw.project(st_m["곽산"])
+    for nm, off in (("곽산동", -KWAKSAN_HALF_M), ("곽산서", KWAKSAN_HALF_M)):
+        st_m[nm] = kw.interpolate(ks + off)
+        w_ = to_wgs(st_m[nm])
+        st[nm] = (w_.x, w_.y)
 
-    feats, rows, leg_rows, profiles = [], [], [], {}
+    built = builtup_polygons()
+    feats, rows, leg_rows, profiles, sect_rows = [], [], [], {}, []
     struct_rows, xing_rows, detail = [], [], {}
     for ax in AXES:
         print(f"== {ax['axis']}축")
         w, s, e, n = ax["bbox"]
         land_m = to_m(ne.clip((w - 0.5, s - 0.5, e + 0.5, n + 0.5)).union_all())
-        grid = build_grid(dem, ax["bbox"], land_m, kp_m)
+        grid = build_grid(dem, ax["bbox"], land_m, kp_m, built, all_water)
         DG, dc, _ = m02.build_road_graph(prefer_ref=ax["road_ref"])
         alts = {}
 
@@ -658,7 +870,22 @@ def main():
             kmdl = south.interpolate(sd0)
             nodes = [("MDL", (kmdl.x, kmdl.y))] + [(k, (st_m[k].x, st_m[k].y)) for k in rt["north"]]
             for li, lam in enumerate(LAMBDAS):
-                line, legs = straight_line(grid, lam, nodes, STD[rt["std"]]["R"])
+                if rt.get("plan"):
+                    if "xplan" not in rt:
+                        rt["xplan"] = urban_plan(rt["plan"], rt["south"][-2], st, st_m, RG, rc, built)
+                    line, legs, sect = planned_line(grid, lam, (kmdl.x, kmdl.y), rt["xplan"], STD[rt["std"]]["R"], st, st_m, RG, rc, DG, dc, avoid=big_water)
+                    if rt["decision"] == "채택" and PIN_REP.get((ax["axis"], rt["code"])) == lam:
+                        sect_rows += [dict(axis=ax["axis"], alt=f"{rt['code']}-S{li}", kind=k, km_from=round(a, 2), km_to=round(b, 2), length_km=round(b - a, 2)) for k, a, b in sect]
+                        for tw in built:                 # 새로 놓는 구간이 시가지를 지나는 곳(기존 철도 자리 구간 밖)
+                            ix = tw.intersection(line)
+                            for part in getattr(ix, "geoms", [ix]):
+                                if part.is_empty or part.length < 100:
+                                    continue
+                                a_, b_ = sorted((line.project(Point(part.coords[0])) / 1000, line.project(Point(part.coords[-1])) / 1000))
+                                if not any(k == "기존 철도 자리" and x - 0.3 <= (a_ + b_) / 2 <= y + 0.3 for k, x, y in sect):
+                                    sect_rows.append(dict(axis=ax["axis"], alt=f"{rt['code']}-S{li}", kind="시가지 통과(신설)", km_from=round(a_, 2), km_to=round(b_, 2), length_km=round(part.length / 1000, 2)))
+                else:
+                    line, legs = straight_line(grid, lam, nodes, STD[rt["std"]]["R"])
                 alts[f"{rt['code']}-S{li}"] = dict(name=rt["name"], lam=lam, variant=rt["code"],
                                                     via="·".join(rt["north"]), std=rt["std"], legs=legs,
                                                     decision=rt["decision"],
@@ -749,6 +976,7 @@ def main():
     sdf = sdf.assign(_o=[leg_order[k] for k in zip(sdf.axis, sdf.alt, sdf.leg)]).sort_values(["_o", "from_km"]).drop(columns="_o")
     sdf.to_csv(DATA / "alignment_structures.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(xing_rows).to_csv(DATA / "alignment_crossings.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(sect_rows, columns=["axis", "alt", "kind", "km_from", "km_to", "length_km"]).to_csv(DATA / "corridor_sections.csv", index=False, encoding="utf-8-sig")
     # 채택 대표 선형의 100 m 측점 자료(공구 분할 03c의 입력): 좌표, 지반고, 기준 기울기 계획고, 곡선 반경, 지형 구분
     pts_rows = []
     for (axn, code), legs_ in detail.items():

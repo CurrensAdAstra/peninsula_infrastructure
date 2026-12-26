@@ -45,6 +45,10 @@ out body;""",
 [out:json][timeout:300];
 node["place"~"^(city|town)$"]{BB};
 out body;""",
+    "builtup": f"""
+[out:json][timeout:600];
+(way["landuse"="residential"]{BB};relation["landuse"="residential"]{BB};);
+out geom;""",
     "border": """
 [out:json][timeout:600];
 rel["ISO3166-1"="KP"]["admin_level"="2"];

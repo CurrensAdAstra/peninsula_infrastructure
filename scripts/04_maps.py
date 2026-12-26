@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.16</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.17</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -441,7 +441,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.16)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.17)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -459,12 +459,12 @@ HTML = r"""<!DOCTYPE html>
   지형 구분은 참조선 ±1 km, 1 km 구간 기복 기준(평지 &lt;30 m, 구릉 30–100 m, 산지 ≥100 m) 선별값.</p>
 </div>
 <script>
-const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC,STN}=window.MAPDATA, B=window.BASEMAP;
+const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC,STN,SEC}=window.MAPDATA, B=window.BASEMAP;
 // 기본은 최종 계획 지도(채택 선형·역·시설만). map.html?ref 로 열면 참조선·개념 공구·대안까지 보이는 참조 지도
 const REFM=/[?&]ref\b/.test(location.search);
 if(!REFM){document.body.classList.add('final');const H=document.querySelector('header');
   H.querySelector('h1').textContent=H.querySelector('h1').textContent.replace('개념 회랑 지도','최종 계획 지도');
-  H.querySelector('p').textContent='채택 선형(경의고속철도·동해선 축), 공구 50개, 역 12곳, 변전소·구분소·관리소 배치 후보. 90 m 지형자료로 만든 선별용이며 시공선형이 아닙니다.';}
+  H.querySelector('p').textContent='채택 선형(경의고속철도·동해선 축), 공구 51개, 역 13곳, 변전소·구분소·관리소 배치 후보. 90 m 지형자료로 만든 선별용이며 시공선형이 아닙니다.';}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AXIS={"서부":"#5b3fd1","동부":"#008f75"}, TER={"평지":"#e99a66","구릉":"#cf5f22","산지":"#8f3812"};
 const RIV={"소하천":["#84b9f3",3],"중하천":["#257de0",5],"대하천":["#0e3d7e",8]};
@@ -538,6 +538,9 @@ const lotLine=L.geoJSON(LOTS||{type:'FeatureCollection',features:[]},{style:{col
   l.bindTooltip(p.lot_id+' '+p.lot_name,{sticky:true});}});
 const lotEnds=L.layerGroup((LOTS?LOTS.features:[]).map(f=>{const c=f.geometry.coordinates[0];
   return L.circleMarker([c[1],c[0]],{radius:3.2,color:AXIS[f.properties.axis],weight:1.6,fillColor:'#fff',fillOpacity:1,interactive:false});}));
+// 도시 안 기존 철도 자리 구간과 고속도로(AH1) 옆 구간(v0.3.17)
+const SECC={'기존 철도 자리':'#191919','도로 회랑':'#f2b705'};
+const sec=L.layerGroup((SEC||[]).map(x=>L.polyline(x.c,{color:SECC[x.kind],weight:3.4,dashArray:'3 5',lineCap:'butt',interactive:false})));
 const lots=L.layerGroup([lotEnds,lotLine]);
 // 변전소·구분소·관리소 배치 후보(03d). 보조구분소는 줌 9 이상에서만 보인다
 const FACS={'변전소':['#b4451f',6],'구분소':['#1f5fa8',4.5],'보조구분소':['#6b7480',2.5],'관리소':['#191919',5.5]};
@@ -547,16 +550,16 @@ const facs=L.layerGroup((FAC?FAC.features:[]).map(f=>{const p=f.properties,[c,r]
   m.bindTooltip(p.kind+' '+p.facility_id,{sticky:true});return m;}));
 function styleFac(){const z=map.getZoom();facs.eachLayer(l=>{if(l.kind==='보조구분소'){const h=z<9;l.setStyle({opacity:h?0:1,fillOpacity:h?0:1});}});}
 map.on('zoomend',styleFac);
-// 역(북측 경유역 12곳): 이름표를 항상 보인다
+// 역(북측 13곳): 이름표를 항상 보인다
 const stn=L.layerGroup((STN||[]).map(s=>{const m=L.circleMarker([s.lat,s.lon],{radius:7,color:'#fff',weight:2,fillColor:'#191919',fillOpacity:1});
   m.bindTooltip(s.name+'역',{permanent:true,direction:'right',offset:[8,0],className:'stn'});
-  m.bindPopup(`<b>${esc(s.name)}역</b><br>${esc(s.line)} · 군사분계선에서 ${s.km} km<br>모든 역 정차 열차로 군사분계선에서 ${Math.round(s.arr)}분${s.city!==''?'<br>시가지 중심에서 '+s.city+' km(노선은 그대로, 역만 둠)':''}<br>관리소 함께 둠 · <a href="lot-${s.lot_id}.html" target="_top">${s.lot_id} 공구</a>`);return m;}));
-(REFM?[placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3,lots,facs,stn]:[placeLayer,bd,altK1,altK3,lots,facs,stn]).forEach(l=>l.addTo(map));styleFac();
+  m.bindPopup(`<b>${esc(s.name)}역</b><br>${esc(s.line)} · 군사분계선에서 ${s.km} km<br>모든 역 정차 열차로 군사분계선에서 ${Math.round(s.arr)}분${s.city!==''?'<br>시가지 중심에서 '+s.city+' km(선로 위에 둔 새 역)':''}<br>관리소 함께 둠 · <a href="lot-${s.lot_id}.html" target="_top">${s.lot_id} 공구</a>`);return m;}));
+(REFM?[placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3,sec,lots,facs,stn]:[placeLayer,bd,altK1,altK3,sec,lots,facs,stn]).forEach(l=>l.addTo(map));styleFac();
 // 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},REFM?{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
-  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 12곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'공구(선을 누르면 상세)':lots,'역(북측 12곳)':stn,'변전소·구분소·관리소':facs},{collapsed:!REFM}).addTo(map);
+  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'기존 철도 자리·고속도로 옆 구간':sec,'공구(선을 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소':facs},{collapsed:!REFM}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');
-  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br>`+
+  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>도시 안: 기존 철도 자리<br><span class="sw" style="background:repeating-linear-gradient(90deg,#f2b705 0 3px,transparent 3px 7px);height:4px"></span>고속도로(AH1) 옆<br>`+
   '<span class="dot" style="background:#191919;border:2px solid #fff;box-shadow:0 0 0 1px #191919;width:9px;height:9px"></span>역<br>'+
   '<span class="dot" style="background:#b4451f;width:10px;height:10px"></span>변전소<br><span class="dot" style="background:#1f5fa8;width:8px;height:8px"></span>구분소<br>'+
   '<span class="dot" style="background:#fff;border:2px solid #191919;width:9px;height:9px"></span>관리소<br>'+
@@ -865,6 +868,30 @@ def alt_json():
     return json.loads(r[cols + ["geometry"]].to_json(drop_id=True, na="null"))
 
 
+def section_list():
+    """기존 철도 자리·도로 회랑을 따르는 구간(03b corridor_sections.csv)을 지도에 그릴 꺾은선으로."""
+    f = DATA / "corridor_sections.csv"
+    if not f.exists():
+        return []
+    cs, pts, lot = pd.read_csv(f), pd.read_csv(DATA / "adopted_points_100m.csv"), pd.read_csv(DATA / "lot_register.csv")
+    out = []
+    for ax, g in pts.groupby("axis", sort=False):
+        km = g.w_km.cumsum().values
+        km = km * lot[lot.axis == ax].km_to.max() / km[-1]
+        for kind in ("기존 철도 자리", "도로 회랑"):
+            q = cs[(cs.axis == ax) & (cs.kind == kind)].sort_values("km_from")
+            runs = []
+            for r in q.itertuples():                     # 이어진 구간은 하나로
+                if runs and r.km_from - runs[-1][1] < 0.2:
+                    runs[-1][1] = r.km_to
+                else:
+                    runs.append([r.km_from, r.km_to])
+            for a, b in runs:
+                m = (km >= a) & (km <= b)
+                out.append(dict(kind=kind, axis=ax, km_from=round(a, 1), km_to=round(b, 1), c=[[round(y, 5), round(x, 5)] for x, y in zip(g.lon.values[m], g.lat.values[m])]))
+    return out
+
+
 def station_list():
     """북측 경유역: 관리소 가운데 역 구내에 둔 것(03d)에서 뽑는다."""
     f = DATA / "station_register.csv"
@@ -889,7 +916,7 @@ def html(ne, ref, pk, rx, bd, pts):
                 ALT=alt_json(),
                 LOTS=json.loads((GIS / "lots.geojson").read_text(encoding="utf-8")) if (GIS / "lots.geojson").exists() else None,
                 FAC=json.loads((GIS / "facilities.geojson").read_text(encoding="utf-8")) if (GIS / "facilities.geojson").exists() else None,
-                STN=station_list(),
+                STN=station_list(), SEC=section_list(),
                 CITIES=[[n, round(x, 4), round(y, 4)] for n, (x, y) in pts.items()])
     (GIS / "map_data.js").write_text(
         "window.MAPDATA=" + json.dumps(_rnd(data, 5), ensure_ascii=False) + ";\n", encoding="utf-8")

@@ -22,9 +22,9 @@ _spec.loader.exec_module(m03c)
 UNIT, TARGET_KM = m03c.UNIT, m03c.TARGET_KM
 
 AX = {"서부": dict(id="west", title="경의고속철도", code="K1", vmax=350, grade_lim=12.5, grade_lab="12.5‰",
-                 r_min="6,100 m", r_std=6100, std="고속 여객·화물 공용선"),
+                 r_min="6,100 m", r_std=6100, std="복선 고속철도(밤에는 화물)"),
       "동부": dict(id="east", title="동해선 축", code="K3", vmax=260, grade_lim=12.5, grade_lab="12.5‰",
-                 r_min="2,900 m", r_std=2900, std="여객·화물 혼용선")}
+                 r_min="2,900 m", r_std=2900, std="복선 고속철도(260 km/h, 여객·화물)")}
 TYPE_NOTE = [("토공 위주", "터널·교량 후보가 연장의 10% 미만"), ("일반", "터널·교량 후보 10~25%"),
              ("터널·교량 혼합", "터널·교량 후보 합계 25% 이상(둘 다 25% 미만이거나 둘 다 25% 이상)"),
              ("터널 집중", "터널 후보만 25% 이상"), ("교량 집중", "교량 후보만 25% 이상")]
@@ -207,6 +207,16 @@ def _axis_table(g):
             f"<tbody>{rows}</tbody></table></div>")
 
 
+_CS = None
+
+
+def _sections():
+    global _CS
+    if _CS is None:
+        _CS = pd.read_csv(DATA / "corridor_sections.csv")
+    return _CS
+
+
 def build_index(version, date):
     reg, st, xs, pts = load()
     total = reg.base_total_eok[reg.in_base_cost == "예"].sum() / 1e4
@@ -249,7 +259,7 @@ def build_index(version, date):
 <h1>공구 구성: 채택 선형 {len(reg)}개 공구</h1>
 <p class="meta">개념계획 {version} · {date} · 경의고속철도 K1 · 동해선 축 K3</p>
 <p class="warn">채택 선형을 약 {TARGET_KM:g} km씩 나눈 <b>선별용 공구</b>이며 발주 구간이 아닙니다. 터널·교량은 90 m 지형자료의 깎기·쌓기 깊이로 고른 <b>후보</b>입니다.
-<b>개략 사업비</b>는 공구 연장에 지형 가중 단가(철도·고속도로)를 곱하고 기타 인프라와 예비비를 더한 값입니다. 50개 공구 합계 {total:,.2f}조 원에 국제연결(중국 단둥) 비용을 더한 것이 기본 사업비입니다.
+<b>개략 사업비</b>는 공구 연장에 지형 가중 단가(철도·고속도로)를 곱하고 기타 인프라와 예비비를 더한 값입니다. 공구 합계 {total:,.2f}조 원에 국제연결(중국 단둥) 비용을 더한 것이 기본 사업비입니다.
 <b>노반·궤도 공사비</b>는 대안 비교에 쓰는 별도의 값(KDI 공종 단가, 2019년 가격)이며 개략 사업비에 더하지 않습니다.</p>
 </section>
 <div class="cards" style="margin:18px 0 8px">{''.join(cards)}</div>
@@ -310,9 +320,18 @@ def _checks(r, T, S, X):
     if r.x_large:
         nm = f"({r.major_rivers})" if r.major_rivers else ""
         out.append(f"대하천 교차 {r.x_large}곳{nm}: 홍수위·세굴·교량 경간 검토 대상입니다(V03).")
+    cs = _sections()
+    cs = cs[(cs.axis == r.axis) & (cs.km_to > r.km_from) & (cs.km_from < r.km_to)]
+    for kind, txt in (("기존 철도 자리", "도시 안이라 기존 철도 자리를 넓혀 다시 짓는 구간이 {:.1f} km 있습니다(건물을 헐지 않기 위함, v0.3.17). 고속도로는 이 구간에서 시가지 밖으로 돕니다."),
+                      ("도로 회랑", "평양–향산 고속도로(AH1) 옆을 따라가는 구간이 {:.1f} km 있습니다(v0.3.17)."),
+                      ("시가지 통과(신설)", "새로 놓는 선로가 시가지 가장자리를 {:.1f} km 지납니다. 다음 단계에서 비켜 갈 수 있는지 다시 봅니다.")):
+        q = cs[cs.kind == kind]
+        ov = float((q.km_to.clip(upper=r.km_to) - q.km_from.clip(lower=r.km_from)).clip(lower=0).sum())
+        if ov >= 0.1:
+            out.append(txt.format(ov))
     if r.min_radius_m and r.vlim_min_kmh < T["vmax"]:
         out.append(f"최소 곡선반경 {r.min_radius_m:,} m 구간에서 곡선 제한속도가 {r.vlim_min_kmh:.0f} km/h입니다."
-                   + (f" 기준({T['r_min']})보다 작은 곡선은 경유역 접속부나 경로가 급히 꺾이는 곳으로, 선별 단계에서 다듬지 않은 선형입니다. 역 위치와 함께 다시 잡아야 합니다(V02·V03)."
+                   + (f" 기준({T['r_min']})보다 작은 곡선은 도시 안에서 기존 철도 자리를 따르는 구간이나 그 접속부입니다. 건물을 헐지 않으려고 기존 곡선을 그대로 써서 속도를 줄입니다(v0.3.17). 선로를 넓히면서 곡선을 얼마나 펼 수 있는지는 V02·V03에서 봅니다."
                       if r.min_radius_m < T["r_std"] * 0.98 else ""))
     if r.ground_min_m <= 5:
         out.append(f"지반고가 {r.ground_min_m:.0f} m까지 내려가는 저지대가 있습니다. 침수·연약지반" + ("·해안 재해" if r.axis == "동부" else "") + " 검토가 필요합니다(V03).")

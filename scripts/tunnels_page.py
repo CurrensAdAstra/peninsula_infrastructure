@@ -156,7 +156,7 @@ def build(version, date):
 <section class="hero">
 <h1>터널: 후보 {len(d)}곳의 제원</h1>
 <p class="lead">두 노선에서 터널 후보는 <b>{len(d)}곳, {tot_L:,.1f} km</b>입니다. 대부분 동해선 축에 있습니다({(d.axis == '동부').sum()}곳, {d.length_km[d.axis == '동부'].sum():,.1f} km).
-1 km 이상은 {len(long_)}곳이고 가장 긴 후보는 {top.length_km:,.1f} km({top.tunnel_id})입니다. 5 km를 넘는 후보는 없습니다.</p>
+1 km 이상은 {len(long_)}곳이고 가장 긴 후보는 {top.length_km:,.1f} km({top.tunnel_id})입니다. {'5 km를 넘는 후보는 없습니다.' if top.length_km < 5 else '5 km를 넘는 후보가 ' + str(int((reg.length_km >= 5).sum())) + '곳 있습니다. 김책 시가지를 돌아가면서 생긴 터널입니다(v0.3.17).'}</p>
 <div class="badges"><span>{version} · {date}</span><span>90 m 지형자료 선별 결과</span><span>구조물 수량·설계 제원이 아님</span></div>
 <p class="warn">터널 <b>후보</b>는 계획 종단선이 지반고보다 50 m 넘게 낮은 구간입니다. 그보다 얕은 곳은 터널을 뚫지 않고 깎습니다(v0.3.14). 실제 터널의 위치, 길이, 단면, 공법은 측량과 지질조사 뒤에 정합니다.
 아래 "설계 가정"의 단면적과 방재 항목은 국내 기준과 사례를 옮긴 참고값이며 이 계획에서 정한 값이 아닙니다.</p>

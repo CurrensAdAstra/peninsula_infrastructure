@@ -41,7 +41,7 @@ PLACE_KM = 5.0            # '인접 시·읍'으로 적는 거리
 CANT_SUM = 260.0          # 03b와 같음: R = 11.8 V² / 260
 LINE = {"서부": dict(code="K1", name="경의고속철도", vmax=350.0),
         "동부": dict(code="K3", name="동해선 축", vmax=260.0)}
-DISP = {"MDL": "군사분계선", "국경": "두만강 국경", "고성": "고성(북)", "라선": "라선(라진)"}
+DISP = {"MDL": "군사분계선", "국경": "두만강 국경", "고성": "고성(북)", "라선": "라선(라진)", "순안": "순안(평양국제공항)"}
 OUT_OF_BASE = set()   # 기본 사업비 밖 구간(v0.3.6부터 없음: 라선–두만강 국경 포함)
 UNIT = {k: m05.VAL[v] for k, v in dict(earth="civ_earth", bridge="civ_bridge", tunnel="civ_tunnel", track="civ_track").items()}
 

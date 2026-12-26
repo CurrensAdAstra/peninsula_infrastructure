@@ -67,8 +67,14 @@ def load():
         off = 0.0
         for leg in pts[pts.axis == axis].leg.drop_duplicates():
             m = (pts.axis == axis) & (pts.leg == leg)
-            pts.loc[m, "abs_km"] = off + pts.loc[m, "ch_km"]
-            off += float(pts.loc[m, "ch_km"].max())
+            lg = reg[(reg.axis == axis) & (reg.leg == leg)]          # 공구 대장의 구간 시·종점 km에 맞춘다(측점 누적 거리와 조금 다르다)
+            if len(lg):
+                k0, k1 = float(lg.km_from.min()), float(lg.km_to.max())
+                pts.loc[m, "abs_km"] = k0 + pts.loc[m, "ch_km"] / float(pts.loc[m, "ch_km"].max()) * (k1 - k0)
+                off = k1
+            else:
+                pts.loc[m, "abs_km"] = off + pts.loc[m, "ch_km"]
+                off += float(pts.loc[m, "ch_km"].max())
     return reg, pts
 
 

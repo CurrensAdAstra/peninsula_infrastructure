@@ -134,7 +134,7 @@ def main():
     STN = pd.read_csv(DATA / "station_register.csv") if (DATA / "station_register.csv").exists() else pd.DataFrame(columns=["axis", "kind", "lon", "lat", "name", "km"])
     lots = {f["properties"]["lot_id"]: f for f in json.loads((GIS / "lots.geojson").read_text(encoding="utf-8"))["features"]}
     rivers = osm_lines("river", lambda t: t.get("waterway") in ("river", "stream", None) or True)
-    wf = GIS / "water_corridor.geojson"       # 호수·저수지·넓은 하천 수면(01b). 선형에서 1.5 km 안에 걸친 것만 있다
+    wf = GIS / "water_corridor.geojson"       # 호수·저수지·넓은 하천 수면(01b). 선형에서 3 km 안에 걸친 것만 있다
     from shapely.geometry import shape as _shape
     waters = [_shape(f["geometry"]).buffer(0) for f in json.loads(wf.read_text(encoding="utf-8"))["features"]] if wf.exists() else []
     rails = osm_lines("rail", lambda t: t.get("railway") == "rail" and not t.get("service") and t.get("usage") != "military")

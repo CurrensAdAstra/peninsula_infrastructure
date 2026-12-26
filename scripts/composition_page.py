@@ -1,6 +1,6 @@
-"""철로 구성 페이지: 회랑을 고속철도·일반철도·고속도로로 나눠 보여 준다.
+"""철로 구성 페이지: 회랑을 고속철도·일반철도·고속도로로 나눠 보여 주고, 도로와 복선 고속철도를 나란히 놓는 배치를 그린다.
 
-입력  data/lot_register.csv, data/station_register.csv, data/timetable_summary.json, data/facility_register.csv, data/model_summary.json
+입력  data/lot_register.csv, data/corridor_sections.csv, data/station_register.csv, data/timetable_summary.json, data/facility_register.csv, data/model_summary.json
 출력  build() → (본문 HTML, head에 넣을 style)
 """
 from __future__ import annotations
@@ -23,9 +23,50 @@ CSS = """
 .lane .v{text-align:right;font-variant-numeric:tabular-nums}
 .lane .ax{grid-column:1/-1;font-weight:700;margin-top:.5em}
 .spec th{width:11em}
+.xsec{width:100%;max-width:860px;height:auto;display:block;margin:.6em 0}
+.xsec text{font-family:inherit;fill:#1f2933}
+.xsec .dim{font-size:11.5px;fill:#52606d}
 .gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
 """
 COL = {"고속철도": "#5b3fd1", "일반철도": "#008f75", "고속도로": "#5f6b78"}
+
+
+# 평지 표준 단면(가정): (이름, 폭 m, 종류)
+XSEC = [("비탈·배수", 3.0, "edge"), ("고속도로 왕복 4차로", 23.4, "road"), ("완충 녹지·방호 둑·통합관로", 10.0, "buf"), ("유지보수 도로", 4.0, "svc"),
+        ("복선 고속철도 노반", 14.0, "rail"), ("배수·방음", 3.0, "edge")]
+XCOL = {"edge": "#dfe5ea", "road": COL["고속도로"], "buf": "#b9d8a8", "svc": "#c9c2b0", "rail": COL["고속철도"]}
+
+
+def xsec_svg():
+    tot = sum(w for _, w, _ in XSEC)
+    k, x0, y0 = 800 / tot, 30, 120
+    out, x = [], x0
+    for name, w, kind in XSEC:
+        ww = w * k
+        h = {"road": 16, "rail": 22, "buf": 30, "svc": 12, "edge": 8}[kind]
+        out.append(f'<rect x="{x:.1f}" y="{y0 - h}" width="{ww - 2:.1f}" height="{h}" rx="2" fill="{XCOL[kind]}"/>')
+        out.append(f'<text class="dim" x="{x + ww / 2:.1f}" y="{y0 + 16}" text-anchor="middle">{w:g} m</text>')
+        ty = 30 if kind in ("road", "rail") else (52 if kind == "buf" else 74)
+        out.append(f'<line x1="{x + ww / 2:.1f}" y1="{ty + 5}" x2="{x + ww / 2:.1f}" y2="{y0 - h - 3}" stroke="#9aa5b1" stroke-width="1"/>')
+        anchor = "start" if x + ww / 2 < 80 else ("end" if x + ww / 2 > 800 else "middle")
+        out.append(f'<text x="{x + ww / 2:.1f}" y="{ty}" text-anchor="{anchor}" font-size="{14 if kind in ("road", "rail") else 12.5}" font-weight="{700 if kind in ("road", "rail") else 400}">{name}</text>')
+        if kind == "road":                      # 차로 4개와 중앙분리대
+            for off in (3.0, 6.6, 13.2, 16.8):
+                out.append(f'<rect x="{x + off * k + 1:.1f}" y="{y0 - 21}" width="{3.6 * k - 2:.1f}" height="5" fill="#2f3741"/>')
+            out.append(f'<rect x="{x + 10.2 * k:.1f}" y="{y0 - 24}" width="{3.0 * k:.1f}" height="8" fill="#8d99a6"/>')
+        if kind == "rail":                      # 궤도 2개(중심 간격 5.0 m)와 전차선주
+            for c in (4.5, 9.5):
+                cx = x + c * k
+                out.append(f'<rect x="{cx - 1.3 * k:.1f}" y="{y0 - 27}" width="{2.6 * k:.1f}" height="5" fill="#2a1b6b"/>')
+            for c in (1.0, 13.0):
+                out.append(f'<line x1="{x + c * k:.1f}" y1="{y0 - 22}" x2="{x + c * k:.1f}" y2="{y0 - 62}" stroke="#2a1b6b" stroke-width="2"/>')
+        if kind == "buf":
+            out.append(f'<path d="M{x + 2:.1f} {y0 - 30} Q{x + ww / 2:.1f} {y0 - 46} {x + ww - 4:.1f} {y0 - 30}Z" fill="#8fbf78"/>')
+        x += ww
+    out.append(f'<line x1="{x0}" y1="{y0 + 30}" x2="{x0 + 800 - 2}" y2="{y0 + 30}" stroke="#52606d" stroke-width="1"/>')
+    out.append(f'<text class="dim" x="{x0 + 400}" y="{y0 + 46}" text-anchor="middle">용지 폭 약 {tot:.0f} m(평지 흙쌓기·땅깎기 낮은 구간)</text>')
+    return (f'<svg class="xsec" viewBox="0 0 860 175" role="img" aria-label="회랑 표준 단면: 고속도로 23.4 m, 완충 10 m, 유지보수 도로 4 m, 복선 고속철도 14 m. 전체 약 {tot:.0f} m">'
+            + "".join(out) + "</svg>"), tot
 
 
 def build(version, date):
@@ -47,44 +88,72 @@ def build(version, date):
     share_dc = k1.cost_civil_f_tn - k1.cost_civil_h_tn          # 같은 선형을 화물 기울기(12.5‰)로 놓을 때 느는 노반·궤도 공사비
     sep_cost = W["rail"] * 1.2                                   # 일반철도를 따로 한 줄 더 놓을 때(같은 연장·단가, 예비비 20%)
     Lmax = max(W["L"], E["L"])
+    cs = pd.read_csv(DATA / "corridor_sections.csv")
+    for ax, d in (("서부", W), ("동부", E)):
+        g = cs[cs.axis == ax]
+        d["old"] = float(g[g.kind == "기존 철도 자리"].length_km.sum())      # 시가지: 기존 선로 자리에 다시 짓는 구간(도로는 따로 우회)
+        d["rd"] = float(g[g.kind == "도로 회랑"].length_km.sum())            # 기존 고속도로 옆에 붙이는 구간
+        d["side"] = d["L"] - d["old"]
+    xsvg, xtot = xsec_svg()
 
-    def lane(mode, km):
+    def lane(mode, km, ref=None):
         if km is None:
-            return f'<div>{mode}</div><div class="bar"><i class="none" style="width:{W["L"] / Lmax * 100:.1f}%"></i></div><div class="v">계획 없음</div>'
+            return f'<div>{mode}</div><div class="bar"><i class="none" style="width:{ref / Lmax * 100:.1f}%"></i></div><div class="v">기존선</div>'
         return f'<div>{mode}</div><div class="bar"><i style="width:{km / Lmax * 100:.1f}%;background:{COL[mode]}"></i></div><div class="v">{km:,.1f} km</div>'
-    lanes = ('<div class="ax">서부축 · 군사분계선–신의주</div>' + lane("고속철도", W["L"]) + lane("일반철도", None) + lane("고속도로", W["L"])
-             + '<div class="ax">동부축 · 군사분계선–두만강 국경</div>' + lane("일반철도", E["L"]) + lane("고속도로", E["L"]))
+    lanes = ('<div class="ax">서부축 · 군사분계선–신의주</div>' + lane("고속철도", W["L"]) + lane("일반철도", None, W["L"]) + lane("고속도로", W["L"])
+             + '<div class="ax">동부축 · 군사분계선–두만강 국경</div>' + lane("고속철도", E["L"]) + lane("일반철도", None, E["L"]) + lane("고속도로", E["L"]))
     body = f"""
 <h1>철로 구성: 고속철도·일반철도·고속도로</h1>
-<p class="lead">두 축의 회랑에 무엇을 놓는지 종류별로 정리했습니다. 서부축은 <b>고속철도(화물 공용)와 고속도로</b>, 동부축은 <b>일반철도와 고속도로</b>입니다.
-북측 신설은 고속철도 {W['L']:,.1f} km, 일반철도 {E['L']:,.1f} km, 고속도로 {W['L'] + E['L']:,.1f} km입니다.</p>
-<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#sum">한눈에</a><a href="#hsr">고속철도</a><a href="#conv">일반철도</a><a href="#road">고속도로</a><a href="#limit">한계와 남은 일</a></nav>
+<p class="lead">두 축 모두 <b>회랑 하나에 복선 고속철도와 왕복 4차로 고속도로를 나란히</b> 놓습니다. 일반철도는 지금 있는 선로가 맡으므로 새로 놓지 않습니다.
+북측 신설은 고속철도 {W['L'] + E['L']:,.1f} km(서부 {W['L']:,.1f} · 동부 {E['L']:,.1f}), 고속도로 {W['L'] + E['L']:,.1f} km입니다.</p>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#sum">한눈에</a><a href="#layout">회랑 배치</a><a href="#hsr">고속철도</a><a href="#conv">일반철도</a><a href="#road">고속도로</a><a href="#limit">한계와 남은 일</a></nav>
 
 <h2 id="sum">한눈에</h2>
-<div class="lane" role="img" aria-label="축별 구성: 서부축 고속철도와 고속도로 각 {W['L']:,.1f} km, 일반철도 계획 없음. 동부축 일반철도와 고속도로 각 {E['L']:,.1f} km">{lanes}</div>
-<div class="tw"><table class="cmx"><thead><tr><th>축</th><th>고속철도</th><th>일반철도</th><th>고속도로</th></tr></thead><tbody>
+<div class="lane" role="img" aria-label="축별 구성: 서부축 고속철도와 고속도로 각 {W['L']:,.1f} km, 동부축 고속철도와 고속도로 각 {E['L']:,.1f} km. 일반철도는 두 축 모두 기존선">{lanes}</div>
+<div class="tw"><table class="cmx"><thead><tr><th>축</th><th>고속철도(신설)</th><th>일반철도</th><th>고속도로(신설)</th></tr></thead><tbody>
 <tr><td><b>서부축</b><small>군사분계선–신의주</small></td>
-<td><b>{W['L']:,.1f} km</b><small>경의고속철도 · 여객·화물 공용 · 최고 350 km/h · {W['rail']:,.2f}조 원</small></td>
-<td class="no">따로 놓지 않음<small>고속철도 선로를 함께 씁니다. 낮 여객, 밤 화물(<a href="#share">비교</a>)</small></td>
-<td><b>{W['L']:,.1f} km</b><small>왕복 4차로 · 철도와 같은 회랑 · {W['road']:,.2f}조 원</small></td></tr>
+<td><b>{W['L']:,.1f} km</b><small>경의고속철도 · 복선 · 최고 350 km/h · 밤에는 화물 · {W['rail']:,.2f}조 원</small></td>
+<td class="no">새로 놓지 않음<small>기존 평부선·평의선이 일반열차를 맡습니다. 개량은 이 계획 범위 밖입니다</small></td>
+<td><b>{W['L']:,.1f} km</b><small>왕복 4차로 · 철도와 나란히 · {W['road']:,.2f}조 원</small></td></tr>
 <tr><td><b>동부축</b><small>군사분계선–두만강 국경</small></td>
-<td class="no">없음<small>동해선 축은 고속선이 아니라 혼용선입니다</small></td>
-<td><b>{E['L']:,.1f} km</b><small>동해선 축 · 여객·화물 혼용 · 최고 260 km/h · {E['rail']:,.2f}조 원</small></td>
-<td><b>{E['L']:,.1f} km</b><small>왕복 4차로 · 철도와 같은 회랑 · {E['road']:,.2f}조 원</small></td></tr>
-<tr><td><b>합계</b></td><td><b>{W['L']:,.1f} km</b><small>{W['rail']:,.2f}조 원</small></td><td><b>{E['L']:,.1f} km</b><small>{E['rail']:,.2f}조 원</small></td>
+<td><b>{E['L']:,.1f} km</b><small>동해선 축 · 복선 · 최고 260 km/h(준고속) · 여객·화물 · {E['rail']:,.2f}조 원</small></td>
+<td class="no">새로 놓지 않음<small>기존 금강산청년선·강원선·평라선·함북선이 일반열차를 맡습니다</small></td>
+<td><b>{E['L']:,.1f} km</b><small>왕복 4차로 · 철도와 나란히 · {E['road']:,.2f}조 원</small></td></tr>
+<tr><td><b>합계</b></td><td><b>{W['L'] + E['L']:,.1f} km</b><small>{W['rail'] + E['rail']:,.2f}조 원</small></td><td class="no">신설 0 km</td>
 <td><b>{W['L'] + E['L']:,.1f} km</b><small>{W['road'] + E['road']:,.2f}조 원</small></td></tr>
 </tbody></table></div>
 <p class="meta">금액은 예비비를 붙이기 전 값입니다. 철도 {sc['rail']:,.2f} + 고속도로 {sc['road']:,.2f} + 전력·통신·가설·물류 {sc['other']:,.2f} + 국제연결 {sc['intl']:,.2f} + 예비비 {sc['contingency']:,.2f} = {sc['total']:,.2f}조 원.
-남측 구간(광명–도라산, 제진–군사분계선)은 기존선을 쓰므로 여기에 없습니다.</p>
+남측 구간(광명–도라산, 제진–군사분계선)은 기존선을 쓰므로 여기에 없습니다. 동부축은 최고 260 km/h라 남한 분류로는 준고속철도에 해당하지만, 새로 놓는 복선은 모두 고속철도 쪽에 적었습니다(v0.3.17).</p>
 
-<h2 id="hsr" style="color:{COL['고속철도']}">고속철도: 경의고속철도</h2>
-<p class="sec-lead">서부축에만 있습니다. 군사분계선에서 개성·평양을 거쳐 신의주까지 가는 고속 신선이며, 일반철도의 화물 수송도 이 선로가 맡습니다. <a href="lines.html#west">노선 상세</a></p>
+<h2 id="layout">회랑 배치: 고속도로와 복선 고속철도를 나란히</h2>
+<p class="sec-lead">한 회랑 안에 고속도로와 복선 고속철도를 붙여 놓는 표준 단면입니다. 용지 폭은 평지에서 약 {xtot:.0f} m입니다. 치수는 모두 개념 단계의 가정입니다.</p>
+{xsvg}
+<div class="tw"><table><thead><tr><th>구성</th><th class="n">폭</th><th>내용(가정)</th></tr></thead><tbody>
+<tr><td>고속도로</td><td class="n">23.4 m</td><td>차로 3.6 m × 4, 중앙분리대 3.0 m, 바깥 갓길 3.0 m × 2</td></tr>
+<tr><td>완충 녹지·방호 둑</td><td class="n">10.0 m</td><td>도로를 벗어난 차량이 선로에 들어가지 못하게 흙둑과 방호울타리를 둡니다. 그 아래에 전력·통신 통합관로를 묻습니다</td></tr>
+<tr><td>유지보수 도로</td><td class="n">4.0 m</td><td>선로 옆 관리용 도로. 공사 중에는 가설도로로 씁니다. 변전소·관리소 진입로를 겸합니다</td></tr>
+<tr><td>복선 고속철도 노반</td><td class="n">14.0 m</td><td>궤도 중심 간격 5.0 m, 표준궤, 전차선주 양쪽. 두 축에 같은 폭을 씁니다</td></tr>
+<tr><td>비탈·배수·방음</td><td class="n">3.0 m × 2</td><td>바깥쪽 배수로와 울타리. 땅깎기·흙쌓기가 깊으면 비탈만큼 더 넓어집니다</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>구간</th><th class="n">서부축</th><th class="n">동부축</th><th>배치</th></tr></thead><tbody>
+<tr><td><b>나란히 놓는 구간</b></td><td class="n">{W['side']:,.1f} km</td><td class="n">{E['side']:,.1f} km</td><td>위 표준 단면. 도로는 한 공구 안에서 철도의 같은 쪽에 둡니다(엇갈려 넘는 구조물을 줄임)</td></tr>
+<tr><td>그중 기존 고속도로 옆</td><td class="n">{W['rd']:,.1f} km</td><td class="n">{E['rd']:,.1f} km</td><td>순안–신안주는 평양–향산 고속도로(AH1) 옆에 철도를 붙입니다. 도로는 기존 것을 넓혀 씁니다</td></tr>
+<tr><td>시가지(기존 철도 자리)</td><td class="n">{W['old']:,.1f} km</td><td class="n">{E['old']:,.1f} km</td><td>철도는 기존 선로 자리를 넓혀 다시 짓고, 고속도로는 시가지 밖으로 돌립니다. 나란히 놓지 않습니다</td></tr>
+<tr><td>교량 후보</td><td class="n">{W['br']:,.1f} km</td><td class="n">{E['br']:,.1f} km</td><td>도로교와 철도교를 따로 세워 나란히 놓습니다. 고속철도는 처짐·진동 기준이 달라 상부를 함께 쓰지 않습니다</td></tr>
+<tr><td>터널 후보</td><td class="n">{W['tn']:,.1f} km</td><td class="n">{E['tn']:,.1f} km</td><td>철도 복선 터널 1개와 도로 터널 2개를 따로 뚫습니다. 피난 연결통로는 함께 씁니다</td></tr>
+</tbody></table></div>
+<p class="meta">나란히 놓으면 용지·가설도로·배수·통합관로·유지보수 진입로를 함께 쓸 수 있고, 고속도로 노반을 먼저 닦아 철도 공사의 운반로로 쓸 수 있습니다.
+대신 도로가 철도의 완만한 기울기(12.5‰)와 큰 곡선을 따라가므로 도로만 놓을 때보다 흙일이 늘 수 있습니다. 교량·터널 길이는 철도 기준 값이며 도로 구조물은 따로 계산하지 않았습니다.</p>
+
+<h2 id="hsr" style="color:{COL['고속철도']}">고속철도</h2>
+<h3>서부축: 경의고속철도</h3>
+<p class="sec-lead">군사분계선에서 개성·평양을 거쳐 신의주까지 갑니다. 밤에는 장거리 화물열차도 이 선로를 씁니다. <a href="lines.html#west">노선 상세</a></p>
 <div class="tw"><table class="spec"><tbody>
 <tr><th>구간·연장</th><td>군사분계선–신의주 {W['L']:,.1f} km, 공구 {W['lots']}개</td></tr>
 <tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
 <tr><th>쓰임</th><td>낮에는 여객열차, 밤에는 화물열차(v0.3.14)</td></tr>
 <tr><th>최고속도</th><td>350 km/h</td></tr>
-<tr><th>최소 곡선반경</th><td>6,100 m</td></tr>
+<tr><th>최소 곡선반경</th><td>신설 구간 6,100 m. 시가지의 기존 철도 자리 {W['old']:,.1f} km는 기존 곡선을 따라 속도를 줄입니다</td></tr>
 <tr><th>최대 기울기</th><td>12.5‰(화물열차 고려)</td></tr>
 <tr><th>역</th><td>{W['n_stn']}곳: {W['stn']}</td></tr>
 <tr><th>소요시간</th><td>모든 역 정차 {tt['서부']['allstop_min']:,.0f}분, 정차 없이 {tt['서부']['nonstop_min']:,.0f}분</td></tr>
@@ -94,14 +163,14 @@ def build(version, date):
 <tr><th>연결</th><td>남쪽은 기존 경의선·경부고속선(광명–도라산), 북쪽은 신의주에서 중국 단둥</td></tr>
 </tbody></table></div>
 
-<h2 id="conv" style="color:{COL['일반철도']}">일반철도: 동해선 축</h2>
-<p class="sec-lead">동부축에만 있습니다. 여객열차와 화물열차가 같은 선로를 쓰는 복선 전철입니다. <a href="lines.html#east">노선 상세</a></p>
+<h3>동부축: 동해선 축</h3>
+<p class="sec-lead">군사분계선에서 원산·청진을 거쳐 두만강 국경까지 갑니다. 최고 260 km/h(KTX-이음)이고 여객열차와 화물열차가 함께 씁니다. <a href="lines.html#east">노선 상세</a></p>
 <div class="tw"><table class="spec"><tbody>
 <tr><th>구간·연장</th><td>군사분계선–두만강 국경 {E['L']:,.1f} km, 공구 {E['lots']}개</td></tr>
 <tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
 <tr><th>쓰임</th><td>여객·화물 혼용</td></tr>
 <tr><th>최고속도</th><td>260 km/h(KTX-이음의 최고속도, v0.3.15). 가장 급한 곡선(반경 2,900 m)에서는 약 253 km/h로 줄입니다</td></tr>
-<tr><th>최소 곡선반경</th><td>2,900 m</td></tr>
+<tr><th>최소 곡선반경</th><td>신설 구간 2,900 m. 시가지의 기존 철도 자리 {E['old']:,.1f} km는 기존 곡선을 따릅니다</td></tr>
 <tr><th>최대 기울기</th><td>12.5‰(화물열차 고려)</td></tr>
 <tr><th>역</th><td>{E['n_stn']}곳: {E['stn']}</td></tr>
 <tr><th>소요시간</th><td>모든 역 정차 {tt['동부']['allstop_min']:,.0f}분, 정차 없이 {tt['동부']['nonstop_min']:,.0f}분</td></tr>
@@ -110,9 +179,12 @@ def build(version, date):
 <tr><th>철도 사업비</th><td>{E['rail']:,.2f}조 원(예비비 전, km당 {E['rail_u']:,.0f}억 원)</td></tr>
 <tr><th>연결</th><td>남쪽은 공사 중인 동해북부선(강릉–제진, 단선), 북쪽은 두만강에서 러시아 하산(궤간 1,520 mm와 접속)</td></tr>
 </tbody></table></div>
-<h3 id="share">서부축: 고속철도와 일반철도가 선로를 함께 쓸 것인가</h3>
-<p><b>함께 쓰기로 정했습니다(v0.3.14).</b> 기존 경의선(평부선·평의선)은 쓰지 않는 것이 전제라 서부축 화물을 실을 선로가 따로 필요한데, 비용을 가장 적게 들이는 방법이 경의고속철도를 함께 쓰는 것입니다.
-낮에는 여객열차가, 밤에는 화물열차가 다닙니다.</p>
+<h2 id="conv" style="color:{COL['일반철도']}">일반철도: 기존선</h2>
+<p class="sec-lead">일반철도는 새로 놓지 않습니다. 북측에는 이미 일반철도망이 있으므로(서부 평부선·평의선, 동부 금강산청년선·강원선·평라선·함북선), 새로 놓는 복선은 고속철도로 하고 일반열차는 기존선이 맡습니다(v0.3.17).
+기존선의 상태 조사와 개량은 이 계획의 범위와 사업비에 들어 있지 않습니다.</p>
+<h3 id="share">서부축: 화물열차를 어디에 실을 것인가</h3>
+<p><b>장거리 화물은 경의고속철도를 함께 쓰기로 정했습니다(v0.3.14).</b> 기존 경의선(평부선·평의선)은 낡아서 당장 무거운 화물열차를 싣기 어렵다고 보고, 비용을 가장 적게 들이는 방법으로 고속철도를 함께 씁니다.
+낮에는 여객열차가, 밤에는 화물열차가 다닙니다. 기존선을 개량해 화물을 옮기면 고속철도를 여객전용 기울기(35‰)로 낮출 수 있는데, 이 비교는 아직 하지 않았습니다.</p>
 <div class="tw"><table><thead><tr><th>방법</th><th class="n">더 드는 돈</th><th>내용</th></tr></thead><tbody>
 <tr><td><b>함께 쓰기</b>(채택)</td><td class="n">약 {share_dc:,.2f}조 원</td><td>같은 선형을 화물열차가 오를 수 있는 기울기 12.5‰로 놓습니다. 여객전용 35‰일 때보다 터널 후보가 {k1.tunnel_km_h:,.1f} km에서 {k1.tunnel_km_f:,.1f} km로, 교량 후보가 {k1.bridge_km_h:,.1f} km에서 {k1.bridge_km_f:,.1f} km로 늘어납니다(노반·궤도 공사비 {k1.cost_civil_h_tn:,.2f} → {k1.cost_civil_f_tn:,.2f}조 원, 터널 기준 깎기 50 m).</td></tr>
 <tr><td>일반철도를 따로 놓기</td><td class="n">약 {sep_cost:,.1f}조 원</td><td>복선전철 {W['L']:,.0f} km를 한 줄 더 놓습니다(경의고속철도와 같은 단가, 예비비 포함으로 어림).</td></tr>
@@ -121,7 +193,7 @@ def build(version, date):
 완행 여객열차를 낮에 섞으면 고속열차 선로용량이 줄어듭니다. 선로용량과 야간 운영 계획은 계산하지 않았습니다.</div>
 
 <h2 id="road" style="color:{COL['고속도로']}">고속도로</h2>
-<p class="sec-lead">두 축 모두에 있습니다. 철도와 같은 회랑을 같은 길이로 지난다고 가정했고, 도로만의 선형은 아직 만들지 않았습니다.</p>
+<p class="sec-lead">두 축 모두에 있습니다. 철도와 <a href="#layout">나란히</a> 같은 길이로 지난다고 가정했고, 도로만의 선형은 아직 만들지 않았습니다.</p>
 <div class="tw"><table class="spec"><thead><tr><th></th><th>서부축</th><th>동부축</th></tr></thead><tbody>
 <tr><th>구간</th><td>군사분계선–개성–평양–신의주</td><td>군사분계선–원산–청진–두만강 국경</td></tr>
 <tr><th>연장</th><td>{W['L']:,.1f} km</td><td>{E['L']:,.1f} km</td></tr>
@@ -135,10 +207,11 @@ def build(version, date):
 <h2 id="limit">한계와 남은 일</h2>
 <ul class="caveat">
 <li><b>낮 여객·밤 화물 운영을 검증하지 않았습니다.</b> 선로용량, 야간 유지보수 시간, 화물역 위치, 곡선 기울임과 화물열차의 적합성이 남아 있습니다.</li>
-<li><b>고속철도와 일반철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
+<li><b>두 고속철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
 <li><b>고속도로 선형이 없습니다.</b> 철도 선형의 길이를 그대로 빌렸습니다. 도로 선형을 따로 만들면 연장과 사업비가 달라집니다.</li>
 <li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다. 화물열차와 섞였을 때의 선로용량은 보지 않았습니다.</li>
-<li><b>도로와 철도를 한 회랑에 나란히 놓는 배치</b>(간격, 공용 구조물, 통합관로)는 설계하지 않았습니다.</li>
+<li><b>회랑 배치의 치수는 가정입니다.</b> 고속도로 23.4 m, 고속철도 노반 14.0 m, 완충 10 m는 남한의 일반적인 값을 빌린 것이며 설계기준과 하나씩 대조하지 않았습니다. 도로를 철도의 어느 쪽에 둘지, 나들목과 역이 만나는 곳의 배치는 정하지 않았습니다.</li>
+<li><b>기존 일반철도의 상태를 모릅니다.</b> 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았습니다.</li>
 </ul>
 <p class="meta">개념계획 {version} · {date}. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
 """

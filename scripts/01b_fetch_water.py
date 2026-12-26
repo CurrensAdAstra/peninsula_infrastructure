@@ -18,10 +18,10 @@ from shapely.ops import polygonize, unary_union
 
 from common import DATA, GIS
 
-BUFFER_M = 1500
+BUFFER_M = 3000
 STEP = 10            # 100 m 측점을 1 km 간격으로 솎는다
-CHUNK = 150          # 질의 하나에 넣는 점 수
-URL = "https://overpass-api.de/api/interpreter"
+CHUNK = 40           # 질의 하나에 넣는 점 수(공용 서버 시간 제한 안에 들도록 작게)
+URLS = ["https://overpass.kumi.systems/api/interpreter", "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 UA = "infra-concept-plan/0.3"
 
 
@@ -29,14 +29,17 @@ def query(coords):
     line = ",".join(f"{la:.4f},{lo:.4f}" for la, lo in coords)
     q = (f'[out:json][timeout:120];(way["natural"="water"](around:{BUFFER_M},{line});relation["natural"="water"](around:{BUFFER_M},{line});'
          f'way["landuse"="reservoir"](around:{BUFFER_M},{line});relation["landuse"="reservoir"](around:{BUFFER_M},{line}););out geom;')
-    req = urllib.request.Request(URL, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
     for k in range(4):
+        req = urllib.request.Request(URLS[k % len(URLS)], data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 return json.load(r)["elements"]
-        except Exception as e:                       # 혼잡하면 잠시 뒤 다시
+        except Exception as e:                       # 혼잡하면 다른 서버로
             print("  retry", k, e)
-            time.sleep(20 * (k + 1))
+            time.sleep(3 * (k + 1))
+    if len(coords) > 6:                              # 그래도 안 되면 구간을 반으로 나눠 다시 묻는다
+        h = len(coords) // 2
+        return query(coords[:h + 1]) + query(coords[h:])
     raise SystemExit("Overpass 응답 없음")
 
 
@@ -74,7 +77,7 @@ def main():
                     feats.append(dict(type="Feature", properties=dict(osm_type=el["type"], osm_id=el["id"], water=t.get("water", t.get("landuse", "")),
                                                                       name=t.get("name:ko", t.get("name", ""))), geometry=mapping(p)))
             print(f"  {axis} {k}/{len(c)} → 누적 {len(feats)}")
-            time.sleep(3)
+            time.sleep(1)
     (GIS / "water_corridor.geojson").write_text(json.dumps(dict(type="FeatureCollection", name="water_corridor", features=feats), ensure_ascii=False), encoding="utf-8")
     print(f"water_corridor.geojson: {len(feats)}개 수면")
 
