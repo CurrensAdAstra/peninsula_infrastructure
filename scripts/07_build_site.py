@@ -19,11 +19,12 @@ import tunnels_page
 import facilities_page
 import composition_page
 import phase2_page
+import compare_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("phase2.html", "2단계"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("phase2.html", "2단계"), ("compare2013.html", "2013 비교"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
        ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
@@ -241,7 +242,7 @@ def index():
     mx = max(v for _, v, _ in cost_items)
     cbars = "".join(f'<div>{n} <small>{d}</small></div><div class="bar"><i style="width:{v / mx * 100:.1f}%"></i></div><div class="v">{v:,.2f}</div>' for n, v, d in cost_items)
     cbars += f'<div class="t">총계</div><div class="t"></div><div class="v t">{sc["total"]:,.2f}조 원</div>'
-    dec = [("해주", "경유하지 않음", f"경유하면 {k2.length_km - k1.length_km:,.0f} km 길어지고 {k2.run_min_350 - k1.run_min_350:,.0f}분 더 걸리며 노반·궤도 공사비가 {k2.cost_struct_tn - k1.cost_struct_tn:,.2f}조 원 늘어납니다."),
+    dec = [("해주", "경유하지 않음", f"경유하면 {k2.length_km - k1.length_km:,.0f} km 길어지고 노반·궤도 공사비가 {k2.cost_struct_tn - k1.cost_struct_tn:,.2f}조 원 늘어납니다. 해주 경유안은 도시 안에서 기존 철도 자리를 따르게 하지 않은 선형이라 소요시간은 바로 견줄 수 없습니다."),
            ("안주 일대", "신안주에서 꺾음", f"평양–정주 직결보다 {k1.length_km - k1a.length_km:,.1f} km 길고 {k1.cost_struct_tn - k1a.cost_struct_tn:,.2f}조 원 더 들지만 신안주를 지납니다."),
            ("함흥", "기존 함흥역은 경유하지 않음", f"선형은 기존 함흥역에서 {k3['dist_함흥_km']:,.1f} km 떨어진 곳을 지나고, 선형 위에 새 함흥역을 둡니다."),
            ("도시", "헐지 않고 기존 철도 자리를 넓힘", f"역이 있는 도시에서는 기존 철도 자리를 넓혀 다시 짓습니다(서부 {old_w:,.1f} km, 동부 {old_e:,.1f} km). 역이 없는 읍·시가지는 돌아갑니다. 새로 놓는 구간이 시가지를 지나는 길이가 서부 약 37 → {town_w:,.1f} km, 동부 약 58 → {town_e:,.1f} km로 줄었습니다. 대신 이 구간에서는 열차가 속도를 줄입니다. <a href=\"lines.html\">노선</a>"),
@@ -385,6 +386,12 @@ def main():
     if (DATA / "phase2_lines.csv").exists():
         pb_, ph_ = phase2_page.build(VERSION, DATE)
         (SITE / "phase2.html").write_text(page(f"2단계 장기계획: 기존선 직선화 — {VERSION}", pb_, "phase2.html", ph_), encoding="utf-8")
+    qa_ = pd.read_csv(DATA / "alignment_alternatives.csv")
+    qk1 = qa_[(qa_.axis == "서부") & (qa_.decision == "채택") & qa_.rep.astype(bool)].iloc[0]
+    qk2 = qa_[(qa_.axis == "서부") & (qa_.alt == f"K2-S{[0.0, 0.1, 0.3, 1.0].index(float(qk1.lam))}")].iloc[0]
+    qb_, qh_ = compare_page.build(VERSION, DATE, qk1, qk2, json.loads((DATA / "model_summary.json").read_text(encoding="utf-8"))["by_axis"]["서부"],
+                                  json.loads((DATA / "timetable_summary.json").read_text(encoding="utf-8"))["서부"], pd.read_csv(DATA / "lot_register.csv"))
+    (SITE / "compare2013.html").write_text(page(f"2013년 계획과 비교: 개성–평양–신의주 — {VERSION}", qb_, "compare2013.html", qh_), encoding="utf-8")
     fb_, fh_ = facilities_page.build(VERSION, DATE)
     cb_, ch_ = composition_page.build(VERSION, DATE)
     (SITE / "composition.html").write_text(page(f"철로 구성: 고속철도·일반철도·고속도로 — {VERSION}", cb_, "composition.html", ch_), encoding="utf-8")
