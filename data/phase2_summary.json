@@ -34,7 +34,15 @@
   "direct_km": 86.3,
   "detour_km": 419.1
  },
- "a_direct_km": 146.2,
+ "a_route": {
+  "py_ps_km": 126.9,
+  "ps_sp_exist_km": 141.4,
+  "ps_sp_new_km": 122.3,
+  "sp_ws_exist_km": 73.6,
+  "sp_ws_new_km": 69.9,
+  "old_km": 262.1,
+  "direct_km": 146.2
+ },
  "south": [
   {
    "code": "S-1",

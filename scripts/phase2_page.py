@@ -20,10 +20,10 @@ CSS = """
 .p2k b{display:block;font-size:22px}
 .p2k span{color:var(--mut);font-size:13.5px}
 """
-SHORT = {"P2-A": "평양–원산", "P2-B": "서울–원산", "P2-C": "신안주–강계", "P2-D": "길주–혜산"}
+SHORT = {"P2-A": "평양–원산(평산–세포)", "P2-B": "서울–원산", "P2-C": "신안주–강계", "P2-D": "길주–혜산"}
 ANCHOR = {"P2-A": "a", "P2-B": "b", "P2-C": "c", "P2-D": "d"}
 LEAD = {
-    "P2-A": "서해안 축과 동해안 축을 잇는 동서 화물 축입니다. 기존 노선을 그대로 이용합니다(v0.3.23).",
+    "P2-A": "서해안 축과 동해안 축을 잇는 동서 화물 축입니다. 북쪽 산지로 도는 평라선 대신 추가령구조곡을 이용합니다(v0.3.24). 새로 손대는 곳은 평산–세포(청년이천선)뿐입니다.",
     "P2-B": "가운데 세로 축의 남쪽입니다. 북측 구간(군사분계선–평강–원산)만 계산했습니다.",
     "P2-C": "가운데 세로 축의 북쪽입니다. 1단계 경의고속철도의 신안주역에서 갈라져 청천강을 따라 희천을 거쳐 강계로 갑니다.",
     "P2-D": "개마고원 쪽으로 일반열차가 들어가는 길입니다. 1단계 동해선 축의 길주역에서 갈라져 백암을 거쳐 혜산으로 올라갑니다.",
@@ -43,17 +43,6 @@ def build(version, date):
 
     def spec(c):
         r, e = A.loc[c], E.loc[c]
-        if r.level == "as":
-            lm = L[(L.code == c) & (L.level == S["adopt"])].iloc[0]
-            return f"""<div class="tw"><table class="spec"><tbody>
-<tr><th>기존선</th><td>{r.lines} · {r.towns.replace(' · ', ' – ')}</td></tr>
-<tr><th>쓰임</th><td>화물 위주. 여객열차도 다닙니다</td></tr>
-<tr><th>연장</th><td>{r.exist_km:,.1f} km. 선형을 바꾸지 않습니다</td></tr>
-<tr><th>돌아가는 정도</th><td>평양역과 원산역을 곧게 이으면 {S['a_direct_km']:,.1f} km이므로 {r.exist_km / S['a_direct_km']:.2f}배입니다. 순천·양덕·고원으로 북쪽을 돌아갑니다</td></tr>
-<tr><th>급한 곡선</th><td>반경 600 m에 못 미치는 길이 {e.r_lt600_km:,.1f} km</td></tr>
-<tr><th>직선화하지 않은 까닭</th><td>최대로 펴도 {lm.length_km:,.1f} km로 {r.exist_km - lm.length_km:,.1f} km 줄 뿐인데 새 노반이 {lm.new_km:,.1f} km 필요합니다. 돌아가는 것은 굽은 곳 때문이 아니라 경로 자체 때문입니다</td></tr>
-<tr><th>공사비</th><td>셈하지 않았습니다. 기존선의 유지·보수 범위는 상태 조사 뒤에 정합니다</td></tr>
-</tbody></table></div>"""
         extra = ""
         if c == "P2-B":
             extra = (f"<tr><th>끊긴 구간</th><td>군사분계선–평강 {S['gap_km']:,.1f} km는 지금 선로가 없습니다. 곧은 선으로 이어 새 노반으로 셌습니다(위 연장에 포함). "
@@ -89,7 +78,23 @@ def build(version, date):
              f'<td class="n">{tot.tunnel_km:,.1f}</td><td class="n">{tot.bridge_km:,.1f}</td><td class="n">{tot.cost_civil_tn:,.2f}</td><td class="n">{tot.cost_bench_tn:,.2f}</td></tr>')
     top = T.sort_values("length_km", ascending=False).head(6)
     trow = "".join(f"<tr><td>{SHORT[r.code]}</td><td class='n'>{r.from_km:,.1f}–{r.to_km:,.1f}</td><td class='n'>{r.length_km:,.1f}</td><td class='n'>{r.cover_max_m:,.0f}</td></tr>" for r in top.itertuples())
-    secs = "".join(f'<h2 id="{ANCHOR[c]}">{A.loc[c, "name"]}</h2>\n<p class="sec-lead">{LEAD[c]}</p>\n{spec(c)}\n' for c in A.index)
+    ar = S["a_route"]
+    a_new = ar["py_ps_km"] + ar["ps_sp_new_km"] + ar["sp_ws_new_km"]
+    a_old = ar["py_ps_km"] + ar["ps_sp_exist_km"] + ar["sp_ws_exist_km"]
+    o = L[(L.code == "P2-A0") & (L.level == "as")].iloc[0]
+    aroute = f"""<div class="tw"><table class="p2"><thead><tr><th>구간</th><th>기존선</th><th>하는 일</th><th class="n">지금(km)</th><th class="n">2단계 뒤(km)</th></tr></thead><tbody>
+<tr><td>평양–평산</td><td>평부선</td><td>그대로 이용(1단계 경의고속철도와 나란한 기존선)</td><td class="n">{ar['py_ps_km']:,.1f}</td><td class="n">{ar['py_ps_km']:,.1f}</td></tr>
+<tr><td>평산–세포</td><td>청년이천선</td><td>직선화(아래 제원)</td><td class="n">{ar['ps_sp_exist_km']:,.1f}</td><td class="n">{ar['ps_sp_new_km']:,.1f}</td></tr>
+<tr><td>세포–원산</td><td>강원선(추가령구조곡)</td><td>서울–원산 직선화와 같은 선로</td><td class="n">{ar['sp_ws_exist_km']:,.1f}</td><td class="n">{ar['sp_ws_new_km']:,.1f}</td></tr>
+<tr class="on"><td>평양–원산 합계</td><td></td><td></td><td class="n">{a_old:,.1f}</td><td class="n">{a_new:,.1f}</td></tr>
+<tr><td>종전 경로(비교)</td><td>평라선·강원선(순천–양덕–고원)</td><td>쓰지 않음</td><td class="n">{ar['old_km']:,.1f}</td><td class="n">–</td></tr>
+</tbody></table></div>
+<div class="gap"><b>추가령구조곡 경유가 더 깁니다.</b> 직선화한 뒤에도 {a_new:,.1f} km로, 종전 경로 {ar['old_km']:,.1f} km보다 {a_new - ar['old_km']:,.1f} km 깁니다(평양역–원산역 곧은 거리는 {ar['direct_km']:,.1f} km).
+대신 산지를 덜 지납니다. 가장 높은 곳이 종전 경로는 약 {o.elev_max_m:,.0f} m, 이 경로는 약 {E.loc['P2-A'].elev_max_m:,.0f} m이고, 세포–원산은 서울–원산과 선로를 함께 써서 따로 고칠 곳이 평산–세포뿐입니다.
+평산–세포 자체는 산지 비율이 {E.loc['P2-A'].mount_share:.0%}로 낮지 않습니다(종전 경로 전체는 {o.mount_share:.0%}).</div>
+<h3>평산–세포(청년이천선) 제원</h3>
+"""
+    secs = "".join(f'<h2 id="{ANCHOR[c]}">{A.loc[c, "name"]}</h2>\n<p class="sec-lead">{LEAD[c]}</p>\n{aroute if c == "P2-A" else ""}{spec(c)}\n' for c in A.index)
     cmps = "".join(f'<h3>{SHORT[c]}</h3>\n<div class="tw"><table class="p2">{head}<tbody>{cmp_rows(c)}</tbody></table></div>\n' for c in A.index)
     U = pd.read_csv(DATA / "phase2_border.csv")
     bg, so = S["border_gap"], S["south"]
@@ -108,12 +113,12 @@ def build(version, date):
              f"<tr><td>강릉역–제진역</td><td>{so[2]['lines']}</td><td>OSM 철도망 경로(건설 중 구간 포함)</td><td class='n'>{so[2]['length_km']:,.1f}</td><td>1단계 동해선 축</td></tr>")
     body = f"""
 <h1>2단계 장기계획: 기존선 직선화</h1>
-<p class="lead">1단계(경의고속철도·동해선 축)가 끝난 뒤를 내다본 <b>장기계획</b>입니다. 새 노선을 놓지 않습니다. 지금 있는 일반철도 세 노선은 굽은 곳을 펴고, 평양–원산은 그대로 쓰며, 압록강–두만강 국경 철도는 선형을 둔 채 고칩니다.
+<p class="lead">1단계(경의고속철도·동해선 축)가 끝난 뒤를 내다본 <b>장기계획</b>입니다. 새 노선을 놓지 않습니다. 지금 있는 일반철도의 굽은 곳을 펴고, 평양–원산은 추가령구조곡을 이용하며, 압록강–두만강 국경 철도는 선형을 둔 채 고칩니다.
 1단계의 기본 사업비·공구·일정에는 들어 있지 않습니다.</p>
-<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#sum">네 노선</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#level">직선화 정도</a><a href="#border">국경 철도</a><a href="#south">남측 연결</a><a href="#limits">한계와 남은 일</a></nav>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#sum">네 구간</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#level">직선화 정도</a><a href="#border">국경 철도</a><a href="#south">남측 연결</a><a href="#limits">한계와 남은 일</a></nav>
 
 <div class="p2k">
-<div><b>{tot.exist_km:,.0f} → {tot.length_km:,.0f} km</b><span>직선화하는 세 노선의 연장(기존 → 직선화 뒤)</span></div>
+<div><b>{tot.exist_km:,.0f} → {tot.length_km:,.0f} km</b><span>직선화하는 네 구간의 연장(기존 → 직선화 뒤)</span></div>
 <div><b>{tot.new_km:,.0f} km</b><span>기존선을 벗어나 새로 놓는 노반(연장의 {tot.new_km / tot.length_km:.0%})</span></div>
 <div><b>{ST.longest_tunnel_km.max():,.1f} km</b><span>가장 긴 터널 후보. 10 km를 넘는 것은 없습니다</span></div>
 <div><b>{tot.cost_civil_tn:,.1f}조 ~ {tot.cost_bench_tn:,.0f}조 원</b><span>공사비 어림(노반·궤도만 ~ 국내 선형개량 사례 단가). 1단계 사업비와 별도</span></div>
@@ -122,16 +127,16 @@ def build(version, date):
 <h2 id="decide">정한 것</h2>
 <div class="tw"><table><thead><tr><th>항목</th><th>결정</th><th>이 계획에서 한 일</th></tr></thead><tbody>
 <tr><td>범위</td><td>기존 선형을 최대한 직선화하는 수준으로만(2026-12-27)</td><td>새 화물선을 곧게 긋던 v0.3.20의 구상선을 버렸습니다. 기존선에서 크게 벗어나지 않는 범위에서 굽은 곳을 폅니다</td></tr>
-<tr><td>노선</td><td>평양–원산, 서울–원산, 신안주–강계, 길주–혜산(2026-12-27)</td><td>OSM 철도망에서 기존 선형을 뽑았습니다. 서울–원산, 신안주–강계, 길주–혜산을 직선화했습니다</td></tr>
-<tr><td>평양–원산</td><td>기존 노선을 그대로 이용. 너무 돌아감(2026-12-27)</td><td>직선화 대상에서 뺐습니다. 선형을 바꾸지 않고 공사비도 셈하지 않습니다. <a href="#a">평양–원산</a></td></tr>
+<tr><td>노선</td><td>평양–원산, 서울–원산, 신안주–강계, 길주–혜산(2026-12-27)</td><td>OSM 철도망에서 기존 선형을 뽑았습니다. 평산–세포, 서울–원산, 신안주–강계, 길주–혜산을 직선화했습니다</td></tr>
+<tr><td>평양–원산</td><td>추가령구조곡을 이용(2026-12-27)</td><td>평양–평산(평부선) – 평산–세포(청년이천선) – 세포–원산(강원선)으로 갑니다. 평산–세포만 직선화하고, 순천·양덕·고원으로 도는 종전 경로는 쓰지 않습니다. <a href="#a">평양–원산</a></td></tr>
 <tr><td>쓰임</td><td>평양–원산과 가운데 세로 축은 화물 위주, 개마고원은 일반열차(2026-12-26)</td><td>평양–원산, 서울–원산, 신안주–강계는 기울기 12.5‰, 길주–혜산은 25‰로 종단을 그렸습니다</td></tr>
 <tr><td>압록강–두만강</td><td>노반 공사, 현대화, 용량 확대를 기반으로(2026-12-27)</td><td>선형은 펴지 않습니다. 기존 선형 {ut:,.0f} km의 현황을 재고 작업 범위를 적었습니다. 협궤 백무선(백암–무산)은 표준궤로 개궤합니다. <a href="#border">국경 철도</a></td></tr>
 <tr><td>남측 연결</td><td>서울역, 청량리역, 강릉역 포함(2026-12-27)</td><td>남측 선로의 경로와 연장을 실었습니다. <a href="#south">남측 연결</a></td></tr>
 <tr><td>시기</td><td>장기계획(2026-12-26)</td><td>1단계 사업비·공구·3교대 일정에 넣지 않았습니다. 모두 개념 단계(G0)입니다</td></tr>
 </tbody></table></div>
-<p class="note">직선화의 정도는 정해진 것이 아니라 계산을 위해 잡은 가정입니다. "최대한"이라는 말에 따라 세 가지 가운데 가장 큰 것({ad['name']})을 채택했습니다. 신안주–강계를 화물 위주로 본 것, 서울–원산을 북측만 계산한 것도 가정입니다.</p>
+<p class="note">직선화의 정도는 정해진 것이 아니라 계산을 위해 잡은 가정입니다. "최대한"이라는 말에 따라 세 가지 가운데 가장 큰 것({ad['name']})을 채택했습니다. 신안주–강계를 화물 위주로 본 것, 서울–원산을 북측만 계산한 것, 평양에서 추가령구조곡으로 들어가는 길을 평산–세포(청년이천선)로 잡은 것도 가정입니다.</p>
 
-<h2 id="sum">네 노선</h2>
+<h2 id="sum">직선화하는 네 구간</h2>
 <div class="tw"><table class="p2"><thead><tr><th>노선</th><th>기존선</th><th>쓰임</th><th class="n">기존 연장(km)</th><th class="n">직선화 뒤(km)</th><th class="n">새 노반(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">노반·궤도(조 원)</th><th class="n">사례 단가(조 원)</th></tr></thead><tbody>
 {srow}</tbody></table></div>
 <p class="note">새 노반은 기존선에서 {S['new_m']:.0f} m 넘게 벗어난 곳입니다. 터널 후보는 깎기 50 m 초과, 교량 후보는 쌓기 12 m 초과 구간이며(1단계와 같은 기준) 기존 터널·교량이 있는 자리도 들어 있습니다.
@@ -140,7 +145,7 @@ def build(version, date):
 
 <h2 id="map2">지도</h2>
 <iframe class="mapframe" src="map.html#phase2" title="2단계 장기계획: 기존선 직선화" loading="lazy"></iframe>
-<p class="meta mapcap">붉은 점선이 직선화하는 화물 위주 노선, 붉은 실선이 그대로 쓰는 평양–원산, 갈색 점선이 일반열차 노선(길주–혜산)입니다. 중국 쪽 기존 철도는 회색 선, 국경은 잔 점선입니다. 파란 실선은 선형을 그대로 두는 국경 철도, 회색 실선은 남측 연결, 잔 점선은 선로가 끊긴 곳입니다. 바탕은 고도를 색으로 나타낸 지형도이고 커서를 올리면 그 자리의 고도가 나옵니다. <a href="map.html#phase2">전체 화면으로 열기</a></p>
+<p class="meta mapcap">붉은 점선이 직선화하는 화물 위주 구간, 붉은 실선이 그대로 쓰는 평양–평산, 갈색 점선이 일반열차 노선(길주–혜산)입니다. 중국 쪽 기존 철도는 회색 선, 국경은 잔 점선입니다. 파란 실선은 선형을 그대로 두는 국경 철도, 회색 실선은 남측 연결, 잔 점선은 선로가 끊긴 곳입니다. 바탕은 고도를 색으로 나타낸 지형도이고 커서를 올리면 그 자리의 고도가 나옵니다. <a href="map.html#phase2">전체 화면으로 열기</a></p>
 
 {secs}
 <h2 id="level">직선화 정도</h2>
@@ -194,7 +199,7 @@ def build(version, date):
 <li><b>수요를 보지 않았습니다.</b> 화물 물동량과 여객 수요 추정이 없습니다.</li>
 <li><b>수면을 보지 않았습니다.</b> 호수·저수지 자료는 1단계 선형 둘레만 받아 두었습니다.</li>
 <li><b>서울–원산 남측.</b> 백마고지–군사분계선 복원과 서울–백마고지 구간은 남측 사업으로 따로 봐야 합니다.</li>
-<li><b>이번에 없는 것.</b> 개마고원 안쪽(장진·부전) 지선, 압록강 하류(신의주–만포)를 따라가는 선, 삼지연–무산 직접 연결, 평양–원산의 지름길은 없습니다.</li>
+<li><b>이번에 없는 것.</b> 개마고원 안쪽(장진·부전) 지선, 압록강 하류(신의주–만포)를 따라가는 선, 삼지연–무산 직접 연결, 평양–원산의 지름길은 없습니다. 평라선(평양–순천–고원)은 2단계에서 손대지 않습니다.</li>
 </ul>
 <p class="meta">개념계획 {version} · {date} · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_border.csv">phase2_border.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
 """
