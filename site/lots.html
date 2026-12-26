@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공구 구성: 경의고속철도·동해선 축 — v0.3.7</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.7: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>공구 구성: 경의고속철도·동해선 축 — v0.3.8</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.8: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -19,29 +19,82 @@ img{max-width:100%}
 a{color:#1b64be}
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:#fff;font-size:16px}
 .top{background:var(--head);color:#fff}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
-.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
-.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none;padding:4px 0}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px}
+.top a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.top a.on{color:var(--head);background:#fff;font-weight:700}
 main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
 main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
-.hero h1{font-size:30px;margin:.2em 0 .1em}
+main h2{font-size:23px;margin:2.1em 0 .5em}
+main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
+.hero h1{font-size:31px;line-height:1.3;margin:.2em 0 .25em}
+.lead{font-size:18px;line-height:1.7;margin:.3em 0 .7em;max-width:860px}
+.lead b{color:var(--head)}
+.sec-lead{color:var(--ink);margin:.2em 0 .9em;max-width:860px}
 .meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
 .warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
+.badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
 .kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
 .kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.big3 div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.big3 b{display:block;font-size:34px;line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.big3 span{display:block;font-size:14.5px;margin-top:4px}
+.big3 small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin:12px 0}
+.lcard{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 2px;font-size:21px;color:var(--c)}
+.lcard .sub{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.lcard .stops{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;font-size:13px;margin:0 0 10px}
+.lcard .stops span{border:1px solid var(--c);border-radius:999px;padding:1px 9px;font-weight:600}
+.lcard .stops span.s{border-color:var(--line);font-weight:400;color:var(--ink2)}
+.lcard .stops i{font-style:normal;color:var(--ink2)}
+.lcard .stops em{font-style:normal;font-size:12px;color:#8a6c45}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;font-size:14.5px;margin:0 0 10px}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0}
+.facts dd b{font-size:17px;color:var(--head);font-variant-numeric:tabular-nums}
+.facts dd small{color:var(--ink2);font-size:12.5px}
+.lcard img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:auto}
+.lcard .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--head);font-weight:600;background:#fff}
+.btn:hover{background:var(--soft);border-color:#9fb2c3}
+.cbars{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px 12px;align-items:center;font-size:14.5px;margin:10px 0;max-width:860px}
+.cbars .bar{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cbars .bar i{display:block;height:100%;background:#2a6f97;border-radius:0 4px 4px 0;min-width:2px}
+.cbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars .t{font-weight:700;border-top:1.5px solid var(--th);padding-top:6px}
+.cbars small{color:var(--ink2);font-weight:400}
+.tw{overflow-x:auto}
+table.dec td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+table.dec td:nth-child(2){white-space:nowrap}
+.yes{color:#0b6b3a;font-weight:700}.no{color:#a33a2b;font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+details.more>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head)}
+details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.more img{width:100%;border:1px solid var(--line);border-radius:8px}
+ul.caveat{max-width:860px;padding-left:1.2em}
+ul.caveat li{margin:.35em 0}
+.subnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);margin:14px -20px 6px;padding:8px 20px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.subnav a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.subnav a:hover{background:var(--soft)}
+.mapframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
 .card:hover{border-color:#9fb2c3;background:#fafcfd}
 .card b{display:block;color:var(--head);margin-bottom:4px}
 .card span{font-size:13px;color:var(--ink2)}
 table{font-size:14px}
+tbody tr:hover td{background:#f8fafb}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .doc{max-width:860px}
 .doc table{font-size:13.5px;display:block;overflow-x:auto}
@@ -52,6 +105,7 @@ footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
 footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
+@media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 </style><style>
 .lt-sec{border-top:1px solid var(--line);margin-top:34px;padding-top:6px}
 .lt-sec h2{font-size:24px;margin:.4em 0 .1em}
@@ -105,12 +159,12 @@ td.n,td a.id{white-space:nowrap}
 tr.tot td{font-weight:700;border-top:1.5px solid var(--th)}
 td a.id{font-weight:700;text-decoration:none}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.7</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="on">공구</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.8</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="lots.html" class="on">공구</a><a href="tunnels.html" class="">터널</a><a href="map.html" class="">지도</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <section class="hero">
 <h1>공구 구성: 채택 선형 50개 공구</h1>
-<p class="meta">개념계획 v0.3.7 · 2026-12-26 · 경의고속철도 K1 · 동해선 축 K3</p>
+<p class="meta">개념계획 v0.3.8 · 2026-12-26 · 경의고속철도 K1 · 동해선 축 K3</p>
 <p class="warn">채택 선형을 약 20 km씩 나눈 <b>선별용 공구</b>이며 발주 구간이 아닙니다. 터널·교량은 90 m 지형자료의 깎기·쌓기 깊이로 고른 <b>후보</b>입니다.
 <b>개략 사업비</b>는 공구 연장에 지형 가중 단가(철도·고속도로)를 곱하고 기타 인프라와 예비비를 더한 값입니다. 50개 공구 합계 152.90조 원에 국제연결(중국 단둥) 비용을 더한 것이 기본 사업비입니다.
 <b>노반·궤도 공사비</b>는 대안 비교에 쓰는 별도의 값(KDI 공종 단가, 2019년 가격)이며 개략 사업비에 더하지 않습니다.</p>
@@ -172,6 +226,6 @@ document.querySelectorAll('.bars a.row').forEach(r=>{
   r.addEventListener('blur',()=>tip.style.display='none');});})();
 </script>
 </main>
-<footer><div class="in">개념계획 v0.3.7 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.8 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

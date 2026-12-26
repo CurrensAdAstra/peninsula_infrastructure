@@ -15,38 +15,92 @@ from common import DATA, GIS, ROOT
 from render import BASE_CSS, DATE, VERSION, md_to_html
 import lines_page
 import lots_page
+import tunnels_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("map.html", "지도"), ("lines.html", "노선 상세"), ("lots.html", "공구"), ("plan.html", "기본계획"),
-       ("validation.html", "검증 실행계획"), ("sources.html", "출처"), ("index.html#data", "데이터")]
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("map.html", "지도"), ("plan.html", "기본계획"),
+       ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:#fff;font-size:16px}
 .top{background:var(--head);color:#fff}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
-.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
-.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none;padding:4px 0}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px}
+.top a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.top a.on{color:var(--head);background:#fff;font-weight:700}
 main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
 main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
-.hero h1{font-size:30px;margin:.2em 0 .1em}
+main h2{font-size:23px;margin:2.1em 0 .5em}
+main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
+.hero h1{font-size:31px;line-height:1.3;margin:.2em 0 .25em}
+.lead{font-size:18px;line-height:1.7;margin:.3em 0 .7em;max-width:860px}
+.lead b{color:var(--head)}
+.sec-lead{color:var(--ink);margin:.2em 0 .9em;max-width:860px}
 .meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
 .warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
+.badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
 .kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
 .kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.big3 div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.big3 b{display:block;font-size:34px;line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.big3 span{display:block;font-size:14.5px;margin-top:4px}
+.big3 small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin:12px 0}
+.lcard{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 2px;font-size:21px;color:var(--c)}
+.lcard .sub{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.lcard .stops{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;font-size:13px;margin:0 0 10px}
+.lcard .stops span{border:1px solid var(--c);border-radius:999px;padding:1px 9px;font-weight:600}
+.lcard .stops span.s{border-color:var(--line);font-weight:400;color:var(--ink2)}
+.lcard .stops i{font-style:normal;color:var(--ink2)}
+.lcard .stops em{font-style:normal;font-size:12px;color:#8a6c45}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;font-size:14.5px;margin:0 0 10px}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0}
+.facts dd b{font-size:17px;color:var(--head);font-variant-numeric:tabular-nums}
+.facts dd small{color:var(--ink2);font-size:12.5px}
+.lcard img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:auto}
+.lcard .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--head);font-weight:600;background:#fff}
+.btn:hover{background:var(--soft);border-color:#9fb2c3}
+.cbars{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px 12px;align-items:center;font-size:14.5px;margin:10px 0;max-width:860px}
+.cbars .bar{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cbars .bar i{display:block;height:100%;background:#2a6f97;border-radius:0 4px 4px 0;min-width:2px}
+.cbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars .t{font-weight:700;border-top:1.5px solid var(--th);padding-top:6px}
+.cbars small{color:var(--ink2);font-weight:400}
+.tw{overflow-x:auto}
+table.dec td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+table.dec td:nth-child(2){white-space:nowrap}
+.yes{color:#0b6b3a;font-weight:700}.no{color:#a33a2b;font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+details.more>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head)}
+details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.more img{width:100%;border:1px solid var(--line);border-radius:8px}
+ul.caveat{max-width:860px;padding-left:1.2em}
+ul.caveat li{margin:.35em 0}
+.subnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);margin:14px -20px 6px;padding:8px 20px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.subnav a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.subnav a:hover{background:var(--soft)}
+.mapframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
 .card:hover{border-color:#9fb2c3;background:#fafcfd}
 .card b{display:block;color:var(--head);margin-bottom:4px}
 .card span{font-size:13px;color:var(--ink2)}
 table{font-size:14px}
+tbody tr:hover td{background:#f8fafb}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .doc{max-width:860px}
 .doc table{font-size:13.5px;display:block;overflow-x:auto}
@@ -57,6 +111,7 @@ footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
 footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
+@media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 """
 
 
@@ -123,6 +178,7 @@ def index():
         ("downloads/alignment_alternatives.geojson", "선형 대안(GeoJSON)", "대안 선형과 경유역 — QGIS에서 열기"),
         ("downloads/lot_register.csv", "선형 공구 표", "채택 선형(K1·K3)을 나눈 공구: 공구명, 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비, 개략 사업비"),
         ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
+        ("downloads/tunnel_register.csv", "터널 후보 목록", "터널별 위치, 연장, 입·출구 좌표와 표고, 기울기, 토피, 곡선반경, 공사비"),
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
         ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
         ("downloads/lots.geojson", "선형 공구(GeoJSON)", "채택 선형 공구별 선 — QGIS에서 열기"),
@@ -131,50 +187,117 @@ def index():
         ("downloads/river_crossings.geojson", "하천 교차(GeoJSON)", "교차 후보 점"),
     ]
     dl = "".join(f'<li><a href="{f}">{t}</a> — {d} <code>{f.split("/")[-1]}</code></li>' for f, t, d in data_files)
+    # ---- 요약에 쓰는 값
+    def A_(axis, code):
+        return alt_df[(alt_df.axis == axis) & (alt_df.alt == code)].iloc[0]
+    k1 = alt_df[(alt_df.axis == "서부") & (alt_df.decision == "채택") & alt_df.rep.astype(bool)].iloc[0]
+    li = [0.0, 0.1, 0.3, 1.0].index(float(k1.lam))
+    k2, k1a = A_("서부", f"K2-S{li}"), A_("서부", f"K1A-S{li}")
+    exw, exe = A_("서부", "A"), A_("동부", "A")
+    intl, bx = sm["intl"], sm["border_ext"]
+
+    def lcard(axis, title, sub, stops, row, ex, run_key, vmax, img, anchor, c):
+        g = lot[lot.axis == axis]
+        L, tb = g.length_km.sum(), g.tunnel_km.sum() + g.bridge_km.sum()
+        st_ = "".join((f"<em>{n[1:]}</em>" if n.startswith("|") else f'<span class="{"s" if n.startswith("~") else ""}">{n.lstrip("~")}</span>') + ("<i>–</i>" if k < len(stops) - 1 else "")
+                      for k, n in enumerate(stops))
+        return f"""<div class="lcard" style="--c:{c}"><h3>{title}</h3><p class="sub">{sub}</p><div class="stops">{st_}</div>
+<dl class="facts"><dt>북측 신설</dt><dd><b>{L:,.1f} km</b> <small>기존 철도 회랑 {ex.length_km:,.0f} km보다 {ex.length_km - L:,.0f} km 짧음</small></dd>
+<dt>주행시간</dt><dd><b>{row[run_key]:,.0f}분</b> <small>북측 구간, 최고 {vmax} km/h · 기존 회랑 선형이면 {ex[run_key]:,.0f}분</small></dd>
+<dt>터널·교량 후보</dt><dd><b>{tb:,.0f} km</b> <small>연장의 {tb / L:.0%}(터널 {g.tunnel_km.sum():,.0f} · 교량 {g.bridge_km.sum():,.0f} km)</small></dd>
+<dt>개략 사업비</dt><dd><b>{ax[axis]['total']:,.2f}조 원</b> <small>철도·고속도로·기타 인프라, 예비비 포함</small></dd>
+<dt>공구</dt><dd><b>{len(g)}개</b> <small>약 20 km 단위</small></dd></dl>
+<img src="assets/{img}" alt="{title} 채택 선형 지도" loading="lazy">
+<div class="go"><a class="btn" href="lines.html#{anchor}">노선 상세</a><a class="btn" href="lots.html#{anchor}">공구 {len(g)}개</a><a class="btn" href="map.html#{anchor}">지도</a></div></div>"""
+    cards2 = (lcard("서부", "경의고속철도", "서부축 · 여객전용 고속선 · 광명·서울에서 신의주, 중국 단둥 연결",
+                    ["~광명", "~서울", "~도라산", "|군사분계선", "개성", "사리원", "평양", "신안주", "정주", "신의주"], k1, exw, "run_min_350", 350, "line_west.svg", "west", "#5b3fd1")
+              + lcard("동부", "동해선 축", "동부축 · 여객·화물 혼용선 · 제진에서 두만강 국경, 러시아 하산 연결",
+                      ["~제진", "|군사분계선", "고성", "원산", "청진", "라선", "두만강 국경"], k3, exe, "run_min_200", 200, "line_east.svg", "east", "#008f75"))
+    cost_items = [("고속도로", sc["road"], f"{sc['length_km']:,.1f} km, 철도와 같은 회랑으로 가정"), ("철도", sc["rail"], "복선전철, 지형 가중 단가"),
+                  ("전력·통신·가설·물류", sc["other"], "일괄 가정"), ("국제연결(중국 단둥)", sc["intl"], "접속선과 국경 철도교 분담분"),
+                  ("예비비", sc["contingency"], "위 합계의 20%")]
+    mx = max(v for _, v, _ in cost_items)
+    cbars = "".join(f'<div>{n} <small>{d}</small></div><div class="bar"><i style="width:{v / mx * 100:.1f}%"></i></div><div class="v">{v:,.2f}</div>' for n, v, d in cost_items)
+    cbars += f'<div class="t">총계</div><div class="t"></div><div class="v t">{sc["total"]:,.2f}조 원</div>'
+    dec = [("해주", "경유하지 않음", f"경유하면 {k2.length_km - k1.length_km:,.0f} km 길어지고 {k2.run_min_350 - k1.run_min_350:,.0f}분 더 걸리며 노반·궤도 공사비가 {k2.cost_struct_tn - k1.cost_struct_tn:,.2f}조 원 늘어납니다."),
+           ("안주 일대", "신안주에서 꺾음", f"평양–정주 직결보다 {k1.length_km - k1a.length_km:,.1f} km 길고 {k1.cost_struct_tn - k1a.cost_struct_tn:,.2f}조 원 더 들지만 신안주를 지납니다."),
+           ("함흥", "경유하지 않음", f"함흥역 경유안보다 {hv.length_km - k3.length_km:,.1f} km 짧고 {hv.run_min_200 - k3.run_min_200:,.0f}분 빠릅니다. 노반·궤도 공사비는 {hv_dc:,.2f}조 원 더 듭니다. 함흥 시가지는 역 위치 검토에서 잇습니다."),
+           ("사리원·원산", "경유", "사리원은 비용이 가장 낮은 통로에, 원산은 지형상 모든 선형이 지나는 자리에 있습니다."),
+           ("국경", "두만강 국경과 단둥 연결 포함", f"라선–두만강 국경 {bx['length_km']:,.1f} km({bx['total']:,.2f}조 원)와 신의주–단둥 국제연결({intl['total']:,.2f}조 원)이 사업비에 들어 있습니다.")]
+    drows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in dec)
     body = f"""
 <section class="hero">
-<h1>북한 지역 국가 기간 인프라 구축 기본계획</h1>
-<p class="meta">개념계획 {VERSION} · {DATE} · 교통·전력·통신 통합 기간망 · 민간 재건·공공서비스</p>
-<p class="warn">통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 개념계획입니다. 모든 수치는 기획용 가정이며,
-지도의 선은 기존 OSM 선로·도로를 따른 <b>참조선</b>과 90 m 지형자료로 만든 <b>선별용 선형</b>이며 시공선형이 아닙니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 포함되지 않습니다.</p>
+<h1>북한 지역 국가 기간 인프라 개념계획</h1>
+<p class="lead">통일 이후를 가정해, 군사분계선에서 신의주와 두만강 국경까지 <b>철도와 고속도로 {sc['length_km']:,.0f} km</b>를 새로 놓는 민간 개념계획입니다.
+서쪽의 경의고속철도와 동쪽의 동해선 축, 두 노선으로 이루어지며 개략 사업비는 <b>{sc['total']:,.0f}조 원</b>입니다.</p>
+<div class="badges"><span>{VERSION} · {DATE}</span><span>단계: 개념(G0), 승인·설계 전</span><span>선형: 90 m 지형자료로 만든 선별용</span><span>민간 재건·공공서비스 목적</span></div>
 </section>
-<div class="kpis">{kp}</div>
-<h2>개념 회랑 지도</h2>
-<p>공구를 누르면 위치·지형·하천 교차 정보가 나옵니다. 아래 표에서 공구를 고르면 지도가 이동합니다. <a href="map.html">전체 화면으로 열기</a></p>
+<div class="big3">
+<div><b>{sc['length_km']:,.1f} km</b><span>북측 신설 연장</span><small>경의고속철도 {ax['서부']['length_km']:,.1f} km + 동해선 축 {ax['동부']['length_km']:,.1f} km</small></div>
+<div><b>{sc['total']:,.2f}조 원</b><span>개략 사업비(예비비 포함)</span><small>서부 {ax['서부']['total']:,.2f} + 동부 {ax['동부']['total']:,.2f}조 원 · 동시 착수 시 연 최대 {sm['peak_annual']:,.2f}조 원</small></div>
+<div><b>{len(lot)}개 공구</b><span>약 20 km 단위로 나눈 구간</span><small>공구마다 지도·좌표·종단면·사업비·터널·교량 후보</small></div>
+</div>
+
+<h2 id="lines">두 노선</h2>
+<p class="sec-lead">기존 철도를 따라가지 않고 지형을 보고 곧게 편 새 선형입니다. 색이 칠해진 역이 북측 경유역입니다.</p>
+<div class="lines2">{cards2}</div>
+
+<h2 id="cost">사업비 {sc['total']:,.2f}조 원의 구성</h2>
+<p class="sec-lead">공구 연장에 지형(평지·구릉·산지)별 km당 단가를 곱해 더했습니다. 단위는 조 원입니다.</p>
+<div class="cbars">{cbars}</div>
+<p class="meta">토지보상, 발전소, 차량, 국경역·통관 시설, 금융비용, 남측 국내 사업은 들어 있지 않습니다. 공구별 금액은 <a href="lots.html">공구</a>에, 계산식은 <a href="downloads/planning_model.xlsx">Excel 모델</a>에 있습니다.
+v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p>
+
+<h2 id="decisions">정해진 것</h2>
+<div class="tw"><table class="dec"><thead><tr><th>대상</th><th>결정</th><th>근거</th></tr></thead><tbody>{drows}</tbody></table></div>
+
+<h2 id="caveat">이 수치를 읽을 때</h2>
+<ul class="caveat">
+<li><b>시공선형이 아닙니다.</b> 90 m 지형자료로 만든 선별용 선형이라 좌표, 공구 경계, 터널·교량 위치는 측량과 지질조사 뒤에 다시 정합니다.</li>
+<li><b>터널·교량은 후보입니다.</b> 깎기 25 m, 쌓기 12 m를 넘는 구간을 고른 것이며 구조물 수량이 아닙니다.</li>
+<li><b>사업비는 기획용 가정입니다.</b> 국내 사업의 km당 사업비를 지형별로 적용했습니다. 곧게 편 선형은 터널·교량이 많아 실제보다 낮게 잡혔을 수 있습니다.</li>
+<li><b>전제가 있습니다.</b> 민간 행정과 안전한 건설이 가능한 상황을 가정했습니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 없습니다.</li>
+</ul>
+
+<h2 id="map">지도에서 보기</h2>
+<p class="sec-lead">선을 누르면 공구 요약이 나옵니다. <a href="map.html">전체 화면으로 열기</a></p>
 <iframe class="mapframe" src="map.html" title="개념 회랑 대화형 지도" loading="lazy"></iframe>
-<h2>참조선 구간 요약(v0.2)</h2>
-<p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
-<table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
-<th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
-<h2>선형 대안: 얼마나 곧게 펼 수 있나</h2>
-<p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
-λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
-<b>경로 결정: 해주와 함흥은 경유하지 않고, 안주 일대는 신안주에서 꺾습니다.</b> 경의고속철도는 해주 미경유·신안주 경유안(K1), 동해선 축은 함흥 미경유안(K3)을 채택했고, 해주 경유안(K2)과 평양–정주 직결안(K1A)은 비교 근거로만 표에 남겼습니다.
-v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 함흥을 경유하는 선이 노반·궤도 공사비가 {hv_dc:.2f}조 원 적지만 v0.3.3에서 함흥 미경유를 다시 확정했습니다.
-v0.3.5에서 직선화·경로안 선형의 기준 미달 곡선을 없애고(원곡선 반경 2,900 m, 경의고속철도 6,100 m) 모든 대안을 다시 계산했으며, 기본 사업비를 채택 선형 공구 기준으로 바꿨습니다. v0.3.6에서 라선–두만강 국경 구간과 중국 단둥 국제연결 비용을 기본 사업비에 넣었습니다.
-두 채택 경로의 상세 설명은 <a href="lines.html">노선 상세</a>에, 채택 경로를 약 20 km씩 나눈 공구별 구성은 <a href="lots.html">공구 구성</a>에 있습니다.
-표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
-<table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
-<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table>
-<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
-시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다. 터널·교량 후보는 90 m DEM 종단 선별 결과이며 구조물 수량이 아닙니다.</p>
-<p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도"></p>
-<p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도"></p>
-<p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비"></p>
-<p>방법·한계와 경유 도시(사리원·원산·함흥) 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
-<h2>문서</h2>
+
+<h2 id="more">더 자세히</h2>
 <div class="cards">
-<a class="card" href="lines.html"><b>노선 상세</b><span>경의고속철도·동해선 축 채택 경로: 구간별 지형·터널·교량 후보, 종단면도, 하천, 남측 구간, 국경 연결</span></a>
-<a class="card" href="lots.html"><b>공구 구성</b><span>채택 선형을 약 20 km씩 나눈 50개 공구: 공구명, 위치도, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
-<a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선·공구, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
-<a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5), V01~V08 세부 작업·완료 기준·선후관계</span></a>
-<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준·공종 단가, 남측 시설 현황(공식 자료 대조)</span></a>
+<a class="card" href="lines.html"><b>노선 상세</b><span>두 노선의 구간별 지형, 종단면도, 터널·교량 후보, 하천, 남측 구간, 국경 연결, 대안 비교</span></a>
+<a class="card" href="lots.html"><b>공구 50개</b><span>공구마다 위치도, 좌표, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
+<a class="card" href="tunnels.html"><b>터널</b><span>터널 후보의 길이·토피·기울기·입출구 좌표, 설계 가정, 방재 기준</span></a>
+<a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증</span></a>
+<a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5)과 검증 과제 V01~V08</span></a>
+<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준, 공종 단가, 남측 시설 현황</span></a>
 <a class="card" href="downloads/01_master_plan.pdf"><b>PDF 내려받기</b><span>인쇄용 기본계획 전체</span></a>
 </div>
-<h2 id="data">데이터 내려받기</h2>
+
+<details class="more"><summary>선형 대안 비교: 얼마나 곧게 펼 수 있나</summary>
+<p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
+λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
+표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
+<div class="tw"><table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
+<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table></div>
+<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
+시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다.</p>
+<p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도" loading="lazy"></p>
+<p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도" loading="lazy"></p>
+<p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비" loading="lazy"></p>
+<p>방법·한계와 경유 도시 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
+</details>
+<details class="more"><summary>참조선 구간 요약(v0.2): 기존 철도를 따른 7개 구간</summary>
+<p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
+<div class="tw"><table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
+<th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
+</details>
+<details class="more" id="data"><summary>데이터 내려받기</summary>
 <ul class="dl">{dl}</ul>
 <p class="meta">GIS·표 데이터는 OpenStreetMap 파생 데이터로 ODbL 1.0을 따릅니다. 원본과 재현 스크립트는 <a href="{REPO}">GitHub 저장소</a>에 있습니다.</p>
+</details>
+<script>if(location.hash==='#data')document.getElementById('data').open=true;addEventListener('hashchange',()=>{{if(location.hash==='#data')document.getElementById('data').open=true}});</script>
 """
     return page(f"국가 기간 인프라 개념계획 {VERSION}", body, "index.html")
 
@@ -195,6 +318,8 @@ def main():
     (SITE / "lines.html").write_text(page(f"노선 상세: 경의고속철도·동해선 축 — {VERSION}", lb, "lines.html", lh), encoding="utf-8")
     lb, lh = lots_page.build_index(VERSION, DATE)
     (SITE / "lots.html").write_text(page(f"공구 구성: 경의고속철도·동해선 축 — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
+    tb_, th_ = tunnels_page.build(VERSION, DATE)
+    (SITE / "tunnels.html").write_text(page(f"터널 후보 제원: 경의고속철도·동해선 축 — {VERSION}", tb_, "tunnels.html", th_), encoding="utf-8")
     lots_page.write_downloads(SITE / "downloads" / "lots")
     for fname, title, lb, lh in lots_page.build_all(VERSION, DATE):
         (SITE / fname).write_text(page(f"{title} — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
@@ -214,7 +339,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())

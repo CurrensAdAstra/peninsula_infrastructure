@@ -11,6 +11,7 @@
 - **R10** 국토교통부고시 「철도의 건설기준에 관한 규정」(제2025-244호, 2025-05-16 시행): https://www.law.go.kr/행정규칙/철도의건설기준에관한규정 (본문 https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000259150). 국토교통부령 「철도건설규칙」(제1480호) 제4조가 세부 수치를 이 고시에 위임한다: https://www.law.go.kr/법령/철도건설규칙
 - **R11** KDI 공공투자관리센터 「예비타당성조사 수행을 위한 세부지침 도로·철도부문 연구」(2021.5): https://pimac.kdi.re.kr/study/study_view.jsp?pub_no=17190&pageNo=2&classcd=F7
 - **R14** 신압록강대교(국제연결 교량 단가 벤치마크): 총연장 3,026 m, 폭 33 m, 왕복 4차로 사장교, 약 22억 위안(약 4,430억 원, 중국 부담), 2014년 완공, 2026-10-15 개통. 경향신문 2026-10-15: https://www.khan.co.kr/article/202610151129001/ . 조중친선다리 길이 0.95 km와 접속 거리는 OpenStreetMap(way 288979790, 45763861, 485636800)에서 쟀다
+- **R15** 터널: 「철도시설의 기술기준」(국토교통부고시 제2023-434호, 터널 방재) https://www.codil.or.kr/filebank/moct2014//202307/MOCT3092_0.PDF?nserialno=3092 . 복선 터널 내공단면적 사례: 경부 107 m², 호남 96.7 m², 중앙선 63.4~66 m²(한국철도기술연구원 2015, https://www.codil.or.kr/filebank/original/RK/OTKCRK160124/OTKCRK160124.pdf), 경강선 68.0 m²(https://www.codil.or.kr/filebank/original/RK/OTKCRK220201/OTKCRK220201.pdf)
 
 ### 선형 기준(R10, 대안 분석에 적용)
 

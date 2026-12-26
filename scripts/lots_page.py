@@ -384,6 +384,14 @@ def build_lot(r, reg, st, xs, pts, version, date):
             f"<tbody>{crow_}</tbody></table></div>")
     clon, clat = float(Gs.lon.iloc[len(Gs) // 2]), float(Gs.lat.iloc[len(Gs) // 2])
     checks = "".join(f"<li>{H.escape(c)}</li>" for c in _checks(r, T, S, X)) or "<li>이 공구에만 해당하는 특이 사항은 선별 단계에서 나오지 않았습니다.</li>"
+    gl = reg[reg.axis == r.axis]
+    avg = gl.base_total_eok.sum() / gl.length_km.sum()
+    mine = r.base_total_eok / L
+    cmp_ = "노선 평균과 비슷합니다" if abs(mine / avg - 1) < 0.03 else f"노선 평균({avg:,.0f}억 원)보다 {abs(mine / avg - 1):.0%} {'높습니다' if mine > avg else '낮습니다'}"
+    tb = r.tunnel_km + r.bridge_km
+    lead = (f"{span} 사이 {L:,.1f} km 구간입니다. " + (f"터널 후보 {r.tunnel_km:,.1f} km와 교량 후보 {r.bridge_km:,.1f} km가 연장의 {tb / L:.0%}를 차지하는 {r.lot_type} 공구입니다. " if tb >= 0.05
+            else "터널·교량 후보가 없는 토공 공구입니다. ")
+            + f"개략 사업비는 {r.base_total_eok / 1e4:,.2f}조 원이고, km당 {mine:,.0f}억 원으로 {cmp_}.")
     js = dict(color=col, colors=STRUCT_COLOR, fit=True, rtol=0.3,
               x=[round(float(v), 2) for v in G.abs_km], z=[round(float(v)) for v in G.z], p=[round(float(v), 1) for v in G.p],
               runs=[[q.kind, q.from_km, q.to_km, q.max_depth_m] for q in S.itertuples()],
@@ -397,30 +405,32 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <p class="meta">{H.escape(r.lot_no)} · {H.escape(span)} · {H.escape(leg_disp(r.leg))} 구간 · 군사분계선 기준 {r.km_from:,.1f}–{r.km_to:,.1f} km · 개념계획 {version} · {date}</p>
 </section>
 {pn}
+<p class="lead">{H.escape(lead)}</p>
 <div class="kpis k5">{kph}</div>
-<h2>위치도</h2>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#s-map">위치도</a><a href="#s-prof">종단면도</a><a href="#s-comp">구성</a><a href="#s-coord">좌표</a><a href="#s-cost">개략 사업비</a><a href="#s-civil">공종 구성</a><a href="#s-struct">터널·교량 후보</a><a href="#s-river">하천 교차</a><a href="#s-check">검토할 점</a></nav>
+<h2 id="s-map">위치도</h2>
 <figure class="fig"><img src="assets/lot_maps/{r.lot_id}.svg" alt="{r.lot_id} 공구 위치도: 음영기복 위에 선형, 터널·교량 후보, 하천 교차, 주변 지명">
 <figcaption><span class="lg"><span><b style="background:{col}"></b>이 공구(토공)</span><span><b style="background:{STRUCT_COLOR['터널 후보']}"></b>터널 후보</span>
 <span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보</span><span><b style="background:{col};opacity:.45;height:4px"></b>이웃 공구</span>
 <span><b style="background:#0e3d7e;width:10px;transform:rotate(45deg)"></b>대·중하천 교차</span><span><b style="background:#7fb2e0;height:3px"></b>하천(OSM)</span>
 <span><b style="background:repeating-linear-gradient(90deg,#6b7480 0 5px,transparent 5px 8px);height:3px"></b>기존 철도(OSM)</span><span>○ 5 km 거리표</span></span>
 음영기복: Copernicus GLO-90 · 하천·철도·지명: © OpenStreetMap contributors · <a href="map.html#{r.lot_id}">대화형 지도에서 보기</a></figcaption></figure>
-<h2>종단면도</h2>
+<h2 id="s-prof">종단면도</h2>
 <p class="note">회색 면은 지반고(100 m 측점), 선은 최대 기울기 {T['grade_lab']}를 지키며 깎기·쌓기를 최소로 한 계획 종단선입니다. 세로축은 이 공구의 표고 범위에 맞췄습니다. 마우스를 올리거나 누르면 위치별 값이 나옵니다.</p>
 <div class="prof" data-axis="lot" role="img" aria-label="{r.lot_id} 공구 종단면도: 지반고와 계획 종단선, 터널·교량 후보 구간">
 <div class="lg"><span><b style="background:#e3e8ec;border:1px solid #9aa5b1"></b>지반고</span><span><b style="background:{col};height:3px"></b>계획 종단선</span>
 <span><b style="background:{STRUCT_COLOR['터널 후보']}"></b>터널 후보(깎기 25 m 초과)</span><span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보(쌓기 12 m 초과)</span>
 <span><b style="background:#0e3d7e;width:10px"></b>대·중하천 교차</span></div>
 <svg></svg><div class="tip"></div></div>
-<h2>구성</h2>
+<h2 id="s-comp">구성</h2>
 <div class="two"><div><h3>위치</h3>{dl(loc)}</div><div><h3>지형과 선형</h3>{dl(geo)}</div></div>
-<h2>좌표</h2>
+<h2 id="s-coord">좌표</h2>
 <p class="note">선형 중심선의 좌표입니다. 경위도는 WGS84, 평면좌표는 UTM 52N(EPSG:32652)입니다. 1 km 간격으로 적었으며 100 m 간격 전체는 내려받기 파일에 있습니다.
 공구 중간점 {clat:.5f}°N {clon:.5f}°E · 범위 {Gs.lat.min():.4f}~{Gs.lat.max():.4f}°N, {Gs.lon.min():.4f}~{Gs.lon.max():.4f}°E.
 90 m 지형자료로 만든 선별용 선형이므로 측량·시공 좌표로 쓸 수 없습니다.</p>
 {ctab}
 <p class="note">내려받기: <a href="downloads/lots/{r.lot_id}_points.csv">100 m 측점 좌표(CSV)</a> · <a href="downloads/lots/{r.lot_id}.geojson">공구 선형·구조물 후보·하천 교차(GeoJSON)</a> · <a href="assets/lot_maps/{r.lot_id}.svg">위치도(SVG)</a></p>
-<h3>개략 사업비</h3>
+<h3 id="s-cost">개략 사업비</h3>
 <div class="tw"><table><thead><tr><th>항목</th><th class="n">연장(km)</th><th class="n">지형 가중 단가(억 원/km)</th><th class="n">금액(억 원)</th></tr></thead><tbody>
 <tr><td>철도(복선전철)</td><td class="n">{L:,.2f}</td><td class="n">{r.rail_unit_eok:,.0f}</td><td class="n">{eok(r.base_rail_eok)}</td></tr>
 <tr><td>고속도로</td><td class="n">{L:,.2f}</td><td class="n">{r.road_unit_eok:,.0f}</td><td class="n">{eok(r.base_road_eok)}</td></tr>
@@ -429,16 +439,16 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <tr class="tot"><td>합계</td><td class="n">{L:,.2f}</td><td class="n">{r.base_total_eok / L:,.0f}</td><td class="n">{eok(r.base_total_eok)}</td></tr></tbody></table></div>
 <p class="note">{"기본 사업비에 들어가는 값입니다." if inb else "라선–두만강 국경 구간은 기본 사업비에 넣지 않았습니다. 넣을 경우의 값이며 기타 인프라는 배분하지 않았습니다."}
 단가는 평지·구릉·산지 비율로 가중했습니다(철도 400/450/550, 고속도로 400/500/700억 원/km). 고속도로는 철도와 같은 회랑·같은 연장으로 가정했습니다. 토지보상·차량·금융비용은 들어 있지 않습니다.</p>
-<h3>공종 구성과 노반·궤도 공사비</h3>
+<h3 id="s-civil">공종 구성과 노반·궤도 공사비</h3>
 <div class="bars"><div class="bar" style="height:18px">{bar}</div></div>
 <div class="tw"><table><thead><tr><th>공종</th><th class="n">연장(km)</th><th class="n">연장 비율</th><th class="n">단가(억 원/km)</th><th class="n">금액(억 원)</th><th class="n">금액 비율</th></tr></thead>
 <tbody>{crow}</tbody></table></div>
 <p class="note">KDI 2021 복선 공종 단가(2019년 가격)로 계산한 철도 노반·궤도만의 값입니다. 대안 비교용이며 위 개략 사업비와는 다른 방법이라 서로 더하지 않습니다.</p>
-<h3>터널·교량 후보 {len(S)}곳</h3>
+<h3 id="s-struct">터널·교량 후보 {len(S)}곳</h3>
 {stab}
-<h3>하천 교차 {len(X)}곳</h3>
+<h3 id="s-river">하천 교차 {len(X)}곳</h3>
 {xtab}
-<h2>검토할 점</h2>
+<h2 id="s-check">검토할 점</h2>
 <ul>{checks}</ul>
 <p class="note">90 m 지표면 자료(수목·건물 포함)로 만든 선별 결과입니다. 구조물의 위치·길이와 공구 경계는 측량·지질조사와 설계를 거쳐 다시 정합니다.</p>
 {pn}

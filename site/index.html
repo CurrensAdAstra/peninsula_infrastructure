@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간 인프라 개념계획 v0.3.7</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.7: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>국가 기간 인프라 개념계획 v0.3.8</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.8: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -19,29 +19,82 @@ img{max-width:100%}
 a{color:#1b64be}
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:#fff;font-size:16px}
 .top{background:var(--head);color:#fff}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
-.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
-.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none;padding:4px 0}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px}
+.top a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.top a.on{color:var(--head);background:#fff;font-weight:700}
 main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
 main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
-.hero h1{font-size:30px;margin:.2em 0 .1em}
+main h2{font-size:23px;margin:2.1em 0 .5em}
+main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
+.hero h1{font-size:31px;line-height:1.3;margin:.2em 0 .25em}
+.lead{font-size:18px;line-height:1.7;margin:.3em 0 .7em;max-width:860px}
+.lead b{color:var(--head)}
+.sec-lead{color:var(--ink);margin:.2em 0 .9em;max-width:860px}
 .meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
 .warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
+.badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
 .kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
 .kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.big3 div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.big3 b{display:block;font-size:34px;line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.big3 span{display:block;font-size:14.5px;margin-top:4px}
+.big3 small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin:12px 0}
+.lcard{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 2px;font-size:21px;color:var(--c)}
+.lcard .sub{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.lcard .stops{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;font-size:13px;margin:0 0 10px}
+.lcard .stops span{border:1px solid var(--c);border-radius:999px;padding:1px 9px;font-weight:600}
+.lcard .stops span.s{border-color:var(--line);font-weight:400;color:var(--ink2)}
+.lcard .stops i{font-style:normal;color:var(--ink2)}
+.lcard .stops em{font-style:normal;font-size:12px;color:#8a6c45}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;font-size:14.5px;margin:0 0 10px}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0}
+.facts dd b{font-size:17px;color:var(--head);font-variant-numeric:tabular-nums}
+.facts dd small{color:var(--ink2);font-size:12.5px}
+.lcard img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:auto}
+.lcard .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--head);font-weight:600;background:#fff}
+.btn:hover{background:var(--soft);border-color:#9fb2c3}
+.cbars{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px 12px;align-items:center;font-size:14.5px;margin:10px 0;max-width:860px}
+.cbars .bar{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cbars .bar i{display:block;height:100%;background:#2a6f97;border-radius:0 4px 4px 0;min-width:2px}
+.cbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars .t{font-weight:700;border-top:1.5px solid var(--th);padding-top:6px}
+.cbars small{color:var(--ink2);font-weight:400}
+.tw{overflow-x:auto}
+table.dec td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+table.dec td:nth-child(2){white-space:nowrap}
+.yes{color:#0b6b3a;font-weight:700}.no{color:#a33a2b;font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+details.more>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head)}
+details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.more img{width:100%;border:1px solid var(--line);border-radius:8px}
+ul.caveat{max-width:860px;padding-left:1.2em}
+ul.caveat li{margin:.35em 0}
+.subnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);margin:14px -20px 6px;padding:8px 20px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.subnav a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.subnav a:hover{background:var(--soft)}
+.mapframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
 .card:hover{border-color:#9fb2c3;background:#fafcfd}
 .card b{display:block;color:var(--head);margin-bottom:4px}
 .card span{font-size:13px;color:var(--ink2)}
 table{font-size:14px}
+tbody tr:hover td{background:#f8fafb}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .doc{max-width:860px}
 .doc table{font-size:13.5px;display:block;overflow-x:auto}
@@ -52,54 +105,98 @@ footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
 footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
+@media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.7</a><a href="index.html" class="on">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.8</a><a href="index.html" class="on">개요</a><a href="lines.html" class="">노선</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="map.html" class="">지도</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <section class="hero">
-<h1>북한 지역 국가 기간 인프라 구축 기본계획</h1>
-<p class="meta">개념계획 v0.3.7 · 2026-12-26 · 교통·전력·통신 통합 기간망 · 민간 재건·공공서비스</p>
-<p class="warn">통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 개념계획입니다. 모든 수치는 기획용 가정이며,
-지도의 선은 기존 OSM 선로·도로를 따른 <b>참조선</b>과 90 m 지형자료로 만든 <b>선별용 선형</b>이며 시공선형이 아닙니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 포함되지 않습니다.</p>
+<h1>북한 지역 국가 기간 인프라 개념계획</h1>
+<p class="lead">통일 이후를 가정해, 군사분계선에서 신의주와 두만강 국경까지 <b>철도와 고속도로 992 km</b>를 새로 놓는 민간 개념계획입니다.
+서쪽의 경의고속철도와 동쪽의 동해선 축, 두 노선으로 이루어지며 개략 사업비는 <b>153조 원</b>입니다.</p>
+<div class="badges"><span>v0.3.8 · 2026-12-26</span><span>단계: 개념(G0), 승인·설계 전</span><span>선형: 90 m 지형자료로 만든 선별용</span><span>민간 재건·공공서비스 목적</span></div>
 </section>
-<div class="kpis"><div class="kpi"><div class="v">992.1 km</div><div class="l">북측 신설 연장(채택 선형)</div><div class="s">경의고속철도 353.8 km · 동해선 축 638.2 km(두만강 국경까지, 라선–국경 37.6 km 포함)</div></div><div class="kpi"><div class="v">153.31조 원</div><div class="l">개략 사업비(예비비 포함)</div><div class="s">서부 53.31 · 동부 100.00 · 국제연결(중국) 0.41 포함 · v0.3.4까지 160.85 · v0.1 148.32</div></div><div class="kpi"><div class="v">50개</div><div class="l">채택 선형 공구(약 20 km)</div><div class="s">경의 18개 · 동해선 32개 · 공구별 사업비·구조물 후보</div></div><div class="kpi"><div class="v">209곳</div><div class="l">하천 교차 후보(채택 선형)</div><div class="s">대 15 · 중 52 · 소 142 — 교량 수량 아님</div></div></div>
-<h2>개념 회랑 지도</h2>
-<p>공구를 누르면 위치·지형·하천 교차 정보가 나옵니다. 아래 표에서 공구를 고르면 지도가 이동합니다. <a href="map.html">전체 화면으로 열기</a></p>
+<div class="big3">
+<div><b>992.1 km</b><span>북측 신설 연장</span><small>경의고속철도 353.8 km + 동해선 축 638.2 km</small></div>
+<div><b>153.31조 원</b><span>개략 사업비(예비비 포함)</span><small>서부 53.31 + 동부 100.00조 원 · 동시 착수 시 연 최대 24.95조 원</small></div>
+<div><b>50개 공구</b><span>약 20 km 단위로 나눈 구간</span><small>공구마다 지도·좌표·종단면·사업비·터널·교량 후보</small></div>
+</div>
+
+<h2 id="lines">두 노선</h2>
+<p class="sec-lead">기존 철도를 따라가지 않고 지형을 보고 곧게 편 새 선형입니다. 색이 칠해진 역이 북측 경유역입니다.</p>
+<div class="lines2"><div class="lcard" style="--c:#5b3fd1"><h3>경의고속철도</h3><p class="sub">서부축 · 여객전용 고속선 · 광명·서울에서 신의주, 중국 단둥 연결</p><div class="stops"><span class="s">광명</span><i>–</i><span class="s">서울</span><i>–</i><span class="s">도라산</span><i>–</i><em>군사분계선</em><i>–</i><span class="">개성</span><i>–</i><span class="">사리원</span><i>–</i><span class="">평양</span><i>–</i><span class="">신안주</span><i>–</i><span class="">정주</span><i>–</i><span class="">신의주</span></div>
+<dl class="facts"><dt>북측 신설</dt><dd><b>353.8 km</b> <small>기존 철도 회랑 428 km보다 74 km 짧음</small></dd>
+<dt>주행시간</dt><dd><b>61분</b> <small>북측 구간, 최고 350 km/h · 기존 회랑 선형이면 106분</small></dd>
+<dt>터널·교량 후보</dt><dd><b>30 km</b> <small>연장의 9%(터널 16 · 교량 14 km)</small></dd>
+<dt>개략 사업비</dt><dd><b>53.31조 원</b> <small>철도·고속도로·기타 인프라, 예비비 포함</small></dd>
+<dt>공구</dt><dd><b>18개</b> <small>약 20 km 단위</small></dd></dl>
+<img src="assets/line_west.svg" alt="경의고속철도 채택 선형 지도" loading="lazy">
+<div class="go"><a class="btn" href="lines.html#west">노선 상세</a><a class="btn" href="lots.html#west">공구 18개</a><a class="btn" href="map.html#west">지도</a></div></div><div class="lcard" style="--c:#008f75"><h3>동해선 축</h3><p class="sub">동부축 · 여객·화물 혼용선 · 제진에서 두만강 국경, 러시아 하산 연결</p><div class="stops"><span class="s">제진</span><i>–</i><em>군사분계선</em><i>–</i><span class="">고성</span><i>–</i><span class="">원산</span><i>–</i><span class="">청진</span><i>–</i><span class="">라선</span><i>–</i><span class="">두만강 국경</span></div>
+<dl class="facts"><dt>북측 신설</dt><dd><b>638.2 km</b> <small>기존 철도 회랑 795 km보다 157 km 짧음</small></dd>
+<dt>주행시간</dt><dd><b>192분</b> <small>북측 구간, 최고 200 km/h · 기존 회랑 선형이면 293분</small></dd>
+<dt>터널·교량 후보</dt><dd><b>214 km</b> <small>연장의 34%(터널 132 · 교량 82 km)</small></dd>
+<dt>개략 사업비</dt><dd><b>100.00조 원</b> <small>철도·고속도로·기타 인프라, 예비비 포함</small></dd>
+<dt>공구</dt><dd><b>32개</b> <small>약 20 km 단위</small></dd></dl>
+<img src="assets/line_east.svg" alt="동해선 축 채택 선형 지도" loading="lazy">
+<div class="go"><a class="btn" href="lines.html#east">노선 상세</a><a class="btn" href="lots.html#east">공구 32개</a><a class="btn" href="map.html#east">지도</a></div></div></div>
+
+<h2 id="cost">사업비 153.31조 원의 구성</h2>
+<p class="sec-lead">공구 연장에 지형(평지·구릉·산지)별 km당 단가를 곱해 더했습니다. 단위는 조 원입니다.</p>
+<div class="cbars"><div>고속도로 <small>992.1 km, 철도와 같은 회랑으로 가정</small></div><div class="bar"><i style="width:100.0%"></i></div><div class="v">55.05</div><div>철도 <small>복선전철, 지형 가중 단가</small></div><div class="bar"><i style="width:86.0%"></i></div><div class="v">47.37</div><div>전력·통신·가설·물류 <small>일괄 가정</small></div><div class="bar"><i style="width:45.4%"></i></div><div class="v">25.00</div><div>국제연결(중국 단둥) <small>접속선과 국경 철도교 분담분</small></div><div class="bar"><i style="width:0.6%"></i></div><div class="v">0.34</div><div>예비비 <small>위 합계의 20%</small></div><div class="bar"><i style="width:46.4%"></i></div><div class="v">25.55</div><div class="t">총계</div><div class="t"></div><div class="v t">153.31조 원</div></div>
+<p class="meta">토지보상, 발전소, 차량, 국경역·통관 시설, 금융비용, 남측 국내 사업은 들어 있지 않습니다. 공구별 금액은 <a href="lots.html">공구</a>에, 계산식은 <a href="downloads/planning_model.xlsx">Excel 모델</a>에 있습니다.
+v0.1의 단일 단가 계산은 148.32조 원이었습니다.</p>
+
+<h2 id="decisions">정해진 것</h2>
+<div class="tw"><table class="dec"><thead><tr><th>대상</th><th>결정</th><th>근거</th></tr></thead><tbody><tr><td>해주</td><td>경유하지 않음</td><td>경유하면 32 km 길어지고 6분 더 걸리며 노반·궤도 공사비가 0.52조 원 늘어납니다.</td></tr><tr><td>안주 일대</td><td>신안주에서 꺾음</td><td>평양–정주 직결보다 9.0 km 길고 0.18조 원 더 들지만 신안주를 지납니다.</td></tr><tr><td>함흥</td><td>경유하지 않음</td><td>함흥역 경유안보다 5.2 km 짧고 2분 빠릅니다. 노반·궤도 공사비는 0.16조 원 더 듭니다. 함흥 시가지는 역 위치 검토에서 잇습니다.</td></tr><tr><td>사리원·원산</td><td>경유</td><td>사리원은 비용이 가장 낮은 통로에, 원산은 지형상 모든 선형이 지나는 자리에 있습니다.</td></tr><tr><td>국경</td><td>두만강 국경과 단둥 연결 포함</td><td>라선–두만강 국경 37.6 km(6.20조 원)와 신의주–단둥 국제연결(0.41조 원)이 사업비에 들어 있습니다.</td></tr></tbody></table></div>
+
+<h2 id="caveat">이 수치를 읽을 때</h2>
+<ul class="caveat">
+<li><b>시공선형이 아닙니다.</b> 90 m 지형자료로 만든 선별용 선형이라 좌표, 공구 경계, 터널·교량 위치는 측량과 지질조사 뒤에 다시 정합니다.</li>
+<li><b>터널·교량은 후보입니다.</b> 깎기 25 m, 쌓기 12 m를 넘는 구간을 고른 것이며 구조물 수량이 아닙니다.</li>
+<li><b>사업비는 기획용 가정입니다.</b> 국내 사업의 km당 사업비를 지형별로 적용했습니다. 곧게 편 선형은 터널·교량이 많아 실제보다 낮게 잡혔을 수 있습니다.</li>
+<li><b>전제가 있습니다.</b> 민간 행정과 안전한 건설이 가능한 상황을 가정했습니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 없습니다.</li>
+</ul>
+
+<h2 id="map">지도에서 보기</h2>
+<p class="sec-lead">선을 누르면 공구 요약이 나옵니다. <a href="map.html">전체 화면으로 열기</a></p>
 <iframe class="mapframe" src="map.html" title="개념 회랑 대화형 지도" loading="lazy"></iframe>
-<h2>참조선 구간 요약(v0.2)</h2>
-<p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
-<table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
-<th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody><tr><td>서울–개성</td><td>서부</td><td class='n'>70</td><td class='n'>73.6</td><td class='n'>58.2</td><td class='n'>4</td><td class='n'>10%</td><td class='n'>20</td></tr><tr><td>개성–평양</td><td>서부</td><td class='n'>160</td><td class='n'>186.7</td><td class='n'>0.0</td><td class='n'>8</td><td class='n'>26%</td><td class='n'>45</td></tr><tr><td>평양–신의주</td><td>서부</td><td class='n'>190</td><td class='n'>225.8</td><td class='n'>0.0</td><td class='n'>10</td><td class='n'>14%</td><td class='n'>52</td></tr><tr><td>속초–원산</td><td>동부</td><td class='n'>190</td><td class='n'>188.2</td><td class='n'>51.8</td><td class='n'>10</td><td class='n'>47%</td><td class='n'>40</td></tr><tr><td>원산–함흥</td><td>동부</td><td class='n'>100</td><td class='n'>121.9</td><td class='n'>0.0</td><td class='n'>5</td><td class='n'>16%</td><td class='n'>40</td></tr><tr><td>함흥–청진</td><td>동부</td><td class='n'>365</td><td class='n'>404.9</td><td class='n'>0.0</td><td class='n'>19</td><td class='n'>56%</td><td class='n'>86</td></tr><tr><td>청진–라선</td><td>동부</td><td class='n'>85</td><td class='n'>81.4</td><td class='n'>0.0</td><td class='n'>5</td><td class='n'>76%</td><td class='n'>11</td></tr></tbody></table>
-<p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
-<h2>선형 대안: 얼마나 곧게 펼 수 있나</h2>
-<p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
-λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
-<b>경로 결정: 해주와 함흥은 경유하지 않고, 안주 일대는 신안주에서 꺾습니다.</b> 경의고속철도는 해주 미경유·신안주 경유안(K1), 동해선 축은 함흥 미경유안(K3)을 채택했고, 해주 경유안(K2)과 평양–정주 직결안(K1A)은 비교 근거로만 표에 남겼습니다.
-v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 함흥을 경유하는 선이 노반·궤도 공사비가 0.16조 원 적지만 v0.3.3에서 함흥 미경유를 다시 확정했습니다.
-v0.3.5에서 직선화·경로안 선형의 기준 미달 곡선을 없애고(원곡선 반경 2,900 m, 경의고속철도 6,100 m) 모든 대안을 다시 계산했으며, 기본 사업비를 채택 선형 공구 기준으로 바꿨습니다. v0.3.6에서 라선–두만강 국경 구간과 중국 단둥 국제연결 비용을 기본 사업비에 넣었습니다.
-두 채택 경로의 상세 설명은 <a href="lines.html">노선 상세</a>에, 채택 경로를 약 20 km씩 나눈 공구별 구성은 <a href="lots.html">공구 구성</a>에 있습니다.
-표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
-<table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
-<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody><tr><td>서부</td><td>A</td><td>기존 철도 회랑</td><td class='n'>–</td><td class='n'>427.9</td><td class='n'>0.9</td><td class='n'>0.0</td><td class='n'>143</td><td class='n'>5.36</td><td></td></tr><tr><td>서부</td><td>B</td><td>도로 회랑(AH1)</td><td class='n'>–</td><td class='n'>398.8</td><td class='n'>12.2</td><td class='n'>13.3</td><td class='n'>143</td><td class='n'>5.38</td><td></td></tr><tr><td>서부</td><td>S0-자유</td><td>직선화 S0(자유)</td><td class='n'>0</td><td class='n'>325.0</td><td class='n'>67.7</td><td class='n'>65.9</td><td class='n'>98</td><td class='n'>6.07</td><td></td></tr><tr><td>서부</td><td>S3-자유</td><td>직선화 S3(자유)</td><td class='n'>1</td><td class='n'>364.7</td><td class='n'>14.9</td><td class='n'>7.0</td><td class='n'>110</td><td class='n'>4.84</td><td></td></tr><tr><td>서부</td><td>S2-경유</td><td>직선화 S2(경유)</td><td class='n'>0.3</td><td class='n'>347.3</td><td class='n'>23.0</td><td class='n'>14.6</td><td class='n'>104</td><td class='n'>4.86</td><td></td></tr><tr><td>서부</td><td>K1-S2</td><td>경의고속철도 1안(해주 미경유)</td><td class='n'>0.3</td><td class='n'>353.9</td><td class='n'>16.4</td><td class='n'>13.8</td><td class='n'>61</td><td class='n'>4.87</td><td>채택</td></tr><tr><td>서부</td><td>K2-S3</td><td>경의고속철도 2안(해주 경유)</td><td class='n'>1</td><td class='n'>406.5</td><td class='n'>9.4</td><td class='n'>4.0</td><td class='n'>70</td><td class='n'>5.25</td><td>제외</td></tr><tr><td>서부</td><td>K1A-S2</td><td>경의고속철도 비교안(평양–정주 직결, 신안주 미경유)</td><td class='n'>0.3</td><td class='n'>344.8</td><td class='n'>13.9</td><td class='n'>12.1</td><td class='n'>59</td><td class='n'>4.69</td><td>제외</td></tr><tr><td>동부</td><td>A</td><td>기존 철도 회랑</td><td class='n'>–</td><td class='n'>795.5</td><td class='n'>37.0</td><td class='n'>8.2</td><td class='n'>293</td><td class='n'>10.45</td><td></td></tr><tr><td>동부</td><td>B</td><td>도로 회랑(AH6)</td><td class='n'>–</td><td class='n'>805.7</td><td class='n'>77.7</td><td class='n'>45.6</td><td class='n'>351</td><td class='n'>11.74</td><td></td></tr><tr><td>동부</td><td>S0-자유</td><td>직선화 S0(자유)</td><td class='n'>0</td><td class='n'>580.0</td><td class='n'>217.5</td><td class='n'>205.3</td><td class='n'>174</td><td class='n'>13.54</td><td></td></tr><tr><td>동부</td><td>S3-자유</td><td>직선화 S3(자유)</td><td class='n'>1</td><td class='n'>639.3</td><td class='n'>129.4</td><td class='n'>79.3</td><td class='n'>192</td><td class='n'>10.83</td><td></td></tr><tr><td>동부</td><td>S3-경유</td><td>직선화 S3(경유)</td><td class='n'>1</td><td class='n'>643.5</td><td class='n'>126.1</td><td class='n'>73.9</td><td class='n'>193</td><td class='n'>10.74</td><td></td></tr><tr><td>동부</td><td>K3-S3</td><td>동해선 축(AH6 회랑, 함흥 미경유)</td><td class='n'>1</td><td class='n'>638.3</td><td class='n'>131.8</td><td class='n'>82.2</td><td class='n'>192</td><td class='n'>10.90</td><td>채택</td></tr></tbody></table>
-<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
-시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다. 터널·교량 후보는 90 m DEM 종단 선별 결과이며 구조물 수량이 아닙니다.</p>
-<p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도"></p>
-<p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도"></p>
-<p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비"></p>
-<p>방법·한계와 경유 도시(사리원·원산·함흥) 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
-<h2>문서</h2>
+
+<h2 id="more">더 자세히</h2>
 <div class="cards">
-<a class="card" href="lines.html"><b>노선 상세</b><span>경의고속철도·동해선 축 채택 경로: 구간별 지형·터널·교량 후보, 종단면도, 하천, 남측 구간, 국경 연결</span></a>
-<a class="card" href="lots.html"><b>공구 구성</b><span>채택 선형을 약 20 km씩 나눈 50개 공구: 공구명, 위치도, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
-<a class="card" href="plan.html"><b>기본계획 v0.3.7</b><span>노선·공구, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
-<a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5), V01~V08 세부 작업·완료 기준·선후관계</span></a>
-<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준·공종 단가, 남측 시설 현황(공식 자료 대조)</span></a>
+<a class="card" href="lines.html"><b>노선 상세</b><span>두 노선의 구간별 지형, 종단면도, 터널·교량 후보, 하천, 남측 구간, 국경 연결, 대안 비교</span></a>
+<a class="card" href="lots.html"><b>공구 50개</b><span>공구마다 위치도, 좌표, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
+<a class="card" href="tunnels.html"><b>터널</b><span>터널 후보의 길이·토피·기울기·입출구 좌표, 설계 가정, 방재 기준</span></a>
+<a class="card" href="plan.html"><b>기본계획 v0.3.8</b><span>노선, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증</span></a>
+<a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5)과 검증 과제 V01~V08</span></a>
+<a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준, 공종 단가, 남측 시설 현황</span></a>
 <a class="card" href="downloads/01_master_plan.pdf"><b>PDF 내려받기</b><span>인쇄용 기본계획 전체</span></a>
 </div>
-<h2 id="data">데이터 내려받기</h2>
-<ul class="dl"><li><a href="downloads/01_master_plan.pdf">기본계획 PDF</a> — 인쇄·열람용 전체 보고서 <code>01_master_plan.pdf</code></li><li><a href="downloads/planning_model.xlsx">사업비 모델(Excel)</a> — 파란색 가정을 바꾸면 사업비·재원·자재가 다시 계산됨 <code>planning_model.xlsx</code></li><li><a href="downloads/segments.csv">구간 표</a> — 계획·직선·OSM 참조선 연장, 남측 연장, 지형 비율, 하천 교차 수 <code>segments.csv</code></li><li><a href="downloads/package_register.csv">공구 레지스터</a> — 61개 공구: 위치(km), 남북 위치, 지형, 하천 교차, v0.1 ID 대응 <code>package_register.csv</code></li><li><a href="downloads/river_crossings.csv">하천 교차 후보</a> — 600곳: 유역면적, Strahler 차수, 평균유량, 규모, 공구 <code>river_crossings.csv</code></li><li><a href="downloads/reference_alignments.geojson">참조선(GeoJSON)</a> — 구간별 철도·도로 참조선 — QGIS에서 열기 <code>reference_alignments.geojson</code></li><li><a href="downloads/alignment_alternatives.csv">선형 대안 표</a> — 36개 대안: 연장, 지형, 하천 교차, 터널·교량 후보, 주행시간, 노반·궤도 공사비 <code>alignment_alternatives.csv</code></li><li><a href="downloads/alignment_alternatives_legs.csv">선형 대안 구간 표</a> — 대안별 경유역 사이 구간 값 <code>alignment_alternatives_legs.csv</code></li><li><a href="downloads/alignment_structures.csv">터널·교량 후보 구간</a> — 대안·구간별 후보 구간의 위치(km), 연장, 최대 깊이 <code>alignment_structures.csv</code></li><li><a href="downloads/alignment_crossings.csv">선형 대안 하천 교차</a> — 대안·구간별 하천 교차점: 위치(km), 규모, 이름, 좌표 <code>alignment_crossings.csv</code></li><li><a href="downloads/alignment_alternatives.geojson">선형 대안(GeoJSON)</a> — 대안 선형과 경유역 — QGIS에서 열기 <code>alignment_alternatives.geojson</code></li><li><a href="downloads/lot_register.csv">선형 공구 표</a> — 채택 선형(K1·K3)을 나눈 공구: 공구명, 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비, 개략 사업비 <code>lot_register.csv</code></li><li><a href="downloads/lot_structures.csv">선형 공구별 터널·교량 후보</a> — 공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표 <code>lot_structures.csv</code></li><li><a href="downloads/lot_crossings.csv">선형 공구별 하천 교차</a> — 공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표 <code>lot_crossings.csv</code></li><li><a href="downloads/adopted_points_100m.csv">채택 선형 100 m 측점</a> — 좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종 <code>adopted_points_100m.csv</code></li><li><a href="downloads/lots.geojson">선형 공구(GeoJSON)</a> — 채택 선형 공구별 선 — QGIS에서 열기 <code>lots.geojson</code></li><li><a href="lots.html">공구별 좌표 파일</a> — 공구 페이지마다 100 m 측점 좌표(CSV, WGS84·UTM 52N)와 선형·구조물 후보·하천 교차(GeoJSON) <code>lots.html</code></li><li><a href="downloads/packages.geojson">개념 공구(GeoJSON)</a> — 참조 철도선 균등 등분(v0.2의 61개) <code>packages.geojson</code></li><li><a href="downloads/river_crossings.geojson">하천 교차(GeoJSON)</a> — 교차 후보 점 <code>river_crossings.geojson</code></li></ul>
+
+<details class="more"><summary>선형 대안 비교: 얼마나 곧게 펼 수 있나</summary>
+<p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
+λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
+표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
+<div class="tw"><table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
+<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody><tr><td>서부</td><td>A</td><td>기존 철도 회랑</td><td class='n'>–</td><td class='n'>427.9</td><td class='n'>0.9</td><td class='n'>0.0</td><td class='n'>143</td><td class='n'>5.36</td><td></td></tr><tr><td>서부</td><td>B</td><td>도로 회랑(AH1)</td><td class='n'>–</td><td class='n'>398.8</td><td class='n'>12.2</td><td class='n'>13.3</td><td class='n'>143</td><td class='n'>5.38</td><td></td></tr><tr><td>서부</td><td>S0-자유</td><td>직선화 S0(자유)</td><td class='n'>0</td><td class='n'>325.0</td><td class='n'>67.7</td><td class='n'>65.9</td><td class='n'>98</td><td class='n'>6.07</td><td></td></tr><tr><td>서부</td><td>S3-자유</td><td>직선화 S3(자유)</td><td class='n'>1</td><td class='n'>364.7</td><td class='n'>14.9</td><td class='n'>7.0</td><td class='n'>110</td><td class='n'>4.84</td><td></td></tr><tr><td>서부</td><td>S2-경유</td><td>직선화 S2(경유)</td><td class='n'>0.3</td><td class='n'>347.3</td><td class='n'>23.0</td><td class='n'>14.6</td><td class='n'>104</td><td class='n'>4.86</td><td></td></tr><tr><td>서부</td><td>K1-S2</td><td>경의고속철도 1안(해주 미경유)</td><td class='n'>0.3</td><td class='n'>353.9</td><td class='n'>16.4</td><td class='n'>13.8</td><td class='n'>61</td><td class='n'>4.87</td><td>채택</td></tr><tr><td>서부</td><td>K2-S3</td><td>경의고속철도 2안(해주 경유)</td><td class='n'>1</td><td class='n'>406.5</td><td class='n'>9.4</td><td class='n'>4.0</td><td class='n'>70</td><td class='n'>5.25</td><td>제외</td></tr><tr><td>서부</td><td>K1A-S2</td><td>경의고속철도 비교안(평양–정주 직결, 신안주 미경유)</td><td class='n'>0.3</td><td class='n'>344.8</td><td class='n'>13.9</td><td class='n'>12.1</td><td class='n'>59</td><td class='n'>4.69</td><td>제외</td></tr><tr><td>동부</td><td>A</td><td>기존 철도 회랑</td><td class='n'>–</td><td class='n'>795.5</td><td class='n'>37.0</td><td class='n'>8.2</td><td class='n'>293</td><td class='n'>10.45</td><td></td></tr><tr><td>동부</td><td>B</td><td>도로 회랑(AH6)</td><td class='n'>–</td><td class='n'>805.7</td><td class='n'>77.7</td><td class='n'>45.6</td><td class='n'>351</td><td class='n'>11.74</td><td></td></tr><tr><td>동부</td><td>S0-자유</td><td>직선화 S0(자유)</td><td class='n'>0</td><td class='n'>580.0</td><td class='n'>217.5</td><td class='n'>205.3</td><td class='n'>174</td><td class='n'>13.54</td><td></td></tr><tr><td>동부</td><td>S3-자유</td><td>직선화 S3(자유)</td><td class='n'>1</td><td class='n'>639.3</td><td class='n'>129.4</td><td class='n'>79.3</td><td class='n'>192</td><td class='n'>10.83</td><td></td></tr><tr><td>동부</td><td>S3-경유</td><td>직선화 S3(경유)</td><td class='n'>1</td><td class='n'>643.5</td><td class='n'>126.1</td><td class='n'>73.9</td><td class='n'>193</td><td class='n'>10.74</td><td></td></tr><tr><td>동부</td><td>K3-S3</td><td>동해선 축(AH6 회랑, 함흥 미경유)</td><td class='n'>1</td><td class='n'>638.3</td><td class='n'>131.8</td><td class='n'>82.2</td><td class='n'>192</td><td class='n'>10.90</td><td>채택</td></tr></tbody></table></div>
+<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
+시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다.</p>
+<p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도" loading="lazy"></p>
+<p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도" loading="lazy"></p>
+<p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비" loading="lazy"></p>
+<p>방법·한계와 경유 도시 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
+</details>
+<details class="more"><summary>참조선 구간 요약(v0.2): 기존 철도를 따른 7개 구간</summary>
+<p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
+<div class="tw"><table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
+<th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody><tr><td>서울–개성</td><td>서부</td><td class='n'>70</td><td class='n'>73.6</td><td class='n'>58.2</td><td class='n'>4</td><td class='n'>10%</td><td class='n'>20</td></tr><tr><td>개성–평양</td><td>서부</td><td class='n'>160</td><td class='n'>186.7</td><td class='n'>0.0</td><td class='n'>8</td><td class='n'>26%</td><td class='n'>45</td></tr><tr><td>평양–신의주</td><td>서부</td><td class='n'>190</td><td class='n'>225.8</td><td class='n'>0.0</td><td class='n'>10</td><td class='n'>14%</td><td class='n'>52</td></tr><tr><td>속초–원산</td><td>동부</td><td class='n'>190</td><td class='n'>188.2</td><td class='n'>51.8</td><td class='n'>10</td><td class='n'>47%</td><td class='n'>40</td></tr><tr><td>원산–함흥</td><td>동부</td><td class='n'>100</td><td class='n'>121.9</td><td class='n'>0.0</td><td class='n'>5</td><td class='n'>16%</td><td class='n'>40</td></tr><tr><td>함흥–청진</td><td>동부</td><td class='n'>365</td><td class='n'>404.9</td><td class='n'>0.0</td><td class='n'>19</td><td class='n'>56%</td><td class='n'>86</td></tr><tr><td>청진–라선</td><td>동부</td><td class='n'>85</td><td class='n'>81.4</td><td class='n'>0.0</td><td class='n'>5</td><td class='n'>76%</td><td class='n'>11</td></tr></tbody></table></div>
+<p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
+</details>
+<details class="more" id="data"><summary>데이터 내려받기</summary>
+<ul class="dl"><li><a href="downloads/01_master_plan.pdf">기본계획 PDF</a> — 인쇄·열람용 전체 보고서 <code>01_master_plan.pdf</code></li><li><a href="downloads/planning_model.xlsx">사업비 모델(Excel)</a> — 파란색 가정을 바꾸면 사업비·재원·자재가 다시 계산됨 <code>planning_model.xlsx</code></li><li><a href="downloads/segments.csv">구간 표</a> — 계획·직선·OSM 참조선 연장, 남측 연장, 지형 비율, 하천 교차 수 <code>segments.csv</code></li><li><a href="downloads/package_register.csv">공구 레지스터</a> — 61개 공구: 위치(km), 남북 위치, 지형, 하천 교차, v0.1 ID 대응 <code>package_register.csv</code></li><li><a href="downloads/river_crossings.csv">하천 교차 후보</a> — 600곳: 유역면적, Strahler 차수, 평균유량, 규모, 공구 <code>river_crossings.csv</code></li><li><a href="downloads/reference_alignments.geojson">참조선(GeoJSON)</a> — 구간별 철도·도로 참조선 — QGIS에서 열기 <code>reference_alignments.geojson</code></li><li><a href="downloads/alignment_alternatives.csv">선형 대안 표</a> — 36개 대안: 연장, 지형, 하천 교차, 터널·교량 후보, 주행시간, 노반·궤도 공사비 <code>alignment_alternatives.csv</code></li><li><a href="downloads/alignment_alternatives_legs.csv">선형 대안 구간 표</a> — 대안별 경유역 사이 구간 값 <code>alignment_alternatives_legs.csv</code></li><li><a href="downloads/alignment_structures.csv">터널·교량 후보 구간</a> — 대안·구간별 후보 구간의 위치(km), 연장, 최대 깊이 <code>alignment_structures.csv</code></li><li><a href="downloads/alignment_crossings.csv">선형 대안 하천 교차</a> — 대안·구간별 하천 교차점: 위치(km), 규모, 이름, 좌표 <code>alignment_crossings.csv</code></li><li><a href="downloads/alignment_alternatives.geojson">선형 대안(GeoJSON)</a> — 대안 선형과 경유역 — QGIS에서 열기 <code>alignment_alternatives.geojson</code></li><li><a href="downloads/lot_register.csv">선형 공구 표</a> — 채택 선형(K1·K3)을 나눈 공구: 공구명, 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비, 개략 사업비 <code>lot_register.csv</code></li><li><a href="downloads/lot_structures.csv">선형 공구별 터널·교량 후보</a> — 공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표 <code>lot_structures.csv</code></li><li><a href="downloads/tunnel_register.csv">터널 후보 목록</a> — 터널별 위치, 연장, 입·출구 좌표와 표고, 기울기, 토피, 곡선반경, 공사비 <code>tunnel_register.csv</code></li><li><a href="downloads/lot_crossings.csv">선형 공구별 하천 교차</a> — 공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표 <code>lot_crossings.csv</code></li><li><a href="downloads/adopted_points_100m.csv">채택 선형 100 m 측점</a> — 좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종 <code>adopted_points_100m.csv</code></li><li><a href="downloads/lots.geojson">선형 공구(GeoJSON)</a> — 채택 선형 공구별 선 — QGIS에서 열기 <code>lots.geojson</code></li><li><a href="lots.html">공구별 좌표 파일</a> — 공구 페이지마다 100 m 측점 좌표(CSV, WGS84·UTM 52N)와 선형·구조물 후보·하천 교차(GeoJSON) <code>lots.html</code></li><li><a href="downloads/packages.geojson">개념 공구(GeoJSON)</a> — 참조 철도선 균등 등분(v0.2의 61개) <code>packages.geojson</code></li><li><a href="downloads/river_crossings.geojson">하천 교차(GeoJSON)</a> — 교차 후보 점 <code>river_crossings.geojson</code></li></ul>
 <p class="meta">GIS·표 데이터는 OpenStreetMap 파생 데이터로 ODbL 1.0을 따릅니다. 원본과 재현 스크립트는 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub 저장소</a>에 있습니다.</p>
+</details>
+<script>if(location.hash==='#data')document.getElementById('data').open=true;addEventListener('hashchange',()=>{if(location.hash==='#data')document.getElementById('data').open=true});</script>
 </main>
-<footer><div class="in">개념계획 v0.3.7 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.8 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

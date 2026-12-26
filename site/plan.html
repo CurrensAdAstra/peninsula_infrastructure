@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.7</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.7: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.8</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.8: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -19,29 +19,82 @@ img{max-width:100%}
 a{color:#1b64be}
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:#fff;font-size:16px}
 .top{background:var(--head);color:#fff}
-.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
-.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
-.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none;padding:4px 0}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px}
+.top a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.top a.on{color:var(--head);background:#fff;font-weight:700}
 main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
 main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
-.hero h1{font-size:30px;margin:.2em 0 .1em}
+main h2{font-size:23px;margin:2.1em 0 .5em}
+main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
+.hero h1{font-size:31px;line-height:1.3;margin:.2em 0 .25em}
+.lead{font-size:18px;line-height:1.7;margin:.3em 0 .7em;max-width:860px}
+.lead b{color:var(--head)}
+.sec-lead{color:var(--ink);margin:.2em 0 .9em;max-width:860px}
 .meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
 .warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
+.badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
 .kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
 .kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.big3 div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.big3 b{display:block;font-size:34px;line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.big3 span{display:block;font-size:14.5px;margin-top:4px}
+.big3 small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin:12px 0}
+.lcard{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 2px;font-size:21px;color:var(--c)}
+.lcard .sub{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.lcard .stops{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;font-size:13px;margin:0 0 10px}
+.lcard .stops span{border:1px solid var(--c);border-radius:999px;padding:1px 9px;font-weight:600}
+.lcard .stops span.s{border-color:var(--line);font-weight:400;color:var(--ink2)}
+.lcard .stops i{font-style:normal;color:var(--ink2)}
+.lcard .stops em{font-style:normal;font-size:12px;color:#8a6c45}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;font-size:14.5px;margin:0 0 10px}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0}
+.facts dd b{font-size:17px;color:var(--head);font-variant-numeric:tabular-nums}
+.facts dd small{color:var(--ink2);font-size:12.5px}
+.lcard img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:auto}
+.lcard .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--head);font-weight:600;background:#fff}
+.btn:hover{background:var(--soft);border-color:#9fb2c3}
+.cbars{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px 12px;align-items:center;font-size:14.5px;margin:10px 0;max-width:860px}
+.cbars .bar{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cbars .bar i{display:block;height:100%;background:#2a6f97;border-radius:0 4px 4px 0;min-width:2px}
+.cbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars .t{font-weight:700;border-top:1.5px solid var(--th);padding-top:6px}
+.cbars small{color:var(--ink2);font-weight:400}
+.tw{overflow-x:auto}
+table.dec td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+table.dec td:nth-child(2){white-space:nowrap}
+.yes{color:#0b6b3a;font-weight:700}.no{color:#a33a2b;font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+details.more>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head)}
+details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.more img{width:100%;border:1px solid var(--line);border-radius:8px}
+ul.caveat{max-width:860px;padding-left:1.2em}
+ul.caveat li{margin:.35em 0}
+.subnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);margin:14px -20px 6px;padding:8px 20px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.subnav a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.subnav a:hover{background:var(--soft)}
+.mapframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
 .card:hover{border-color:#9fb2c3;background:#fafcfd}
 .card b{display:block;color:var(--head);margin-bottom:4px}
 .card span{font-size:13px;color:var(--ink2)}
 table{font-size:14px}
+tbody tr:hover td{background:#f8fafb}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .doc{max-width:860px}
 .doc table{font-size:13.5px;display:block;overflow-x:auto}
@@ -52,14 +105,16 @@ footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
 footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
+@media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.7</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.8</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="map.html" class="">지도</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="북한-지역-국가-기간-인프라-구축-기본계획">북한 지역 국가 기간 인프라 구축 기본계획</h1>
-<p><strong>개념계획 v0.3.7 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
+<p><strong>개념계획 v0.3.8 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
 <p>이 문서는 통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 독립 프로젝트 초안이다. 기존 북한 시설의 재사용 기여도는 0으로 가정한다. 이는 기존 시설 전체의 안전성 조사 결과가 아니다. 교통·전력·통신의 통합 기간망을 우선 검토하고 신규 생산공장 건설을 제외한다. 실제 시행 전 독립적인 타당성 조사 및 안전·환경·인권 검토가 필요하다.</p>
-<h2 id="v03v037에서-바뀐-점">v0.3~v0.3.7에서 바뀐 점</h2>
+<h2 id="v03v038에서-바뀐-점">v0.3~v0.3.8에서 바뀐 점</h2>
 <ul>
+<li><strong>터널 정리와 웹페이지 개편(v0.3.8):</strong> 터널 후보 170곳의 길이, 토피, 기울기, 입·출구 좌표를 목록으로 만들고 설계 가정과 방재 기준을 정리했다("공구 관리"의 터널 후보, 웹사이트 '터널'). 웹사이트 첫 화면을 요약 중심으로 다시 짰다. 수치는 바뀌지 않았다.</li>
 <li><strong>공구 지도와 좌표(v0.3.7):</strong> 공구별 위치도에 경위도 눈금을 넣고, 공구 페이지에 1 km 간격 좌표표(WGS84, UTM 52N)와 공구별 좌표 파일(CSV, GeoJSON)을 넣었다. 본문 "공구 관리"에 50개 공구의 경계 좌표표를 실었다. 수치는 바뀌지 않았다.</li>
 <li><strong>국경 구간과 국제연결(v0.3.6):</strong> 라선–두만강 국경 37.6 km(K3-31·32)를 기본 사업비에 넣었다. 경의고속철도 종점 신의주에서 중국 단둥으로 잇는 국제연결 비용 0.41조 원(철도 접속선, 국경 철도교 북측 분담분, 신압록강대교 도로 접속선)도 넣었다. 기본 사업비는 147.83조 원(954.5 km)에서 153.31조 원(992.1 km)이 됐다. 국경역·통관 시설은 넣지 않았다.</li>
 <li><strong>기준 미달 곡선 수정(v0.3.5):</strong> 직선화·경로안 선형에서 인접 직선이 짧아 반경을 줄여 넣었던 곡선을 없앴다. 원곡선이 온전히 들어가지 않는 꺾임은 이웃 꺾임과 합쳐, 모든 원곡선이 기준 반경(혼용선 2,900 m, 경의고속철도 6,100 m)을 지킨다. 모든 대안을 다시 계산했다. 채택 선형은 경의고속철도 354.2 km·4.83조 원·62분에서 353.8 km·4.87조 원·61분으로, 동해선 축은 642.9 km·10.68조 원·199분에서 638.3 km·10.90조 원·192분으로 바뀌었다.</li>
@@ -85,7 +140,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <thead>
 <tr>
 <th>항목</th>
-<th style="text-align: right;">v0.3.7 개념계획 값</th>
+<th style="text-align: right;">v0.3.8 개념계획 값</th>
 <th style="text-align: right;">v0.1</th>
 </tr>
 </thead>
@@ -529,7 +584,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li>신사리원·신평양역은 위치가 정해지지 않아 기존 사리원청년역·평양역 좌표로 대신했다.</li>
 <li>남측 광명–서울–행신–문산–도라산 구간은 기존 경부고속선·경의선을 따라 80.0 km다. 이 구간의 고속화는 남측 국내 사업으로 본다.</li>
 <li>1안(해주 미경유)은 북측 353.8 km다. 곡선 제한 주행시간은 최고 350 km/h에서 61분이고, 남측 기존선 구간(최고 150 km/h 가정) 33분을 더하면 광명–신의주 약 94분이다.</li>
-<li>2안(해주 경유)은 1안보다 33 km 길고 6분 더 걸리며 노반·궤도 공사비가 0.52조 원 많다(같은 λ=0.3). v0.3.1에서 해주 미경유(1안)로 정했다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 V02에서 검토한다.</li>
+<li>2안(해주 경유)은 1안보다 32 km 길고 6분 더 걸리며 노반·궤도 공사비가 0.52조 원 많다(같은 λ=0.3). v0.3.1에서 해주 미경유(1안)로 정했다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 V02에서 검토한다.</li>
 <li>안주 일대는 신안주(신안주청년역)에서 꺾는다(v0.3.2). 신안주역은 안주역 남서쪽 약 5 km에 있다. 채택 선형은 신안주역 1.7 km 안을 지나고 안주역과는 6.6 km 떨어져 있다. 역에서 떨어진 거리는 꺾이는 곳에 반경 6,100 m 원곡선을 넣어 생긴 것이다.</li>
 <li>평양–정주를 곧장 잇는 비교안(신안주 미경유)은 신안주역에서 13 km, 안주역에서 18 km 떨어진 곳을 지난다. 1안보다 9.0 km 짧고 2분 빠르며 노반·궤도 공사비가 0.18조 원 적다. 이 차이를 감수하고 신안주를 경유하기로 했다.</li>
 </ul>
@@ -575,7 +630,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tbody>
 </table>
 <ul>
-<li>제외한 안: 해주 경유(33 km 더 길고, 6분 더 걸리고, 0.52조 원 더 듦), 평양–정주 직결(9.0 km 짧고 2분 빠르고 0.18조 원 적지만 신안주를 지나지 않음), 함흥역 경유(5.2 km 길고 2분 더 걸리지만 0.16조 원 적음).</li>
+<li>제외한 안: 해주 경유(32 km 더 길고, 6분 더 걸리고, 0.52조 원 더 듦), 평양–정주 직결(9.0 km 짧고 2분 빠르고 0.18조 원 적지만 신안주를 지나지 않음), 함흥역 경유(5.2 km 길고 2분 더 걸리지만 0.16조 원 적음).</li>
 <li>함흥역 경유안은 노반·궤도 공사비가 0.16조 원 적다(v0.3.3 재확정 당시 수치로는 0.11조 원). 이 차이를 알고 v0.3.3에서 함흥 미경유를 다시 확정했다.</li>
 <li>해주 제외는 기본 원칙의 "남포·해주 및 중부 종단축은 기본망에서 제외"와 같은 방향이다.</li>
 <li>구간 이름 "원산–함흥", "함흥–청진"과 61개 공구는 아직 v0.2 철도 참조선(기존 평라선, 함흥 경유) 기준이다. v0.3.4에서 채택 경로를 나눈 선형 공구 50개를 따로 만들었고(아래 "공구 관리"), v0.3.5에서 기본 사업비를 이 공구 기준으로 바꿨다(v0.3.6 기준 153.31조 원).</li>
@@ -1514,6 +1569,143 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li>모든 공구의 원곡선이 기준 반경(경의 6,100 m, 동해선 2,900 m)을 지킨다(v0.3.5). v0.3.4까지는 경유역 접속부 등에 기준보다 작은 곡선이 남아 있었다.</li>
 <li>공구별 값은 <code>data/lot_register.csv</code>, 터널·교량 후보와 하천 교차 목록은 <code>data/lot_structures.csv</code>와 <code>data/lot_crossings.csv</code>, 100 m 측점은 <code>data/adopted_points_100m.csv</code>에 있다. 웹사이트 '공구'에 공구별 페이지가 있다.</li>
 </ul>
+<h3 id="터널-후보v038">터널 후보(v0.3.8)</h3>
+<p>터널 후보는 계획 종단선이 지반고보다 25 m 넘게 낮은 구간이다. 공구 경계에서 갈린 후보를 합치면 170곳, 148.2 km다. 구조물 수량이나 설계 제원이 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>경의고속철도(K1)</th>
+<th>동해선 축(K3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>터널 후보</td>
+<td>45곳, 16.4 km(연장의 5%)</td>
+<td>125곳, 131.8 km(연장의 21%)</td>
+</tr>
+<tr>
+<td>길이 분포</td>
+<td>0.5 km 이하 38곳 · 0.5~1 km 7곳 · 1~3 km 0곳 · 3~5 km 0곳</td>
+<td>0.5 km 이하 57곳 · 0.5~1 km 27곳 · 1~3 km 32곳 · 3~5 km 9곳</td>
+</tr>
+<tr>
+<td>가장 긴 후보</td>
+<td>0.8 km</td>
+<td>4.8 km</td>
+</tr>
+<tr>
+<td>1 km 이상</td>
+<td>0곳</td>
+<td>46곳, 99.5 km</td>
+</tr>
+<tr>
+<td>최대 토피(지반고 − 계획고)</td>
+<td>118 m</td>
+<td>309 m</td>
+</tr>
+<tr>
+<td>선로·설계속도</td>
+<td>복선, 350 km/h</td>
+<td>복선, 250 km/h</td>
+</tr>
+<tr>
+<td>최대 기울기</td>
+<td>35‰(10 km 평균 25‰)</td>
+<td>12.5‰</td>
+</tr>
+<tr>
+<td>최소 곡선반경</td>
+<td>6,100 m</td>
+<td>2,900 m</td>
+</tr>
+<tr>
+<td>내공단면적 참고 사례</td>
+<td>96.7~107 m²(호남·경부고속철도)</td>
+<td>63~68 m²(중앙선·경강선)</td>
+</tr>
+<tr>
+<td>노반·궤도 공사비(터널 후보분)</td>
+<td>0.35조 원</td>
+<td>2.82조 원</td>
+</tr>
+</tbody>
+</table>
+<p>가장 긴 후보 5곳은 모두 동해선 축에 있다.</p>
+<table>
+<thead>
+<tr>
+<th>터널</th>
+<th>공구</th>
+<th style="text-align: right;">위치(km)</th>
+<th style="text-align: right;">연장(km)</th>
+<th style="text-align: right;">최대 토피(m)</th>
+<th style="text-align: right;">기울기(‰)</th>
+<th style="text-align: right;">입구 좌표</th>
+<th style="text-align: right;">출구 좌표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K3-T081</td>
+<td>K3-22</td>
+<td style="text-align: right;">433.3–438.1</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">41.0471°N 129.3592°E</td>
+<td style="text-align: right;">41.0885°N 129.3746°E</td>
+</tr>
+<tr>
+<td>K3-T090</td>
+<td>K3-24</td>
+<td style="text-align: right;">472.1–476.8</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">41.3288°N 129.5841°E</td>
+<td style="text-align: right;">41.3670°N 129.6048°E</td>
+</tr>
+<tr>
+<td>K3-T034</td>
+<td>K3-11</td>
+<td style="text-align: right;">223.9–228.3</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">39.9138°N 127.7890°E</td>
+<td style="text-align: right;">39.9255°N 127.8373°E</td>
+</tr>
+<tr>
+<td>K3-T100</td>
+<td>K3-27</td>
+<td style="text-align: right;">538.6–542.9</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">41.8594°N 129.8264°E</td>
+<td style="text-align: right;">41.8806°N 129.8707°E</td>
+</tr>
+<tr>
+<td>K3-T099</td>
+<td>K3-27</td>
+<td style="text-align: right;">534.0–538.3</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">41.8244°N 129.8003°E</td>
+<td style="text-align: right;">41.8582°N 129.8246°E</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>5 km를 넘는 후보는 없다. 10 km 이상 초장대터널에는 KDI 단가(194억 원/km)를 쓸 수 없는데, 해당 후보가 없다.</li>
+<li>단면적은 정하지 않았다. 표의 값은 같은 속도급 국내 터널의 사례다 [R15].</li>
+<li>방재는 검토하지 않았다. 「철도시설의 기술기준」은 1 km 이상 터널에 방재 세부기준을 적용하고, 대피통로 간격은 화재 안전성 분석으로 정하게 한다 [R15]. 1 km 이상 후보 46곳이 대상이다.</li>
+<li>공법은 NATM으로 가정했고 지질은 보지 않았다. 갱구 위치를 정하면 터널이 더 길어질 수 있다.</li>
+<li>전체 목록은 <code>data/tunnel_register.csv</code>와 웹사이트 '터널'에 있다.</li>
+</ul>
 <h3 id="공구-좌표와-지도v037">공구 좌표와 지도(v0.3.7)</h3>
 <p>공구 경계의 좌표다(WGS84, 선형 중심선). 위치는 군사분계선에서 잰 거리다. 한 공구의 종점은 다음 공구의 시점과 같다. 공구별 위치도(경위도 눈금 포함), 1 km 간격 좌표표(경위도와 UTM 52N), 100 m 측점 좌표 파일(CSV), 선형·구조물 후보·하천 교차 파일(GeoJSON)은 웹사이트의 공구 페이지에 있다. 터널·교량 후보와 하천 교차의 좌표는 <code>data/lot_structures.csv</code>, <code>data/lot_crossings.csv</code>에 있다. 90 m 지형자료로 만든 선별용 선형이므로 측량·시공 좌표로 쓸 수 없다.</p>
 <table>
@@ -1904,6 +2096,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li>[R12] <a href="https://namu.wiki/w/%EA%B2%BD%EC%9D%98%EC%84%A0" target="_blank" rel="noopener">나무위키 '경의선' 고속화 항목(예상 경로, 사용자 편집 위키)</a> — 근거 보도: 동아일보 2018-04-30 「서울~신의주 고속철 신설 등 '한반도 통합철도망' 구상 단계」</li>
 <li>[R13] <a href="https://www.unescap.org/sites/default/d8files/AH%20Agreement%20with%20Amended%20Annex%20I-%202020_EN.pdf" target="_blank" rel="noopener">UNESCAP 아시안 하이웨이 정부간 협정, 부속서 I 개정(2020)</a></li>
 <li>[R14] <a href="https://www.khan.co.kr/article/202610151129001/" target="_blank" rel="noopener">경향신문 2026-10-15 「북·중 '신압록강대교' 완공 12년 만에 공식 개통」</a> — 총연장 3,026 m, 왕복 4차로, 약 22억 위안(약 4,430억 원), 중국 부담</li>
+<li>[R15] <a href="https://www.codil.or.kr/filebank/moct2014//202307/MOCT3092_0.PDF?nserialno=3092" target="_blank" rel="noopener">철도시설의 기술기준(국토교통부고시 제2023-434호)</a> — 터널 방재. 터널 단면적 사례: <a href="https://www.codil.or.kr/filebank/original/RK/OTKCRK160124/OTKCRK160124.pdf" target="_blank" rel="noopener">한국철도기술연구원(2015) 미기압파 저감 후드 기획연구</a>(경부 107, 호남 96.7, 중앙선 63.4~66 m²), <a href="https://www.codil.or.kr/filebank/original/RK/OTKCRK220201/OTKCRK220201.pdf" target="_blank" rel="noopener">국토교통연구기획사업 속도 향상 보고서</a>(경강선 68.0 m²)</li>
 <li>단가 벤치마크와 남측 시설 현황의 개별 출처: <code>03_sources.md</code></li>
 </ul>
 <h1 id="부록-a-개념-공구-레지스터">부록 A. 개념 공구 레지스터</h1>
@@ -2596,6 +2789,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table></article></main>
-<footer><div class="in">개념계획 v0.3.7 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.8 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>
