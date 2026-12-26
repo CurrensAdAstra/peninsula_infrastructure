@@ -1,12 +1,12 @@
 {
  "서부": {
-  "nonstop_min": 70.7,
-  "allstop_min": 117.9,
+  "nonstop_min": 77.7,
+  "allstop_min": 141.9,
   "stops": 7,
   "dwell_min": 12.0,
-  "accel_loss_min": 35.1,
-  "length_km": 372.3,
-  "avg_kmh": 190,
+  "accel_loss_min": 52.2,
+  "length_km": 380.8,
+  "avg_kmh": 161,
   "vmax": 350.0,
   "acc": 0.26,
   "dec": 0.5,

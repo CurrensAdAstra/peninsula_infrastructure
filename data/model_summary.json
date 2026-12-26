@@ -29,19 +29,19 @@
    "total": 160.85
   },
   "4": {
-   "length_km": 1029.7,
-   "road": 58.46,
-   "rail": 49.82,
+   "length_km": 1038.2,
+   "road": 58.85,
+   "rail": 50.19,
    "other": 25,
    "intl": 0.34,
-   "subtotal": 133.63,
-   "contingency": 26.73,
-   "total": 160.35
+   "subtotal": 134.38,
+   "contingency": 26.88,
+   "total": 161.26
   }
  },
  "border_ext": {
   "length_km": 41.7,
-  "total": 7.09
+  "total": 7.08
  },
  "intl": {
   "rail_km": 0.66,
@@ -57,19 +57,19 @@
  },
  "by_axis": {
   "서부": {
-   "length_km": 372.3,
-   "total": 55.28,
+   "length_km": 380.8,
+   "total": 56.35,
    "period": 5,
-   "annual": 11.06
+   "annual": 11.27
   },
   "동부": {
    "length_km": 657.4,
-   "total": 105.07,
+   "total": 104.91,
    "period": 7,
-   "annual": 15.01
+   "annual": 14.99
   }
  },
- "peak_annual": 26.07,
+ "peak_annual": 26.26,
  "v01_total": 148.32,
  "segments": [
   {
@@ -124,16 +124,16 @@
  ],
  "funding": {
   "100%": {
-   "domestic": 160.35,
+   "domestic": 161.26,
    "foreign": 0.0
   },
   "70%": {
-   "domestic": 112.24,
-   "foreign": 48.11
+   "domestic": 112.88,
+   "foreign": 48.38
   },
   "30%": {
-   "domestic": 48.1,
-   "foreign": 112.24
+   "domestic": 48.38,
+   "foreign": 112.88
   }
  },
  "alternatives": [
@@ -220,11 +220,11 @@
    "rep": true,
    "decision": "",
    "length_km": 370.0,
-   "tunnel_km": 3.1,
-   "bridge_km": 7.0,
-   "civil_tn": 4.8,
+   "tunnel_km": 3.6,
+   "bridge_km": 6.9,
+   "civil_tn": 4.81,
    "run_min_260": 85.9,
-   "run_min_350": 68.9,
+   "run_min_350": 68.8,
    "south_km": null
   },
   {
@@ -250,9 +250,9 @@
    "rep": false,
    "decision": "",
    "length_km": 348.5,
-   "tunnel_km": 14.1,
-   "bridge_km": 21.4,
-   "civil_tn": 4.94,
+   "tunnel_km": 14.6,
+   "bridge_km": 21.5,
+   "civil_tn": 4.95,
    "run_min_260": 80.7,
    "run_min_350": 61.7,
    "south_km": null
@@ -265,9 +265,9 @@
    "rep": true,
    "decision": "",
    "length_km": 354.1,
-   "tunnel_km": 5.7,
-   "bridge_km": 15.4,
-   "civil_tn": 4.81,
+   "tunnel_km": 5.4,
+   "bridge_km": 15.1,
+   "civil_tn": 4.8,
    "run_min_260": 82.1,
    "run_min_350": 64.1,
    "south_km": null
@@ -280,7 +280,7 @@
    "rep": false,
    "decision": "",
    "length_km": 369.7,
-   "tunnel_km": 3.3,
+   "tunnel_km": 3.2,
    "bridge_km": 6.5,
    "civil_tn": 4.79,
    "run_min_260": 85.8,
@@ -294,12 +294,12 @@
    "lam": 0.0,
    "rep": false,
    "decision": "채택",
-   "length_km": 365.5,
-   "tunnel_km": 16.1,
-   "bridge_km": 32.0,
-   "civil_tn": 5.39,
-   "run_min_260": 89.5,
-   "run_min_350": 69.9,
+   "length_km": 375.3,
+   "tunnel_km": 12.1,
+   "bridge_km": 22.8,
+   "civil_tn": 5.29,
+   "run_min_260": 95.7,
+   "run_min_350": 77.2,
    "south_km": 80.0
   },
   {
@@ -309,12 +309,12 @@
    "lam": 0.1,
    "rep": false,
    "decision": "채택",
-   "length_km": 366.3,
-   "tunnel_km": 11.0,
-   "bridge_km": 22.9,
-   "civil_tn": 5.17,
-   "run_min_260": 89.7,
-   "run_min_350": 70.0,
+   "length_km": 376.4,
+   "tunnel_km": 9.5,
+   "bridge_km": 18.1,
+   "civil_tn": 5.18,
+   "run_min_260": 95.8,
+   "run_min_350": 77.2,
    "south_km": 80.0
   },
   {
@@ -324,12 +324,12 @@
    "lam": 0.3,
    "rep": true,
    "decision": "채택",
-   "length_km": 372.3,
-   "tunnel_km": 5.6,
-   "bridge_km": 16.8,
-   "civil_tn": 5.06,
-   "run_min_260": 90.9,
-   "run_min_350": 70.7,
+   "length_km": 380.8,
+   "tunnel_km": 7.1,
+   "bridge_km": 14.6,
+   "civil_tn": 5.14,
+   "run_min_260": 96.6,
+   "run_min_350": 77.7,
    "south_km": 80.0
   },
   {
@@ -339,12 +339,12 @@
    "lam": 1.0,
    "rep": false,
    "decision": "채택",
-   "length_km": 384.8,
-   "tunnel_km": 4.4,
-   "bridge_km": 10.1,
-   "civil_tn": 5.07,
-   "run_min_260": 93.7,
-   "run_min_350": 72.7,
+   "length_km": 390.4,
+   "tunnel_km": 5.1,
+   "bridge_km": 9.8,
+   "civil_tn": 5.14,
+   "run_min_260": 98.7,
+   "run_min_350": 79.2,
    "south_km": 80.0
   },
   {
@@ -354,12 +354,12 @@
    "lam": 0.0,
    "rep": false,
    "decision": "제외",
-   "length_km": 381.3,
-   "tunnel_km": 25.9,
-   "bridge_km": 36.3,
+   "length_km": 380.3,
+   "tunnel_km": 26.1,
+   "bridge_km": 36.7,
    "civil_tn": 5.77,
-   "run_min_260": 88.1,
-   "run_min_350": 65.5,
+   "run_min_260": 87.9,
+   "run_min_350": 65.3,
    "south_km": 80.0
   },
   {
@@ -369,10 +369,10 @@
    "lam": 0.1,
    "rep": false,
    "decision": "제외",
-   "length_km": 382.6,
-   "tunnel_km": 18.1,
-   "bridge_km": 31.9,
-   "civil_tn": 5.62,
+   "length_km": 382.7,
+   "tunnel_km": 18.0,
+   "bridge_km": 31.4,
+   "civil_tn": 5.61,
    "run_min_260": 88.5,
    "run_min_350": 65.7,
    "south_km": 80.0
@@ -385,9 +385,9 @@
    "rep": true,
    "decision": "제외",
    "length_km": 388.2,
-   "tunnel_km": 12.2,
-   "bridge_km": 20.4,
-   "civil_tn": 5.4,
+   "tunnel_km": 12.0,
+   "bridge_km": 20.1,
+   "civil_tn": 5.39,
    "run_min_260": 89.8,
    "run_min_350": 66.7,
    "south_km": 80.0
@@ -414,12 +414,12 @@
    "lam": 0.0,
    "rep": false,
    "decision": "제외",
-   "length_km": 338.8,
-   "tunnel_km": 21.5,
-   "bridge_km": 37.9,
-   "civil_tn": 5.23,
-   "run_min_260": 78.3,
-   "run_min_350": 58.2,
+   "length_km": 337.9,
+   "tunnel_km": 21.6,
+   "bridge_km": 38.5,
+   "civil_tn": 5.24,
+   "run_min_260": 78.1,
+   "run_min_350": 58.0,
    "south_km": 80.0
   },
   {
@@ -429,10 +429,10 @@
    "lam": 0.1,
    "rep": false,
    "decision": "제외",
-   "length_km": 339.3,
-   "tunnel_km": 14.5,
-   "bridge_km": 26.2,
-   "civil_tn": 4.93,
+   "length_km": 339.4,
+   "tunnel_km": 14.7,
+   "bridge_km": 25.7,
+   "civil_tn": 4.92,
    "run_min_260": 78.4,
    "run_min_350": 58.3,
    "south_km": 80.0
@@ -445,8 +445,8 @@
    "rep": true,
    "decision": "제외",
    "length_km": 346.8,
-   "tunnel_km": 5.1,
-   "bridge_km": 13.2,
+   "tunnel_km": 4.9,
+   "bridge_km": 13.1,
    "civil_tn": 4.66,
    "run_min_260": 80.1,
    "run_min_350": 59.5,
@@ -679,8 +679,8 @@
   }
  ],
  "rail_material": {
-  "track_km": 2059.4,
-  "rail_t": 247128.0,
-  "sleepers": 3432334
+  "track_km": 2076.4,
+  "rail_t": 249168.0,
+  "sleepers": 3460667
  }
 }

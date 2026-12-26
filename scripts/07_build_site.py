@@ -127,7 +127,7 @@ def page(title, body, active, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(title)}</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: 선형 대안(경의고속철도·동해선 축), 채택 선형 51개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>{BASE_CSS}{SITE_CSS}</style>{extra_head}</head><body>
 <div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 {VERSION}</a>{nav}
 <a href="{REPO}">GitHub</a></div></div>
@@ -242,7 +242,8 @@ def index():
            ("안주 일대", "신안주에서 꺾음", f"평양–정주 직결보다 {k1.length_km - k1a.length_km:,.1f} km 길고 {k1.cost_struct_tn - k1a.cost_struct_tn:,.2f}조 원 더 들지만 신안주를 지납니다."),
            ("함흥", "기존 함흥역은 경유하지 않음", f"선형은 기존 함흥역에서 {k3['dist_함흥_km']:,.1f} km 떨어진 곳을 지나고, 선형 위에 새 함흥역을 둡니다."),
            ("도시", "헐지 않고 기존 철도 자리를 넓힘", f"역이 있는 도시에서는 기존 철도 자리를 넓혀 다시 짓습니다(서부 {old_w:,.1f} km, 동부 {old_e:,.1f} km). 역이 없는 읍·시가지는 돌아갑니다. 새로 놓는 구간이 시가지를 지나는 길이가 서부 약 37 → {town_w:,.1f} km, 동부 약 58 → {town_e:,.1f} km로 줄었습니다. 대신 이 구간에서는 열차가 속도를 줄입니다. <a href=\"lines.html\">노선</a>"),
-           ("평양 북쪽", "공항 역, 고속도로 옆", "순안에 순안(평양국제공항)역을 둡니다. 순안–신안주는 저수지 둑을 피해 평양–향산 고속도로(AH1) 옆을 따라갑니다."),
+           ("평양 북쪽", "공항 역", "순안에 순안(평양국제공항)역을 둡니다."),
+           ("기존선을 따르는 공구", "서부 일곱 개 공구", f"군사분계선–개성, 사리원 남쪽 19 km, 황주–평양, 순안–신안주, 신안주 서쪽 21 km는 공구 전체가 기존 철도 자리를 따릅니다(v0.3.19). 서부 연장 372.3 → {k1.length_km:,.1f} km, 정차 없이 71 → {k1.run_min_350:,.0f}분. 순안–신안주의 고속도로 옆 선형은 쓰지 않습니다. <a href=\"lines.html#west\">노선</a>"),
            ("회랑 배치", "고속도로와 복선 고속철도를 나란히", "한 회랑에 왕복 4차로 고속도로와 복선 고속철도를 나란히 놓습니다(평지 용지 폭 약 57 m). 일반열차는 기존선이 맡으므로 새로 놓는 복선은 고속철도입니다. <a href=\"composition.html#layout\">배치 단면</a>"),
            ("화물·일반열차", "기존선이 맡음", "새로 놓는 선로는 전부 여객전용 고속철도입니다(v0.3.18). 북측에 쓰는 철로가 이미 있으므로 화물열차와 일반열차는 기존선이 맡습니다. 그래서 기울기를 12.5‰에서 35‰로 되돌렸고 터널·교량 후보가 줄었습니다. <a href=\"composition.html#share\">비교</a>"),
            ("터널", "깎기 50 m까지는 깎음", "깎기 깊이 50 m를 넘는 곳만 터널 후보로 둡니다(종전 25 m). 터널은 발파 굴착(NATM)을 가정하며 주문 제작하는 TBM은 쓰지 않습니다. <a href=\"tunnels.html\">터널</a>"),

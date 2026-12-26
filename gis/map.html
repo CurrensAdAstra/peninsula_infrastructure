@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.18</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.19</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -32,7 +32,7 @@
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.18)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.19)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -55,7 +55,7 @@ const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC,STN,SEC}=window.MAPDATA, B=window.BASEMA
 const REFM=/[?&]ref\b/.test(location.search);
 if(!REFM){document.body.classList.add('final');const H=document.querySelector('header');
   H.querySelector('h1').textContent=H.querySelector('h1').textContent.replace('개념 회랑 지도','최종 계획 지도');
-  H.querySelector('p').textContent='채택 선형(경의고속철도·동해선 축), 공구 51개, 역 13곳, 변전소·구분소·관리소 배치 후보. 90 m 지형자료로 만든 선별용이며 시공선형이 아닙니다.';}
+  H.querySelector('p').textContent='채택 선형(경의고속철도·동해선 축), 공구 52개, 역 13곳, 변전소·구분소·관리소 배치 후보. 90 m 지형자료로 만든 선별용이며 시공선형이 아닙니다.';}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AXIS={"서부":"#5b3fd1","동부":"#008f75"}, TER={"평지":"#e99a66","구릉":"#cf5f22","산지":"#8f3812"};
 const RIV={"소하천":["#84b9f3",3],"중하천":["#257de0",5],"대하천":["#0e3d7e",8]};
@@ -150,7 +150,7 @@ const stn=L.layerGroup((STN||[]).map(s=>{const m=L.circleMarker([s.lat,s.lon],{r
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},REFM?{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
   '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'기존 철도 자리·고속도로 옆 구간':sec,'공구(선을 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소':facs},{collapsed:!REFM}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');
-  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>도시 안: 기존 철도 자리<br><span class="sw" style="background:repeating-linear-gradient(90deg,#f2b705 0 3px,transparent 3px 7px);height:4px"></span>고속도로(AH1) 옆<br>`+
+  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>기존 철도 자리<br><span class="sw" style="background:repeating-linear-gradient(90deg,#f2b705 0 3px,transparent 3px 7px);height:4px"></span>고속도로(AH1) 옆<br>`+
   '<span class="dot" style="background:#191919;border:2px solid #fff;box-shadow:0 0 0 1px #191919;width:9px;height:9px"></span>역<br>'+
   '<span class="dot" style="background:#b4451f;width:10px;height:10px"></span>변전소<br><span class="dot" style="background:#1f5fa8;width:8px;height:8px"></span>구분소<br>'+
   '<span class="dot" style="background:#fff;border:2px solid #191919;width:9px;height:9px"></span>관리소<br>'+

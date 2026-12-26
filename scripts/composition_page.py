@@ -138,8 +138,8 @@ def build(version, date):
 </tbody></table></div>
 <div class="tw"><table><thead><tr><th>구간</th><th class="n">서부축</th><th class="n">동부축</th><th>배치</th></tr></thead><tbody>
 <tr><td><b>나란히 놓는 구간</b></td><td class="n">{W['side']:,.1f} km</td><td class="n">{E['side']:,.1f} km</td><td>위 표준 단면. 도로는 한 공구 안에서 철도의 같은 쪽에 둡니다(엇갈려 넘는 구조물을 줄임)</td></tr>
-<tr><td>그중 기존 고속도로 옆</td><td class="n">{W['rd']:,.1f} km</td><td class="n">{E['rd']:,.1f} km</td><td>순안–신안주는 평양–향산 고속도로(AH1) 옆에 철도를 붙입니다. 도로는 기존 것을 넓혀 씁니다</td></tr>
-<tr><td>시가지(기존 철도 자리)</td><td class="n">{W['old']:,.1f} km</td><td class="n">{E['old']:,.1f} km</td><td>철도는 기존 선로 자리를 넓혀 다시 짓고, 고속도로는 시가지 밖으로 돌립니다. 나란히 놓지 않습니다</td></tr>
+<tr><td>그중 기존 고속도로 옆</td><td class="n">{W['rd']:,.1f} km</td><td class="n">{E['rd']:,.1f} km</td><td>v0.3.19부터 없습니다. 순안–신안주도 기존 철도 자리를 따릅니다</td></tr>
+<tr><td>기존 철도 자리</td><td class="n">{W['old']:,.1f} km</td><td class="n">{E['old']:,.1f} km</td><td>철도는 기존 선로 자리를 넓혀 다시 짓습니다. 고속도로는 시가지에서는 밖으로 돌리고, 그 밖의 구간에서 철도 옆에 붙일지는 정하지 않았습니다</td></tr>
 <tr><td>교량 후보</td><td class="n">{W['br']:,.1f} km</td><td class="n">{E['br']:,.1f} km</td><td>도로교와 철도교를 따로 세워 나란히 놓습니다. 고속철도는 처짐·진동 기준이 달라 상부를 함께 쓰지 않습니다</td></tr>
 <tr><td>터널 후보</td><td class="n">{W['tn']:,.1f} km</td><td class="n">{E['tn']:,.1f} km</td><td>철도 복선 터널 1개와 도로 터널 2개를 따로 뚫습니다. 피난 연결통로는 함께 씁니다</td></tr>
 </tbody></table></div>

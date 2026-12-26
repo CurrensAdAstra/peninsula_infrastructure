@@ -106,6 +106,9 @@ BUILT_MARGIN_M = 300.0            # 시가지 둘레에 두는 여유(곡선을 
 URBAN_CAP_M, URBAN_GAP_M, URBAN_OUT_M = 8000.0, 500.0, 300.0     # 최대 길이, 시가지가 끊겼다고 보는 틈, 시가지를 벗어난 뒤 더 가는 길이
 # 최소 길이(m, 앞·뒤): 순안 읍내는 다각형이 작아 직접 준다. 신안주는 역 서쪽 3 km의 청천강을 기존 철교 자리에서 곧게 건너도록 4 km까지 따른다
 URBAN_MIN = {"순안": (0.0, 3500.0), "신안주": (0.0, 4000.0)}
+# 공구 단위로 기존 철도 자리를 따르는 구간의 끝점(v0.3.19): 이름 → (기존선 경로의 두 역, 기준 역, 기준 역에서 잰 거리 m. 음수는 앞쪽)
+# 거리는 v0.3.18 공구 경계에 맞췄다: 사리원1공구 18.7 km, 황주·평양공구 38.9 km, 신안주2공구 20.7 km
+RAIL_PTS = {"사리원남": (("개성", "사리원"), "사리원", -18700.0), "황주남": (("사리원", "평양"), "평양", -38900.0), "신안주서": (("신안주", "정주"), "신안주", 20700.0)}
 KWAKSAN_HALF_M = 3500.0           # 곽산 시가지: 곽산역 앞뒤로 기존 철도를 따르는 길이(m)
 JOIN_LEN, JOIN_R = 800.0, 1500.0  # 신설 구간과 기존 회랑 구간이 만나는 곳을 잇는 곡선(접속부 길이 m, 반경 상한 m)
 AVOID_HA, AVOID_MIN_M, AVOID_NEAR_M, AVOID_PIN_GAP_M, AVOID_TRIES = 20.0, 100.0, 3000.0, 1500.0, 6   # 도로 회랑 구간이 피할 수면(넓이 ha 이상)과 고정점 규칙
@@ -132,10 +135,12 @@ ROUTES = [
          north=["개성", "사리원", "평양", "순안", "신안주", "정주", "신의주"],
          # plan(v0.3.17, 사용자 결정): (이름, 역 st / 통과점 pt, 다음 점까지 가는 방법 lcp 신설 / rail 기존 철도 / road AH1 도로 회랑)
          #   평양 시내는 기존 철도 자리에 다시 짓는다(건물 철거를 줄임). 순안에 평양국제공항 역. 순안–숙천은 댐을 피해 AH1 회랑. 곽산 시가지도 기존 철도 자리.
-         plan=[("개성", "st", "lcp"), ("사리원", "st", "lcp"), ("력포", "pt", "rail"), ("평양", "st", "rail"),
-               ("순안", "st", "road"), ("신안주", "st", "lcp"), ("정주", "st", "lcp"), ("곽산동", "pt", "rail"), ("곽산서", "pt", "lcp"), ("신의주", "st", None)],
-         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원은 사리원청년역 좌표로 대리. 평양 시내(력포–평양–순안)와 곽산 시가지는 기존 철도 자리, "
-              "순안–숙천은 AH1 도로 회랑(v0.3.17). 안주는 신안주청년역에서 꺾는다(2026-12-26 결정)"),
+         # v0.3.19(사용자 결정): 개성1·사리원1·황주·평양·순안2·신안주1·신안주2 공구는 기존 철도(평부선·평의선) 자리를 따른다
+         first="rail",
+         plan=[("개성", "st", "lcp"), ("사리원남", "pt", "rail"), ("사리원", "st", "lcp"), ("황주남", "pt", "rail"), ("평양", "st", "rail"),
+               ("순안", "st", "rail"), ("신안주", "st", "rail"), ("신안주서", "pt", "lcp"), ("정주", "st", "lcp"), ("곽산동", "pt", "rail"), ("곽산서", "pt", "lcp"), ("신의주", "st", None)],
+         note="나무위키 '경의선' 고속화 항목 예상 경로. 신사리원은 사리원청년역 좌표로 대리. 군사분계선–개성, 사리원 남쪽 19 km, 황주–평양–순안–신안주–신안주 서쪽 21 km와 곽산 시가지는 기존 철도 자리(v0.3.19). "
+              "v0.3.17~18의 순안–신안주 AH1 도로 회랑은 쓰지 않는다. 안주는 신안주청년역에서 꺾는다(2026-12-26 결정)"),
     dict(axis="서부", code="K2", name="경의고속철도 2안(해주 경유)", std="hsr", decision="제외",
          south=["광명", "서울", "행신", "문산", "도라산", "개성"],
          north=["개성", "해주", "사리원", "평양", "신안주", "정주", "신의주"],
@@ -669,7 +674,7 @@ def blend(line, dj, L0=JOIN_LEN, R=JOIN_R):
     return LineString(c)
 
 
-def planned_line(grid, lam, mdl_xy, plan, R, st, st_m, RG, rc, DG, dc, avoid=()):
+def planned_line(grid, lam, mdl_xy, plan, R, st, st_m, RG, rc, DG, dc, avoid=(), first_rail=None):
     """경유점 사이를 신설(lcp)·기존 철도(rail)·도로 회랑(road)으로 이어 붙인 선형과 역 사이 다리(leg).
 
     avoid(넓은 수면 다각형)를 도로 회랑 구간이 AVOID_MIN_M 넘게 가로지르면, 그 수면에 가장 가까운 도로 위의 점을
@@ -678,7 +683,11 @@ def planned_line(grid, lam, mdl_xy, plan, R, st, st_m, RG, rc, DG, dc, avoid=())
     cost = cost_grid(grid, lam)
     nodes = [("MDL", "st", "lcp", mdl_xy)] + [(n, k, m, (st_m[n].x, st_m[n].y)) for n, k, m in plan]
     rail, raw, lcp = {}, {}, {}
+    if first_rail is not None:                       # 군사분계선에서 첫 역까지 기존 철도 자리(v0.3.19)
+        rail[0] = first_rail.simplify(15.0)
     for i, (n, _, m, _) in enumerate(nodes[:-1]):
+        if i in rail:
+            continue
         if m == "rail":                              # 기존 철도 자리 그대로
             rail[i] = graph_route(RG, rc, st, [n, nodes[i + 1][0]]).simplify(15.0)
         elif m == "road":                            # 도로 회랑: 중심선을 단순화한 꼭짓점만 쓰고 곡선은 신설 구간과 함께 맞춘다
@@ -754,10 +763,10 @@ def planned_line(grid, lam, mdl_xy, plan, R, st, st_m, RG, rc, DG, dc, avoid=())
     return line, [(f"{na}–{nb}", substring(line, d1, d2)) for (na, _), (nb, _), d1, d2 in zip(sn, sn[1:], cuts, cuts[1:])], sect
 
 
-def urban_plan(plan, south_prev, st, st_m, RG, rc, towns):
+def urban_plan(plan, south_prev, st, st_m, RG, rc, towns, first="lcp"):
     """역이 시가지 안에 있으면 역 앞뒤로 시가지를 벗어날 때까지 기존 철도 자리를 따르도록 계획에 통과점(역이름+앞/뒤)을 끼운다."""
     names = [south_prev] + [n for n, k, _ in plan if k == "st"]
-    out, prev_mode = [], "lcp"
+    out, prev_mode = [], first
     for n, k, m in plan:
         bef = aft = 0.0
         if k == "st" and n in STATION:
@@ -823,6 +832,12 @@ def main():
         w_ = to_wgs(st_m[nm])
         st[nm] = (w_.x, w_.y)
 
+    for nm, (pair, base, off) in RAIL_PTS.items():
+        rr = graph_route(RG, rc, st, list(pair))
+        st_m[nm] = rr.interpolate(min(max(rr.project(st_m[base]) + off, 0.0), rr.length))
+        w_ = to_wgs(st_m[nm])
+        st[nm] = (w_.x, w_.y)
+
     built = builtup_polygons()
     feats, rows, leg_rows, profiles, sect_rows = [], [], [], {}, []
     struct_rows, xing_rows, detail = [], [], {}
@@ -872,8 +887,9 @@ def main():
             for li, lam in enumerate(LAMBDAS):
                 if rt.get("plan"):
                     if "xplan" not in rt:
-                        rt["xplan"] = urban_plan(rt["plan"], rt["south"][-2], st, st_m, RG, rc, built)
-                    line, legs, sect = planned_line(grid, lam, (kmdl.x, kmdl.y), rt["xplan"], STD[rt["std"]]["R"], st, st_m, RG, rc, DG, dc, avoid=big_water)
+                        rt["xplan"] = urban_plan(rt["plan"], rt["south"][-2], st, st_m, RG, rc, built, first=rt.get("first", "lcp"))
+                    line, legs, sect = planned_line(grid, lam, (kmdl.x, kmdl.y), rt["xplan"], STD[rt["std"]]["R"], st, st_m, RG, rc, DG, dc, avoid=big_water,
+                                                     first_rail=substring(south, sd0, south.project(st_m[rt["plan"][0][0]])) if rt.get("first") == "rail" else None)
                     if rt["decision"] == "채택" and PIN_REP.get((ax["axis"], rt["code"])) == lam:
                         sect_rows += [dict(axis=ax["axis"], alt=f"{rt['code']}-S{li}", kind=k, km_from=round(a, 2), km_to=round(b, 2), length_km=round(b - a, 2)) for k, a, b in sect]
                         for tw in built:                 # 새로 놓는 구간이 시가지를 지나는 곳(기존 철도 자리 구간 밖)
