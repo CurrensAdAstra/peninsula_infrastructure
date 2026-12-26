@@ -312,7 +312,7 @@ def _section(axis, alt, legs, st, xs, prof):
     trs, descs = [], []
     for r in L.itertuples():
         lg = lots[lots.leg == r.leg]
-        lot_links = " · ".join(f'<a href="lot-{q.lot_id}.html">{q.lot_id}</a>' for q in lg.itertuples())
+        lot_links = " · ".join(f'<a href="lot-{q.lot_id}.html">{q.lot_id} {H.escape(q.lot_name)}</a>' for q in lg.itertuples())
         Sl = S[S.leg == r.leg]
         Xl = X[X.leg == r.leg]
         t_ = Sl[Sl.kind == "터널 후보"]
@@ -425,7 +425,7 @@ def build(version, date):
 <h1>노선 상세: 경의고속철도와 동해선 축</h1>
 <p class="meta">개념계획 {version} · {date} · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
 <p class="warn">90 m 지형자료로 만든 <b>선별용 개념 선형</b>이며 시공선형이 아닙니다. 터널·교량은 깎기·쌓기 깊이로 고른 <b>후보</b>이고 구조물 수량이 아닙니다.
-공사비는 노반·궤도만의 비교값이며 기본 사업비(160.85조 원)에는 아직 반영하지 않았습니다.</p>
+공사비는 노반·궤도만의 대안 비교값입니다. 기본 사업비는 이 선형을 나눈 <a href="lots.html">공구</a>의 개략 사업비 합계입니다.</p>
 </section>
 <div class="lp-toc cards">{''.join(cards)}</div>
 {''.join(secs)}

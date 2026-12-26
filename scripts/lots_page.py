@@ -34,6 +34,7 @@ CSS = """
 .lt-sec h2{font-size:24px;margin:.4em 0 .1em}
 .lt-sub{color:var(--ink2);font-size:14px;margin:0 0 10px}
 .kpis.k5{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.kpis.k5 .kpi .v{font-size:25px}
 .crumb{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
 .crumb a{color:var(--ink2)}
 .pn{display:flex;justify-content:space-between;gap:10px;margin:14px 0;font-size:14px}
@@ -45,7 +46,7 @@ CSS = """
 .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink2);margin:6px 0}
 .lg b{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .bars{position:relative;margin:8px 0 4px}
-.bars a.row{display:grid;grid-template-columns:minmax(150px,250px) 1fr 150px;gap:10px;align-items:center;padding:3px 4px;border-radius:6px;
+.bars a.row{display:grid;grid-template-columns:minmax(170px,330px) 1fr 130px;gap:10px;align-items:center;padding:3px 4px;border-radius:6px;
   color:inherit;text-decoration:none;font-size:13px}
 .bars a.row:hover{background:#f3f6f9}
 .bars .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,7 +57,7 @@ CSS = """
 .bars .bar i:only-child{border-radius:4px}
 .bars .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px;white-space:nowrap}
 .bars .legsep{font-size:12px;color:var(--ink2);margin:10px 4px 2px;border-bottom:1px dashed var(--line)}
-.bars .ax{display:grid;grid-template-columns:minmax(150px,250px) 1fr 150px;gap:10px;padding:0 4px;font-size:11.5px;color:var(--ink2)}
+.bars .ax{display:grid;grid-template-columns:minmax(170px,330px) 1fr 130px;gap:10px;padding:0 4px;font-size:11.5px;color:var(--ink2)}
 .bars .ax div{position:relative;height:16px}
 .bars .ax div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .bars .ax div span:first-child{transform:none}
@@ -110,6 +111,11 @@ def load():
 
 
 def lot_name(r):
+    """공구 이름(예: 광명공구)."""
+    return r.lot_name
+
+
+def lot_span(r):
     return f"{r.from_name} – {r.to_name}"
 
 
@@ -136,51 +142,59 @@ def _bars(g, col):
             last = r.leg
         segs = "".join(f'<i style="width:{v / mx * 100:.2f}%;background:{c}"></i>' for v, c in
                        ((r.earth_km, col), (r.tunnel_km, STRUCT_COLOR["터널 후보"]), (r.bridge_km, STRUCT_COLOR["교량 후보"])) if v > 0.004)
-        tip = (f'<div class="t">{r.lot_id} · {H.escape(lot_name(r))}</div>{r.km_from:,.1f}–{r.km_to:,.1f} km · {r.length_km:,.1f} km · {r.lot_type}<br>'
+        tip = (f'<div class="t">{r.lot_id} {H.escape(lot_name(r))}</div>{H.escape(lot_span(r))}<br>{r.km_from:,.1f}–{r.km_to:,.1f} km · {r.length_km:,.1f} km · {r.lot_type}<br>'
                f'토공 {r.earth_km:,.1f} km · 터널 후보 {r.tunnel_km:,.1f} km({r.n_tunnel}곳) · 교량 후보 {r.bridge_km:,.1f} km({r.n_bridge}곳)<br>'
-               f'하천 대/중/소 {r.x_large}/{r.x_medium}/{r.x_small} · 노반·궤도 {eok(r.cost_civil_eok)}억 원')
+               f'하천 대/중/소 {r.x_large}/{r.x_medium}/{r.x_small}<br>개략 사업비 {r.base_total_eok / 1e4:,.2f}조 원{"" if r.in_base_cost == "예" else "(기본 사업비 밖)"} · 노반·궤도 {eok(r.cost_civil_eok)}억 원')
         out.append(f'<a class="row" href="{lot_href(r.lot_id)}" data-tip="{H.escape(tip, quote=True)}">'
-                   f'<span class="nm"><b>{r.lot_id}</b>{H.escape(lot_name(r))}</span><span class="bar">{segs}</span>'
-                   f'<span class="v">{r.length_km:,.1f} km · {eok(r.cost_civil_eok)}억</span></a>')
+                   f'<span class="nm"><b>{r.lot_id}</b>{H.escape(lot_name(r))} <span style="color:var(--ink2)">{H.escape(lot_span(r))}</span></span><span class="bar">{segs}</span>'
+                   f'<span class="v">{r.length_km:,.1f} km · {r.base_total_eok / 1e4:,.2f}조</span></a>')
     ax = "".join(f'<span style="left:{t / mx * 100:.2f}%">{t}{" km" if t == 20 else ""}</span>' for t in (0, 5, 10, 15, 20) if t <= mx)
     return f'<div class="bars">{"".join(out)}<div class="ax"><span></span><div>{ax}</div><span></span></div></div>'
 
 
 def _axis_table(g):
     rows = "".join(
-        f"<tr><td><a class='id' href='{lot_href(r.lot_id)}'>{r.lot_id}</a></td><td>{H.escape(lot_name(r))}</td>"
+        f"<tr><td><a class='id' href='{lot_href(r.lot_id)}'>{r.lot_id}</a></td><td><b>{H.escape(lot_name(r))}</b><br><span class='note'>{H.escape(lot_span(r))}</span></td>"
         f"<td class='n'>{r.km_from:,.1f}–{r.km_to:,.1f}</td><td class='n'>{r.length_km:,.1f}</td><td>{r.lot_type}</td>"
         f"<td class='n'>{r.terrain_mount:.0%}</td><td class='n'>{r.tunnel_km:,.1f}</td><td class='n'>{r.bridge_km:,.1f}</td>"
         f"<td class='n'>{r.x_large}/{r.x_medium}/{r.x_small}</td><td class='n'>{r.run_min:,.1f}</td>"
-        f"<td class='n'>{eok(r.cost_civil_eok)}</td><td class='n'>{eok(r.cost_per_km_eok)}</td></tr>" for r in g.itertuples())
+        f"<td class='n'>{eok(r.cost_civil_eok)}</td><td class='n'>{r.base_total_eok / 1e4:,.2f}{'' if r.in_base_cost == '예' else '*'}</td></tr>" for r in g.itertuples())
     L = g.length_km.sum()
     rows += (f"<tr class='tot'><td colspan='3'>합계({len(g)}개 공구)</td><td class='n'>{L:,.1f}</td><td></td>"
              f"<td class='n'>{(g.terrain_mount * g.length_km).sum() / L:.0%}</td><td class='n'>{g.tunnel_km.sum():,.1f}</td>"
              f"<td class='n'>{g.bridge_km.sum():,.1f}</td><td class='n'>{g.x_large.sum()}/{g.x_medium.sum()}/{g.x_small.sum()}</td>"
              f"<td class='n'>{g.run_min.sum():,.1f}</td><td class='n'>{eok(g.cost_civil_eok.sum())}</td>"
-             f"<td class='n'>{eok(g.cost_civil_eok.sum() / L)}</td></tr>")
-    return ("<div class='tw'><table><thead><tr><th>공구</th><th>시점 – 종점</th><th class='n'>위치(km)</th><th class='n'>연장(km)</th><th>유형</th>"
+             f"<td class='n'>{g.base_total_eok[g.in_base_cost == '예'].sum() / 1e4:,.2f}</td></tr>")
+    if (g.in_base_cost != "예").any():
+        x = g[g.in_base_cost != "예"]
+        rows += (f"<tr><td colspan='12' class='note'>* {', '.join(x.lot_id)}(라선–두만강 국경 {x.length_km.sum():,.1f} km)는 기본 사업비에 넣지 않은 연장 구간입니다. "
+                 f"개략 사업비 합계는 이 구간을 뺀 값이며, 넣으면 {x.base_total_eok.sum() / 1e4:,.2f}조 원이 늘어납니다.</td></tr>")
+    return ("<div class='tw'><table><thead><tr><th>공구</th><th>공구명 · 시점 – 종점</th><th class='n'>위치(km)</th><th class='n'>연장(km)</th><th>유형</th>"
             "<th class='n'>산지</th><th class='n'>터널 후보(km)</th><th class='n'>교량 후보(km)</th><th class='n'>하천 대/중/소</th>"
-            "<th class='n'>주행(분)</th><th class='n'>노반·궤도(억 원)</th><th class='n'>km당(억 원)</th></tr></thead>"
+            "<th class='n'>주행(분)</th><th class='n'>노반·궤도(억 원)</th><th class='n'>개략 사업비(조 원)</th></tr></thead>"
             f"<tbody>{rows}</tbody></table></div>")
 
 
 def build_index(version, date):
     reg, st, xs, pts = load()
+    total = reg.base_total_eok[reg.in_base_cost == "예"].sum() / 1e4
     secs, cards = [], []
     for axis, T in AX.items():
         g = reg[reg.axis == axis]
         col = AXIS_COLOR[axis]
         L, cost = g.length_km.sum(), g.cost_civil_eok.sum()
+        gb = g[g.in_base_cost == "예"]
+        base = gb.base_total_eok.sum() / 1e4
         tc = g.lot_type.value_counts()
         hard = g.sort_values("cost_per_km_eok", ascending=False).iloc[0]
         kp = [(f"{len(g)}개", "공구", f"공구 연장 {g.length_km.min():,.1f}~{g.length_km.max():,.1f} km(목표 {TARGET_KM:g} km)"),
               (f"{L:,.1f} km", "북측 신설 연장", "군사분계선에서 " + ("신의주까지" if axis == "서부" else "두만강 국경까지")),
               (f"{g.tunnel_km.sum() + g.bridge_km.sum():,.1f} km", "터널·교량 후보",
                f"터널 {g.n_tunnel.sum()}곳 {g.tunnel_km.sum():,.1f} km · 교량 {g.n_bridge.sum()}곳 {g.bridge_km.sum():,.1f} km"),
-              (f"{cost / 1e4:,.2f}조 원", "노반·궤도 공사비 합계", f"km당 평균 {cost / L:,.0f}억 원 · 최고 {hard.lot_id} {hard.cost_per_km_eok:,.0f}억 원"),
-              (f"{int((g.lot_type != '토공 위주').sum() - (g.lot_type == '일반').sum())}개", "터널·교량 후보가 25% 이상인 공구",
-               " · ".join(f"{k} {tc[k]}" for k, _ in TYPE_NOTE if k in tc.index))]
+              (f"{base:,.2f}조 원", "개략 사업비(예비비 포함)", f"철도·고속도로·기타 인프라 · {gb.length_km.sum():,.1f} km 기준 · km당 {base * 1e4 / gb.length_km.sum():,.0f}억 원"),
+              (f"{cost / 1e4:,.2f}조 원", "노반·궤도 공사비(대안 비교용)", f"km당 평균 {cost / L:,.0f}억 원 · 최고 {hard.lot_id} {hard.cost_per_km_eok:,.0f}억 원"),
+              ]
+        kp[2] = (kp[2][0], kp[2][1], kp[2][2] + f" · 25% 이상인 공구 {int((g.lot_type != '토공 위주').sum() - (g.lot_type == '일반').sum())}개")
         kph = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>'
                       for v, l, s in kp)
         secs.append(f"""
@@ -190,20 +204,21 @@ def build_index(version, date):
 <div class="kpis k5">{kph}</div>
 <h3>공구별 공종 구성</h3>
 <div class="lg"><span><b style="background:{col}"></b>토공</span><span><b style="background:{STRUCT_COLOR['터널 후보']}"></b>터널 후보</span>
-<span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보</span><span>막대 길이 = 공구 연장(km). 줄을 누르면 공구 상세로 갑니다.</span></div>
+<span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보</span><span>막대 길이 = 공구 연장(km). 오른쪽 숫자는 연장과 개략 사업비입니다. 줄을 누르면 공구 상세로 갑니다.</span></div>
 {_bars(g, col)}
 <h3>공구 표</h3>
 {_axis_table(g)}
 </section>""")
         cards.append(f'<a class="card" href="#{T["id"]}" style="border-left:4px solid {col}"><b>{T["title"]} · {len(g)}개 공구</b>'
-                     f'<span>{T["code"]}-01 ~ {T["code"]}-{len(g):02d} · {L:,.1f} km · 노반·궤도 {cost / 1e4:,.2f}조 원</span></a>')
+                     f'<span>{T["code"]}-01 ~ {T["code"]}-{len(g):02d} · {L:,.1f} km · 개략 사업비 {base:,.2f}조 원</span></a>')
     types = "".join(f"<li><b>{k}</b>: {v}</li>" for k, v in TYPE_NOTE)
     body = f"""
 <section class="hero">
 <h1>공구 구성: 채택 선형 {len(reg)}개 공구</h1>
 <p class="meta">개념계획 {version} · {date} · 경의고속철도 K1 · 동해선 축 K3</p>
-<p class="warn">채택 선형을 약 {TARGET_KM:g} km씩 나눈 <b>선별용 공구</b>이며 발주 구간이 아닙니다. 터널·교량은 90 m 지형자료의 깎기·쌓기 깊이로 고른 <b>후보</b>이고,
-공사비는 노반·궤도만의 비교값(2019년 가격)으로 기본 사업비(160.85조 원)에 넣지 않았습니다. 기본 사업비는 아직 v0.2의 61개 개념 공구(기존 철도 참조선 기준)를 씁니다.</p>
+<p class="warn">채택 선형을 약 {TARGET_KM:g} km씩 나눈 <b>선별용 공구</b>이며 발주 구간이 아닙니다. 터널·교량은 90 m 지형자료의 깎기·쌓기 깊이로 고른 <b>후보</b>입니다.
+<b>개략 사업비</b>는 기본 사업비({total:,.2f}조 원)를 공구별로 나눈 값으로, 공구 연장에 지형 가중 단가(철도·고속도로)를 곱하고 기타 인프라와 예비비를 더했습니다.
+<b>노반·궤도 공사비</b>는 대안 비교에 쓰는 별도의 값(KDI 공종 단가, 2019년 가격)이며 개략 사업비에 더하지 않습니다.</p>
 </section>
 <div class="cards" style="margin:18px 0 8px">{''.join(cards)}</div>
 {''.join(secs)}
@@ -213,10 +228,14 @@ def build_index(version, date):
 <li>경유역은 항상 공구 경계입니다. 경유역 사이 구간을 연장 ÷ {TARGET_KM:g} km로 반올림한 수만큼 등분한 점을 기준 경계로 잡았습니다.</li>
 <li>기준 경계에서 ±{m03c.SHIFT_KM:g} km 안에서 터널·교량 후보(끝에서 {m03c.CLEAR_STRUCT_KM * 1000:.0f} m)와 대·중하천 교차점(앞뒤 {m03c.CLEAR_RIVER_KM * 1000:.0f} m)을 피한 가장 가까운 점으로 옮겼습니다.
 구조물 후보 하나가 두 공구로 갈리지 않게 하려는 것입니다.</li>
-<li>공구 이름은 시점과 종점에서 가장 가까운 OSM 시·읍 이름입니다. 2 km 안에 없으면 가장 가까운 곳에서 본 방향과 거리를 붙였습니다.</li>
-<li>공구 ID는 선형 코드와 군사분계선에서부터의 순번입니다(K1-01, K3-01). v0.2의 개념 공구 ID(W1-01, E1-01 등)와는 다른 체계입니다.</li>
-<li>공사비 = 토공 연장 × {UNIT['earth']:g} + 교량 후보 × {UNIT['bridge']:g} + 터널 후보 × {UNIT['tunnel']:g} + 전체 연장 × 궤도 {UNIT['track']:g}(억 원/km, KDI 2021 복선 공종 단가, 2019년 가격).
-전력·신호·통신·역사·용지비와 예비비는 들어 있지 않습니다.</li>
+<li>공구 ID는 선형 코드와 군사분계선에서부터의 순번입니다(K1-01 = 경의고속철도 제1공구, K3-01 = 동해선 축 제1공구). v0.2의 개념 공구 ID(W1-01, E1-01 등)와는 다른 체계입니다.</li>
+<li>공구 이름은 공구 선형에서 가장 가까운 북측 시·읍(OSM 지명)에서 땄습니다. 같은 이름이 둘 이상이면 군사분계선 쪽부터 1, 2를 붙였습니다(개성1공구, 개성2공구).</li>
+<li>시점·종점 표기는 경계에서 가장 가까운 시·읍 이름입니다. 3 km 안에 없으면 가장 가까운 곳에서 본 방향과 거리를 붙였습니다.</li>
+<li>개략 사업비 = (공구 연장 × 철도 지형 가중 단가 + 공구 연장 × 고속도로 지형 가중 단가 + 기타 인프라 25조 원의 연장 비율 배분) × 1.2(예비비 20%).
+지형 가중 단가는 공구의 평지·구릉·산지 비율로 가중한 값입니다(철도 400/450/550, 도로 400/500/700억 원/km). 고속도로는 철도와 같은 회랑·같은 연장으로 가정했습니다.
+공구 합계가 기본 사업비이며, 라선–두만강 국경 2개 공구는 넣지 않았습니다.</li>
+<li>노반·궤도 공사비 = 토공 연장 × {UNIT['earth']:g} + 교량 후보 × {UNIT['bridge']:g} + 터널 후보 × {UNIT['tunnel']:g} + 전체 연장 × 궤도 {UNIT['track']:g}(억 원/km, KDI 2021 복선 공종 단가, 2019년 가격).
+전력·신호·통신·역사·용지비와 예비비는 들어 있지 않으며 대안 비교용입니다.</li>
 </ul>
 <p>공구 유형은 터널·교량 후보가 연장에서 차지하는 비율로 나눴습니다.</p>
 <ul>{types}</ul>
@@ -281,6 +300,8 @@ def build_lot(r, reg, st, xs, pts, version, date):
     G = pts[(pts.axis == r.axis) & (pts.abs_km >= r.km_from - 0.051) & (pts.abs_km <= r.km_to + 0.051)]
     L = r.length_km
     name = lot_name(r)
+    span = lot_span(r)
+    inb = r.in_base_cost == "예"
 
     def nav(q, lab):
         if q is None:
@@ -289,12 +310,13 @@ def build_lot(r, reg, st, xs, pts, version, date):
     pn = f'<div class="pn">{nav(prev_, "← 공구")}<a href="lots.html#{T["id"]}">공구 목록<small>{T["title"]} {len(g)}개</small></a>{nav(next_, "공구 →")}</div>'
     kp = [(f"{L:,.1f} km", "공구 연장", f"군사분계선 기준 {r.km_from:,.1f}–{r.km_to:,.1f} km"),
           (f"{r.tunnel_km + r.bridge_km:,.1f} km", "터널·교량 후보", f"터널 {r.n_tunnel}곳 {r.tunnel_km:,.1f} km · 교량 {r.n_bridge}곳 {r.bridge_km:,.1f} km · 연장의 {(r.tunnel_km + r.bridge_km) / L:.0%}"),
-          (f"{eok(r.cost_civil_eok)}억 원", "노반·궤도 공사비(2019년 가격)", f"km당 {eok(r.cost_per_km_eok)}억 원 · 노선 평균 {g.cost_civil_eok.sum() / g.length_km.sum():,.0f}억 원"),
-          (f"{r.run_min:,.1f}분", f"곡선 제한 주행시간(최고 {T['vmax']} km/h)", "정차·가감속 제외"),
-          (f"{r.x_large} / {r.x_medium} / {r.x_small}", "하천 교차 대 / 중 / 소", "HydroRIVERS 유역 1,000 / 100 / 10 km² 이상")]
+          (f"{r.base_total_eok / 1e4:,.2f}조 원", "개략 사업비(예비비 포함)" + ("" if inb else " · 기본 사업비 밖"), f"철도·고속도로·기타 인프라 · km당 {r.base_total_eok / L:,.0f}억 원"),
+          (f"{eok(r.cost_civil_eok)}억 원", "노반·궤도 공사비(대안 비교용)", f"km당 {eok(r.cost_per_km_eok)}억 원 · 노선 평균 {g.cost_civil_eok.sum() / g.length_km.sum():,.0f}억 원"),
+          (f"{r.x_large} / {r.x_medium} / {r.x_small}", "하천 교차 대 / 중 / 소", f"주행 {r.run_min:,.1f}분(최고 {T['vmax']} km/h, 정차 제외)")]
     kph = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>' for v, l, s in kp)
     # 위치·선형·지형
-    loc = [("노선·구간", f"{T['title']} · {leg_disp(r.leg)}"),
+    loc = [("공구", f"{r.lot_id} · {r.lot_no} · {name}"),
+           ("노선·구간", f"{T['title']} · {leg_disp(r.leg)}"),
            ("시점", f"{r.from_name} · {r.km_from:,.1f} km · {r.start_lat:.4f}°N {r.start_lon:.4f}°E"),
            ("종점", f"{r.to_name} · {r.km_to:,.1f} km · {r.end_lat:.4f}°N {r.end_lon:.4f}°E"),
            ("가까운 시·읍(5 km 안)", r.places or "없음"),
@@ -346,7 +368,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <p class="crumb"><a href="lots.html">공구 구성</a> › <a href="lots.html#{T['id']}">{T['title']}</a> › {r.lot_id}</p>
 <section class="hero">
 <h1><span style="color:{col}">{r.lot_id}</span> {H.escape(name)} <span class="tag">{r.lot_type}</span></h1>
-<p class="meta">{T['title']} · {H.escape(leg_disp(r.leg))} 구간 · 군사분계선 기준 {r.km_from:,.1f}–{r.km_to:,.1f} km · 개념계획 {version} · {date}</p>
+<p class="meta">{H.escape(r.lot_no)} · {H.escape(span)} · {H.escape(leg_disp(r.leg))} 구간 · 군사분계선 기준 {r.km_from:,.1f}–{r.km_to:,.1f} km · 개념계획 {version} · {date}</p>
 </section>
 {pn}
 <div class="kpis k5">{kph}</div>
@@ -366,11 +388,20 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <svg></svg><div class="tip"></div></div>
 <h2>구성</h2>
 <div class="two"><div><h3>위치</h3>{dl(loc)}</div><div><h3>지형과 선형</h3>{dl(geo)}</div></div>
+<h3>개략 사업비</h3>
+<div class="tw"><table><thead><tr><th>항목</th><th class="n">연장(km)</th><th class="n">지형 가중 단가(억 원/km)</th><th class="n">금액(억 원)</th></tr></thead><tbody>
+<tr><td>철도(복선전철)</td><td class="n">{L:,.2f}</td><td class="n">{r.rail_unit_eok:,.0f}</td><td class="n">{eok(r.base_rail_eok)}</td></tr>
+<tr><td>고속도로</td><td class="n">{L:,.2f}</td><td class="n">{r.road_unit_eok:,.0f}</td><td class="n">{eok(r.base_road_eok)}</td></tr>
+<tr><td>기타 인프라(전력·통신·가설·물류) 배분</td><td class="n">–</td><td class="n">–</td><td class="n">{eok(r.base_other_eok)}</td></tr>
+<tr><td>예비비(20%)</td><td class="n">–</td><td class="n">–</td><td class="n">{eok(r.base_total_eok - r.base_rail_eok - r.base_road_eok - r.base_other_eok)}</td></tr>
+<tr class="tot"><td>합계</td><td class="n">{L:,.2f}</td><td class="n">{r.base_total_eok / L:,.0f}</td><td class="n">{eok(r.base_total_eok)}</td></tr></tbody></table></div>
+<p class="note">{"기본 사업비에 들어가는 값입니다." if inb else "라선–두만강 국경 구간은 기본 사업비에 넣지 않았습니다. 넣을 경우의 값이며 기타 인프라는 배분하지 않았습니다."}
+단가는 평지·구릉·산지 비율로 가중했습니다(철도 400/450/550, 고속도로 400/500/700억 원/km). 고속도로는 철도와 같은 회랑·같은 연장으로 가정했습니다. 토지보상·차량·금융비용은 들어 있지 않습니다.</p>
 <h3>공종 구성과 노반·궤도 공사비</h3>
 <div class="bars"><div class="bar" style="height:18px">{bar}</div></div>
 <div class="tw"><table><thead><tr><th>공종</th><th class="n">연장(km)</th><th class="n">연장 비율</th><th class="n">단가(억 원/km)</th><th class="n">금액(억 원)</th><th class="n">금액 비율</th></tr></thead>
 <tbody>{crow}</tbody></table></div>
-<p class="note">KDI 2021 복선 공종 단가(2019년 가격). 전력·신호·통신·역사·용지비와 예비비는 들어 있지 않으며 기본 사업비에 넣지 않은 선별용 값입니다.</p>
+<p class="note">KDI 2021 복선 공종 단가(2019년 가격)로 계산한 철도 노반·궤도만의 값입니다. 대안 비교용이며 위 개략 사업비와는 다른 방법이라 서로 더하지 않습니다.</p>
 <h3>터널·교량 후보 {len(S)}곳</h3>
 {stab}
 <h3>하천 교차 {len(X)}곳</h3>
@@ -382,7 +413,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <script>window.PROFILES={{lot:{json.dumps(js, ensure_ascii=False, separators=(",", ":"))}}};</script>
 <script>{PROFILE_JS}</script>
 """
-    return f"{r.lot_id} {name} — {T['title']} 공구", body, f"<style>{CSS}</style>"
+    return f"{r.lot_id} {name} — {r.lot_no}", body, f"<style>{CSS}</style>"
 
 
 def build_all(version, date):

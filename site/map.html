@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.4</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.5</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -28,7 +28,7 @@
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.4)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.5)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -110,14 +110,14 @@ const altK1=altLayer(p=>p.alt.startsWith('K1-'),kst(AXIS['서부'],null));
 const altK3=altLayer(p=>p.alt.startsWith('K3-'),kst(AXIS['동부'],null));
 const altS=altLayer(p=>p.alt==='S0-자유',p=>({color:'#f47230',weight:2.6,dashArray:'7 4'}));
 const altB=altLayer(p=>p.alt==='B',p=>({color:'#8d96a0',weight:2.6,dashArray:'2 4'}));
-// 선형 공구(v0.3.4): 채택 선형을 약 20 km씩 나눈 공구. 선을 누르면 공구 요약과 상세 페이지 링크
+// 선형 공구(v0.3.5): 채택 선형을 약 20 km씩 나눈 공구. 선을 누르면 공구 요약과 상세 페이지 링크
 const lotIdx={};
 const lotLine=L.geoJSON(LOTS||{type:'FeatureCollection',features:[]},{style:{color:'#000',weight:16,opacity:0},
   onEachFeature:(f,l)=>{const p=f.properties;lotIdx[p.lot_id]=l;
-  l.bindPopup(`<b>${p.lot_id}</b> · ${esc(p.line)}<br>${esc(p.from_name)} – ${esc(p.to_name)}<br>${p.km_from}–${p.km_to} km · ${p.length_km} km · ${esc(p.lot_type)}<br>
+  l.bindPopup(`<b>${p.lot_id} ${esc(p.lot_name)}</b> · ${esc(p.lot_no)}<br>${esc(p.from_name)} – ${esc(p.to_name)}<br>${p.km_from}–${p.km_to} km · ${p.length_km} km · ${esc(p.lot_type)}<br>
     터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km · 하천 대/중/소 ${p.x_large}/${p.x_medium}/${p.x_small}<br>
-    노반·궤도 ${Number(p.cost_civil_eok).toLocaleString('ko-KR')}억 원<br><a href="lot-${p.lot_id}.html" target="_top">공구 상세 보기</a>`);
-  l.bindTooltip(p.lot_id,{sticky:true});}});
+    개략 사업비 ${(p.base_total_eok/1e4).toFixed(2)}조 원${p.in_base_cost==='예'?'':'(기본 사업비 밖)'} · 노반·궤도 ${Math.round(p.cost_civil_eok).toLocaleString('ko-KR')}억 원<br><a href="lot-${p.lot_id}.html" target="_top">공구 상세 보기</a>`);
+  l.bindTooltip(p.lot_id+' '+p.lot_name,{sticky:true});}});
 const lotEnds=L.layerGroup((LOTS?LOTS.features:[]).map(f=>{const c=f.geometry.coordinates[0];
   return L.circleMarker([c[1],c[0]],{radius:3.2,color:AXIS[f.properties.axis],weight:1.6,fillColor:'#fff',fillOpacity:1,interactive:false});}));
 const lots=L.layerGroup([lotEnds,lotLine]);

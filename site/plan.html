@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.4</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.4: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
+<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.5</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.5: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -53,13 +53,17 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.4</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.5</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="북한-지역-국가-기간-인프라-구축-기본계획">북한 지역 국가 기간 인프라 구축 기본계획</h1>
-<p><strong>개념계획 v0.3.4 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
+<p><strong>개념계획 v0.3.5 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
 <p>이 문서는 통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 독립 프로젝트 초안이다. 기존 북한 시설의 재사용 기여도는 0으로 가정한다. 이는 기존 시설 전체의 안전성 조사 결과가 아니다. 교통·전력·통신의 통합 기간망을 우선 검토하고 신규 생산공장 건설을 제외한다. 실제 시행 전 독립적인 타당성 조사 및 안전·환경·인권 검토가 필요하다.</p>
-<h2 id="v03v034에서-바뀐-점">v0.3~v0.3.4에서 바뀐 점</h2>
+<h2 id="v03v035에서-바뀐-점">v0.3~v0.3.5에서 바뀐 점</h2>
 <ul>
+<li><strong>기준 미달 곡선 수정(v0.3.5):</strong> 직선화·경로안 선형에서 인접 직선이 짧아 반경을 줄여 넣었던 곡선을 없앴다. 원곡선이 온전히 들어가지 않는 꺾임은 이웃 꺾임과 합쳐, 모든 원곡선이 기준 반경(혼용선 2,900 m, 경의고속철도 6,100 m)을 지킨다. 모든 대안을 다시 계산했다. 채택 선형은 경의고속철도 354.2 km·4.83조 원·62분에서 353.8 km·4.87조 원·61분으로, 동해선 축은 642.9 km·10.68조 원·199분에서 638.3 km·10.90조 원·192분으로 바뀌었다.</li>
+<li><strong>기본 사업비 갱신(v0.3.5):</strong> 기본 사업비를 채택 선형 공구 기준으로 다시 계산했다. 160.85조 원(북측 1,050 km)에서 147.83조 원(954.5 km)이 됐다. 라선–두만강 국경 37.6 km는 종전처럼 넣지 않았고, 넣으면 5.07조 원이 늘어난다.</li>
+<li><strong>공구 이름(v0.3.5):</strong> 선형 공구 50개에 이름을 붙였다(K1-05 광명공구, K3-27 청진1공구 등).</li>
+<li><strong>대표안 선정 규칙(v0.3.5):</strong> 같은 경유 조건에서 노반·궤도 공사비가 최저값의 2% 안이면 선별 오차 범위로 보고 그중 가장 짧은 선형을 대표로 한다. 경의고속철도는 λ=1(369.3 km, 4.81조 원)이 λ=0.3(353.8 km, 4.87조 원)보다 1% 싸지만 15 km 길고 신안주역에서 4.7 km 떨어지므로 λ=0.3을 유지했다.</li>
 <li><strong>채택 선형 공구(v0.3.4):</strong> 채택한 두 선형을 경유역 사이에서 약 20 km씩 나눠 선형 공구 50개(경의고속철도 K1-01~18, 동해선 축 K3-01~32)를 만들었다. 공구마다 위치, 지형, 선형, 공종 구성, 터널·교량 후보 목록, 하천 교차, 노반·궤도 공사비를 정리했다. 웹사이트 '공구'(lots.html)에 공구별 페이지가 있다. 기본 사업비와 61개 개념 공구는 그대로다.</li>
 <li><strong>함흥 미경유 재확정(v0.3.3):</strong> 고친 수치(함흥 경유가 5.3 km 길고 노반·궤도 0.11조 원 적음)를 보고 함흥 미경유를 다시 확정했다. 함흥 시가지 연결은 역 위치 검토(V02)에서 정한다.</li>
 <li><strong>해안 선형 오류 수정(v0.3.2):</strong> v0.3.1까지 동해선 축 선형 일부가 해안선 바깥 바다 위를 지났다. 일반화된 해안선 안에 DEM상 바다(0 m)가 섞인 칸을 통과 가능으로 둔 탓이다. 이런 칸을 통과할 수 없게 고치고 모든 대안을 다시 계산했다. 동부 수치가 크게 바뀌었고 서부는 조금 바뀌었다. 동부 채택 선형은 632 km에서 643 km로 길어지고 노반·궤도 공사비는 9.24조 원에서 10.68조 원으로 늘었다.</li>
@@ -72,14 +76,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><strong>경유 도시 검토:</strong> 사리원·원산·함흥을 반드시 지나야 하는지 확인했다. 원산은 지형상 통과점이다. 사리원은 공사비 최소 선형도 지나간다. 함흥은 비켜 갈 수 있지만 공사비 이득은 없다(v0.3.2 정정).</li>
 <li><strong>V01 공식 확인:</strong> 남측 시설 현황을 국토교통부·국가철도공단·코레일·통일부·국가기록원 자료와 대조해 고쳤다.</li>
 <li><strong>동부축 연장:</strong> 라선에서 두만강 국경(조러 친선교)까지 북측 구간을 대안에 포함했다. 러시아 구간은 계속 별도 사업이다.</li>
-<li>기본 시나리오 사업비(160.85조 원)와 61개 개념 공구 체계는 v0.2와 같다. 채택 선형을 나눈 선형 공구(v0.3.4)는 따로 관리한다. v0.2의 변경 내용은 <code>02_validation_plan.md</code>의 수치 이력에 있다.</li>
+<li>61개 개념 공구(기존 철도 참조선 기준)는 v0.2 그대로 두고, 기본 사업비는 v0.3.5부터 채택 선형 공구 기준으로 계산한다. v0.2의 변경 내용은 <code>02_validation_plan.md</code>의 수치 이력에 있다.</li>
 </ul>
 <h2 id="핵심-계획-지표">핵심 계획 지표</h2>
 <table>
 <thead>
 <tr>
 <th>항목</th>
-<th style="text-align: right;">v0.3.4 개념계획 값</th>
+<th style="text-align: right;">v0.3.5 개념계획 값</th>
 <th style="text-align: right;">v0.1</th>
 </tr>
 </thead>
@@ -110,18 +114,18 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td style="text-align: right;">미산정</td>
 </tr>
 <tr>
-<td>북측 신설 검토 연장</td>
-<td style="text-align: right;">1,050 km</td>
+<td>북측 신설 연장(기본 사업비 적용)</td>
+<td style="text-align: right;">954.5 km(채택 선형: 서부 353.8, 동부 라선까지 600.6). v0.3.4까지 1,050 km</td>
 <td style="text-align: right;">–</td>
 </tr>
 <tr>
 <td>채택 경로: 서부 북측</td>
-<td style="text-align: right;">경의고속철도(해주 미경유, 신안주 경유) 354 km(기존 철도 회랑 428 km)</td>
+<td style="text-align: right;">경의고속철도(해주 미경유, 신안주 경유) 354 km(기존 철도 회랑 428 km), 공구 18개</td>
 <td style="text-align: right;">–</td>
 </tr>
 <tr>
 <td>채택 경로: 동부 북측(두만강 국경까지)</td>
-<td style="text-align: right;">동해선 축(함흥 미경유) 643 km(λ=0.3이면 615 km, 기존 철도 회랑 796 km)</td>
+<td style="text-align: right;">동해선 축(함흥 미경유) 638 km(λ=0.3이면 614 km, 기존 철도 회랑 796 km), 공구 32개</td>
 <td style="text-align: right;">–</td>
 </tr>
 <tr>
@@ -131,7 +135,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 <tr>
 <td>개략 투자비(예비비 포함)</td>
-<td style="text-align: right;">160.85조 원 (비교 174.10 / 188.70)</td>
+<td style="text-align: right;">147.83조 원 (비교 174.10 / 188.70 / v0.3.4까지 160.85)</td>
 <td style="text-align: right;">148.32조 원</td>
 </tr>
 <tr>
@@ -365,56 +369,56 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 <tr>
 <td>직선화(λ=0.3, 경유 자유)</td>
-<td style="text-align: right;">334.2</td>
-<td style="text-align: right;">38.5</td>
-<td style="text-align: right;">30.2</td>
-<td style="text-align: right;">101분</td>
-<td style="text-align: right;">5.16</td>
+<td style="text-align: right;">333.8</td>
+<td style="text-align: right;">38.8</td>
+<td style="text-align: right;">30.9</td>
+<td style="text-align: right;">100분</td>
+<td style="text-align: right;">5.18</td>
 <td style="text-align: right;">23 km</td>
 </tr>
 <tr>
 <td>직선화(λ=1, 경유 자유)</td>
-<td style="text-align: right;">366.9</td>
-<td style="text-align: right;">12.1</td>
-<td style="text-align: right;">8.5</td>
-<td style="text-align: right;">112분</td>
-<td style="text-align: right;">4.88</td>
+<td style="text-align: right;">364.7</td>
+<td style="text-align: right;">14.9</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">110분</td>
+<td style="text-align: right;">4.84</td>
 <td style="text-align: right;">4 km</td>
 </tr>
 <tr>
 <td>직선화(λ=0.3, 사리원 경유)</td>
-<td style="text-align: right;">347.8</td>
-<td style="text-align: right;">23.9</td>
-<td style="text-align: right;">14.0</td>
-<td style="text-align: right;">105분</td>
+<td style="text-align: right;">347.3</td>
+<td style="text-align: right;">23.0</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">104분</td>
 <td style="text-align: right;">4.86</td>
 <td style="text-align: right;">0 km</td>
 </tr>
 <tr>
 <td><strong>경의고속철도 1안, 해주 미경유·신안주 경유(λ=0.3) — 채택</strong></td>
-<td style="text-align: right;"><strong>354.2</strong></td>
-<td style="text-align: right;"><strong>15.2</strong></td>
-<td style="text-align: right;"><strong>12.3</strong></td>
-<td style="text-align: right;"><strong>62분(350 km/h)</strong></td>
-<td style="text-align: right;"><strong>4.83</strong></td>
+<td style="text-align: right;"><strong>353.8</strong></td>
+<td style="text-align: right;"><strong>16.4</strong></td>
+<td style="text-align: right;"><strong>13.8</strong></td>
+<td style="text-align: right;"><strong>61분(350 km/h)</strong></td>
+<td style="text-align: right;"><strong>4.87</strong></td>
 <td style="text-align: right;">0 km</td>
 </tr>
 <tr>
 <td>비교안: 평양–정주 직결, 신안주 미경유(λ=0.3) — 제외</td>
-<td style="text-align: right;">345.7</td>
-<td style="text-align: right;">13.0</td>
-<td style="text-align: right;">10.3</td>
-<td style="text-align: right;">61분(350 km/h)</td>
-<td style="text-align: right;">4.66</td>
+<td style="text-align: right;">344.8</td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">12.1</td>
+<td style="text-align: right;">59분(350 km/h)</td>
+<td style="text-align: right;">4.69</td>
 <td style="text-align: right;">0 km</td>
 </tr>
 <tr>
 <td>경의고속철도 2안, 해주 경유(λ=0.3) — 제외</td>
-<td style="text-align: right;">388.5</td>
-<td style="text-align: right;">16.7</td>
-<td style="text-align: right;">10.6</td>
-<td style="text-align: right;">68분(350 km/h)</td>
-<td style="text-align: right;">5.23</td>
+<td style="text-align: right;">386.3</td>
+<td style="text-align: right;">19.4</td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">66분(350 km/h)</td>
+<td style="text-align: right;">5.39</td>
 <td style="text-align: right;">0 km</td>
 </tr>
 </tbody>
@@ -453,91 +457,91 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 <tr>
 <td>최대 직선화(λ=0, 경유 자유)</td>
-<td style="text-align: right;">580.1</td>
-<td style="text-align: right;">218.1</td>
-<td style="text-align: right;">204.5</td>
+<td style="text-align: right;">580.0</td>
+<td style="text-align: right;">217.5</td>
+<td style="text-align: right;">205.3</td>
 <td style="text-align: right;">174분</td>
-<td style="text-align: right;">13.53</td>
+<td style="text-align: right;">13.54</td>
 <td style="text-align: right;">0 / 1 km</td>
 </tr>
 <tr>
 <td>직선화(λ=1, 경유 자유)</td>
-<td style="text-align: right;">643.7</td>
-<td style="text-align: right;">122.2</td>
-<td style="text-align: right;">72.8</td>
-<td style="text-align: right;">199분</td>
-<td style="text-align: right;">10.68</td>
+<td style="text-align: right;">639.3</td>
+<td style="text-align: right;">129.4</td>
+<td style="text-align: right;">79.3</td>
+<td style="text-align: right;">192분</td>
+<td style="text-align: right;">10.83</td>
 <td style="text-align: right;">1 / 8 km</td>
 </tr>
 <tr>
 <td>직선화(λ=1, 원산·함흥 경유)</td>
-<td style="text-align: right;">648.3</td>
-<td style="text-align: right;">119.4</td>
-<td style="text-align: right;">66.1</td>
-<td style="text-align: right;">200분</td>
-<td style="text-align: right;">10.57</td>
+<td style="text-align: right;">643.5</td>
+<td style="text-align: right;">126.1</td>
+<td style="text-align: right;">73.9</td>
+<td style="text-align: right;">193분</td>
+<td style="text-align: right;">10.74</td>
 <td style="text-align: right;">0 / 0 km</td>
 </tr>
 <tr>
 <td>동해선 축, 함흥 미경유(λ=0.3)</td>
-<td style="text-align: right;">615.0</td>
-<td style="text-align: right;">143.4</td>
-<td style="text-align: right;">104.8</td>
-<td style="text-align: right;">186분</td>
-<td style="text-align: right;">11.19</td>
+<td style="text-align: right;">613.9</td>
+<td style="text-align: right;">145.0</td>
+<td style="text-align: right;">109.6</td>
+<td style="text-align: right;">184분</td>
+<td style="text-align: right;">11.29</td>
 <td style="text-align: right;">0 / 8 km</td>
 </tr>
 <tr>
 <td><strong>동해선 축, 함흥 미경유(λ=1) — 채택</strong></td>
-<td style="text-align: right;"><strong>642.9</strong></td>
-<td style="text-align: right;"><strong>126.0</strong></td>
-<td style="text-align: right;"><strong>71.6</strong></td>
-<td style="text-align: right;"><strong>199분</strong></td>
-<td style="text-align: right;"><strong>10.68</strong></td>
+<td style="text-align: right;"><strong>638.3</strong></td>
+<td style="text-align: right;"><strong>131.8</strong></td>
+<td style="text-align: right;"><strong>82.2</strong></td>
+<td style="text-align: right;"><strong>192분</strong></td>
+<td style="text-align: right;"><strong>10.90</strong></td>
 <td style="text-align: right;">0 / 8 km</td>
 </tr>
 </tbody>
 </table>
-<p>터널·교량 후보는 혼용선 12.5‰ 기준이고, 경의고속철도 경로안만 여객전용 35‰ 기준이다. 주행시간은 최고 200 km/h 기준이며, 경의고속철도 경로안은 350 km/h 값을 같이 적었다. 굵은 행이 채택 경로다. 채택은 경유 도시에 대한 결정이고, λ는 같은 경유 조건에서 노반·궤도 공사비가 가장 낮은 대표값이다. 모든 λ와 경유 조건의 결과, 법정 최대 25‰ 민감도, 구간별 값은 <code>data/alignment_alternatives.csv</code>와 <code>data/alignment_alternatives_legs.csv</code>, Excel <code>노선대안</code> 시트에 있다. 채택 경로의 터널·교량 후보 구간과 하천 교차 목록은 <code>data/alignment_structures.csv</code>, <code>data/alignment_crossings.csv</code>에 있다.</p>
+<p>터널·교량 후보는 혼용선 12.5‰ 기준이고, 경의고속철도 경로안만 여객전용 35‰ 기준이다. 주행시간은 최고 200 km/h 기준이며, 경의고속철도 경로안은 350 km/h 값을 같이 적었다. 굵은 행이 채택 경로다. 채택은 경유 도시에 대한 결정이고, λ는 같은 경유 조건에서 노반·궤도 공사비가 가장 낮은 대표값이다(최저값의 2% 안이면 가장 짧은 선형, v0.3.5). 경의고속철도 2안은 1안과 같은 λ=0.3 값을 적었다. 모든 λ와 경유 조건의 결과, 법정 최대 25‰ 민감도, 구간별 값은 <code>data/alignment_alternatives.csv</code>와 <code>data/alignment_alternatives_legs.csv</code>, Excel <code>노선대안</code> 시트에 있다. 채택 경로의 터널·교량 후보 구간과 하천 교차 목록은 <code>data/alignment_structures.csv</code>, <code>data/alignment_crossings.csv</code>에 있다.</p>
 <p><img alt="직선화 정도에 따른 연장과 노반·궤도 공사비" src="assets/alternatives_tradeoff.svg" /></p>
 <p><strong>더 직선화할 수 있는가.</strong> 할 수 있지만 끝까지 곧게 펴면 오히려 비싸다.</p>
 <ul>
-<li>지형을 무시한 최대 직선화(λ=0)는 기존 철도 회랑보다 서부 103 km(24%), 동부 215 km(27%) 짧다. 대신 터널·교량 후보가 서부 134 km(연장의 41%), 동부 423 km(73%)로 늘어 노반·궤도 공사비가 기존 회랑보다 서부 13%, 동부 29% 많다.</li>
-<li>공사비가 가장 낮은 직선화 수준은 서부 λ=0.3~1, 동부 λ=1이다. 이 수준에서 기존 회랑보다 서부 61~80 km, 동부 147~153 km 짧고, 곡선 제한 주행시간은 서부 31~38분, 동부 92~94분 줄어든다.</li>
-<li>노반·궤도 공사비는 서부 직선화가 기존 회랑보다 9% 적고, 동부 직선화는 1~2% 많다. 동부는 해안 산지라 곧게 펴면 터널·교량 후보가 기존 회랑(45 km)의 4배 이상(185~198 km)으로 늘기 때문이다. 연장에 비례하는 전력·신호·통신비는 빠져 있으므로, 이를 넣으면 150 km 짧은 직선화 쪽이 유리해진다.</li>
-<li>동부에서 λ=0.3은 λ=1보다 28 km 짧고 13분 빠르지만 노반·궤도 공사비가 0.5조 원 많다. λ=1을 대표로 두고 λ=0.3은 비교 후보로 남긴다.</li>
+<li>지형을 무시한 최대 직선화(λ=0)는 기존 철도 회랑보다 서부 103 km(24%), 동부 215 km(27%) 짧다. 대신 터널·교량 후보가 서부 134 km(연장의 41%), 동부 423 km(73%)로 늘어 노반·궤도 공사비가 기존 회랑보다 서부 13%, 동부 30% 많다.</li>
+<li>공사비가 가장 낮은 직선화 수준은 서부 λ=0.3~1, 동부 λ=1이다. 이 수준에서 기존 회랑보다 서부 63~81 km, 동부 152~156 km 짧고, 곡선 제한 주행시간은 서부 33~39분, 동부 100~101분 줄어든다.</li>
+<li>노반·궤도 공사비는 서부 직선화가 기존 회랑보다 9~10% 적고, 동부 직선화는 3~4% 많다. 동부는 해안 산지라 곧게 펴면 터널·교량 후보가 기존 회랑(45 km)의 4배 이상(200~209 km)으로 늘기 때문이다. 연장에 비례하는 전력·신호·통신비는 빠져 있으므로, 이를 넣으면 150 km 짧은 직선화 쪽이 유리해진다.</li>
+<li>동부에서 λ=0.3은 λ=1보다 24 km 짧고 7분 빠르지만 노반·궤도 공사비가 0.4조 원 많다. λ=1을 대표로 두고 λ=0.3은 비교 후보로 남긴다.</li>
 </ul>
 <p><strong>사리원은 꼭 지나야 하는가.</strong> 반드시는 아니지만, 공사비가 가장 낮은 선은 사리원을 지난다.</p>
 <ul>
 <li>경유 조건 없이 공사비가 가장 낮은 선(λ=1)도 사리원역 4 km 안을 지난다. 사리원·황주 일대의 낮은 평야가 자연스러운 통로이기 때문이다.</li>
-<li>사리원을 피해 개성–평양을 곧게 이으면(λ=0.3) 선형이 사리원 동쪽 약 23 km의 산지를 지난다. 연장은 14 km 짧아지지만 터널·교량 후보가 38 km에서 69 km로 늘고 노반·궤도 공사비가 0.30조 원 많다.</li>
+<li>사리원을 피해 개성–평양을 곧게 이으면(λ=0.3) 선형이 사리원 동쪽 약 23 km의 산지를 지난다. 연장은 14 km 짧아지지만 터널·교량 후보가 38 km에서 70 km로 늘고 노반·궤도 공사비가 0.32조 원 많다.</li>
 </ul>
 <p><strong>원산·함흥은 꼭 지나야 하는가.</strong></p>
 <ul>
-<li>원산은 지형상 통과점이다. 경유 조건을 풀어도 모든 직선화 대안이 원산역 1.4 km 안을 지난다. 영흥만이 바다 쪽을 막고 내륙은 산지이기 때문이다.</li>
-<li>함흥은 비켜 갈 수 있지만 공사비 이득은 없다. 경유 조건을 풀면(λ=1) 선형이 함흥역 남남동쪽 약 8 km를 지난다. 원산·함흥역을 모두 경유하는 선보다 4.5 km 짧고 1분 빠르지만 노반·궤도 공사비는 0.11조 원 많다.</li>
+<li>원산은 지형상 통과점이다. 경유 조건을 풀어도 모든 직선화 대안이 원산역 1.1 km 안을 지난다. 영흥만이 바다 쪽을 막고 내륙은 산지이기 때문이다.</li>
+<li>함흥은 비켜 갈 수 있지만 공사비 이득은 없다. 경유 조건을 풀면(λ=1) 선형이 함흥역 남남동쪽 약 8 km를 지난다. 원산·함흥역을 모두 경유하는 선보다 4.2 km 짧고 1분 빠르지만 노반·궤도 공사비는 0.09조 원 많다.</li>
 <li>v0.3.1에서는 비켜 가는 쪽이 9 km 짧고 0.35조 원 적다고 적었다. 이 값은 선형 일부가 바다 위를 지나던 오류에서 나왔다(v0.3.2 수정). 고친 수치에서는 함흥을 비켜 가도 공사비 이득이 없지만, v0.3.3에서 함흥 미경유를 다시 확정했다. 함흥 시가지와 잇는 역 위치는 수요 검토(V02)에서 정한다.</li>
 </ul>
 <p><strong>경의고속철도 경로안.</strong> 사용자가 지정한 예상 경로다. 정부가 확정한 노선이 아니다. 출처는 나무위키 '경의선' 문서의 고속화 항목이고, 그 문서는 동아일보 2018-04-30 보도(최고 350 km/h 신설 구상)를 근거로 든다 [R12].</p>
 <ul>
 <li>신사리원·신평양역은 위치가 정해지지 않아 기존 사리원청년역·평양역 좌표로 대신했다.</li>
 <li>남측 광명–서울–행신–문산–도라산 구간은 기존 경부고속선·경의선을 따라 80.0 km다. 이 구간의 고속화는 남측 국내 사업으로 본다.</li>
-<li>1안(해주 미경유)은 북측 354.2 km다. 곡선 제한 주행시간은 최고 350 km/h에서 62분이고, 남측 기존선 구간(최고 150 km/h 가정) 33분을 더하면 광명–신의주 약 95분이다.</li>
-<li>2안(해주 경유)은 1안보다 34 km 길고 6분 더 걸리며 노반·궤도 공사비가 0.40조 원 많다. v0.3.1에서 해주 미경유(1안)로 정했다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 V02에서 검토한다.</li>
-<li>안주 일대는 신안주(신안주청년역)에서 꺾는다(v0.3.2). 신안주역은 안주역 남서쪽 약 5 km에 있다. 채택 선형은 신안주역 1.6 km 안을 지나고 안주역과는 6.5 km 떨어져 있다.</li>
-<li>평양–정주를 곧장 잇는 비교안(신안주 미경유)은 신안주역에서 13 km, 안주역에서 18 km 떨어진 곳을 지난다. 1안보다 8.5 km 짧고 1분 빠르며 노반·궤도 공사비가 0.17조 원 적다. 이 차이를 감수하고 신안주를 경유하기로 했다.</li>
+<li>1안(해주 미경유)은 북측 353.8 km다. 곡선 제한 주행시간은 최고 350 km/h에서 61분이고, 남측 기존선 구간(최고 150 km/h 가정) 33분을 더하면 광명–신의주 약 94분이다.</li>
+<li>2안(해주 경유)은 1안보다 33 km 길고 6분 더 걸리며 노반·궤도 공사비가 0.52조 원 많다(같은 λ=0.3). v0.3.1에서 해주 미경유(1안)로 정했다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 V02에서 검토한다.</li>
+<li>안주 일대는 신안주(신안주청년역)에서 꺾는다(v0.3.2). 신안주역은 안주역 남서쪽 약 5 km에 있다. 채택 선형은 신안주역 1.7 km 안을 지나고 안주역과는 6.6 km 떨어져 있다. 역에서 떨어진 거리는 꺾이는 곳에 반경 6,100 m 원곡선을 넣어 생긴 것이다.</li>
+<li>평양–정주를 곧장 잇는 비교안(신안주 미경유)은 신안주역에서 13 km, 안주역에서 18 km 떨어진 곳을 지난다. 1안보다 9.0 km 짧고 2분 빠르며 노반·궤도 공사비가 0.18조 원 적다. 이 차이를 감수하고 신안주를 경유하기로 했다.</li>
 </ul>
 <p><strong>동해선 축(AH6 회랑).</strong> 아시안 하이웨이 6호선은 UNESCAP 협정 부속서 I에서 간성–고성–원산(–평양)–청진–선봉–하산으로 정해져 있다 [R13]. 철도 경로안은 같은 회랑을 따라 제진(고성)–고성(북)–원산–청진–라선–두만강 국경으로 그렸다. 함흥은 경유하지 않는다.</p>
 <ul>
-<li>채택 선형(λ=1)은 군사분계선–두만강 국경 642.9 km다. 곡선 제한 주행시간은 최고 200 km/h에서 199분이고, 노반·궤도 공사비는 10.68조 원이다.</li>
-<li>터널·교량 후보는 197.6 km(연장의 31%)다. 그중 132 km가 원산–청진 구간에 있고, 비율은 청진–라선 구간이 42%로 가장 높다.</li>
+<li>채택 선형(λ=1)은 군사분계선–두만강 국경 638.3 km다. 곡선 제한 주행시간은 최고 200 km/h에서 192분이고, 노반·궤도 공사비는 10.90조 원이다.</li>
+<li>터널·교량 후보는 214.0 km(연장의 34%)다. 그중 143 km가 원산–청진 구간에 있고, 비율은 라선–두만강 국경(45%)과 청진–라선(44%) 구간이 높다.</li>
 <li>선형은 원산역 0.1 km 안을 지나고, 함흥역 남남동쪽 약 8 km를 지난다.</li>
 <li>남측 제진–군사분계선은 6.2 km(기존 동해선, 약 3분)다.</li>
-<li>라선–두만강 국경 구간(직선화안 약 38 km, 기존선 51 km)은 v0.2 기본 사업비에 포함되지 않았다.</li>
+<li>라선–두만강 국경 구간(직선화안 37.6 km, 기존선 51 km)은 기본 사업비에 포함되지 않았다. 넣으면 5.07조 원이 늘어난다.</li>
 <li>OSM에는 두만강 철교(조러 친선교)와 국경 부근 선로가 표준궤·광궤 혼합 선로로 표시되어 있다. 궤간 접속과 국경 시설은 러시아 구간과 함께 별도 협의 대상이다.</li>
 <li>AH6 도로 회랑은 군사분계선–두만강 국경 805.7 km다.</li>
 </ul>
-<p><strong>경로 결정(v0.3.1~v0.3.3).</strong> 해주와 함흥은 경유하지 않는다(v0.3.1, 함흥은 v0.3.3에서 재확정). 안주 일대는 신안주에서 꺾는다(v0.3.2). 채택 경로는 다음과 같다.</p>
+<p><strong>경로 결정(v0.3.1~v0.3.3, 수치는 v0.3.5).</strong> 해주와 함흥은 경유하지 않는다(v0.3.1, 함흥은 v0.3.3에서 재확정). 안주 일대는 신안주에서 꺾는다(v0.3.2). 채택 경로는 다음과 같다.</p>
 <table>
 <thead>
 <tr>
@@ -553,33 +557,33 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>경의고속철도(해주 미경유)</td>
 <td>광명–서울–행신–문산–도라산–개성–신사리원–신평양–신안주–정주–신의주</td>
-<td style="text-align: right;">354.2 km</td>
+<td style="text-align: right;">353.8 km</td>
 <td style="text-align: right;">80.0 km</td>
-<td style="text-align: right;">62분 + 남측 33분</td>
-<td style="text-align: right;">4.83</td>
+<td style="text-align: right;">61분 + 남측 33분</td>
+<td style="text-align: right;">4.87</td>
 </tr>
 <tr>
 <td>동해선 축(함흥 미경유)</td>
 <td>제진–고성–원산–청진–라선–두만강 국경</td>
-<td style="text-align: right;">642.9 km</td>
+<td style="text-align: right;">638.3 km</td>
 <td style="text-align: right;">6.2 km</td>
-<td style="text-align: right;">199분 + 남측 3분</td>
-<td style="text-align: right;">10.68</td>
+<td style="text-align: right;">192분 + 남측 3분</td>
+<td style="text-align: right;">10.90</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>제외한 안: 해주 경유(34 km 더 길고, 6분 더 걸리고, 0.40조 원 더 듦), 평양–정주 직결(8.5 km 짧고 1분 빠르고 0.17조 원 적지만 신안주를 지나지 않음), 함흥역 경유(5.3 km 길고 2분 더 걸리지만 0.11조 원 적음).</li>
-<li>함흥역 경유안은 노반·궤도 공사비가 0.11조 원 적다. 고친 수치를 보고도 v0.3.3에서 함흥 미경유를 다시 확정했다.</li>
+<li>제외한 안: 해주 경유(33 km 더 길고, 6분 더 걸리고, 0.52조 원 더 듦), 평양–정주 직결(9.0 km 짧고 2분 빠르고 0.18조 원 적지만 신안주를 지나지 않음), 함흥역 경유(5.2 km 길고 2분 더 걸리지만 0.16조 원 적음).</li>
+<li>함흥역 경유안은 노반·궤도 공사비가 0.16조 원 적다(v0.3.3 재확정 당시 수치로는 0.11조 원). 이 차이를 알고 v0.3.3에서 함흥 미경유를 다시 확정했다.</li>
 <li>해주 제외는 기본 원칙의 "남포·해주 및 중부 종단축은 기본망에서 제외"와 같은 방향이다.</li>
-<li>구간 이름 "원산–함흥", "함흥–청진"과 61개 공구는 아직 v0.2 철도 참조선(기존 평라선, 함흥 경유) 기준이다. v0.3.4에서 채택 경로를 나눈 선형 공구 50개를 따로 만들었다(아래 "공구 관리"). 기본 사업비(160.85조 원)를 선형 공구 기준으로 다시 계산하는 일은 v0.4에서 한다.</li>
+<li>구간 이름 "원산–함흥", "함흥–청진"과 61개 공구는 아직 v0.2 철도 참조선(기존 평라선, 함흥 경유) 기준이다. v0.3.4에서 채택 경로를 나눈 선형 공구 50개를 따로 만들었고(아래 "공구 관리"), v0.3.5에서 기본 사업비를 이 공구 기준으로 바꿨다(147.83조 원).</li>
 </ul>
-<p><strong>v0.1 계획 연장 점검.</strong> 기본 시나리오의 북측 적용 연장 1,050 km를 직선화 대안과 비교했다.</p>
+<p><strong>연장 가정 갱신.</strong> v0.3.4까지 기본 시나리오는 v0.1 계획 연장에서 남측을 뺀 1,050 km를 썼다. v0.3.5에서 채택 선형 연장으로 바꿨다.</p>
 <ul>
-<li>서부 361.8 km는 채택한 경의고속철도(354.2 km)와 비슷하다(2% 차이).</li>
-<li>동부 688.2 km(군사분계선–라선)는 채택한 동해선 축의 같은 구간(λ=0.3~1에서 577–605 km)보다 14~19% 길다. 동부 연장 가정은 보수적이다.</li>
+<li>서부: 361.8 km → 353.8 km(2% 감소).</li>
+<li>동부(군사분계선–라선): 688.2 km → 600.6 km(13% 감소). 종전 가정은 기존 평라선 회랑에 가까운 보수적인 값이었다.</li>
 </ul>
-<p><strong>한계.</strong> 90 m DEM과 300 m 격자로 만든 선별용 선형이다. 지질, 단층, 보호구역, 시가지, 기존 시설, 토지권을 반영하지 않았다. 터널·교량 후보는 지표면 모델(수목·건물 포함)의 종단에서 구한 값이라 시가지와 숲에서는 깎기 깊이가 커질 수 있다. 초장대터널(10 km 이상)의 경사갱·방재비, 말뚝기초 교량(425억 원/km)은 반영하지 않았다. 바다가 섞인 해안 칸을 모두 막았으므로 해안에 붙은 저지대(간척지 등)도 지나지 못해, 선형이 실제 가능한 위치보다 조금 내륙으로 돌 수 있다. 대안 비교는 V02(수요·편익)와 V03(지형·지질)에서 고해상 자료로 다시 한다.</p>
+<p><strong>한계.</strong> 90 m DEM과 300 m 격자로 만든 선별용 선형이다. 지질, 단층, 보호구역, 시가지, 기존 시설, 토지권을 반영하지 않았다. 터널·교량 후보는 지표면 모델(수목·건물 포함)의 종단에서 구한 값이라 시가지와 숲에서는 깎기 깊이가 커질 수 있다. 초장대터널(10 km 이상)의 경사갱·방재비, 말뚝기초 교량(425억 원/km)은 반영하지 않았다. 원곡선은 넣었지만 완화곡선과 종곡선은 넣지 않았다. 반경을 지키려고 꺾임을 합친 곳에서는 선형이 최소비용 경로에서 벗어나 터널·교량 후보가 늘었다. 바다가 섞인 해안 칸을 모두 막았으므로 해안에 붙은 저지대(간척지 등)도 지나지 못해, 선형이 실제 가능한 위치보다 조금 내륙으로 돌 수 있다. 대안 비교는 V02(수요·편익)와 V03(지형·지질)에서 고해상 자료로 다시 한다.</p>
 <h2 id="공구-관리">공구 관리</h2>
 <p>61개 공구는 철도 참조선을 구간별 공구 수로 균등하게 나눈 개념 공구다. 공구 하나는 참조선 기준 16~25 km다. 공구 경계는 지질·환경·토지권·주민 접근성·안전 검토를 거쳐 발주 구간으로 다시 정한다.</p>
 <table>
@@ -890,29 +894,29 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </table>
 <p>부재별 운송성 및 하역능력을 확인하고, 임시 하역시설은 항만 안전·수심·조석·환경 검토를 거친다. 현장 타설 콘크리트 등 운송 불가능한 재료는 현장 시공설비의 적합성을 검토한다. 특정 선박 수·장비 배치·하역 지점은 검증 전 확정하지 않는다.</p>
 <h2 id="철도-자재-산술-참고">철도 자재 산술 참고</h2>
-<p>기본 시나리오의 북측 신설 검토 연장 1,050 km를 모두 복선으로 신규 건설한다고 가정했다.</p>
+<p>기본 시나리오의 북측 신설 연장 954.5 km(채택 선형, 라선까지)를 모두 복선으로 신규 건설한다고 가정했다.</p>
 <table>
 <thead>
 <tr>
 <th>항목</th>
-<th style="text-align: right;">기본 시나리오(1,050 km)</th>
+<th style="text-align: right;">기본 시나리오(954.5 km)</th>
 <th style="text-align: right;">v0.1(1,160 km)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>궤도 연장</td>
-<td style="text-align: right;">2,100 track-km</td>
+<td style="text-align: right;">1,909 track-km</td>
 <td style="text-align: right;">2,320 track-km</td>
 </tr>
 <tr>
 <td>60 kg/m 레일</td>
-<td style="text-align: right;">252,000톤</td>
+<td style="text-align: right;">229,080톤</td>
 <td style="text-align: right;">278,400톤</td>
 </tr>
 <tr>
 <td>침목(0.6 m 간격)</td>
-<td style="text-align: right;">약 350만 개</td>
+<td style="text-align: right;">약 318만 개</td>
 <td style="text-align: right;">약 387만 개</td>
 </tr>
 </tbody>
@@ -997,14 +1001,30 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </thead>
 <tbody>
 <tr>
+<td>v0.3.5부터 기본 시나리오는 채택 선형 공구 48개(라선–두만강 국경 2개 제외)의 합계다. 공구마다 연장에 지형 가중 단가를 곱한다. 고속도로는 철도와 같은 회랑·같은 연장으로 가정했다.</td>
+<td></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>비용 항목</th>
+<th>가정</th>
+<th style="text-align: right;">금액(조 원)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td>고속도로</td>
-<td>1,050 km × 지형 가중 559억 원/km</td>
-<td style="text-align: right;">58.69</td>
+<td>954.5 km × 지형 가중 평균 553억 원/km</td>
+<td style="text-align: right;">52.74</td>
 </tr>
 <tr>
-<td>일반철도</td>
-<td>1,050 km × 지형 가중 479억 원/km</td>
-<td style="text-align: right;">50.35</td>
+<td>철도</td>
+<td>954.5 km × 지형 가중 평균 476억 원/km</td>
+<td style="text-align: right;">45.46</td>
 </tr>
 <tr>
 <td>전력·통신·가설·물류</td>
@@ -1014,74 +1034,135 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>소계</td>
 <td></td>
-<td style="text-align: right;">134.04</td>
+<td style="text-align: right;">123.19</td>
 </tr>
 <tr>
 <td>예비비</td>
 <td>소계의 20%</td>
-<td style="text-align: right;">26.81</td>
+<td style="text-align: right;">24.64</td>
 </tr>
 <tr>
 <td>총계</td>
 <td></td>
-<td style="text-align: right;">160.85</td>
+<td style="text-align: right;">147.83</td>
 </tr>
 </tbody>
 </table>
 <table>
 <thead>
 <tr>
-<th>구간</th>
-<th style="text-align: right;">적용 연장(km)</th>
+<th>구간(채택 선형)</th>
+<th>공구</th>
+<th style="text-align: right;">연장(km)</th>
+<th style="text-align: right;">산지 비율</th>
 <th style="text-align: right;">도로 단가</th>
 <th style="text-align: right;">철도 단가</th>
+<th style="text-align: right;">개략 사업비(조 원)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>서울–개성(북측 구간)</td>
-<td style="text-align: right;">11.8</td>
+<td>군사분계선–개성</td>
+<td>K1-01</td>
+<td style="text-align: right;">14.4</td>
+<td style="text-align: right;">31%</td>
+<td style="text-align: right;">548</td>
+<td style="text-align: right;">474</td>
+<td style="text-align: right;">2.22</td>
+</tr>
+<tr>
+<td>개성–사리원</td>
+<td>K1-02~06</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">46%</td>
+<td style="text-align: right;">585</td>
 <td style="text-align: right;">493</td>
-<td style="text-align: right;">447</td>
+<td style="text-align: right;">15.09</td>
 </tr>
 <tr>
-<td>개성–평양</td>
-<td style="text-align: right;">160.0</td>
+<td>사리원–평양</td>
+<td>K1-07~09</td>
+<td style="text-align: right;">56.3</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">483</td>
+<td style="text-align: right;">442</td>
+<td style="text-align: right;">8.02</td>
+</tr>
+<tr>
+<td>평양–신안주</td>
+<td>K1-10~12</td>
+<td style="text-align: right;">67.1</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">445</td>
+<td style="text-align: right;">9.63</td>
+</tr>
+<tr>
+<td>신안주–정주</td>
+<td>K1-13~14</td>
+<td style="text-align: right;">34.2</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">511</td>
+<td style="text-align: right;">456</td>
+<td style="text-align: right;">5.04</td>
+</tr>
+<tr>
+<td>정주–신의주</td>
+<td>K1-15~18</td>
+<td style="text-align: right;">88.0</td>
+<td style="text-align: right;">24%</td>
 <td style="text-align: right;">533</td>
-<td style="text-align: right;">466</td>
+<td style="text-align: right;">467</td>
+<td style="text-align: right;">13.32</td>
 </tr>
 <tr>
-<td>평양–신의주</td>
-<td style="text-align: right;">190.0</td>
-<td style="text-align: right;">495</td>
-<td style="text-align: right;">448</td>
+<td>군사분계선–고성</td>
+<td>K3-01</td>
+<td style="text-align: right;">22.3</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">619</td>
+<td style="text-align: right;">510</td>
+<td style="text-align: right;">3.72</td>
 </tr>
 <tr>
-<td>속초–원산(북측 구간)</td>
-<td style="text-align: right;">138.2</td>
-<td style="text-align: right;">584</td>
-<td style="text-align: right;">492</td>
+<td>고성–원산</td>
+<td>K3-02~05</td>
+<td style="text-align: right;">86.6</td>
+<td style="text-align: right;">39%</td>
+<td style="text-align: right;">557</td>
+<td style="text-align: right;">478</td>
+<td style="text-align: right;">13.47</td>
 </tr>
 <tr>
-<td>원산–함흥</td>
-<td style="text-align: right;">100.0</td>
-<td style="text-align: right;">485</td>
-<td style="text-align: right;">443</td>
-</tr>
-<tr>
-<td>함흥–청진</td>
-<td style="text-align: right;">365.0</td>
-<td style="text-align: right;">596</td>
-<td style="text-align: right;">498</td>
+<td>원산–청진</td>
+<td>K3-06~26</td>
+<td style="text-align: right;">421.7</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">556</td>
+<td style="text-align: right;">478</td>
+<td style="text-align: right;">65.62</td>
 </tr>
 <tr>
 <td>청진–라선</td>
-<td style="text-align: right;">85.0</td>
-<td style="text-align: right;">646</td>
-<td style="text-align: right;">523</td>
+<td>K3-27~30</td>
+<td style="text-align: right;">70.1</td>
+<td style="text-align: right;">61%</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">510</td>
+<td style="text-align: right;">11.71</td>
+</tr>
+<tr>
+<td>(참고) 라선–두만강 국경</td>
+<td>K3-31~32</td>
+<td style="text-align: right;">37.6</td>
+<td style="text-align: right;">64%</td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">508</td>
+<td style="text-align: right;">(5.07)</td>
 </tr>
 </tbody>
 </table>
+<p>단가는 억 원/km다. 개략 사업비는 기타 인프라 배분과 예비비를 포함한다. 라선–두만강 국경의 괄호 값은 기본 사업비 밖이며 기타 인프라를 배분하지 않은 값이다. 공구별 값은 Excel <code>선형공구</code> 시트와 <code>data/lot_register.csv</code>에 있다.</p>
 <h2 id="연장-시나리오-비교">연장 시나리오 비교</h2>
 <table>
 <thead>
@@ -1106,10 +1187,16 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>기존선 연장을 그대로 적용한 상한</td>
 </tr>
 <tr>
-<td><strong>3. 계획 연장 − 남측(기본)</strong></td>
-<td style="text-align: right;"><strong>1,050.0</strong></td>
-<td style="text-align: right;"><strong>160.85</strong></td>
+<td>3. 계획 연장 − 남측(v0.3.4까지 기본)</td>
+<td style="text-align: right;">1,050.0</td>
+<td style="text-align: right;">160.85</td>
 <td>남측 기존·진행 사업 제외</td>
+</tr>
+<tr>
+<td><strong>4. 채택 선형 공구(기본)</strong></td>
+<td style="text-align: right;"><strong>954.5</strong></td>
+<td style="text-align: right;"><strong>147.83</strong></td>
+<td>채택 선형 연장과 공구별 지형 비율</td>
 </tr>
 <tr>
 <td>(참고) v0.1</td>
@@ -1119,7 +1206,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table>
-<p>기본 시나리오는 v0.1보다 12.53조 원 많다. 연장을 110 km 줄였지만, 동부축 산지 구간의 단가 상승이 그보다 크기 때문이다. 축별로는 서부축이 361.8 km에 52.34조 원(5년 기준 연평균 10.47조 원), 동부축이 688.2 km에 108.50조 원(7년 기준 연평균 15.50조 원)이다. 두 축을 동시에 착수하면 연간 최대 약 25.97조 원이 필요하다.</p>
+<p>기본 시나리오는 v0.3.4까지의 기본값(160.85조 원)보다 13.02조 원 적고, v0.1보다 0.49조 원 적다. 줄어든 까닭은 연장이다. 직선화한 채택 선형이 종전 가정보다 95.5 km 짧다(주로 동부). 축별로는 서부축이 353.8 km에 53.32조 원(5년 기준 연평균 10.66조 원), 동부축이 600.6 km에 94.51조 원(7년 기준 연평균 13.50조 원)이다. 두 축을 동시에 착수하면 연간 최대 약 24.16조 원이 필요하다.</p>
+<p>지형 가중 단가는 기존 선형 사업의 km당 총사업비에서 온 값이다. 직선화한 선형은 같은 지형 구분에서도 터널·교량 비율이 더 높을 수 있어, 이 단가가 채택 선형의 구조물 비용을 낮게 잡았을 수 있다. 노반·궤도 공사비(공종 단가)와의 대조는 V07에서 한다.</p>
 <p>토지보상, 신규 발전소, 차량, 러시아 구간, 금융비용, 주민 복지 및 운영비는 별도다. 남측 국내 사업(문산–도라산 고속도로, 동해북부선, 속초–고성 고속도로)도 포함하지 않는다. 비용 항목의 중복과 교량·터널 비율은 V07에서 검증한다.</p>
 <table>
 <thead>
@@ -1132,18 +1220,18 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tbody>
 <tr>
 <td style="text-align: right;">100%</td>
-<td style="text-align: right;">160.85</td>
+<td style="text-align: right;">147.83</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr>
 <td style="text-align: right;">70%</td>
-<td style="text-align: right;">112.59</td>
-<td style="text-align: right;">48.25</td>
+<td style="text-align: right;">103.48</td>
+<td style="text-align: right;">44.35</td>
 </tr>
 <tr>
 <td style="text-align: right;">30%</td>
-<td style="text-align: right;">48.25</td>
-<td style="text-align: right;">112.59</td>
+<td style="text-align: right;">44.35</td>
+<td style="text-align: right;">103.48</td>
 </tr>
 </tbody>
 </table>
@@ -1156,7 +1244,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <th>항목</th>
 <th>v0.1 상태</th>
-<th>v0.2~v0.3.4 상태</th>
+<th>v0.2~v0.3.5 상태</th>
 </tr>
 </thead>
 <tbody>
@@ -1168,7 +1256,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>실제 신규 노선 및 공구 경계</td>
 <td>미측량</td>
-<td>참조선 기반 개념 등분. v0.3에서 선형 대안 비교(선별용), v0.3.1에서 경유 도시 결정(해주·함흥 미경유), v0.3.2에서 신안주 경유, v0.3.3에서 함흥 미경유 재확정, v0.3.4에서 채택 선형을 나눈 선형 공구 50개(선별용). 미측량</td>
+<td>참조선 기반 개념 등분. v0.3에서 선형 대안 비교(선별용), v0.3.1에서 경유 도시 결정(해주·함흥 미경유), v0.3.2에서 신안주 경유, v0.3.3에서 함흥 미경유 재확정, v0.3.4에서 채택 선형을 나눈 선형 공구 50개(선별용), v0.3.5에서 기준 미달 곡선 수정과 공구 이름. 미측량</td>
 </tr>
 <tr>
 <td>하천 횡단 및 A/C 수량</td>
@@ -1202,13 +1290,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table>
-<h3 id="채택-선형-공구v034">채택 선형 공구(v0.3.4)</h3>
-<p>채택 선형(경의고속철도 K1, 동해선 축 K3)을 따로 나눈 선형 공구 50개다. 선별용이며 발주 구간이 아니다.</p>
+<h3 id="채택-선형-공구v034-v035-갱신">채택 선형 공구(v0.3.4, v0.3.5 갱신)</h3>
+<p>채택 선형(경의고속철도 K1, 동해선 축 K3)을 나눈 선형 공구 50개다. v0.3.5부터 기본 사업비는 이 공구의 합계다. 선별용이며 발주 구간이 아니다.</p>
 <ul>
-<li>경유역은 항상 공구 경계다. 경유역 사이 구간을 약 20 km로 등분한 점을 기준 경계로 잡고, ±3 km 안에서 터널·교량 후보(끝에서 300 m)와 대·중하천 교차점(앞뒤 500 m)을 피한 가장 가까운 점으로 옮겼다. 경계 34곳 가운데 14곳을 옮겼고, 동해선 축 2곳은 피할 자리가 없어 등분점을 그대로 썼다.</li>
-<li>ID는 선형 코드와 군사분계선에서부터의 순번이다(<code>K1-01</code>, <code>K3-01</code>). 61개 개념 공구 ID(<code>W1-01</code> 등)와는 다른 체계다.</li>
+<li>경유역은 항상 공구 경계다. 경유역 사이 구간을 약 20 km로 등분한 점을 기준 경계로 잡고, ±3 km 안에서 터널·교량 후보(끝에서 300 m)와 대·중하천 교차점(앞뒤 500 m)을 피한 가장 가까운 점으로 옮겼다. 경계 39곳 가운데 16곳을 옮겼고, 동해선 축 3곳은 피할 자리가 없어 등분점을 그대로 썼다.</li>
+<li>ID는 선형 코드와 군사분계선에서부터의 순번이다(<code>K1-05</code> = 경의고속철도 제5공구). 61개 개념 공구 ID(<code>W1-01</code> 등)와는 다른 체계다.</li>
+<li>공구 이름은 공구 선형에서 가장 가까운 북측 시·읍(OSM 지명)에서 땄다. 같은 이름이 둘 이상이면 군사분계선 쪽부터 번호를 붙였다(개성1공구, 개성2공구).</li>
 <li>공구 유형은 터널·교량 후보가 연장에서 차지하는 비율로 나눴다. 토공 위주(10% 미만), 일반(10~25%), 터널 집중·교량 집중(한쪽만 25% 이상), 터널·교량 혼합(합계 25% 이상인 나머지).</li>
-<li>공사비는 KDI 공종 단가(2019년 가격)로 계산한 노반·궤도 값이며 기본 사업비에 넣지 않았다.</li>
+<li>개략 사업비는 공구 연장에 공구별 지형 가중 단가(철도·고속도로)를 곱하고, 기타 인프라 25조 원을 연장 비율로 나눠 더한 뒤 예비비 20%를 붙인 값이다. 고속도로는 철도와 같은 회랑·같은 연장으로 가정했다.</li>
+<li>노반·궤도 공사비는 KDI 공종 단가(2019년 가격)로 계산한 대안 비교용 값이다. 개략 사업비와 방법이 달라 서로 더하지 않는다.</li>
 </ul>
 <table>
 <thead>
@@ -1220,140 +1310,165 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <th style="text-align: right;">터널 후보(km)</th>
 <th style="text-align: right;">교량 후보(km)</th>
 <th style="text-align: right;">노반·궤도(억 원)</th>
+<th style="text-align: right;">개략 사업비(조 원)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>경의고속철도</td>
 <td>군사분계선–개성</td>
-<td>K1-01</td>
-<td style="text-align: right;">14.5</td>
+<td>K1-01 개성1</td>
+<td style="text-align: right;">14.4</td>
+<td style="text-align: right;">0.2</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">1,815</td>
+<td style="text-align: right;">1,824</td>
+<td style="text-align: right;">2.22</td>
 </tr>
 <tr>
 <td></td>
 <td>개성–사리원</td>
-<td>K1-02~06</td>
-<td style="text-align: right;">94.0</td>
-<td style="text-align: right;">6.2</td>
-<td style="text-align: right;">5.0</td>
-<td style="text-align: right;">13,371</td>
+<td>K1-02~06 개성2·봉천1·봉천2·광명·사리원1</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">7.1</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">13,602</td>
+<td style="text-align: right;">15.09</td>
 </tr>
 <tr>
 <td></td>
 <td>사리원–평양</td>
-<td>K1-07~09</td>
+<td>K1-07~09 사리원2·황주·평양</td>
 <td style="text-align: right;">56.3</td>
 <td style="text-align: right;">0.2</td>
 <td style="text-align: right;">0.5</td>
 <td style="text-align: right;">7,167</td>
+<td style="text-align: right;">8.02</td>
 </tr>
 <tr>
 <td></td>
 <td>평양–신안주</td>
-<td>K1-10~12</td>
+<td>K1-10~12 순안1·순안2·문덕</td>
 <td style="text-align: right;">67.1</td>
-<td style="text-align: right;">2.8</td>
-<td style="text-align: right;">1.8</td>
-<td style="text-align: right;">9,029</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">9,020</td>
+<td style="text-align: right;">9.63</td>
 </tr>
 <tr>
 <td></td>
 <td>신안주–정주</td>
-<td>K1-13~14</td>
+<td>K1-13~14 신안주·정주</td>
 <td style="text-align: right;">34.2</td>
-<td style="text-align: right;">0.6</td>
-<td style="text-align: right;">0.6</td>
-<td style="text-align: right;">4,464</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">4,408</td>
+<td style="text-align: right;">5.04</td>
 </tr>
 <tr>
 <td></td>
 <td>정주–신의주</td>
-<td>K1-15~18</td>
-<td style="text-align: right;">88.1</td>
-<td style="text-align: right;">5.4</td>
-<td style="text-align: right;">4.4</td>
-<td style="text-align: right;">12,432</td>
+<td>K1-15~18 곽산·선천·동림·신의주</td>
+<td style="text-align: right;">88.0</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">12,629</td>
+<td style="text-align: right;">13.32</td>
 </tr>
 <tr>
 <td></td>
 <td><strong>합계(18개)</strong></td>
 <td></td>
-<td style="text-align: right;"><strong>354.3</strong></td>
-<td style="text-align: right;"><strong>15.2</strong></td>
-<td style="text-align: right;"><strong>12.3</strong></td>
-<td style="text-align: right;"><strong>48,278</strong></td>
+<td style="text-align: right;"><strong>353.8</strong></td>
+<td style="text-align: right;"><strong>16.4</strong></td>
+<td style="text-align: right;"><strong>13.8</strong></td>
+<td style="text-align: right;"><strong>48,651</strong></td>
+<td style="text-align: right;"><strong>53.32</strong></td>
 </tr>
 <tr>
 <td>동해선 축</td>
 <td>군사분계선–고성</td>
-<td>K3-01</td>
-<td style="text-align: right;">22.5</td>
-<td style="text-align: right;">3.6</td>
+<td>K3-01 고성1</td>
+<td style="text-align: right;">22.3</td>
+<td style="text-align: right;">3.4</td>
 <td style="text-align: right;">0.4</td>
-<td style="text-align: right;">3,218</td>
+<td style="text-align: right;">3,173</td>
+<td style="text-align: right;">3.72</td>
 </tr>
 <tr>
 <td></td>
 <td>고성–원산</td>
-<td>K3-02~05</td>
-<td style="text-align: right;">87.0</td>
-<td style="text-align: right;">13.6</td>
-<td style="text-align: right;">5.3</td>
-<td style="text-align: right;">13,217</td>
+<td>K3-02~05 고성2·통천1·통천2·원산</td>
+<td style="text-align: right;">86.6</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: right;">13,439</td>
+<td style="text-align: right;">13.47</td>
 </tr>
 <tr>
 <td></td>
 <td>원산–청진</td>
-<td>K3-06~26</td>
-<td style="text-align: right;">424.7</td>
-<td style="text-align: right;">81.7</td>
-<td style="text-align: right;">50.6</td>
-<td style="text-align: right;">71,128</td>
+<td>K3-06~26 옥평동·고원1 … 어랑2·라남</td>
+<td style="text-align: right;">421.7</td>
+<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">56.5</td>
+<td style="text-align: right;">72,396</td>
+<td style="text-align: right;">65.62</td>
 </tr>
 <tr>
 <td></td>
 <td>청진–라선</td>
-<td>K3-27~30</td>
-<td style="text-align: right;">70.6</td>
-<td style="text-align: right;">18.6</td>
-<td style="text-align: right;">11.4</td>
-<td style="text-align: right;">12,903</td>
+<td>K3-27~30 청진1·청진2·라선1·라선2</td>
+<td style="text-align: right;">70.1</td>
+<td style="text-align: right;">19.3</td>
+<td style="text-align: right;">11.3</td>
+<td style="text-align: right;">12,883</td>
+<td style="text-align: right;">11.71</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>소계(30개, 기본 사업비 반영)</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>600.6</strong></td>
+<td style="text-align: right;"><strong>121.9</strong></td>
+<td style="text-align: right;"><strong>75.0</strong></td>
+<td style="text-align: right;"><strong>101,890</strong></td>
+<td style="text-align: right;"><strong>94.51</strong></td>
 </tr>
 <tr>
 <td></td>
 <td>라선–두만강 국경</td>
-<td>K3-31~32</td>
-<td style="text-align: right;">38.2</td>
-<td style="text-align: right;">8.4</td>
-<td style="text-align: right;">3.9</td>
-<td style="text-align: right;">6,357</td>
+<td>K3-31~32 선봉1·선봉2</td>
+<td style="text-align: right;">37.6</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">7.2</td>
+<td style="text-align: right;">7,111</td>
+<td style="text-align: right;">(5.07)</td>
 </tr>
 <tr>
 <td></td>
 <td><strong>합계(32개)</strong></td>
 <td></td>
-<td style="text-align: right;"><strong>643.0</strong></td>
-<td style="text-align: right;"><strong>126.0</strong></td>
-<td style="text-align: right;"><strong>71.6</strong></td>
-<td style="text-align: right;"><strong>106,824</strong></td>
+<td style="text-align: right;"><strong>638.2</strong></td>
+<td style="text-align: right;"><strong>131.8</strong></td>
+<td style="text-align: right;"><strong>82.2</strong></td>
+<td style="text-align: right;"><strong>109,002</strong></td>
+<td style="text-align: right;"></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>경의고속철도는 18개 가운데 13개가 토공 위주다. 터널·교량 후보가 25%를 넘는 공구는 K1-17(동림–피현, 32%) 하나이고, km당 공사비도 이 공구가 172억 원으로 가장 높다(노선 평균 136억 원).</li>
-<li>동해선 축은 32개 가운데 20개가 터널·교량 후보 25% 이상이다(터널 집중 8, 교량 집중 1, 혼합 11). km당 공사비는 K3-11(함흥 남동–락원 북동)이 235억 원으로 가장 높다(노선 평균 166억 원). 가장 긴 터널 후보는 K3-22의 4.7 km다.</li>
-<li>기준보다 작은 곡선(경의 6,100 m, 동해선 2,900 m 미만)이 경유역 접속부와 경로가 급히 꺾이는 곳에 남아 있다. 선별 단계에서 다듬지 않은 선형이며 역 위치와 함께 다시 잡는다(V02·V03).</li>
-<li>공구별 값은 <code>data/lot_register.csv</code>, 터널·교량 후보와 하천 교차 목록은 <code>data/lot_structures.csv</code>와 <code>data/lot_crossings.csv</code>, 100 m 측점은 <code>data/adopted_points_100m.csv</code>에 있다.</li>
+<li>라선–두만강 국경 2개 공구는 기본 사업비에 넣지 않았다. 괄호 값은 넣을 경우의 철도·고속도로 금액(예비비 포함)이다.</li>
+<li>경의고속철도는 18개 가운데 13개가 토공 위주다. 터널·교량 후보가 25%를 넘는 공구는 K1-17 동림공구(31%) 하나이고, 노반·궤도 km당 공사비도 이 공구가 172억 원으로 가장 높다(노선 평균 137억 원).</li>
+<li>동해선 축은 32개 가운데 22개가 터널·교량 후보 25% 이상이다(터널 집중 6, 교량 집중 3, 혼합 13). 노반·궤도 km당 공사비는 K3-11 락원공구가 240억 원으로 가장 높다(노선 평균 171억 원). 가장 긴 터널 후보는 K3-22 명천공구의 4.8 km다.</li>
+<li>모든 공구의 원곡선이 기준 반경(경의 6,100 m, 동해선 2,900 m)을 지킨다(v0.3.5). v0.3.4까지는 경유역 접속부 등에 기준보다 작은 곡선이 남아 있었다.</li>
+<li>공구별 값은 <code>data/lot_register.csv</code>, 터널·교량 후보와 하천 교차 목록은 <code>data/lot_structures.csv</code>와 <code>data/lot_crossings.csv</code>, 100 m 측점은 <code>data/adopted_points_100m.csv</code>에 있다. 웹사이트 '공구'에 공구별 페이지가 있다.</li>
 </ul>
 <p>OSM, DEM, 하천 자료는 공개 자료라 예비 조사에만 쓸 수 있다 [R4, R5, R7, R8]. 소하천이 빠질 수 있고, 시설 상태를 알 수 없으며, 현장 검증을 대신하지 못한다. 세부 수량은 허가된 민간 사업의 전문 설계 및 수리·지질조사 이후 산출한다.</p>
 <h2 id="다음-버전의-승인-조건">다음 버전의 승인 조건</h2>
-<p>민간 재건 목적, 주민 권리·안전 보장, 공공시설 적법성, 실제 교통 수요, 환경·사회영향 평가 및 사업비 검증을 충족해야 한다. v0.3은 V01 공식 대조와 축별 선형 대안 비교를 마쳤고, v0.3.1에서 경유 도시를 정했다. v0.3.2에서 해안 선형 오류를 고치고 신안주 경유로 정했으며, v0.3.3에서 고친 수치로 함흥 미경유를 다시 확정했다. v0.3.4에서 채택 선형을 공구 50개로 나눴다. v0.4에서는 다음을 목표로 한다.</p>
+<p>민간 재건 목적, 주민 권리·안전 보장, 공공시설 적법성, 실제 교통 수요, 환경·사회영향 평가 및 사업비 검증을 충족해야 한다. v0.3은 V01 공식 대조와 축별 선형 대안 비교를 마쳤고, v0.3.1에서 경유 도시를 정했다. v0.3.2에서 해안 선형 오류를 고치고 신안주 경유로 정했으며, v0.3.3에서 고친 수치로 함흥 미경유를 다시 확정했다. v0.3.4에서 채택 선형을 공구 50개로 나눴다. v0.3.5에서 기준 미달 곡선을 고치고 기본 사업비를 채택 선형 공구 기준으로 바꿨다. v0.4에서는 다음을 목표로 한다.</p>
 <ul>
 <li>채택 경로의 수요·편익과 역 위치(V02): 신사리원·신평양·신안주, 함흥 시가지 연결 역(미경유 전제), 해주 연결</li>
-<li>선형 공구(v0.3.4)를 기준으로 구간 체계, 연장 시나리오, 기본 사업비 갱신</li>
+<li>지형 가중 단가와 공종 단가(노반·궤도)의 대조, 전력·신호·역사비를 넣은 공구별 사업비(V07)</li>
 <li>라선–두만강 국경 구간을 기본 사업비에 넣을지 결정</li>
 <li>문산–도라산 고속도로와 동해북부선의 진행 상태를 공식 자료로 다시 확인</li>
 </ul>
@@ -2064,6 +2179,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table></article></main>
-<footer><div class="in">개념계획 v0.3.4 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.5 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

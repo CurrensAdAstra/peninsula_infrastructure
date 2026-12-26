@@ -35,7 +35,8 @@ ASSUMPTIONS = [
     ("comp_deduct", "벤치마크 보상비 차감률", 0.0, "%", "벤치마크에 보상비 포함 가능(서울–문산 51%, 문산–도라산 16%). 기본 0%=보수적"),
     ("other", "기타 통합 인프라", 25, "조 원", "전력·통신·가설·물류 일괄 가정(v0.1 유지)"),
     ("contingency", "예비비율", 0.2, "%", "가정; 설계 후 조정"),
-    ("scenario", "연장 시나리오", 3, "1/2/3", "1=v0.1 계획 연장, 2=OSM 철도 참조선 연장, 3=계획 연장−남측 연장(북측 신설 검토, 기본)"),
+    ("scenario", "연장 시나리오", 4, "1/2/3/4", "1=v0.1 계획 연장, 2=OSM 철도 참조선 연장, 3=계획 연장−남측 연장(v0.2~v0.3.4 기본), "
+     "4=채택 선형 공구(선형공구 시트, v0.3.5 기본; 구간 시트의 적용 연장은 3과 같게 표시)"),
     ("period_w", "서부 투자기간", 5, "년", "정책 범위 3–5년의 상한; 확정 공기 아님"),
     ("period_e", "동부 투자기간", 7, "년", "정책 범위 5–7년의 상한; 확정 공기 아님"),
     ("tracks", "선로 수", 2, "개", "복선 가정"),
@@ -135,7 +136,7 @@ def main():
         for j, v in enumerate(vals, start=6):
             put(ws, i, j, v, GIS_F, "0%" if 10 <= j <= 12 else ("0.0" if j <= 9 else None))
         a = REF
-        put(ws, i, 16, f"=CHOOSE({a['scenario']},D{i},G{i},D{i}-H{i})", fmt="#,##0.0")
+        put(ws, i, 16, f"=CHOOSE({a['scenario']},D{i},G{i},D{i}-H{i},D{i}-H{i})", fmt="#,##0.0")
         dd = f"(1-{a['comp_deduct']})"
         put(ws, i, 17, f"=(J{i}*{a['road_flat']}+K{i}*{a['road_hill']}+L{i}*{a['road_mount']})/(J{i}+K{i}+L{i})*{dd}", fmt="#,##0")
         put(ws, i, 18, f"=(J{i}*{a['rail_flat']}+K{i}*{a['rail_hill']}+L{i}*{a['rail_mount']})/(J{i}+K{i}+L{i})*{dd}", fmt="#,##0")
@@ -143,7 +144,7 @@ def main():
         put(ws, i, 20, f"=P{i}*R{i}/{a['eok']}", fmt="#,##0.00")
         put(ws, i, 21, "참조선 기반 산출; 미측량")
         # 파이썬 동일 계산
-        L = {1: s.plan_km_v01, 2: s.rail_km, 3: s.plan_km_v01 - s.rail_south_km}
+        L = {1: s.plan_km_v01, 2: s.rail_km, 3: s.plan_km_v01 - s.rail_south_km, 4: s.plan_km_v01 - s.rail_south_km}
         tot = sum(shares)
         ru = (shares[0] * VAL["road_flat"] + shares[1] * VAL["road_hill"] + shares[2] * VAL["road_mount"]) / tot * (1 - VAL["comp_deduct"])
         lu = (shares[0] * VAL["rail_flat"] + shares[1] * VAL["rail_hill"] + shares[2] * VAL["rail_mount"]) / tot * (1 - VAL["comp_deduct"])
@@ -163,20 +164,28 @@ def main():
     ws = wb.create_sheet("사업비")
     header(ws, ["비용 항목", "금액(조 원)", "산정 기준 / 제외사항"], [30, 14, 80])
     a = REF
+    # 시나리오 4: 선형공구 시트(채택 선형 K1·K3, 기본 반영 공구만)
+    lot = pd.read_csv(DATA / "lot_register.csv").fillna("")
+    LN = len(lot) + 1
+    LQ = "'선형공구'!"
+    inb = f'{LQ}$Y$2:$Y${LN},"예"'
+    lot_sum = lambda col: f"SUMIF({inb},{LQ}${col}$2:${col}${LN})"
+    lot_axis = lambda line, col: f'SUMIFS({LQ}${col}$2:${col}${LN},{LQ}$C$2:$C${LN},"{line}",{inb})'
+    s4 = f"{a['scenario']}=4"
     rows = [
-        ("고속도로", f"='구간'!S{SEG_T}", "적용 연장 × 지형 가중 단가"),
-        ("철도", f"='구간'!T{SEG_T}", "적용 연장 × 지형 가중 단가(복선전철)"),
+        ("고속도로", f"=IF({s4},{lot_sum('AC')}/{a['eok']},'구간'!S{SEG_T})", "적용 연장 × 지형 가중 단가. 시나리오 4는 선형공구 시트 합계"),
+        ("철도", f"=IF({s4},{lot_sum('AB')}/{a['eok']},'구간'!T{SEG_T})", "적용 연장 × 지형 가중 단가(복선전철). 시나리오 4는 선형공구 시트 합계"),
         ("기타 인프라", f"={a['other']}", "통합 전력·통신·가설·물류(일괄)"),
         ("소계", "=SUM(B2:B4)", ""),
         ("예비비", f"=B5*{a['contingency']}", "소계 × 예비비율"),
         ("총계", "=B5+B6", "토지보상·발전소·차량·금융·러시아 구간·남측 국내사업 제외"),
         ("서부 총계(예비비 포함)",
-         f"=(SUMIF('구간'!B2:B{SEG_T-1},\"서부\",'구간'!S2:S{SEG_T-1})+SUMIF('구간'!B2:B{SEG_T-1},\"서부\",'구간'!T2:T{SEG_T-1})"
-         f"+{a['other']}*SUMIF('구간'!B2:B{SEG_T-1},\"서부\",'구간'!P2:P{SEG_T-1})/'구간'!P{SEG_T})*(1+{a['contingency']})",
+         f"=IF({s4},{lot_axis('경의고속철도', 'AE')}/{a['eok']},(SUMIF('구간'!B2:B{SEG_T-1},\"서부\",'구간'!S2:S{SEG_T-1})+SUMIF('구간'!B2:B{SEG_T-1},\"서부\",'구간'!T2:T{SEG_T-1})"
+         f"+{a['other']}*SUMIF('구간'!B2:B{SEG_T-1},\"서부\",'구간'!P2:P{SEG_T-1})/'구간'!P{SEG_T})*(1+{a['contingency']}))",
          "기타 인프라는 적용 연장 비율로 배분"),
         ("동부 총계(예비비 포함)",
-         f"=(SUMIF('구간'!B2:B{SEG_T-1},\"동부\",'구간'!S2:S{SEG_T-1})+SUMIF('구간'!B2:B{SEG_T-1},\"동부\",'구간'!T2:T{SEG_T-1})"
-         f"+{a['other']}*SUMIF('구간'!B2:B{SEG_T-1},\"동부\",'구간'!P2:P{SEG_T-1})/'구간'!P{SEG_T})*(1+{a['contingency']})",
+         f"=IF({s4},{lot_axis('동해선 축', 'AE')}/{a['eok']},(SUMIF('구간'!B2:B{SEG_T-1},\"동부\",'구간'!S2:S{SEG_T-1})+SUMIF('구간'!B2:B{SEG_T-1},\"동부\",'구간'!T2:T{SEG_T-1})"
+         f"+{a['other']}*SUMIF('구간'!B2:B{SEG_T-1},\"동부\",'구간'!P2:P{SEG_T-1})/'구간'!P{SEG_T})*(1+{a['contingency']}))",
          "기타 인프라는 적용 연장 비율로 배분"),
         ("서부 연평균", f"=B8/{a['period_w']}", "서부 투자기간 균등 분할; 실제 집행 아님"),
         ("동부 연평균", f"=B9/{a['period_e']}", "동부 투자기간 균등 분할"),
@@ -189,7 +198,7 @@ def main():
     r0 = len(rows) + 3
     put(ws, r0, 1, "연장 시나리오별 총계(현재 단가 기준)", BOLD)
     sc = [("1. v0.1 계획 연장", f"D2:D{SEG_T-1}"), ("2. OSM 철도 참조선", f"G2:G{SEG_T-1}"),
-          ("3. 계획 연장−남측(기본)", f"D2:D{SEG_T-1}-'구간'!H2:H{SEG_T-1}")]
+          ("3. 계획 연장−남측(v0.3.4까지 기본)", f"D2:D{SEG_T-1}-'구간'!H2:H{SEG_T-1}")]
     for k, (lab, rng) in enumerate(sc, start=1):
         r = r0 + k
         put(ws, r, 1, lab)
@@ -197,7 +206,13 @@ def main():
              f"*(1+{a['contingency']})")
         put(ws, r, 2, f, fmt="#,##0.00")
         put(ws, r, 3, "도로+철도 지형 가중 단가 × 시나리오 연장 + 기타, 예비비 포함")
-    r = r0 + 4
+    put(ws, r0 + 4, 1, "4. 채택 선형 공구(기본)")
+    put(ws, r0 + 4, 2, f"=({lot_sum('AB')}+{lot_sum('AC')}+{lot_sum('AD')})*(1+{a['contingency']})/{a['eok']}", fmt="#,##0.00")
+    put(ws, r0 + 4, 3, "선형공구 시트: 공구 연장 × 공구별 지형 가중 단가(도로+철도) + 기타, 예비비 포함. 라선–두만강 국경 2개 공구 제외")
+    put(ws, r0 + 5, 1, "   참고: 라선–두만강 국경 포함 시 추가")
+    put(ws, r0 + 5, 2, f"=(SUM({LQ}AB2:AC{LN})-{lot_sum('AB')}-{lot_sum('AC')})*(1+{a['contingency']})/{a['eok']}", fmt="#,##0.00")
+    put(ws, r0 + 5, 3, "K3-31·K3-32의 도로+철도(예비비 포함). 기타 인프라 배분 없음")
+    r = r0 + 7
     put(ws, r, 1, "v0.1 기준 재현(단일 단가)")
     put(ws, r, 2, f"=('구간'!D{SEG_T}*({V01_ROAD}+{V01_RAIL})/{a['eok']}+{a['other']})*(1+{a['contingency']})", fmt="#,##0.00")
     put(ws, r, 3, f"1,160 km × ({V01_ROAD}+{V01_RAIL})억/km + 기타 25조, 예비비 20% = 148.32 확인용")
@@ -218,7 +233,7 @@ def main():
     # ---------------- 철도자재
     ws = wb.create_sheet("철도자재")
     header(ws, ["항목", "산술 수량", "단위", "한계"], [16, 14, 10, 44])
-    mat = [("노선 연장", f"='구간'!P{SEG_T}", "km", "적용 연장(시나리오)"),
+    mat = [("노선 연장", f"=IF({REF['scenario']}=4,SUMIF('선형공구'!$Y$2:$Y${LN},\"예\",'선형공구'!$I$2:$I${LN}),'구간'!P{SEG_T})", "km", "적용 연장(시나리오)"),
            ("궤도 연장", f"=B2*{REF['tracks']}", "track-km", "복선 가정"),
            ("레일 중량", f"=B3*{REF['rails']}*{REF['rail_kg']}*{REF['m_km']}/{REF['kg_t']}", "톤", "교체·분기기·예비분 미반영"),
            ("침목", f"=ROUNDUP(B3*{REF['m_km']}/{REF['sleeper']},0)", "개", "전 구간 자갈도상 가정; 슬래브궤도 미반영")]
@@ -312,38 +327,44 @@ def main():
                           "경로 결정(2026-12-26): 해주·함흥 미경유, 신안주 경유 — K1·K3 채택, K2(해주 경유)·K1A(평양–정주 직결) 제외. "
                           "v0.3.2: DEM 0 m(바다) 화소가 섞인 해안 칸을 막아 다시 계산(sea_km 1 km 이하).", align=WRAP)
 
-    # ---------------- 선형공구(03c 산출): 채택 선형 K1·K3을 나눈 공구
-    lot_csv = DATA / "lot_register.csv"
-    if lot_csv.exists():
-        lot = pd.read_csv(lot_csv).fillna("")
-        ws = wb.create_sheet("선형공구")
-        cols = ["공구", "노선", "구간", "시점", "종점", "시점(km)", "종점(km)", "연장(km)", "유형", "산지 비율",
-                "터널 후보(km)", "교량 후보(km)", "토공(km)", "터널 후보(곳)", "교량 후보(곳)", "하천 대", "하천 중", "하천 소",
-                "주행(분)", "노반·궤도(억 원, 2019)", "km당(억 원)"]
-        header(ws, cols, [8, 12, 13, 22, 22, 9, 9, 9, 13, 8, 10, 10, 9, 9, 9, 7, 7, 7, 8, 14, 10])
-        A_ = REF
-        for i, r in enumerate(lot.itertuples(index=False), start=2):
-            vals = [r.lot_id, r.line, r.leg, r.from_name, r.to_name, r.km_from, r.km_to, r.length_km, r.lot_type,
-                    r.terrain_mount, r.tunnel_km, r.bridge_km]
-            for j, v in enumerate(vals, start=1):
-                put(ws, i, j, v, GIS_F if j >= 6 else BASE, "0%" if j == 10 else ("#,##0.00" if j >= 6 and j != 9 else None))
-            put(ws, i, 13, f"=MAX(H{i}-K{i}-L{i},0)", fmt="#,##0.00")
-            for j, v in enumerate([r.n_tunnel, r.n_bridge, r.x_large, r.x_medium, r.x_small], start=14):
-                put(ws, i, j, int(v), GIS_F)
-            put(ws, i, 19, r.run_min, GIS_F, "#,##0.0")
-            put(ws, i, 20, f"=M{i}*{A_['civ_earth']}+L{i}*{A_['civ_bridge']}+K{i}*{A_['civ_tunnel']}+H{i}*{A_['civ_track']}", fmt="#,##0")
-            put(ws, i, 21, f"=T{i}/H{i}", fmt="#,##0")
-        n = len(lot) + 1
-        for k, (lab, crit) in enumerate((("합계(경의고속철도)", "경의고속철도"), ("합계(동해선 축)", "동해선 축")), start=1):
-            rr = n + k
-            put(ws, rr, 1, lab, BOLD)
-            for j in (8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20):
-                c = get_column_letter(j)
-                put(ws, rr, j, f'=SUMIF(B2:B{n},"{crit}",{c}2:{c}{n})', BOLD, "#,##0" if j >= 14 and j != 19 else "#,##0.0")
-            put(ws, rr, 21, f"=T{rr}/H{rr}", BOLD, "#,##0")
-        put(ws, n + 4, 1, "채택 선형(경의고속철도 K1, 동해선 축 K3)을 경유역 사이에서 약 20 km씩 나눈 선별용 공구(v0.3.4). 발주 구간이 아니다. "
-                          "경계는 터널·교량 후보와 대·중하천 교차를 피해 ±3 km 안에서 옮겼다. 공사비는 '가정' 시트의 KDI 공종 단가로 계산하며 "
-                          "기본 사업비에는 넣지 않았다. 기본 사업비는 '공구' 시트의 61개 개념 공구(기존 철도 참조선) 기준이다.", align=WRAP)
+    # ---------------- 선형공구(03c 산출): 채택 선형 K1·K3을 나눈 공구. 시나리오 4의 사업비 근거
+    ws = wb.create_sheet("선형공구")
+    cols = ["공구", "공구명", "노선", "구간", "시점", "종점", "시점(km)", "종점(km)", "연장(km)", "유형", "평지 비율", "구릉 비율", "산지 비율",
+            "터널 후보(km)", "교량 후보(km)", "토공(km)", "터널 후보(곳)", "교량 후보(곳)", "하천 대", "하천 중", "하천 소",
+            "주행(분)", "노반·궤도(억 원, 2019)", "노반·궤도 km당(억 원)", "기본 사업비 반영", "철도 단가(억/km)", "도로 단가(억/km)",
+            "철도 사업비(억 원)", "도로 사업비(억 원)", "기타 인프라 배분(억 원)", "개략 사업비(억 원, 예비비 포함)"]
+    header(ws, cols, [8, 12, 12, 13, 22, 22, 9, 9, 9, 13, 8, 8, 8, 10, 10, 9, 9, 9, 7, 7, 7, 8, 14, 12, 10, 10, 10, 12, 12, 12, 14])
+    A_ = REF
+    dd = f"(1-{A_['comp_deduct']})"
+    for i, r in enumerate(lot.itertuples(index=False), start=2):
+        vals = [r.lot_id, r.lot_name, r.line, r.leg, r.from_name, r.to_name, r.km_from, r.km_to, r.length_km, r.lot_type,
+                r.terrain_flat, r.terrain_hill, r.terrain_mount, r.tunnel_km, r.bridge_km]
+        for j, v in enumerate(vals, start=1):
+            put(ws, i, j, v, GIS_F if j >= 7 else BASE, "0.0%" if j in (11, 12, 13) else ("#,##0.00" if j >= 7 and j != 10 else None))
+        put(ws, i, 16, f"=MAX(I{i}-N{i}-O{i},0)", fmt="#,##0.00")
+        for j, v in enumerate([r.n_tunnel, r.n_bridge, r.x_large, r.x_medium, r.x_small], start=17):
+            put(ws, i, j, int(v), GIS_F)
+        put(ws, i, 22, r.run_min, GIS_F, "#,##0.0")
+        put(ws, i, 23, f"=P{i}*{A_['civ_earth']}+O{i}*{A_['civ_bridge']}+N{i}*{A_['civ_tunnel']}+I{i}*{A_['civ_track']}", fmt="#,##0")
+        put(ws, i, 24, f"=W{i}/I{i}", fmt="#,##0")
+        put(ws, i, 25, r.in_base_cost, BLUE)
+        put(ws, i, 26, f"=(K{i}*{A_['rail_flat']}+L{i}*{A_['rail_hill']}+M{i}*{A_['rail_mount']})/(K{i}+L{i}+M{i})*{dd}", fmt="#,##0")
+        put(ws, i, 27, f"=(K{i}*{A_['road_flat']}+L{i}*{A_['road_hill']}+M{i}*{A_['road_mount']})/(K{i}+L{i}+M{i})*{dd}", fmt="#,##0")
+        put(ws, i, 28, f"=I{i}*Z{i}", fmt="#,##0")
+        put(ws, i, 29, f"=I{i}*AA{i}", fmt="#,##0")
+        put(ws, i, 30, f'=IF(Y{i}="예",{A_["other"]}*{A_["eok"]}*I{i}/SUMIF($Y$2:$Y${LN},"예",$I$2:$I${LN}),0)', fmt="#,##0")
+        put(ws, i, 31, f"=(AB{i}+AC{i}+AD{i})*(1+{A_['contingency']})", fmt="#,##0")
+    for k, (lab, crit) in enumerate((("합계(경의고속철도, 기본 반영)", "경의고속철도"), ("합계(동해선 축, 기본 반영)", "동해선 축")), start=1):
+        rr = LN + k
+        put(ws, rr, 1, lab, BOLD)
+        for j in (9, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31):
+            c = get_column_letter(j)
+            put(ws, rr, j, f'=SUMIFS({c}2:{c}{LN},$C$2:$C${LN},"{crit}",$Y$2:$Y${LN},"예")', BOLD, "#,##0" if j >= 17 and j != 22 else "#,##0.0")
+        put(ws, rr, 24, f"=W{rr}/I{rr}", BOLD, "#,##0")
+    put(ws, LN + 4, 1, "채택 선형(경의고속철도 K1, 동해선 축 K3)을 경유역 사이에서 약 20 km씩 나눈 선별용 공구. 발주 구간이 아니다. "
+                       "개략 사업비는 사업비 시트 시나리오 4의 근거다: 공구 연장 × 공구별 지형 가중 단가(철도·도로는 같은 회랑·같은 연장 가정) + "
+                       "기타 인프라(연장 비율 배분), 예비비 포함. '기본 사업비 반영'을 예/아니오로 바꾸면 합계가 바뀐다. "
+                       "노반·궤도는 KDI 공종 단가로 계산한 대안 비교용 값이며 개략 사업비와 다른 방법이다.", align=WRAP)
 
     # ---------------- 단가근거
     ws = wb.create_sheet("단가근거")
@@ -377,12 +398,12 @@ def main():
 
     # ---------------- 검증
     ws = wb.create_sheet("검증")
-    header(ws, ["검증 항목", "상태(v0.3.4)", "자료 / 출처"], [26, 40, 70])
+    header(ws, ["검증 항목", "상태(v0.3.5)", "자료 / 출처"], [26, 40, 70])
     checks = [
         ("V01 남측 중복 구간", "남측 연장 철도 110.0 km(OSM). 시설 현황 공식 자료 대조 완료(일부 미확인)", "03 문서 '남측 시설 현황(V01)' — 국토부·국가철도공단·코레일·통일부·국가기록원"),
         ("회랑 대안(G1 조건)", "축별 대안 비교 완료: 기존 철도·AH 도로·직선화(λ 4단계×경유 2)·경로안. "
-         "경로 결정: 경의고속철도 해주 미경유·신안주 경유, 동해선 축 함흥 미경유(v0.3.3 재확정, 함흥 경유가 노반·궤도 0.11조 원 적음)", "노선대안 시트, data/alignment_alternatives.csv"),
-        ("노선·공구 경계", "참조선 기반 균등 등분(개념) 61개. 채택 선형 기준 선형 공구 50개(K1 18, K3 32)를 따로 나눔(v0.3.4, 선별용)",
+         "경로 결정: 경의고속철도 해주 미경유·신안주 경유, 동해선 축 함흥 미경유(v0.3.3 재확정, 함흥 경유가 노반·궤도 0.16조 원 적음)", "노선대안 시트, data/alignment_alternatives.csv"),
+        ("노선·공구 경계", "참조선 기반 균등 등분(개념) 61개. 채택 선형 기준 선형 공구 50개(K1 18, K3 32)로 나눔(v0.3.4, 선별용). v0.3.5부터 기본 사업비는 선형 공구 합계",
          "gis/packages.geojson, 선형공구 시트, data/lot_register.csv; 측량 전"),
         ("하천 교차(A형·C형 후보)", "선별 완료, 수량 미산정", "HydroRIVERS v1.0 + OSM 하천명"),
         ("지형 구분", "선별 완료(DEM 90 m)", "Copernicus GLO-90; 신규 선형 미반영"),
@@ -401,7 +422,22 @@ def main():
     wb.save(out)
 
     # ---------------- 파이썬 동일 계산 → 요약 JSON
+    lot_b = lot[lot.in_base_cost == "예"]
+
+    def lot_units(g):
+        tot = g.terrain_flat + g.terrain_hill + g.terrain_mount
+        ded = 1 - VAL["comp_deduct"]
+        road = (g.length_km * (g.terrain_flat * VAL["road_flat"] + g.terrain_hill * VAL["road_hill"] + g.terrain_mount * VAL["road_mount"]) / tot * ded).sum()
+        rail = (g.length_km * (g.terrain_flat * VAL["rail_flat"] + g.terrain_hill * VAL["rail_hill"] + g.terrain_mount * VAL["rail_mount"]) / tot * ded).sum()
+        return float(road) / VAL["eok"], float(rail) / VAL["eok"]
+
     def totals(sc):
+        if sc == 4:
+            road, rail = lot_units(lot_b)
+            sub = road + rail + VAL["other"]
+            return dict(length_km=round(float(lot_b.length_km.sum()), 1), road=round(road, 2), rail=round(rail, 2),
+                        other=VAL["other"], subtotal=round(sub, 2), contingency=round(sub * VAL["contingency"], 2),
+                        total=round(sub * (1 + VAL["contingency"]), 2))
         road = sum(r["L"][sc] * r["road_unit"] for r in py_rows) / VAL["eok"]
         rail = sum(r["L"][sc] * r["rail_unit"] for r in py_rows) / VAL["eok"]
         sub = road + rail + VAL["other"]
@@ -412,6 +448,12 @@ def main():
     by_axis = {}
     Ltot = sum(r["L"][sc] for r in py_rows)
     for ax_, per in (("서부", VAL["period_w"]), ("동부", VAL["period_e"])):
+        if sc == 4:
+            g = lot_b[lot_b.axis == ax_]
+            road, rail = lot_units(g)
+            tot = (road + rail + VAL["other"] * float(g.length_km.sum() / lot_b.length_km.sum())) * (1 + VAL["contingency"])
+            by_axis[ax_] = dict(length_km=round(float(g.length_km.sum()), 1), total=round(tot, 2), period=per, annual=round(tot / per, 2))
+            continue
         rs = [r for r in py_rows if r["axis"] == ax_]
         direct = sum(r["L"][sc] * (r["road_unit"] + r["rail_unit"]) for r in rs) / VAL["eok"]
         oth = VAL["other"] * sum(r["L"][sc] for r in rs) / Ltot
@@ -419,7 +461,9 @@ def main():
         by_axis[ax_] = dict(length_km=round(sum(r["L"][sc] for r in rs), 1), total=round(tot, 2),
                             period=per, annual=round(tot / per, 2))
     summary = dict(
-        scenario=sc, scenarios={k: totals(k) for k in (1, 2, 3)}, by_axis=by_axis,
+        scenario=sc, scenarios={k: totals(k) for k in (1, 2, 3, 4)},
+        border_ext=dict(length_km=round(float(lot[lot.in_base_cost != "예"].length_km.sum()), 1),
+                        total=round(sum(lot_units(lot[lot.in_base_cost != "예"])) * (1 + VAL["contingency"]), 2)), by_axis=by_axis,
         peak_annual=round(sum(v["annual"] for v in by_axis.values()), 2),
         v01_total=round((1160 * (V01_ROAD + V01_RAIL) / 10000 + 25) * 1.2, 2),
         segments=[dict(seg_id=r["seg_id"], segment=r["segment"], road_unit=round(r["road_unit"]),

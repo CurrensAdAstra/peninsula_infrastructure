@@ -65,7 +65,7 @@ def page(title, body, active, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(title)}</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>{BASE_CSS}{SITE_CSS}</style>{extra_head}</head><body>
 <div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 {VERSION}</a>{nav}
 <a href="{REPO}">GitHub</a></div></div>
@@ -80,11 +80,19 @@ def index():
     seg = pd.read_csv(DATA / "segments.csv")
     sc = sm["scenarios"][str(sm["scenario"])]
     x = seg[["rail_x_large", "rail_x_medium", "rail_x_small"]].sum()
+    lot = pd.read_csv(DATA / "lot_register.csv")
+    lb = lot[lot.in_base_cost == "예"]
+    nw, ne_ = int((lb.axis == "서부").sum()), int((lb.axis == "동부").sum())
+    ax = sm["by_axis"]
+    alt_df = pd.read_csv(DATA / "alignment_alternatives.csv")
+    k3 = alt_df[(alt_df.axis == "동부") & (alt_df.decision == "채택") & alt_df.rep.astype(bool)].iloc[0]
+    hv = alt_df[(alt_df.axis == "동부") & (alt_df.alt == f"S{[0.0, 0.1, 0.3, 1.0].index(float(k3.lam))}-경유")].iloc[0]
+    hv_dc = k3.cost_struct_tn - hv.cost_struct_tn
     kpis = [
-        (f"{int(seg.plan_km_v01.sum()):,} km", "계획 회랑 · 61개 개념 공구", "서부 420 km(22) · 동부 740 km(39)"),
-        (f"{sc['length_km']:,.0f} km", "북측 신설 검토 연장", f"남측 {seg.rail_south_km.sum():.1f} km는 남측 기존·진행 사업과 중복"),
-        (f"{sc['total']:,.2f}조 원", "개략 투자비(예비비 포함)", f"v0.1 {sm['v01_total']:.2f}조 원 · 비교 {sm['scenarios']['1']['total']:.2f} / {sm['scenarios']['2']['total']:.2f}"),
-        (f"{int(x.sum())}곳", "하천 교차 후보(철도 참조선)", f"대 {int(x.rail_x_large)} · 중 {int(x.rail_x_medium)} · 소 {int(x.rail_x_small)} — 교량 수량 아님"),
+        (f"{sc['length_km']:,.1f} km", "북측 신설 연장(채택 선형)", f"경의고속철도 {ax['서부']['length_km']:,.1f} km · 동해선 축 {ax['동부']['length_km']:,.1f} km(라선까지) · 라선–두만강 국경 {sm['border_ext']['length_km']:.1f} km 별도"),
+        (f"{sc['total']:,.2f}조 원", "개략 사업비(예비비 포함)", f"서부 {ax['서부']['total']:.2f} · 동부 {ax['동부']['total']:.2f} · v0.3.4까지 {sm['scenarios']['3']['total']:.2f} · v0.1 {sm['v01_total']:.2f}"),
+        (f"{len(lot)}개", "채택 선형 공구(약 20 km)", f"경의 {nw}개 · 동해선 {ne_}개 + 국경 연장 {len(lot) - nw - ne_}개 · 공구별 사업비·구조물 후보"),
+        (f"{int(lot.x_large.sum() + lot.x_medium.sum() + lot.x_small.sum())}곳", "하천 교차 후보(채택 선형)", f"대 {int(lot.x_large.sum())} · 중 {int(lot.x_medium.sum())} · 소 {int(lot.x_small.sum())} — 교량 수량 아님"),
     ]
     kp = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>'
                  for v, l, s in kpis)
@@ -113,7 +121,7 @@ def index():
         ("downloads/alignment_structures.csv", "터널·교량 후보 구간", "대안·구간별 후보 구간의 위치(km), 연장, 최대 깊이"),
         ("downloads/alignment_crossings.csv", "선형 대안 하천 교차", "대안·구간별 하천 교차점: 위치(km), 규모, 이름, 좌표"),
         ("downloads/alignment_alternatives.geojson", "선형 대안(GeoJSON)", "대안 선형과 경유역 — QGIS에서 열기"),
-        ("downloads/lot_register.csv", "선형 공구 표", "채택 선형(K1·K3)을 나눈 공구: 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비"),
+        ("downloads/lot_register.csv", "선형 공구 표", "채택 선형(K1·K3)을 나눈 공구: 공구명, 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비, 개략 사업비"),
         ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
         ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
@@ -127,13 +135,14 @@ def index():
 <h1>북한 지역 국가 기간 인프라 구축 기본계획</h1>
 <p class="meta">개념계획 {VERSION} · {DATE} · 교통·전력·통신 통합 기간망 · 민간 재건·공공서비스</p>
 <p class="warn">통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 개념계획입니다. 모든 수치는 기획용 가정이며,
-지도의 선은 기존 OSM 선로·도로를 따른 <b>참조선</b>일 뿐 신규 시공선형이 아닙니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 포함되지 않습니다.</p>
+지도의 선은 기존 OSM 선로·도로를 따른 <b>참조선</b>과 90 m 지형자료로 만든 <b>선별용 선형</b>이며 시공선형이 아닙니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 포함되지 않습니다.</p>
 </section>
 <div class="kpis">{kp}</div>
 <h2>개념 회랑 지도</h2>
 <p>공구를 누르면 위치·지형·하천 교차 정보가 나옵니다. 아래 표에서 공구를 고르면 지도가 이동합니다. <a href="map.html">전체 화면으로 열기</a></p>
 <iframe class="mapframe" src="map.html" title="개념 회랑 대화형 지도" loading="lazy"></iframe>
-<h2>구간 요약</h2>
+<h2>참조선 구간 요약(v0.2)</h2>
+<p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
 <table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
 <th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
@@ -141,13 +150,14 @@ def index():
 <p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
 λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
 <b>경로 결정: 해주와 함흥은 경유하지 않고, 안주 일대는 신안주에서 꺾습니다.</b> 경의고속철도는 해주 미경유·신안주 경유안(K1), 동해선 축은 함흥 미경유안(K3)을 채택했고, 해주 경유안(K2)과 평양–정주 직결안(K1A)은 비교 근거로만 표에 남겼습니다.
-v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 고친 자료에서는 함흥을 경유하는 선이 노반·궤도 공사비가 0.11조 원 적지만, v0.3.3에서 함흥 미경유를 다시 확정했습니다.
+v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 함흥을 경유하는 선이 노반·궤도 공사비가 {hv_dc:.2f}조 원 적지만 v0.3.3에서 함흥 미경유를 다시 확정했습니다.
+v0.3.5에서 직선화·경로안 선형의 기준 미달 곡선을 없애고(원곡선 반경 2,900 m, 경의고속철도 6,100 m) 모든 대안을 다시 계산했으며, 기본 사업비를 채택 선형 공구 기준으로 바꿨습니다.
 두 채택 경로의 상세 설명은 <a href="lines.html">노선 상세</a>에, 채택 경로를 약 20 km씩 나눈 공구별 구성은 <a href="lots.html">공구 구성</a>에 있습니다.
 표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
 <table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
 <th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table>
 <p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
-시스템·역사·용지비를 뺀 선별용 값으로, 사업비 합계에는 반영하지 않았습니다. 터널·교량 후보는 90 m DEM 종단 선별 결과이며 구조물 수량이 아닙니다.</p>
+시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다. 터널·교량 후보는 90 m DEM 종단 선별 결과이며 구조물 수량이 아닙니다.</p>
 <p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도"></p>
 <p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도"></p>
 <p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비"></p>
@@ -155,7 +165,7 @@ v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 고친 자료�
 <h2>문서</h2>
 <div class="cards">
 <a class="card" href="lines.html"><b>노선 상세</b><span>경의고속철도·동해선 축 채택 경로: 구간별 지형·터널·교량 후보, 종단면도, 하천, 남측 구간, 국경 연결</span></a>
-<a class="card" href="lots.html"><b>공구 구성</b><span>채택 선형을 약 20 km씩 나눈 공구별 위치도·종단면도·공종 구성·터널·교량 후보·하천 교차·노반·궤도 공사비</span></a>
+<a class="card" href="lots.html"><b>공구 구성</b><span>채택 선형을 약 20 km씩 나눈 50개 공구: 공구명, 위치도, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
 <a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선·공구, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
 <a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5), V01~V08 세부 작업·완료 기준·선후관계</span></a>
 <a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준·공종 단가, 남측 시설 현황(공식 자료 대조)</span></a>

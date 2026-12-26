@@ -85,6 +85,7 @@ VMAX = 200.0                      # 주행시간 산정 최고속도(km/h): 여�
 VMAX_HSR = 350.0                  # 고속철도 최고속도(km/h)
 VMAX_SOUTH = 150.0                # 경의고속철도 경로안의 남측 기존선 구간 최고속도 가정
 CANT_SUM = 260.0                  # 설정캔트 160 + 부족캔트 100 mm: R = 11.8 V²/합 (고시 표값과 3% 이내 일치)
+REP_TOL = 0.02                    # 대표안 선정: 최저 공사비의 2% 안에서는 가장 짧은 선형
 STEP = 100.0                      # 종단·곡선 측점 간격(m)
 
 STATION = {  # OSM 역 노드(02와 동일 기준; 사리원은 사리원청년역, 정주는 정주청년역)
@@ -307,6 +308,61 @@ def string_pull(path, cost, tr, a_xy, b_xy):
         out.append(best)
         i = best
     return [tuple(pts[k]) for k in out]
+
+
+def fit_radius(coords, R, keep=()):
+    """꺾인 점마다 반경 R 원곡선이 온전히 들어가도록 꼭짓점을 정리한다(v0.3.5).
+
+    꼭짓점의 접선장 T = R·tan(편각/2)가 양옆 직선 길이의 0.49배를 넘으면 반경을 줄여야 한다. 그런 곳에서는
+    짧은 직선 양 끝의 두 꼭짓점을 하나로 합친다. 같은 방향으로 꺾이면 바깥 두 직선의 교점으로 바꾸고,
+    반대 방향(S자)이거나 교점이 멀면 편각이 작은 쪽을 지운다. keep(경유역) 꼭짓점은 지우지 않는다.
+    """
+    P = [np.array(c, float) for c in coords]
+    keep = {tuple(np.round(np.array(k, float), 3)) for k in keep}
+
+    def is_keep(p):
+        return tuple(np.round(p, 3)) in keep
+
+    def defl(k):
+        a, b, c = P[k - 1], P[k], P[k + 1]
+        u, v = b - a, c - b
+        cr = u[0] * v[1] - u[1] * v[0]
+        return math.atan2(cr, float(u @ v))            # 부호 있는 편각
+
+    while len(P) > 2:
+        n = len(P)
+        seg = [float(np.linalg.norm(P[k + 1] - P[k])) for k in range(n - 1)]
+        d = [0.0] + [defl(k) for k in range(1, n - 1)] + [0.0]
+        T = [R * math.tan(abs(x) / 2) for x in d]
+        worst, wk = 0.0, None
+        for k in range(1, n - 1):
+            for j in (k - 1, k):                       # 왼쪽·오른쪽 직선
+                over = T[k] - 0.49 * seg[j]
+                if over > worst:
+                    worst, wk = over, (k, j)
+        if wk is None:
+            break
+        k, j = wk
+        o = j if j < k else k + 1                      # 짧은 직선 건너편 꼭짓점
+        lo, hi = min(k, o), max(k, o)
+        if 1 <= lo and hi <= n - 2 and d[lo] * d[hi] > 0 and abs(d[lo] + d[hi]) < math.radians(150) \
+                and not is_keep(P[lo]) and not is_keep(P[hi]):
+            a, u = P[lo - 1], P[lo] - P[lo - 1]
+            c, v = P[hi + 1], P[hi] - P[hi + 1]
+            den = u[0] * v[1] - u[1] * v[0]
+            if abs(den) > 1e-9:
+                t = ((c[0] - a[0]) * v[1] - (c[1] - a[1]) * v[0]) / den
+                X = a + u * t
+                if t > 0 and np.linalg.norm(X - P[lo]) < 3 * (seg[lo] + R):
+                    P[lo:hi + 1] = [X]
+                    continue
+        cand = [i for i in (lo, hi) if 1 <= i <= n - 2 and not is_keep(P[i])]
+        if not cand:
+            cand = [i for i in (lo - 1, hi + 1) if 1 <= i <= n - 2 and not is_keep(P[i])]
+        if not cand:
+            break                                      # 경유역끼리 너무 가까움: 반경 축소를 받아들인다
+        del P[min(cand, key=lambda i: abs(d[i]))]
+    return [tuple(p) for p in P]
 
 
 def fillet(coords, R, step=100.0):
@@ -535,6 +591,7 @@ def straight_line(grid, lam, nodes, R):
     for (_, pa), (_, pb) in zip(nodes, nodes[1:]):
         v = least_cost_leg(grid, lam, cost, pa, pb)
         verts += v if not verts else v[1:]
+    verts = fit_radius(verts, R, keep=[p for _, p in nodes])
     line = fillet(verts, R)
     cuts = [0.0] + [line.project(Point(p)) for _, p in nodes[1:-1]] + [line.length]
     return line, [(f"{na}–{nb}", substring(line, d1, d2))
@@ -662,13 +719,17 @@ def main():
                 feats.append(dict(type="Feature", properties=dict(props, part="남측(기존선)", length_km=row["south_km"]),
                                   geometry=json.loads(gpd.GeoSeries([to_wgs(a["south"][0]).simplify(0.0002)]).to_json())["features"][0]["geometry"]))
 
-    # 대표안: 같은 계열(S-자유, S-경유, K1…) 안에서 구조물 보정 사업비가 가장 작은 λ(단가 미정이면 λ=0.3)
+    # 대표안: 같은 계열(S-자유, S-경유, K1…) 안에서 구조물 보정 사업비가 가장 작은 λ. 최저값의 2% 안이면 가장 짧은 것(단가 미정이면 λ=0.3)
     df = pd.DataFrame(rows)
     df["family"] = df.alt.str.replace(r"^S\d-", "S-", regex=True).str.replace(r"-S\d$", "", regex=True)
     df["rep"] = df.alt.isin(["A", "B"])
     for (axn, fam), g in df[~df.alt.isin(["A", "B"])].groupby(["axis", "family"]):
         key = "cost_struct_tn" if g.cost_struct_tn.notna().all() else None
-        best = g.loc[g[key].idxmin()] if key else g.loc[(g.lam - 0.3).abs().idxmin()]
+        if key:   # 공사비가 최저값의 2% 안이면 선별 오차 범위로 보고 그중 가장 짧은 선형을 대표로 한다(v0.3.5)
+            near = g[g[key] <= g[key].min() * (1 + REP_TOL)]
+            best = near.loc[near.length_km.idxmin()]
+        else:
+            best = g.loc[(g.lam - 0.3).abs().idxmin()]
         df.loc[best.name, "rep"] = True
     df.to_csv(DATA / "alignment_alternatives.csv", index=False, encoding="utf-8-sig")
     reps = set(zip(df[df.rep].axis, df[df.rep].alt))

@@ -46,12 +46,38 @@ OUT_OF_BASE = {"라선–국경"}   # 기본 사업비 밖 구간
 UNIT = {k: m05.VAL[v] for k, v in dict(earth="civ_earth", bridge="civ_bridge", tunnel="civ_tunnel", track="civ_track").items()}
 
 
+R_STD = {"서부": 6100, "동부": 2900}   # 원곡선 반경(03b의 R_FILLET_HSR, R_FILLET)
+RAIL_UNIT = {c: m05.VAL[f"rail_{k}"] for c, k in (("flat", "flat"), ("hill", "hill"), ("mount", "mount"))}
+ROAD_UNIT = {c: m05.VAL[f"road_{c}"] for c in ("flat", "hill", "mount")}
+SUFFIX = ("로동자구", "구역", "시", "읍")
+
+
+def short_name(n):
+    for suf in SUFFIX:
+        if n.endswith(suf) and len(n) - len(suf) >= 2:
+            return n[:-len(suf)]
+    return n
+
+
+def kp_polygon():
+    from shapely.geometry import LineString
+    from shapely.ops import polygonize, unary_union
+    with gzip.open(CACHE / "osm_border.json.gz", "rt", encoding="utf-8") as f:
+        rel = json.load(f)["elements"][0]
+    lines = [LineString([(g["lon"], g["lat"]) for g in m["geometry"]]) for m in rel["members"]
+             if m["type"] == "way" and "geometry" in m and m.get("role") in ("outer", "")]
+    return unary_union(list(polygonize(unary_union(lines))))
+
+
 def places():
     with gzip.open(CACHE / "osm_places.json.gz", "rt", encoding="utf-8") as f:
         els = json.load(f)["elements"]
     rows = [(e["tags"].get("name:ko") or e["tags"].get("name"), e["lon"], e["lat"], e["tags"].get("place"))
             for e in els if e.get("tags", {}).get("name")]
-    return pd.DataFrame(rows, columns=["name", "lon", "lat", "place"])
+    df = pd.DataFrame(rows, columns=["name", "lon", "lat", "place"])
+    from shapely import contains_xy
+    df["kp"] = contains_xy(kp_polygon(), df.lon.values, df.lat.values)   # 공구 이름은 북측 지명에서만 딴다
+    return df
 
 
 def km_between(lon, lat, lons, lats):
@@ -182,6 +208,12 @@ def main():
                 for q in g.iloc[::5].itertuples():
                     dmin = np.minimum(dmin, km_between(q.lon, q.lat, PL.lon.values, PL.lat.values))
                 near = PL.assign(d=dmin)[dmin <= PLACE_KM].sort_values("d")
+                base = short_name(PL.assign(d=dmin)[PL.kp.values].sort_values("d").name.iloc[0])
+                Rm = float(R.min())
+                if R_STD[axis] * 0.93 <= Rm < 1e5:      # 100 m 측점 3점으로 잰 반경의 오차(곡선 시·종점) 범위 → 설계 반경
+                    Rm = float(R_STD[axis])
+                sh = {c: round(float(wk[g.terrain.values == t].sum() / ln), 3) for c, t in (("flat", "평지"), ("hill", "구릉"), ("mount", "산지"))}
+                tot_sh = sum(sh.values())
 
                 def end_name(lon, lat, station):
                     if station:
@@ -196,22 +228,22 @@ def main():
                 s_to = end_name(lon1, lat1, b_name if k == n - 1 else None)
                 named = sorted({r.name for r in xs.itertuples() if r.size_class == "대하천" and isinstance(r.name, str) and r.name})
                 reg.append(dict(
-                    lot_id=lid, axis=axis, line=info["name"], alt=alt, leg=leg, seq=seq,
+                    lot_id=lid, lot_no=f"{info['name']} 제{seq}공구", lot_name=base, axis=axis, line=info["name"], alt=alt, leg=leg, seq=seq,
                     km_from=round(off + c0, 2), km_to=round(off + c1, 2), length_km=round(ln, 2),
                     from_name=s_from, to_name=s_to,
                     station_from=DISP.get(a_name, a_name) if k == 0 else "", station_to=DISP.get(b_name, b_name) if k == n - 1 else "",
                     start_lon=lon0, start_lat=lat0, end_lon=lon1, end_lat=lat1,
                     places="·".join(f"{r.name}({r.d:.1f} km)" for r in near.head(6).itertuples()),
                     lot_type=lot_type(ln, t_km, b_km),
-                    terrain_flat=round(float(wk[g.terrain.values == "평지"].sum() / ln), 3),
-                    terrain_hill=round(float(wk[g.terrain.values == "구릉"].sum() / ln), 3),
-                    terrain_mount=round(float(wk[g.terrain.values == "산지"].sum() / ln), 3),
+                    terrain_flat=sh["flat"], terrain_hill=sh["hill"], terrain_mount=sh["mount"],
+                    rail_unit_eok=round(sum(sh[c] * RAIL_UNIT[c] for c in sh) / tot_sh, 4),
+                    road_unit_eok=round(sum(sh[c] * ROAD_UNIT[c] for c in sh) / tot_sh, 4),
                     relief_median_m=round(float(np.median(g.relief_m.values))),
                     ground_min_m=round(float(g.z.min())), ground_max_m=round(float(g.z.max())),
                     plan_min_m=round(float(g.p.min())), plan_max_m=round(float(g.p.max())),
                     plan_start_m=round(float(g.p.iloc[0])), plan_end_m=round(float(g.p.iloc[-1])),
                     max_grade_permil=round(float(grade.max()), 1),
-                    min_radius_m=int(R.min()) if R.min() < 1e5 else 0,
+                    min_radius_m=int(Rm) if Rm < 1e5 else 0,
                     curve_km=round(float(wk[R < 1e5].sum()), 2),
                     vlim_min_kmh=round(float(vlim.min())),
                     run_min=round(float((wk / vlim).sum() * 60), 2),
@@ -227,7 +259,7 @@ def main():
                     x_small=int((xs.size_class == "소하천").sum()), major_rivers="·".join(named),
                     cost_earth_eok=round(e_km * UNIT["earth"], 1), cost_bridge_eok=round(b_km * UNIT["bridge"], 1),
                     cost_tunnel_eok=round(t_km * UNIT["tunnel"], 1), cost_track_eok=round(ln * UNIT["track"], 1),
-                    in_base_cost="아니오" if leg in OUT_OF_BASE else "미반영(선별용)",
+                    in_base_cost="아니오" if leg in OUT_OF_BASE else "예",
                     boundary_note=notes[k], gate="G0 개념", status="미확정"))
                 reg[-1]["cost_civil_eok"] = round(sum(reg[-1][f"cost_{c}_eok"] for c in ("earth", "bridge", "tunnel", "track")), 1)
                 reg[-1]["cost_per_km_eok"] = round(reg[-1]["cost_civil_eok"] / ln)
@@ -245,6 +277,22 @@ def main():
                                                                          "x_large", "x_medium", "x_small", "cost_civil_eok")}))
             off += L
     R_ = pd.DataFrame(reg)
+    # 공구 이름: 공구에서 가장 가까운 북측 시·읍. 같은 이름이 여럿이면 군사분계선 쪽부터 번호를 붙인다
+    cnt, seen, names = R_.lot_name.value_counts(), {}, []
+    for nme in R_.lot_name:
+        seen[nme] = seen.get(nme, 0) + 1
+        names.append(f"{nme}{seen[nme] if cnt[nme] > 1 else ''}공구")
+    R_["lot_name"] = names
+    # 개략 사업비(기본 시나리오 4): 연장 × 지형 가중 단가(철도·도로) + 기타 인프라(연장 비율 배분), 예비비 포함
+    V = m05.VAL
+    inb = (R_.in_base_cost == "예").values
+    R_["base_rail_eok"] = (R_.length_km * R_.rail_unit_eok).round(1)
+    R_["base_road_eok"] = (R_.length_km * R_.road_unit_eok).round(1)
+    R_["base_other_eok"] = np.where(inb, V["other"] * V["eok"] * R_.length_km / R_.length_km[inb].sum(), 0.0).round(1)
+    R_["base_total_eok"] = ((R_.base_rail_eok + R_.base_road_eok + R_.base_other_eok) * (1 + V["contingency"])).round(1)
+    for f_ in feats:
+        q = R_[R_.lot_id == f_["properties"]["lot_id"]].iloc[0]
+        f_["properties"].update(lot_no=q.lot_no, lot_name=q.lot_name, base_total_eok=float(q.base_total_eok), in_base_cost=q.in_base_cost)
     R_.to_csv(DATA / "lot_register.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(srows).to_csv(DATA / "lot_structures.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(xrows).to_csv(DATA / "lot_crossings.csv", index=False, encoding="utf-8-sig")
@@ -254,7 +302,7 @@ def main():
     for axis, g in R_.groupby("axis", sort=False):
         print(f"{axis}: {len(g)}개 공구, {g.length_km.sum():.1f} km, 공구 {g.length_km.min():.1f}~{g.length_km.max():.1f} km, "
               f"터널 {g.tunnel_km.sum():.1f} / 교량 {g.bridge_km.sum():.1f} km, 노반·궤도 {g.cost_civil_eok.sum() / 1e4:.2f}조 원, "
-              f"주행 {g.run_min.sum():.1f}분, 하천 {g.x_large.sum()}/{g.x_medium.sum()}/{g.x_small.sum()}")
+              f"개략 사업비 {g.base_total_eok[g.in_base_cost == '예'].sum() / 1e4:.2f}조 원(기본 반영분), 주행 {g.run_min.sum():.1f}분, 하천 {g.x_large.sum()}/{g.x_medium.sum()}/{g.x_small.sum()}")
 
 
 if __name__ == "__main__":
