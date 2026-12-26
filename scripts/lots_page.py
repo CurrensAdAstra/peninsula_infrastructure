@@ -95,6 +95,10 @@ document.querySelectorAll('.bars a.row').forEach(r=>{
 """
 
 
+from pyproj import Transformer
+UTM = Transformer.from_crs(4326, 32652, always_xy=True)
+
+
 def load():
     reg = pd.read_csv(DATA / "lot_register.csv").fillna("")
     st = pd.read_csv(DATA / "lot_structures.csv")
@@ -359,6 +363,26 @@ def build_lot(r, reg, st, xs, pts, version, date):
                 f"<th class='n'>좌표</th></tr></thead><tbody>{xrow}</tbody></table></div>")
     else:
         xtab = "<p>유역 10 km² 이상 하천과의 교차가 없습니다.</p>"
+    # 좌표표: 공구 시점에서 1 km마다 + 종점
+    Gs = G.sort_values("abs_km").reset_index(drop=True)
+    pick, nxt = [], float(Gs.abs_km.iloc[0])
+    for i_, a_ in enumerate(Gs.abs_km):
+        if a_ >= nxt - 0.03:
+            pick.append(i_)
+            nxt += 1.0
+    if pick[-1] != len(Gs) - 1:
+        if Gs.abs_km.iloc[-1] - Gs.abs_km.iloc[pick[-1]] < 0.3:
+            pick.pop()
+        pick.append(len(Gs) - 1)
+    ux, uy = UTM.transform(Gs.lon.values, Gs.lat.values)
+    crow_ = "".join(
+        f"<tr><td class='n'>{Gs.abs_km[i_] - Gs.abs_km[0]:,.1f}</td><td class='n'>{Gs.abs_km[i_]:,.1f}</td><td class='n'>{Gs.lat[i_]:.5f}</td><td class='n'>{Gs.lon[i_]:.5f}</td>"
+        f"<td class='n'>{ux[i_]:,.0f}</td><td class='n'>{uy[i_]:,.0f}</td><td class='n'>{Gs.z[i_]:,.0f}</td><td class='n'>{Gs.p[i_]:,.1f}</td><td>{Gs.kind[i_]}</td>"
+        f"<td>{'시점' if i_ == 0 else ('종점' if i_ == len(Gs) - 1 else '')}</td></tr>" for i_ in pick)
+    ctab = ("<div class='tw'><table><thead><tr><th class='n'>공구 내 거리(km)</th><th class='n'>군사분계선 기준(km)</th><th class='n'>위도(°N)</th><th class='n'>경도(°E)</th>"
+            "<th class='n'>UTM 52N X(m)</th><th class='n'>UTM 52N Y(m)</th><th class='n'>지반고(m)</th><th class='n'>계획고(m)</th><th>공종</th><th>비고</th></tr></thead>"
+            f"<tbody>{crow_}</tbody></table></div>")
+    clon, clat = float(Gs.lon.iloc[len(Gs) // 2]), float(Gs.lat.iloc[len(Gs) // 2])
     checks = "".join(f"<li>{H.escape(c)}</li>" for c in _checks(r, T, S, X)) or "<li>이 공구에만 해당하는 특이 사항은 선별 단계에서 나오지 않았습니다.</li>"
     js = dict(color=col, colors=STRUCT_COLOR, fit=True, rtol=0.3,
               x=[round(float(v), 2) for v in G.abs_km], z=[round(float(v)) for v in G.z], p=[round(float(v), 1) for v in G.p],
@@ -390,6 +414,12 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <svg></svg><div class="tip"></div></div>
 <h2>구성</h2>
 <div class="two"><div><h3>위치</h3>{dl(loc)}</div><div><h3>지형과 선형</h3>{dl(geo)}</div></div>
+<h2>좌표</h2>
+<p class="note">선형 중심선의 좌표입니다. 경위도는 WGS84, 평면좌표는 UTM 52N(EPSG:32652)입니다. 1 km 간격으로 적었으며 100 m 간격 전체는 내려받기 파일에 있습니다.
+공구 중간점 {clat:.5f}°N {clon:.5f}°E · 범위 {Gs.lat.min():.4f}~{Gs.lat.max():.4f}°N, {Gs.lon.min():.4f}~{Gs.lon.max():.4f}°E.
+90 m 지형자료로 만든 선별용 선형이므로 측량·시공 좌표로 쓸 수 없습니다.</p>
+{ctab}
+<p class="note">내려받기: <a href="downloads/lots/{r.lot_id}_points.csv">100 m 측점 좌표(CSV)</a> · <a href="downloads/lots/{r.lot_id}.geojson">공구 선형·구조물 후보·하천 교차(GeoJSON)</a> · <a href="assets/lot_maps/{r.lot_id}.svg">위치도(SVG)</a></p>
 <h3>개략 사업비</h3>
 <div class="tw"><table><thead><tr><th>항목</th><th class="n">연장(km)</th><th class="n">지형 가중 단가(억 원/km)</th><th class="n">금액(억 원)</th></tr></thead><tbody>
 <tr><td>철도(복선전철)</td><td class="n">{L:,.2f}</td><td class="n">{r.rail_unit_eok:,.0f}</td><td class="n">{eok(r.base_rail_eok)}</td></tr>
@@ -416,6 +446,32 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <script>{PROFILE_JS}</script>
 """
     return f"{r.lot_id} {name} — {r.lot_no}", body, f"<style>{CSS}</style>"
+
+
+def write_downloads(out):
+    """공구별 좌표 파일: <공구>_points.csv(100 m 측점), <공구>.geojson(선형·경계·구조물 후보·하천 교차)."""
+    reg, st, xs, pts = load()
+    out.mkdir(parents=True, exist_ok=True)
+    for r in reg.itertuples():
+        G = pts[(pts.axis == r.axis) & (pts.abs_km >= r.km_from - 0.051) & (pts.abs_km <= r.km_to + 0.051)].sort_values("abs_km")
+        ux, uy = UTM.transform(G.lon.values, G.lat.values)
+        d = pd.DataFrame(dict(lot_id=r.lot_id, lot_km=(G.abs_km - G.abs_km.iloc[0]).round(2), line_km=G.abs_km.round(2), lat=G.lat.round(6), lon=G.lon.round(6),
+                              utm52n_x=ux.round(1), utm52n_y=uy.round(1), ground_m=G.z, plan_m=G.p, radius_m=G.radius_m, kind=G.kind, terrain=G.terrain))
+        d.to_csv(out / f"{r.lot_id}_points.csv", index=False, encoding="utf-8-sig")
+        feats = [dict(type="Feature", properties=dict(type="공구 선형", lot_id=r.lot_id, lot_no=r.lot_no, lot_name=r.lot_name, line=r.line, km_from=r.km_from,
+                                                      km_to=r.km_to, length_km=r.length_km, lot_type=r.lot_type),
+                      geometry=dict(type="LineString", coordinates=[[round(a, 6), round(b, 6)] for a, b in zip(G.lon, G.lat)]))]
+        for lab, km, lo, la, nm in (("시점", r.km_from, r.start_lon, r.start_lat, r.from_name), ("종점", r.km_to, r.end_lon, r.end_lat, r.to_name)):
+            feats.append(dict(type="Feature", properties=dict(type=lab, lot_id=r.lot_id, name=nm, km=km), geometry=dict(type="Point", coordinates=[lo, la])))
+        for q in st[st.lot_id == r.lot_id].itertuples():
+            g = G[(G.abs_km >= q.from_km - 0.051) & (G.abs_km <= q.to_km + 0.051)]
+            feats.append(dict(type="Feature", properties=dict(type=q.kind, lot_id=r.lot_id, no=int(q.no), from_km=q.from_km, to_km=q.to_km, length_km=q.length_km, max_depth_m=q.max_depth_m),
+                              geometry=(dict(type="LineString", coordinates=[[round(a, 6), round(b, 6)] for a, b in zip(g.lon, g.lat)]) if len(g) > 1
+                                        else dict(type="Point", coordinates=[q.lon, q.lat]))))
+        for q in xs[xs.lot_id == r.lot_id].itertuples():
+            feats.append(dict(type="Feature", properties=dict(type="하천 교차", lot_id=r.lot_id, km=q.km, size_class=q.size_class, upland_km2=q.upland_km2, name=q.name if isinstance(q.name, str) else ""),
+                              geometry=dict(type="Point", coordinates=[q.lon, q.lat])))
+        (out / f"{r.lot_id}.geojson").write_text(json.dumps(dict(type="FeatureCollection", name=f"{r.lot_id} {r.lot_name}", features=feats), ensure_ascii=False), encoding="utf-8")
 
 
 def build_all(version, date):

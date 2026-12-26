@@ -175,7 +175,7 @@ def main():
                 d += "M" + "L".join(f"{a:.1f},{b:.1f}" for a, b in pts)
             return d
         tol = (x1 - x0) / W * 0.8
-        jpg = hillshade_jpeg(dem_window(ext, r.lot_id), ext)
+        jpg = hillshade_jpeg(dem_window(ext, f"{r.lot_id}_{abs(hash(tuple(round(v, 4) for v in ext))) % 10**8:08d}"), ext)
         s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {HT}" font-family="NanumGothic,\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif">',
              '<style>text{fill:#191919;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}'
              '.pl{fill:#3d4853}.rv{fill:#0e3d7e}.km{fill:#191919;font-weight:700}.st{font-weight:700}.nb{fill:#5f6b76}</style>',
@@ -242,6 +242,26 @@ def main():
                     s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{3 if kind == "city" else 2.2}" fill="#3d4853" stroke="#fff" stroke-width="1"/>')
                     texts.append(t)
         s += texts
+        # 경위도 눈금(WGS84): 선과 가장자리 좌표
+        step = next(c for c in (0.02, 0.05, 0.1, 0.2, 0.5) if (x1 - x0) / c <= 7)
+        fmt = (lambda v: f"{v:.2f}") if step < 0.1 else (lambda v: f"{v:.1f}")
+        g_ = ['<g stroke="#27323d" stroke-opacity=".28" stroke-width=".7" stroke-dasharray="3 4" fill="none">']
+        tl = []
+        v = math.ceil(x0 / step) * step
+        while v < x1:
+            a, _ = px(v, y0)
+            if 40 < a < W - 50:
+                g_.append(f'<path d="M{a:.1f},0V{HT}"/>')
+                tl.append(f'<text x="{a:.1f}" y="12" text-anchor="middle" font-size="10.5" class="gr">{fmt(v)}°E</text>')
+            v += step
+        v = math.ceil(y0 / step) * step
+        while v < y1:
+            _, b = px(x0, v)
+            if 24 < b < HT - 44:
+                g_.append(f'<path d="M0,{b:.1f}H{W}"/>')
+                tl.append(f'<text x="4" y="{b - 3:.1f}" font-size="10.5" class="gr">{fmt(v)}°N</text>')
+            v += step
+        s.append("".join(g_) + "</g>" + "".join(tl))
         # 축척과 방위
         for cand in (10, 5, 2):
             if cand <= w_km / 4:

@@ -126,6 +126,7 @@ def index():
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
         ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
         ("downloads/lots.geojson", "선형 공구(GeoJSON)", "채택 선형 공구별 선 — QGIS에서 열기"),
+        ("lots.html", "공구별 좌표 파일", "공구 페이지마다 100 m 측점 좌표(CSV, WGS84·UTM 52N)와 선형·구조물 후보·하천 교차(GeoJSON)"),
         ("downloads/packages.geojson", "개념 공구(GeoJSON)", "참조 철도선 균등 등분(v0.2의 61개)"),
         ("downloads/river_crossings.geojson", "하천 교차(GeoJSON)", "교차 후보 점"),
     ]
@@ -194,6 +195,7 @@ def main():
     (SITE / "lines.html").write_text(page(f"노선 상세: 경의고속철도·동해선 축 — {VERSION}", lb, "lines.html", lh), encoding="utf-8")
     lb, lh = lots_page.build_index(VERSION, DATE)
     (SITE / "lots.html").write_text(page(f"공구 구성: 경의고속철도·동해선 축 — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
+    lots_page.write_downloads(SITE / "downloads" / "lots")
     for fname, title, lb, lh in lots_page.build_all(VERSION, DATE):
         (SITE / fname).write_text(page(f"{title} — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
     for md, out in (("01_master_plan.md", "plan.html"), ("02_validation_plan.md", "validation.html"),
