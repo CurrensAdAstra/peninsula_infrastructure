@@ -24,6 +24,7 @@ import importlib.util
 import json
 from pathlib import Path
 
+import geopandas as gpd
 import numpy as np
 import pandas as pd
 import shapely
@@ -74,23 +75,27 @@ NEW_M = 50.0                        # 기존선에서 이보다 멀면 새 노�
 TOWN_MARGIN = 300.0                 # 시가지 둘레 여유(m): 이 안은 기존선 그대로
 MIN_PIECE = 2000.0                  # 이보다 짧은 시가지 밖 구간은 그대로 둔다
 BENCH_EOK_KM = 43413 / 145.1        # 중앙선 도담–영천 복선전철(기존 단선 선형개량, 2024.12 개통) 총사업비 ÷ 연장 = 299억 원/km. 05의 벤치마크 표와 같은 값
-V_MAX = {"화물": 100.0, "일반열차": 150.0}   # 소요시간 어림에 쓰는 최고속도(km/h)
+HS_LEVEL = ("hs", "고속화(허용 폭 1 km, R 2,900 m)", 1000.0, 2900.0)   # 경원선만: 설계속도 250 km/h 곡선반경
+V_MAX = {"화물": 100.0, "일반열차": 150.0, "고속전철": 250.0}   # 소요시간 어림에 쓰는 최고속도(km/h)
 
 EXTRA = {"백마고지": 1939806959, "평강": 1974906192, "강계": 1906055052, "혜산": 4252336537, "길주": 2310180007,
          "만포": 2088193237, "삼지연": 14357696072, "무산": 1932707324, "회령": 4262142388, "두만강": 4260775818,
-         "백암": 2109986240, "평산": 14472624336, "세포": 2506817157, "청량리": 3436803670, "강릉": 8223919750, "제진": 2272337436}
+         "백암": 2109986240, "남포": 7575206424, "서해갑문": 2349793462, "철광": 1886614743, "신천": 5269207360, "청수": 3517631768, "평산": 14472624336, "세포": 2506817157, "청량리": 3436803670, "강릉": 8223919750, "제진": 2272337436}
 # code, 이름, 기존선 이름, 쓰임, 기울기 기호, 경로를 잡는 역
 LINES = [
     # v0.3.24(사용자 결정): 평양–원산은 추가령구조곡을 이용한다 = 평양–평산(평부선) – 평산–세포(청년이천선) – 세포–원산(강원선, 서울–원산과 같은 선로).
     # 새로 손대는 곳은 평산–세포뿐이다. 종전 경로(평라선·강원선 북쪽 길)는 비교용으로만 계산한다
-    dict(code="P2-A", name="평양–원산(추가령구조곡 경유): 평산–세포", lines="청년이천선", use="화물", grade="f", via=["평산", "세포"]),
-    dict(code="P2-A0", name="평양–원산 종전 경로(비교용)", lines="평라선·강원선", use="화물", grade="f", via=["평양", "원산"], adopt="none"),
-    dict(code="P2-B", name="서울–원산(북측: 군사분계선–평강–원산)", lines="경원선·강원선", use="화물", grade="f", via=["평강", "원산"]),
-    dict(code="P2-C", name="신안주–강계", lines="개천선·만포선", use="화물", grade="f", via=["신안주", "강계"]),
+    # v0.3.25(사용자 결정): 2단계는 경원선(서울–원산)만 고속전철, 나머지는 전부 일반열차(25‰)
+    dict(code="P2-A", name="평양–원산(추가령구조곡 경유): 평산–세포", lines="청년이천선", use="일반열차", grade="m", via=["평산", "세포"]),
+    dict(code="P2-A0", name="평양–원산 종전 경로(비교용)", lines="평라선·강원선", use="일반열차", grade="m", via=["평양", "원산"], adopt="none"),
+    dict(code="P2-B", name="서울–원산(북측: 군사분계선–평강–원산)", lines="경원선·강원선", use="고속전철", grade="f", via=["평강", "원산"], adopt="hs", extra=[HS_LEVEL]),
+    dict(code="P2-C", name="신안주–강계", lines="개천선·만포선", use="일반열차", grade="m", via=["신안주", "강계"]),
+    dict(code="P2-F", name="평양–남포–해주", lines="평남선·서해갑문선·은률선·황해청년선", use="일반열차", grade="m", via=["평양", "남포", "서해갑문", "철광", "해주"]),   # v0.3.25(사용자 결정)
     dict(code="P2-D", name="길주–혜산", lines="백두산청년선", use="일반열차", grade="m", via=["길주", "혜산"]),
 ]
 # 압록강–두만강 국경 철도(v0.3.22, 사용자 결정 2026-12-27): 선형을 펴지 않는다. 기존 선형 위에서 노반 공사, 현대화, 용량 확대만 한다
 BORDER = [
+    dict(code="P2-E0", name="정주–청수", lines="평북선", via=["정주", "청수"]),   # v0.3.25: 신의주–만포 연결의 서쪽 부분
     dict(code="P2-E1", name="강계–만포", lines="만포선", via=["강계", "만포"]),
     dict(code="P2-E2", name="만포–혜산", lines="북부내륙선", via=["만포", "혜산"]),
     dict(code="P2-E3", name="혜산–삼지연", lines="삼지연선", via=["혜산", "삼지연"]),
@@ -102,9 +107,11 @@ BORDER = [
 SOUTH = [
     dict(code="S-1", name="서울역–청량리역", lines="경원선(서울 시내)", via=["서울", "청량리"], to="서울–원산"),
     dict(code="S-2", name="청량리역–백마고지역", lines="경원선", via=["청량리", "백마고지"], to="서울–원산"),
+    dict(code="S-4", name="서울역–도라산역", lines="경의선(고속전철 계획 구간)", via=["서울", "도라산"], to="경의고속철도(1단계)", use="남측고속"),   # v0.3.25(사용자 결정): 서울–개성은 고속전철
     dict(code="S-3", name="강릉역–제진역", lines="동해선(동해북부선)", via=["강릉", "제진"], to="동해선 축(1단계)"),
 ]
 BORDER_GAP = ("삼지연", "무산")     # 곧바로 잇는 선로가 없는 구간. v0.3.23부터 백무선 개궤(백암–무산)로 돌아서 잇는다
+AMNOK_LAM, AMNOK_R = 1.0, 1100.0   # 청수–만포 신설: 지형을 따르는 선(λ=1), 일반철도 곡선반경
 GRADE_LAB = {"f": 12.5, "m": 25.0}
 
 
@@ -171,7 +178,7 @@ def main():
     rows, trows, feats, adopted_geom = [], [], [], {}
     for ln in LINES:
         ex, tag = exist[ln["code"]], ln["grade"]
-        for key, lab, tol, R in LEVELS:
+        for key, lab, tol, R in LEVELS + ln.get("extra", []):
             line = straighten(ex, tol, R, towns)
             ref, glen = ex, 0.0
             if ln["code"] == "P2-B":               # 복원 구간을 남쪽 끝에 붙인다(어느 정도에서나 새 노반)
@@ -206,7 +213,7 @@ def main():
             if key == ln.get("adopt", ADOPT) and key == "as":
                 feats.append(dict(type="Feature", properties=dict(code=ln["code"], name=ln["name"], lines=ln["lines"], use="그대로", adopted=True, kind="기존선 그대로 이용", keep_km=row["exist_km"]),
                                   geometry=mapping(B.to_wgs(line).simplify(0.0002))))
-            elif key == ADOPT and ln.get("adopt", ADOPT) == ADOPT:
+            elif key == ln.get("adopt", ADOPT):
                 adopted_geom[ln["code"]] = line
                 trows += [dict(code=ln["code"], from_km=round(t0, 1), to_km=round(t1, 1), length_km=round(Lt, 1), cover_max_m=round(d)) for t0, t1, Lt, d in tl]
                 feats.append(dict(type="Feature", properties=dict(code=ln["code"], name=ln["name"], lines=ln["lines"], use=ln["use"], adopted=True, kind=f"기존선 직선화({ln['use']})",
@@ -222,7 +229,7 @@ def main():
     feats.append(dict(type="Feature", properties=dict(code="P2-A1", name="평양–원산(추가령구조곡 경유): 평양–평산", lines="평부선", use="그대로", adopted=True, kind="기존선 그대로 이용", keep_km=a_route["py_ps_km"]),
                       geometry=mapping(B.to_wgs(py_ps).simplify(0.0002))))
     print(f"  평양–원산 구성 {a_route}")
-    for k, pt in {"평산": st_m["평산"], "세포": st_m["세포"], "평양": st_m["평양"], "원산": st_m["원산"], "평강": st_m["평강"], "신안주": st_m["신안주"], "강계": st_m["강계"], "혜산": st_m["혜산"], "길주": st_m["길주"],
+    for k, pt in {"남포": st_m["남포"], "해주": st_m["해주"], "평산": st_m["평산"], "세포": st_m["세포"], "평양": st_m["평양"], "원산": st_m["원산"], "평강": st_m["평강"], "신안주": st_m["신안주"], "강계": st_m["강계"], "혜산": st_m["혜산"], "길주": st_m["길주"],
                   "군사분계선(경원선)": mdl}.items():
         wp = B.to_wgs(pt)
         feats.append(dict(type="Feature", properties=dict(code="P2-N", name=k, kind="접속역"), geometry=dict(type="Point", coordinates=[round(wp.x, 5), round(wp.y, 5)])))
@@ -255,13 +262,42 @@ def main():
         g = B.graph_route(RG, rc, st, ln["via"])
         srows.append(dict(code=ln["code"], name=ln["name"], lines=ln["lines"], length_km=round(g.length / 1000, 1), to=ln["to"]))
         print(f"  {ln['code']} {ln['name']}: {srows[-1]['length_km']} km")
-        feats.append(dict(type="Feature", properties=dict(code=ln["code"], name="남측 연결: " + ln["name"], lines=ln["lines"], use="남측", adopted=True, kind="남측 선로(기존·건설 중)", keep_km=srows[-1]["length_km"]),
+        feats.append(dict(type="Feature", properties=dict(code=ln["code"], name="남측 연결: " + ln["name"], lines=ln["lines"], use=ln.get("use", "남측"), adopted=True, kind="남측 고속전철 계획(선은 기존 경의선 자리)" if ln.get("use") else "남측 선로(기존·건설 중)", keep_km=srows[-1]["length_km"]),
                           geometry=mapping(B.to_wgs(g).simplify(0.0002))))
     feats.append(dict(type="Feature", properties=dict(code="S-X", name="끊긴 구간: 백마고지–군사분계선(곧게 이은 선)", use="끊김", adopted=True, kind="선로 없음(남측 복원 대상)"),
                       geometry=mapping(B.to_wgs(LineString([st_m["백마고지"], mdl])))))
-    for k in ("서울", "청량리", "백마고지", "강릉", "제진"):
+    for k in ("서울", "청량리", "백마고지", "강릉", "제진", "도라산"):
         wp = B.to_wgs(st_m[k])
         feats.append(dict(type="Feature", properties=dict(code="P2-N", name=k + "역", kind="접속역"), geometry=dict(type="Point", coordinates=[round(wp.x, 5), round(wp.y, 5)])))
+    # 신의주–만포 연결(v0.3.25, 사용자 결정): 평북선 끝 청수에서 만포까지는 선로가 없어 새로 놓는다. 2단계에서 유일한 신설 구간
+    ne = gpd.read_file(f"zip://{CACHE}/ne_10m_admin_0_countries.zip")
+    AB = (124.6, 40.2, 126.6, 41.4)
+    agrid = B.build_grid(dem, AB, B.to_m(ne.clip((AB[0] - 0.5, AB[1] - 0.5, AB[2] + 0.5, AB[3] + 0.5)).union_all()), kp_m, B.builtup_polygons(), None)
+    aline, _ = B.straight_line(agrid, AMNOK_LAM, [(k, (st_m[k].x, st_m[k].y)) for k in ("청수", "만포")], AMNOK_R)
+    aev = B.evaluate_leg(aline, dem, hyr, hyr_m, osm)
+    aa = B.aggregate([aev])
+    atl = [t[2] for t in aev["runs_m"]["터널 후보"]]
+    amnok = dict(length_km=round(aev["length_km"], 1), direct_km=round(st_m["청수"].distance(st_m["만포"]) / 1000, 1), tunnel_km=round(aev["tunnel_km_m"], 1), bridge_km=round(aev["bridge_km_m"], 1),
+                 n_tunnel=len(atl), longest_tunnel_km=round(max(atl, default=0.0), 1), mount_share=round(aev["terrain"]["산지"], 3), x_large=aev["x_large"], x_medium=aev["x_medium"],
+                 cost_civil_tn=round(B.cost_structure(aa, "m"), 2), cost_terrain_tn=round(B.cost_terrain(aa), 2), lam=AMNOK_LAM, radius_m=AMNOK_R,
+                 sinuiju_jeongju_km=round(B.graph_route(RG, rc, st, ["신의주", "정주"]).length / 1000, 1), now_km=round(B.graph_route(RG, rc, st, ["신의주", "만포"]).length / 1000, 1))
+    print(f"  신의주–만포 신설(청수–만포) {amnok}")
+    feats.append(dict(type="Feature", properties=dict(code="P2-G", name="신의주–만포 연결: 청수–만포(신설)", lines="새 선로", use="신설", adopted=True, kind="일반철도 신설 구상",
+                                                      length_km=amnok["length_km"], exist_km=0, new_km=amnok["length_km"], tunnel_km=amnok["tunnel_km"], bridge_km=amnok["bridge_km"]),
+                      geometry=mapping(B.to_wgs(aline).simplify(0.0003))))
+    # 평양–남포–해주의 지름길(참고, 채택하지 않음): 신천–해주를 새로 이으면 은파로 도는 길이 줄어든다
+    HB = (125.2, 37.85, 126.0, 38.6)
+    hgrid = B.build_grid(dem, HB, B.to_m(ne.clip((HB[0] - 0.5, HB[1] - 0.5, HB[2] + 0.5, HB[3] + 0.5)).union_all()), kp_m, B.builtup_polygons(), None)
+    hline, _ = B.straight_line(hgrid, AMNOK_LAM, [(k, (st_m[k].x, st_m[k].y)) for k in ("신천", "해주")], AMNOK_R)
+    hev = B.evaluate_leg(hline, dem, hyr, hyr_m, osm)
+    ha = B.aggregate([hev])
+    shortcut = dict(length_km=round(hev["length_km"], 1), exist_km=round(B.graph_route(RG, rc, st, ["신천", "해주"]).length / 1000, 1), tunnel_km=round(hev["tunnel_km_m"], 1), bridge_km=round(hev["bridge_km_m"], 1),
+                    cost_civil_tn=round(B.cost_structure(ha, "m"), 2), cost_terrain_tn=round(B.cost_terrain(ha), 2),
+                    py_np_km=round(B.graph_route(RG, rc, st, ["평양", "남포"]).length / 1000, 1), np_hj_km=round(B.graph_route(RG, rc, st, ["남포", "서해갑문", "철광", "해주"]).length / 1000, 1),
+                    np_hj_direct_km=round(st_m["남포"].distance(st_m["해주"]) / 1000, 1), py_hj_km=round(B.graph_route(RG, rc, st, ["평양", "해주"]).length / 1000, 1))
+    print(f"  신천–해주 지름길(참고) {shortcut}")
+    wp = B.to_wgs(st_m["청수"])
+    feats.append(dict(type="Feature", properties=dict(code="P2-N", name="청수", kind="접속역"), geometry=dict(type="Point", coordinates=[round(wp.x, 5), round(wp.y, 5)])))
     ga, gb = st_m[BORDER_GAP[0]], st_m[BORDER_GAP[1]]
     bgap = dict(a=BORDER_GAP[0], b=BORDER_GAP[1], direct_km=round(ga.distance(gb) / 1000, 1), detour_km=round(B.graph_route(RG, rc, st, list(BORDER_GAP)).length / 1000, 1))
     feats.append(dict(type="Feature", properties=dict(code="P2-EX", name=f"곧바로 잇는 선로 없음: {bgap['a']}–{bgap['b']}(백암–무산 개궤로 돌아서 이음)", use="끊김", adopted=True, kind="선로 없음(이번에 그리지 않음)"),
@@ -275,7 +311,7 @@ def main():
     pd.DataFrame(trows).to_csv(DATA / "phase2_tunnels.csv", index=False, encoding="utf-8-sig")
     (GIS / "phase2_lines.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=feats), ensure_ascii=False), encoding="utf-8")
     (DATA / "phase2_summary.json").write_text(json.dumps(dict(adopt=ADOPT, levels=[dict(key=k, name=n, tol_m=t, radius_m=r) for k, n, t, r in LEVELS], new_m=NEW_M,
-                                                              south_km=round(south.length / 1000, 1), border_gap=bgap, a_route=a_route, south=srows, south_gap_km=round(south_gap / 1000, 1),
+                                                              south_km=round(south.length / 1000, 1), border_gap=bgap, amnok=amnok, shortcut=shortcut, hs_level=dict(key=HS_LEVEL[0], name=HS_LEVEL[1]), a_route=a_route, south=srows, south_gap_km=round(south_gap / 1000, 1),
                                                               gap_km=round(gap.length / 1000, 1), mdl=[round(mw.x, 4), round(mw.y, 4)], bench_eok_km=round(BENCH_EOK_KM),
                                                               v_max=V_MAX), ensure_ascii=False, indent=1), encoding="utf-8")
     print("phase2 written")

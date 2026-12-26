@@ -34,12 +34,45 @@
   "direct_km": 86.3,
   "detour_km": 419.1
  },
+ "amnok": {
+  "length_km": 159.4,
+  "direct_km": 140.4,
+  "tunnel_km": 34.8,
+  "bridge_km": 39.7,
+  "n_tunnel": 37,
+  "longest_tunnel_km": 3.3,
+  "mount_share": 0.819,
+  "x_large": 10,
+  "x_medium": 7,
+  "cost_civil_tn": 3.15,
+  "cost_terrain_tn": 10.15,
+  "lam": 1.0,
+  "radius_m": 1100.0,
+  "sinuiju_jeongju_km": 101.5,
+  "now_km": 439.0
+ },
+ "shortcut": {
+  "length_km": 52.9,
+  "exist_km": 111.8,
+  "tunnel_km": 2.8,
+  "bridge_km": 3.0,
+  "cost_civil_tn": 0.75,
+  "cost_terrain_tn": 3.03,
+  "py_np_km": 57.3,
+  "np_hj_km": 235.8,
+  "np_hj_direct_km": 82.4,
+  "py_hj_km": 152.6
+ },
+ "hs_level": {
+  "key": "hs",
+  "name": "고속화(허용 폭 1 km, R 2,900 m)"
+ },
  "a_route": {
   "py_ps_km": 126.9,
   "ps_sp_exist_km": 141.4,
   "ps_sp_new_km": 122.3,
   "sp_ws_exist_km": 73.6,
-  "sp_ws_new_km": 69.9,
+  "sp_ws_new_km": 69.3,
   "old_km": 262.1,
   "direct_km": 146.2
  },
@@ -59,6 +92,13 @@
    "to": "서울–원산"
   },
   {
+   "code": "S-4",
+   "name": "서울역–도라산역",
+   "lines": "경의선(고속전철 계획 구간)",
+   "length_km": 55.9,
+   "to": "경의고속철도(1단계)"
+  },
+  {
    "code": "S-3",
    "name": "강릉역–제진역",
    "lines": "동해선(동해북부선)",
@@ -75,6 +115,7 @@
  "bench_eok_km": 299,
  "v_max": {
   "화물": 100.0,
-  "일반열차": 150.0
+  "일반열차": 150.0,
+  "고속전철": 250.0
  }
 }
