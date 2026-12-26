@@ -1,4 +1,4 @@
-"""2단계 장기계획 페이지: 기존선 네 노선(평양–원산, 서울–원산, 신안주–강계, 길주–혜산)의 직선화.
+"""2단계 장기계획 페이지: 기존선 네 노선 직선화, 압록강–두만강 국경 철도(선형 유지 개량), 남측 연결.
 
 입력  data/phase2_lines.csv, data/phase2_tunnels.csv, data/phase2_summary.json (08_phase2.py)
 출력  build() → (본문 HTML, head에 넣을 style)
@@ -78,11 +78,25 @@ def build(version, date):
     trow = "".join(f"<tr><td>{SHORT[r.code]}</td><td class='n'>{r.from_km:,.1f}–{r.to_km:,.1f}</td><td class='n'>{r.length_km:,.1f}</td><td class='n'>{r.cover_max_m:,.0f}</td></tr>" for r in top.itertuples())
     secs = "".join(f'<h2 id="{ANCHOR[c]}">{A.loc[c, "name"]}</h2>\n<p class="sec-lead">{LEAD[c]}</p>\n{spec(c)}\n' for c in A.index)
     cmps = "".join(f'<h3>{SHORT[c]}</h3>\n<div class="tw"><table class="p2">{head}<tbody>{cmp_rows(c)}</tbody></table></div>\n' for c in A.index)
+    U = pd.read_csv(DATA / "phase2_border.csv")
+    bg, so = S["border_gap"], S["south"]
+    ut = U.length_km.sum()
+    urow = "".join(f"<tr><td>{r.name}</td><td>{r.lines}</td><td class='n'>{r.length_km:,.1f}</td><td class='n'>{r.length_km / r.direct_km:.2f}</td><td class='n'>{r.mount_share:.0%}</td>"
+                   f"<td class='n'>{r.r_lt600_km:,.1f}</td><td class='n'>{r.elev_max_m:,.0f}</td><td class='n'>{r.x_large} · {r.x_medium}</td></tr>" for r in U.itertuples(index=False))
+    urow += f"<tr class='on'><td>합계</td><td></td><td class='n'>{ut:,.1f}</td><td></td><td></td><td class='n'>{U.r_lt600_km.sum():,.1f}</td><td></td><td></td></tr>"
+    bseo = so[0]["length_km"] + so[1]["length_km"]
+    b_n = A.loc["P2-B"].length_km
+    srow2 = (f"<tr><td>서울역–청량리역</td><td>{so[0]['lines']}</td><td>운영 중</td><td class='n'>{so[0]['length_km']:,.1f}</td><td>서울–원산</td></tr>"
+             f"<tr><td>청량리역–백마고지역</td><td>{so[1]['lines']}</td><td>운영 중</td><td class='n'>{so[1]['length_km']:,.1f}</td><td>서울–원산</td></tr>"
+             f"<tr><td>백마고지역–군사분계선</td><td>경원선</td><td>끊김(남측 복원 대상)</td><td class='n'>{S['south_gap_km']:,.1f}</td><td>서울–원산</td></tr>"
+             f"<tr><td>군사분계선–평강–원산</td><td>경원선·강원선</td><td>북측, 위 직선화 대상</td><td class='n'>{b_n:,.1f}</td><td>서울–원산</td></tr>"
+             f"<tr class='on'><td>서울역–원산</td><td></td><td></td><td class='n'>{bseo + S['south_gap_km'] + b_n:,.1f}</td><td></td></tr>"
+             f"<tr><td>강릉역–제진역</td><td>{so[2]['lines']}</td><td>OSM 철도망 경로(건설 중 구간 포함)</td><td class='n'>{so[2]['length_km']:,.1f}</td><td>1단계 동해선 축</td></tr>")
     body = f"""
 <h1>2단계 장기계획: 기존선 직선화</h1>
 <p class="lead">1단계(경의고속철도·동해선 축)가 끝난 뒤를 내다본 <b>장기계획</b>입니다. 새 노선을 놓지 않고, 지금 있는 일반철도 네 노선의 굽은 곳을 펴는 데까지만 합니다.
 1단계의 기본 사업비·공구·일정에는 들어 있지 않습니다.</p>
-<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#sum">네 노선</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#level">직선화 정도</a><a href="#limits">한계와 남은 일</a></nav>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#sum">네 노선</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#level">직선화 정도</a><a href="#border">국경 철도</a><a href="#south">남측 연결</a><a href="#limits">한계와 남은 일</a></nav>
 
 <div class="p2k">
 <div><b>{tot.exist_km:,.0f} → {tot.length_km:,.0f} km</b><span>네 노선의 연장(기존 → 직선화 뒤)</span></div>
@@ -96,6 +110,8 @@ def build(version, date):
 <tr><td>범위</td><td>기존 선형을 최대한 직선화하는 수준으로만(2026-12-27)</td><td>새 화물선을 곧게 긋던 v0.3.20의 구상선을 버렸습니다. 기존선에서 크게 벗어나지 않는 범위에서 굽은 곳을 폅니다</td></tr>
 <tr><td>노선</td><td>평양–원산, 서울–원산, 신안주–강계, 길주–혜산(2026-12-27)</td><td>OSM 철도망에서 네 노선의 기존 선형을 뽑아 직선화했습니다</td></tr>
 <tr><td>쓰임</td><td>평양–원산과 가운데 세로 축은 화물 위주, 개마고원은 일반열차(2026-12-26)</td><td>평양–원산, 서울–원산, 신안주–강계는 기울기 12.5‰, 길주–혜산은 25‰로 종단을 그렸습니다</td></tr>
+<tr><td>압록강–두만강</td><td>노반 공사, 현대화, 용량 확대를 기반으로(2026-12-27)</td><td>선형은 펴지 않습니다. 기존 선형 {ut:,.0f} km의 현황을 재고 작업 범위를 적었습니다. <a href="#border">국경 철도</a></td></tr>
+<tr><td>남측 연결</td><td>서울역, 청량리역, 강릉역 포함(2026-12-27)</td><td>남측 선로의 경로와 연장을 실었습니다. <a href="#south">남측 연결</a></td></tr>
 <tr><td>시기</td><td>장기계획(2026-12-26)</td><td>1단계 사업비·공구·3교대 일정에 넣지 않았습니다. 모두 개념 단계(G0)입니다</td></tr>
 </tbody></table></div>
 <p class="note">직선화의 정도는 정해진 것이 아니라 계산을 위해 잡은 가정입니다. "최대한"이라는 말에 따라 세 가지 가운데 가장 큰 것({ad['name']})을 채택했습니다. 신안주–강계를 화물 위주로 본 것, 서울–원산을 북측만 계산한 것도 가정입니다.</p>
@@ -109,7 +125,7 @@ def build(version, date):
 
 <h2 id="map2">지도</h2>
 <iframe class="mapframe" src="map.html#phase2" title="2단계 장기계획: 기존선 직선화" loading="lazy"></iframe>
-<p class="meta mapcap">붉은 점선이 화물 위주 세 노선, 갈색 점선이 일반열차 노선(길주–혜산)입니다. 바탕은 고도를 색으로 나타낸 지형도이고 커서를 올리면 그 자리의 고도가 나옵니다. <a href="map.html#phase2">전체 화면으로 열기</a></p>
+<p class="meta mapcap">붉은 점선이 화물 위주 세 노선, 갈색 점선이 일반열차 노선(길주–혜산)입니다. 파란 실선은 선형을 그대로 두는 국경 철도, 회색 실선은 남측 연결, 잔 점선은 선로가 끊긴 곳입니다. 바탕은 고도를 색으로 나타낸 지형도이고 커서를 올리면 그 자리의 고도가 나옵니다. <a href="map.html#phase2">전체 화면으로 열기</a></p>
 
 {secs}
 <h2 id="level">직선화 정도</h2>
@@ -120,6 +136,33 @@ def build(version, date):
 <h3>긴 터널 후보(채택한 정도)</h3>
 <div class="tw"><table><thead><tr><th>노선</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">최대 토피(m)</th></tr></thead><tbody>{trow}</tbody></table></div>
 
+<h2 id="border">압록강–두만강 국경 철도</h2>
+<p class="sec-lead">압록강 쪽(강계–만포–혜산–삼지연)과 두만강 쪽(무산–회령–남양–온성–두만강)의 기존선입니다. 수요가 적고 지형이 가장 험한 구간이라 <b>선형을 펴지 않고</b>, 지금 선형 위에서 노반 공사, 현대화, 용량 확대만 합니다.</p>
+<div class="tw"><table class="p2"><thead><tr><th>구간</th><th>기존선</th><th class="n">연장(km)</th><th class="n">곧은 거리의 몇 배</th><th class="n">산지 비율</th><th class="n">반경 600 m 미만(km)</th><th class="n">가장 높은 곳(m)</th><th class="n">대·중하천 교차</th></tr></thead><tbody>
+{urow}</tbody></table></div>
+<div class="gap"><b>삼지연–무산은 표준궤 선로가 이어져 있지 않습니다.</b> 곧은 거리로 {bg['direct_km']:,.0f} km이고, 지금 선로로 가려면 길주·청진을 돌아 {bg['detour_km']:,.0f} km입니다(OSM 철도망 기준, 협궤는 계산에서 뺐습니다).
+이 구간을 새로 잇지 않으면 압록강 쪽과 두만강 쪽은 따로 떨어진 두 선입니다. 잇는 방법(표준궤 신설, 협궤 백무선 개궤)은 이번에 정하지도 그리지도 않았습니다.</div>
+<h3>작업 범위</h3>
+<div class="tw"><table><thead><tr><th>갈래</th><th>내용</th></tr></thead><tbody>
+<tr><td>노반 공사</td><td>배수와 비탈면 정비, 약한 노반 보강, 낡은 교량·터널의 보수와 교체</td></tr>
+<tr><td>현대화</td><td>레일·침목·도상 교체, 전철 설비와 변전소 갱신, 신호·통신 설비</td></tr>
+<tr><td>용량 확대</td><td>교행역을 늘리고 역 안 선로를 길게 함. 열차가 몰리는 구간은 부분 복선</td></tr>
+</tbody></table></div>
+<p class="note">작업 범위의 세부 항목은 제가 적은 제안이고, 어디에 무엇이 필요한지는 기존선 상태 조사 뒤에 정합니다. 공사비는 셈하지 않았습니다.
+참고로 선형까지 고친 국내 사례 단가(km당 {S['bench_eok_km']:,.0f}억 원)를 곱하면 {ut * S['bench_eok_km'] / 10000:,.1f}조 원인데, 선형을 두는 사업이므로 이보다 적어야 합니다.
+회령–두만강의 북위 42.8° 이북은 철도 자료만 추가로 받았고 지명·시가지 자료는 없습니다.</p>
+
+<h2 id="south">남측 연결: 서울역, 청량리역, 강릉역</h2>
+<p class="sec-lead">2단계 서울–원산은 남측 경원선으로 서울역·청량리역에 닿고, 1단계 동해선 축은 제진에서 남측 동해선으로 강릉역에 닿습니다. 남측 구간은 경로와 연장만 실었습니다.</p>
+<div class="tw"><table class="p2"><thead><tr><th>구간</th><th>선로</th><th>상태</th><th class="n">연장(km)</th><th>이어지는 노선</th></tr></thead><tbody>
+{srow2}</tbody></table></div>
+<ul>
+<li>연장은 OSM 철도망에서 잰 값입니다. 끊긴 두 구간(백마고지–군사분계선, 군사분계선–평강)은 곧은 선의 길이입니다.</li>
+<li>남측 구간의 선로 용량, 서울 시내에서 수도권 전철과 선로를 함께 쓰는 문제, 화물열차가 다닐 수 있는지는 보지 않았습니다.</li>
+<li>강릉–제진은 OSM에 건설 중으로 올라 있는 선로를 포함한 경로입니다. 실제 공사 진행 상황은 확인하지 않았습니다.</li>
+<li>서울역에서 개성 쪽(경의선)으로 가는 연결은 1단계 경의고속철도에 이미 들어 있습니다(<a href="lines.html#west">노선 상세</a>).</li>
+</ul>
+
 <h2 id="limits">한계와 남은 일</h2>
 <ul>
 <li><b>기존선의 상태를 모릅니다.</b> 노반·교량·터널을 그대로 쓸 수 있는지, 단선인지 복선인지, 전철 설비가 어떤지 조사하지 않았습니다. 기존 노반 자리 구간의 보강비는 위 공사비에 없습니다.</li>
@@ -129,8 +172,8 @@ def build(version, date):
 <li><b>수요를 보지 않았습니다.</b> 화물 물동량과 여객 수요 추정이 없습니다.</li>
 <li><b>수면을 보지 않았습니다.</b> 호수·저수지 자료는 1단계 선형 둘레만 받아 두었습니다.</li>
 <li><b>서울–원산 남측.</b> 백마고지–군사분계선 복원과 서울–백마고지 구간은 남측 사업으로 따로 봐야 합니다.</li>
-<li><b>이번에 뺀 것.</b> 강계–만포, 만포–혜산(북부내륙선), 개마고원 안쪽(장진·부전) 지선은 이번 네 노선에 없습니다. v0.3.20에 있던 만포–혜산 접속도 뺐습니다.</li>
+<li><b>이번에 없는 것.</b> 개마고원 안쪽(장진·부전) 지선, 압록강 하류(신의주–만포)를 따라가는 선, 삼지연–무산 연결은 없습니다.</li>
 </ul>
-<p class="meta">개념계획 {version} · {date} · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
+<p class="meta">개념계획 {version} · {date} · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_border.csv">phase2_border.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
 """
     return body, f"<style>{CSS}</style>"
