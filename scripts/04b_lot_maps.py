@@ -134,6 +134,9 @@ def main():
     STN = pd.read_csv(DATA / "station_register.csv") if (DATA / "station_register.csv").exists() else pd.DataFrame(columns=["axis", "kind", "lon", "lat", "name", "km"])
     lots = {f["properties"]["lot_id"]: f for f in json.loads((GIS / "lots.geojson").read_text(encoding="utf-8"))["features"]}
     rivers = osm_lines("river", lambda t: t.get("waterway") in ("river", "stream", None) or True)
+    wf = GIS / "water_corridor.geojson"       # 호수·저수지·넓은 하천 수면(01b). 선형에서 1.5 km 안에 걸친 것만 있다
+    from shapely.geometry import shape as _shape
+    waters = [_shape(f["geometry"]).buffer(0) for f in json.loads(wf.read_text(encoding="utf-8"))["features"]] if wf.exists() else []
     rails = osm_lines("rail", lambda t: t.get("railway") == "rail" and not t.get("service") and t.get("usage") != "military")
     with gzip.open(CACHE / "osm_places.json.gz", "rt", encoding="utf-8") as f:
         places = [(e["tags"].get("name:ko") or e["tags"].get("name"), e["lon"], e["lat"], e["tags"].get("place"))
@@ -182,6 +185,18 @@ def main():
              '<style>text{fill:#191919;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}'
              '.pl{fill:#3d4853}.rv{fill:#0e3d7e}.km{fill:#191919;font-weight:700}.fc{fill:#7a2c10;font-weight:700}.st{font-weight:700}.nb{fill:#5f6b76}</style>',
              f'<image href="data:image/jpeg;base64,{jpg}" x="0" y="0" width="{W}" height="{HT}" preserveAspectRatio="none"/>']
+        wd = ""
+        for g in waters:
+            if not g.intersects(bb):
+                continue
+            c = g.intersection(bb).simplify(tol)
+            for pg in getattr(c, "geoms", [c]):
+                if pg.geom_type != "Polygon" or pg.is_empty:
+                    continue
+                for ring in [pg.exterior, *pg.interiors]:
+                    wd += "M" + "L".join(f"{a:.1f},{b:.1f}" for a, b in (px(*q) for q in ring.coords)) + "Z"
+        if wd:
+            s.append(f'<path d="{wd}" fill="#bcd6ee" fill-rule="evenodd" stroke="#7fb2e0" stroke-width="0.8"/>')
         d = "".join(path(g.intersection(bb), tol) for g in rivers if g.intersects(bb))
         s.append(f'<path d="{d}" fill="none" stroke="#7fb2e0" stroke-width="1.1" stroke-linejoin="round"/>')
         d = "".join(path(g.intersection(bb), tol) for g in rails if g.intersects(bb))

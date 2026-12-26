@@ -156,7 +156,7 @@ def build(version, date):
 <tr><td>구분소(SP)</td><td>이웃한 변전소의 급전 구간을 나눔</td><td>이웃한 변전소의 가운데와 노선 양 끝(남측, 중국·러시아 쪽 계통과의 구분).</td></tr>
 <tr><td>보조구분소(SSP)</td><td>단권변압기를 두어 전압강하를 줄임</td><td>변전소와 구분소 사이를 {m03d.AT_KM:g} km 이하로 나눈 점.</td></tr>
 <tr><td>관리소</td><td>선로·전기·신호의 유지보수 거점</td><td>역마다 하나. 역 사이가 {m03d.DEPOT_MAX_KM:g} km를 넘으면 같은 간격으로 추가. 변전소가 {m03d.SHARE_KM:g} km 안에 있으면 자리를 함께 씀.</td></tr>
-<tr><td>자리 고르기</td><td></td><td>기준 위치에서 ±{m03d.SHIFT['보조구분소']:g}~{m03d.SHIFT['변전소']:g} km 안에서, 터널·교량 후보에서 {m03d.CLEAR_KM * 1000:.0f} m 넘게 떨어지고 깎기·쌓기가 얕은 곳. 없으면 범위를 두 배로 넓힘.</td></tr>
+<tr><td>자리 고르기</td><td></td><td>기준 위치에서 ±{m03d.SHIFT['보조구분소']:g}~{m03d.SHIFT['변전소']:g} km 안에서, 터널·교량 후보에서 {m03d.CLEAR_KM * 1000:.0f} m 넘게 떨어지고 깎기·쌓기가 얕은 곳. 없으면 범위를 두 배로 넓힘. 호수·저수지·넓은 하천 수면(OSM, 1 ha 이상)에서 {m03d.WATER_CLEAR_M:.0f} m 안에는 두지 않음(v0.3.16).</td></tr>
 </tbody></table></div>
 <p class="note">변전소 간격 {m03d.SS_MAX_KM:g} km는 국가철도공단 설계지침 KR E-03010의 교류 25 kV 변전소 간격(30~40 km)에서, 보조구분소 {m03d.AT_KM:g} km는 같은 지침의 단권변압기 설치 간격(약 10 km)에서 따왔습니다.
 관리소 간격 {m03d.DEPOT_MAX_KM:g} km는 근거 기준을 찾지 못해 둔 가정입니다.</p>

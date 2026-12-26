@@ -187,6 +187,7 @@ def index():
         ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
         ("downloads/tunnel_register.csv", "터널 후보 목록", "터널별 위치, 연장, 입·출구 좌표와 표고, 기울기, 토피, 곡선반경, 공사비"),
         ("downloads/station_register.csv", "역과 시간표", "역 12곳의 위치(km), 좌표, 앞 역과의 거리, 모든 역 정차 열차의 도착·출발 시각(분)"),
+        ("downloads/water_corridor.geojson", "선형 주변 수면(GeoJSON)", "채택 선형 1.5 km 안의 호수·저수지·넓은 하천 수면(OSM)"),
         ("downloads/facility_register.csv", "변전소·구분소·관리소 배치", "시설별 위치(km), 공구, 좌표, 지반고, 자리 구분"),
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
         ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
@@ -391,7 +392,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "timetable_summary.json", GIS / "facilities.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "timetable_summary.json", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())

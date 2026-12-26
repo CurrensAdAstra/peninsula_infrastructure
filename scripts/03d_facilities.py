@@ -17,7 +17,11 @@
   ±STATION_SEARCH_KM 안에서 앞뒤 STATION_STRAIGHT_KM가 직선·토공인 자리를 고른다.
   시간표는 모든 역에 서는 열차 기준이다. 곡선 제한 속도 아래에서 일정한 가속도·감속도로 달리고 역마다 DWELL_MIN 선다.
 
-입력  data/lot_register.csv, data/adopted_points_100m.csv
+물 피하기(v0.3.16)
+  OSM 수면(호수·저수지·넓은 하천, 1 ha 이상, gis/water_corridor.geojson)에서 WATER_CLEAR_M 안에 드는 측점에는 역과 시설을 두지 않는다.
+  DEM은 수면을 평평한 땅처럼 보여 주므로 지형만으로는 걸러지지 않는다.
+
+입력  data/lot_register.csv, data/adopted_points_100m.csv, gis/water_corridor.geojson(01b)
 출력  data/facility_register.csv, gis/facilities.geojson, data/station_register.csv, data/timetable_summary.json
 """
 from __future__ import annotations
@@ -38,6 +42,8 @@ STATION_SNAP_KM = 5.0     # 이 거리 안에 역이 있으면 역 구내에 둔
 SHIFT = {"변전소": 3.0, "구분소": 2.0, "보조구분소": 1.5, "관리소": 3.0}
 CLEAR_KM = 0.3            # 터널·교량 후보에서 띄우는 거리
 SHARE_KM = 5.0            # 중간 관리소가 변전소 자리를 함께 쓰는 거리
+WATER_CLEAR_M = 300.0     # 수면에서 띄우는 거리(m)
+WATER_MIN_HA = 1.0        # 이보다 작은 못은 보지 않는다
 CODE = {"변전소": "SS", "구분소": "SP", "보조구분소": "SSP", "관리소": "MO"}
 LINE = {"서부": ("K1", "경의고속철도"), "동부": ("K3", "동해선 축")}
 UTM = Transformer.from_crs(4326, 32652, always_xy=True)
@@ -75,13 +81,13 @@ def stations(g):
     return out
 
 
-def mid_stations(axis, P):
+def mid_stations(axis, P, dry):
     """중간역 자리: [(이름, km, 도시 중심까지 거리 km)]."""
     out = []
     a = P.abs_km.values
     n = int(round(STATION_STRAIGHT_KM / 0.1))
     ok = np.array([((P.kind.values[max(0, i - n):i + n + 1] == "토공").all() and (P.radius_m.values[max(0, i - n):i + n + 1] >= 1e6).all()
-                    and abs(P.z.values[i] - P.p.values[i]) <= 3.0) for i in range(len(P))])
+                    and abs(P.z.values[i] - P.p.values[i]) <= 3.0 and dry[i]) for i in range(len(P))])
     for nm, la, lo in MID_STATIONS.get(axis, []):
         d = np.hypot((P.lat.values - la) * 111.2, (P.lon.values - lo) * 111.2 * math.cos(math.radians(la)))
         i0 = int(d.argmin())
@@ -119,15 +125,35 @@ def timetable(axis, P, st, L):
                       avg_kmh=round(float(a[-1] - a[0]) / total * 60), vmax=VMAX[axis], acc=ACC[axis], dec=DEC, dwell_per_stop=DWELL_MIN)
 
 
-def pick(P, clear, km, shift):
+def dry_mask(P):
+    """측점이 수면(1 ha 이상)에서 WATER_CLEAR_M 넘게 떨어져 있으면 True, 그리고 수면까지 거리(m)."""
+    f = GIS / "water_corridor.geojson"
+    if not f.exists():
+        return np.ones(len(P), bool), np.full(len(P), np.inf)
+    import shapely
+    from shapely.geometry import shape
+    W = [shape(x["geometry"]).buffer(0) for x in json.loads(f.read_text(encoding="utf-8"))["features"]]
+    W = [shapely.transform(w, lambda c: np.column_stack(UTM.transform(c[:, 0], c[:, 1]))) for w in W]
+    W = [w for w in W if w.area >= WATER_MIN_HA * 1e4]
+    tree = shapely.STRtree(W)
+    x, y = UTM.transform(P.lon.values, P.lat.values)
+    pts = shapely.points(x, y)
+    d = np.array([pt.distance(W[tree.nearest(pt)]) for pt in pts])
+    return d > WATER_CLEAR_M, d
+
+
+def pick(P, clear, km, shift, dry):
     """기준 위치 km에서 ±shift 안의 가장 알맞은 측점 색인과 이동 거리."""
     a = P.abs_km.values
     depth = np.abs(P.z.values - P.p.values)
     best, score = None, 1e9
-    for relax, mult in ((False, 1.0), (False, 2.0), (True, 1.0)):      # 자리가 없으면 한계를 두 배로, 그래도 없으면 구조물 구간 허용
+    for relax, mult, wet in ((False, 1.0, False), (False, 2.0, False), (True, 1.0, False), (True, 3.0, False), (True, 1.0, True)):
+        # 자리가 없으면 한계를 두 배로, 그래도 없으면 구조물 구간 허용, 그래도 물뿐이면 더 멀리. 마지막에만 물 위를 허용한다
         idx = np.where(np.abs(a - km) <= shift * mult)[0]
         for i in idx:
             if not relax and not clear[i]:
+                continue
+            if not wet and not dry[i]:
                 continue
             s = abs(a[i] - km) + 0.3 * max(0.0, depth[i] - 5.0) + (1.0 if P.terrain.values[i] == "산지" else 0.0) + (50.0 if not clear[i] else 0.0)
             if s < score:
@@ -147,8 +173,9 @@ def main():
         earth = (P.kind == "토공").values
         n_c = int(round(CLEAR_KM / 0.1))
         clear = np.array([earth[max(0, i - n_c):i + n_c + 1].all() for i in range(len(P))])
+        dry, wdist = dry_mask(P)
         via = stations(g)
-        mid = mid_stations(axis, P)
+        mid = mid_stations(axis, P, dry)
         st = sorted(via + [(n_, k_) for n_, k_, _ in mid], key=lambda x: x[1])
         tt, summ[axis] = timetable(axis, P, st, L)
         prev = 0.0
@@ -171,11 +198,11 @@ def main():
             if snap and near and abs(near[1] - km) <= STATION_SNAP_KM:
                 i = int(np.argmin(np.abs(P.abs_km.values - near[1])))
                 return i, near[1] - km, f"{near[0]}역 구내"
-            i, d = pick(P, clear, km, SHIFT[kind])
+            i, d = pick(P, clear, km, SHIFT[kind], dry)
             if not clear[i] and kind == "변전소" and near and abs(near[1] - km) <= 2 * STATION_SNAP_KM:     # 토공 자리가 없으면 조금 먼 역이라도 쓴다
                 i = int(np.argmin(np.abs(P.abs_km.values - near[1])))
                 return i, near[1] - km, f"{near[0]}역 구내"
-            return i, d, ("" if clear[i] else "토공 자리가 없어 구조물 후보 구간에 놓임")
+            return i, d, ("수면을 피할 자리가 없음(재검토)" if not dry[i] else ("" if clear[i] else "토공 자리가 없어 구조물 후보 구간에 놓임"))
 
         fac = []
         # 변전소: 같은 길이 급전 구간의 가운데

@@ -57,6 +57,7 @@ export PI_CACHE=/tmp/pi_cache    # 원본 다운로드 캐시(약 30 MB)
 .venv/bin/python scripts/03_packages_rivers_terrain.py   # HydroRIVERS 90 MB 내려받은 뒤 한반도만 남김
 .venv/bin/python scripts/03b_alignment_alternatives.py    # DEM 원격 판독, 수 분 소요
 .venv/bin/python scripts/03c_lots.py                     # 채택 선형 공구 분할(03b의 100 m 측점 사용)
+.venv/bin/python scripts/01b_fetch_water.py              # 채택 선형 주변 수면(OSM) → gis/water_corridor.geojson
 .venv/bin/python scripts/03d_facilities.py               # 변전소·구분소·관리소 배치 후보(간격 규칙)
 .venv/bin/python scripts/04_maps.py                      # Natural Earth 배경(5 MB) 자동 다운로드, 상세도 음영기복용 DEM 축소판 원격 판독
 .venv/bin/python scripts/04b_lot_maps.py                 # 공구별 위치도(DEM 원격 판독)
