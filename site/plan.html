@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.17</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.17: 선형 대안(경의고속철도·동해선 축), 채택 선형 51개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.18</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.18: 선형 대안(경의고속철도·동해선 축), 채택 선형 51개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -112,14 +112,27 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl code{font-size:13px}
 @media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.17</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.18</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="북한-지역-국가-기간-인프라-구축-기본계획">북한 지역 국가 기간 인프라 구축 기본계획</h1>
-<p><strong>개념계획 v0.3.17 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
+<p><strong>개념계획 v0.3.18 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
 <p>이 문서는 통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 독립 프로젝트 초안이다. 기존 북한 시설의 재사용 기여도는 0으로 가정한다. 이는 기존 시설 전체의 안전성 조사 결과가 아니다. 교통·전력·통신의 통합 기간망을 우선 검토하고 신규 생산공장 건설을 제외한다. 실제 시행 전 독립적인 타당성 조사 및 안전·환경·인권 검토가 필요하다.</p>
-<h2 id="v03v0317에서-바뀐-점">v0.3~v0.3.17에서 바뀐 점</h2>
+<h2 id="v03v0318에서-바뀐-점">v0.3~v0.3.18에서 바뀐 점</h2>
 <ul>
-<li><strong>노선 변경: 도시를 헐지 않는다(v0.3.17).</strong> 종전 선형은 도시를 곧게 가로질러 건물을 많이 헐어야 했다. 두 가지 규칙을 넣어 노선을 다시 잡았다.<ul>
+<li>
+<p><strong>전부 여객전용 고속철도(v0.3.18, 사용자 결정):</strong> 새로 놓는 선로는 두 축 모두 여객전용 고속철도로 한다. 북측에 쓰는 철로가 이미 있으므로 화물열차와 일반열차는 기존선이 맡는다. 경의고속철도를 밤에 화물과 함께 쓰기로 한 것(v0.3.14)과 동해선 축의 여객·화물 혼용은 그만둔다.</p>
+<ul>
+<li>최대 기울기를 12.5‰에서 35‰로 바꿨다(연속 10 km 평균 25‰ 이하). 노선(평면 선형), 역, 소요시간, 최고속도(경의 350, 동해선 260 km/h), 터널 기준(깎기 50 m 초과)은 그대로다.</li>
+<li>터널 후보는 108곳 104.2 km → 82곳 55.2 km(경의 11.1 → 5.6 km, 동해선 93.1 → 49.6 km), 교량 후보는 경의 28.8 → 16.8 km, 동해선 104.3 → 82.5 km다. 가장 긴 터널 후보는 7.7 → 6.4 km(김책1공구, 최대 토피 511 → 399 m)다.</li>
+<li>노반·궤도 공사비는 경의 5.37 → 5.06조 원, 동해선 11.27 → 10.42조 원이다. 기본 사업비(160.35조 원)는 km당 단가 방식이라 바뀌지 않는다.</li>
+<li>변전소·구분소·관리소는 같은 규칙으로 자리를 다시 잡았다(보조구분소 경의 22 → 23곳, 동해선 42 → 41곳). 공구 경계 몇 곳이 최대 1 km 옮겨졌다.</li>
+<li>이 결정은 기존선이 화물을 실어 나를 수 있다는 데 기댄다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었다. 기존선 개량비는 이 계획의 사업비에 없다.</li>
+<li>터널 목록의 순기울기 계산을 고쳤다. 종전에는 갱구 표고차를 후보 길이로 나눠 짧은 후보에서 한계보다 큰 값이 나왔다. 갱구 표고를 읽은 두 점 사이 거리로 나눈다.</li>
+</ul>
+</li>
+<li>
+<p><strong>노선 변경: 도시를 헐지 않는다(v0.3.17).</strong> 종전 선형은 도시를 곧게 가로질러 건물을 많이 헐어야 했다. 두 가지 규칙을 넣어 노선을 다시 잡았다.</p>
+<ul>
 <li>역이 있는 도시에서는 역 앞뒤로 시가지를 벗어날 때까지 기존 철도 자리를 넓혀 그 위에 다시 짓는다. 경의고속철도 73.0 km(개성·사리원·평양·순안·신안주·정주·곽산·신의주), 동해선 축 25.4 km(고성·원산·청진·라선)다. 기존 곡선을 따르므로 열차는 이 구간에서 속도를 줄인다.</li>
 <li>역이 없는 읍·시가지는 돌아간다. 경로 탐색에서 시가지 칸의 비용을 11배로 올렸다. 시가지는 OSM 주거지 면을 100 m로 묶어 100 ha가 넘는 덩어리와, 도시·읍 지명점 둘레(도시 2.5 km, 읍 1 km)다. 둘레 300 m를 여유로 더 막았다.</li>
 <li>새로 놓는 구간이 시가지를 지나는 길이는 경의고속철도 약 37 → 3.5 km, 동해선 축 약 58 → 7.2 km로 줄었다(종전 값은 주거지 면만으로 잰 것). 남은 곳은 시가지 가장자리다.</li>
@@ -133,7 +146,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><strong>수면 회피(v0.3.16):</strong> 봉천2 변전소·관리소가 저수지 위에 놓여 있었다. 지형자료(DEM)는 수면을 평평한 땅처럼 보여 주는데 배치 규칙이 물을 보지 않았기 때문이다. OSM의 호수·저수지·넓은 하천 수면(1 ha 이상)에서 300 m 안에는 역과 시설을 두지 않도록 고쳤다. 봉천2 변전소·관리소는 59.1 km에서 60.7 km 지점으로 옮겼고, 수면 가까이 있던 다른 시설도 옮겼다. 보조구분소는 76곳에서 73곳이 됐다. 공구 위치도에 수면을 그렸다.</li>
 <li><strong>남은 문제(v0.3.16, v0.3.17에서 노선이 바뀌어 아래 값은 종전 선형 기준):</strong> 선형 자체도 수면 위를 지나는 곳이 있다. 100 m 측점 기준으로 경의고속철도 7.2 km, 동해선 축 10.1 km가 수면 위이고, 그 가운데 14.9 km가 토공으로 분류돼 있다. 교량으로 바꾸거나 선형을 옮겨야 하며 아직 고치지 않았다.</li>
 <li><strong>동해선 축 속도(v0.3.15):</strong> 부산–강릉 동해선을 달리는 KTX-이음에 맞춰 동해선 축의 최고속도를 200 km/h에서 260 km/h로 올렸다. 노선은 그대로다. 군사분계선–두만강 국경 소요시간은 모든 역 정차 217분에서 178분으로, 정차 없이 192분에서 148분으로 줄었다. 대안 비교표의 주행시간도 260 km/h 기준으로 바꿨다. 사업비는 바뀌지 않았다.</li>
-<li><strong>선로 공용(v0.3.14):</strong> 서부축에 일반철도를 따로 놓지 않고 경의고속철도를 고속 여객과 화물이 함께 쓴다. 낮에는 여객열차, 밤에는 화물열차가 다닌다. 화물열차가 오를 수 있도록 최대 기울기를 35‰에서 12.5‰로 낮췄다. 노선(평면 선형)은 그대로다.</li>
+<li><strong>선로 공용(v0.3.14):</strong> 서부축에 일반철도를 따로 놓지 않고 경의고속철도를 고속 여객과 화물이 함께 쓴다. 낮에는 여객열차, 밤에는 화물열차가 다닌다. 화물열차가 오를 수 있도록 최대 기울기를 35‰에서 12.5‰로 낮췄다. 노선(평면 선형)은 그대로다. v0.3.18에서 그만두고 여객전용 35‰로 되돌렸다.</li>
 <li><strong>터널 기준 상향(v0.3.14):</strong> 터널 후보 기준을 깎기 25 m에서 50 m로 올렸다. 그보다 얕은 곳은 터널을 뚫지 않고 깎는다. 터널 후보는 경의고속철도 16.4 → 10.4 km(45 → 28곳), 동해선 축 131.8 → 79.3 km(125 → 86곳)가 됐다. 터널은 발파 굴착(NATM)을 가정하며 TBM은 쓰지 않는다.</li>
 <li><strong>바뀐 수치(v0.3.14):</strong> 노반·궤도 공사비는 경의고속철도 4.87 → 4.97조 원(교량 후보 13.8 → 21.2 km), 동해선 축 10.90 → 10.43조 원이다. 깊은 깎기도 토공 km당 단가를 그대로 써서 깎기 비용이 낮게 잡혀 있다. 기본 사업비 153.31조 원은 km당 단가 방식이라 바뀌지 않았다. 공구 경계 10곳이 0.1~0.9 km 옮겨졌다.</li>
 <li><strong>철로 구성(v0.3.13):</strong> 회랑을 고속철도(경의고속철도 353.8 km), 일반철도(동해선 축 638.2 km), 고속도로(992.1 km)로 나눠 웹사이트 '철로 구성'에 정리했다. 서부축에는 화물·완행용 일반철도가 따로 없다. 비용을 줄이려면 경의고속철도를 여객·화물이 함께 쓰는 쪽이 낫다(같은 선형을 12.5‰로 놓으면 노반·궤도 +0.25조 원, 일반철도를 따로 놓으면 약 19.7조 원). 확정 전이며 수치는 바뀌지 않았다.</li>
@@ -169,7 +182,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <thead>
 <tr>
 <th>항목</th>
-<th style="text-align: right;">v0.3.17 개념계획 값</th>
+<th style="text-align: right;">v0.3.18 개념계획 값</th>
 <th style="text-align: right;">v0.1</th>
 </tr>
 </thead>
@@ -407,7 +420,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <p><strong>대안 만드는 법.</strong> Copernicus GLO-90 DEM을 300 m 격자로 바꾸고, 격자 비용을 1 + λ × (국지 기복 m ÷ 100)으로 뒀다. λ=0이면 지형을 무시하고 육지 안에서 가장 짧은 선(직선화의 한계)이 되고, λ가 클수록 계곡을 따라 돈다. 바다와 중국·러시아 영역은 통과할 수 없다. 해안선은 일반화된 자료라 바다가 일부 들어 있으므로, 90 m DEM에서 0 m(바다) 화소가 하나라도 있는 300 m 칸도 통과할 수 없게 했다(v0.3.2). 최소비용 경로를 곧게 편 뒤 꺾이는 점에 원곡선을 넣었다. 곡선반경은 설계속도 250 km/h의 최소값 2,900 m, 경의고속철도 경로안은 350 km/h의 6,100 m다(철도의 건설기준에 관한 규정 제6조, 자갈도상) [R10].</p>
 <p><strong>평가하는 법.</strong> 모든 대안을 같은 방법으로 평가했다.</p>
 <ul>
-<li>종단: DEM 지반고를 따라 최대 기울기를 지키는 종단선을 선형계획으로 구했다. 화물 운행을 고려해 12.5‰를 기본으로 하고 법정 최대 25‰를 민감도로 봤다. 경의고속철도 경로안도 화물과 함께 쓰므로 12.5‰다(v0.3.14, 종전 여객전용 35‰) [R10].</li>
+<li>종단: DEM 지반고를 따라 최대 기울기를 지키는 종단선을 선형계획으로 구했다. 새로 놓는 선로가 모두 여객전용이므로 35‰(연속 10 km 평균 25‰ 이하)를 기본으로 하고, 화물 혼용을 가정한 12.5‰와 25‰를 비교값으로 남겼다(v0.3.18. v0.3.14~17은 12.5‰가 기본) [R10].</li>
 <li>터널·교량 후보: 종단선 아래로 50 m 넘게 깎는 구간은 터널 후보, 12 m 넘게 쌓는 구간은 교량 후보로 셌다(터널 기준은 v0.3.14에서 25 m → 50 m). 구조물 수량이 아니다. 깊이 25~50 m 깎기도 토공 단가로 계산하므로 깊은 깎기가 많은 선형의 공사비는 낮게 잡힌다.</li>
 <li>주행시간: 곡선반경이 허용하는 속도(V = √(R × 260 ÷ 11.8))와 최고속도 중 작은 값으로 계산했다. 대안 비교표의 값에는 가감속과 정차를 넣지 않았다. 채택 선형의 정차 포함 소요시간은 "채택 경로"의 역과 소요시간 표에 있다.</li>
 <li>노반·궤도 공사비: KDI 예타 세부지침의 복선 공종 단가(토공 105, 교량 317, 터널 194, 궤도 20.1억 원/km, 2019년 가격)를 곱했다 [R11]. 전력·신호·통신·역사·용지비는 빠져 있다. 이 항목들은 연장에 비례하므로, 이 공사비는 짧은 대안에 불리한 쪽으로 보수적이다.</li>
@@ -438,73 +451,73 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>AH1 도로 회랑</td>
 <td style="text-align: right;">398.8</td>
-<td style="text-align: right;">2.6</td>
-<td style="text-align: right;">13.3</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">4.1</td>
 <td style="text-align: right;">123분</td>
-<td style="text-align: right;">5.29</td>
+<td style="text-align: right;">5.08</td>
 <td style="text-align: right;">2 km</td>
 </tr>
 <tr>
 <td>최대 직선화(λ=0, 경유 자유)</td>
 <td style="text-align: right;">333.5</td>
-<td style="text-align: right;">37.7</td>
-<td style="text-align: right;">66.8</td>
+<td style="text-align: right;">21.0</td>
+<td style="text-align: right;">46.7</td>
 <td style="text-align: right;">77분</td>
-<td style="text-align: right;">5.92</td>
+<td style="text-align: right;">5.35</td>
 <td style="text-align: right;">25 km</td>
 </tr>
 <tr>
 <td>직선화(λ=0.3, 경유 자유)</td>
 <td style="text-align: right;">344.1</td>
-<td style="text-align: right;">18.8</td>
-<td style="text-align: right;">38.0</td>
+<td style="text-align: right;">9.3</td>
+<td style="text-align: right;">24.7</td>
 <td style="text-align: right;">80분</td>
-<td style="text-align: right;">5.28</td>
+<td style="text-align: right;">4.91</td>
 <td style="text-align: right;">20 km</td>
 </tr>
 <tr>
 <td>직선화(λ=1, 경유 자유)</td>
 <td style="text-align: right;">370.0</td>
-<td style="text-align: right;">6.0</td>
-<td style="text-align: right;">8.6</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">7.0</td>
 <td style="text-align: right;">86분</td>
-<td style="text-align: right;">4.86</td>
+<td style="text-align: right;">4.80</td>
 <td style="text-align: right;">4 km</td>
 </tr>
 <tr>
 <td>직선화(λ=0.3, 사리원 경유)</td>
 <td style="text-align: right;">354.1</td>
-<td style="text-align: right;">14.0</td>
-<td style="text-align: right;">23.2</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">15.4</td>
 <td style="text-align: right;">82분</td>
-<td style="text-align: right;">5.05</td>
+<td style="text-align: right;">4.81</td>
 <td style="text-align: right;">0 km</td>
 </tr>
 <tr>
 <td><strong>경의고속철도 1안, 해주 미경유·신안주 경유(λ=0.3) — 채택</strong></td>
 <td style="text-align: right;"><strong>372.3</strong></td>
-<td style="text-align: right;"><strong>11.1</strong></td>
-<td style="text-align: right;"><strong>28.8</strong></td>
+<td style="text-align: right;"><strong>5.6</strong></td>
+<td style="text-align: right;"><strong>16.8</strong></td>
 <td style="text-align: right;"><strong>71분(350 km/h)</strong></td>
-<td style="text-align: right;"><strong>5.37</strong></td>
+<td style="text-align: right;"><strong>5.06</strong></td>
 <td style="text-align: right;">0 km</td>
 </tr>
 <tr>
 <td>비교안: 평양–정주 직결, 신안주 미경유(λ=0.3) — 제외</td>
 <td style="text-align: right;">346.8</td>
-<td style="text-align: right;">12.8</td>
-<td style="text-align: right;">20.6</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">13.2</td>
 <td style="text-align: right;">60분(350 km/h)</td>
-<td style="text-align: right;">4.89</td>
+<td style="text-align: right;">4.66</td>
 <td style="text-align: right;">0 km</td>
 </tr>
 <tr>
 <td>경의고속철도 2안, 해주 경유(λ=0.3) — 제외</td>
 <td style="text-align: right;">388.2</td>
-<td style="text-align: right;">20.6</td>
-<td style="text-align: right;">33.0</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">20.4</td>
 <td style="text-align: right;">67분(350 km/h)</td>
-<td style="text-align: right;">5.74</td>
+<td style="text-align: right;">5.40</td>
 <td style="text-align: right;">0 km</td>
 </tr>
 </tbody>
@@ -526,101 +539,101 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>기존 철도 회랑</td>
 <td style="text-align: right;">795.5</td>
-<td style="text-align: right;">19.2</td>
-<td style="text-align: right;">8.2</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">10.5</td>
 <td style="text-align: right;">262분</td>
-<td style="text-align: right;">10.30</td>
+<td style="text-align: right;">10.27</td>
 <td style="text-align: right;">0 / 0 km</td>
 </tr>
 <tr>
 <td>AH6 도로 회랑</td>
 <td style="text-align: right;">805.7</td>
-<td style="text-align: right;">42.6</td>
-<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: right;">17.5</td>
 <td style="text-align: right;">325분</td>
-<td style="text-align: right;">11.43</td>
+<td style="text-align: right;">10.51</td>
 <td style="text-align: right;">0 / 1 km</td>
 </tr>
 <tr>
 <td>최대 직선화(λ=0, 경유 자유)</td>
 <td style="text-align: right;">593.1</td>
-<td style="text-align: right;">206.2</td>
-<td style="text-align: right;">234.3</td>
+<td style="text-align: right;">146.3</td>
+<td style="text-align: right;">201.0</td>
 <td style="text-align: right;">137분</td>
-<td style="text-align: right;">14.22</td>
+<td style="text-align: right;">12.98</td>
 <td style="text-align: right;">4 / 3 km</td>
 </tr>
 <tr>
 <td>직선화(λ=1, 경유 자유)</td>
 <td style="text-align: right;">657.3</td>
-<td style="text-align: right;">97.7</td>
-<td style="text-align: right;">108.8</td>
+<td style="text-align: right;">52.9</td>
+<td style="text-align: right;">83.5</td>
 <td style="text-align: right;">153분</td>
-<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">10.46</td>
 <td style="text-align: right;">4 / 2 km</td>
 </tr>
 <tr>
 <td>직선화(λ=1, 원산·함흥 경유)</td>
 <td style="text-align: right;">656.0</td>
-<td style="text-align: right;">100.8</td>
-<td style="text-align: right;">106.5</td>
+<td style="text-align: right;">52.9</td>
+<td style="text-align: right;">85.3</td>
 <td style="text-align: right;">153분</td>
-<td style="text-align: right;">11.36</td>
+<td style="text-align: right;">10.49</td>
 <td style="text-align: right;">1 / 0 km</td>
 </tr>
 <tr>
 <td>동해선 축, 함흥 미경유(λ=0.3)</td>
 <td style="text-align: right;">619.0</td>
-<td style="text-align: right;">126.4</td>
-<td style="text-align: right;">151.8</td>
+<td style="text-align: right;">72.0</td>
+<td style="text-align: right;">117.2</td>
 <td style="text-align: right;">145분</td>
-<td style="text-align: right;">12.09</td>
+<td style="text-align: right;">10.87</td>
 <td style="text-align: right;">0 / 7 km</td>
 </tr>
 <tr>
 <td><strong>동해선 축, 함흥 미경유(λ=1) — 채택</strong></td>
 <td style="text-align: right;"><strong>657.4</strong></td>
-<td style="text-align: right;"><strong>93.1</strong></td>
-<td style="text-align: right;"><strong>104.3</strong></td>
+<td style="text-align: right;"><strong>49.6</strong></td>
+<td style="text-align: right;"><strong>82.5</strong></td>
 <td style="text-align: right;"><strong>155분</strong></td>
-<td style="text-align: right;"><strong>11.27</strong></td>
+<td style="text-align: right;"><strong>10.42</strong></td>
 <td style="text-align: right;">0 / 2 km</td>
 </tr>
 </tbody>
 </table>
-<p>터널·교량 후보는 모두 12.5‰, 깎기 50 m 기준이다(v0.3.14). 주행시간은 최고 260 km/h 기준이며(v0.3.15, 종전 200 km/h), 경의고속철도 경로안은 350 km/h 값을 같이 적었다. 굵은 행이 채택 경로다. 채택은 경유 도시에 대한 결정이고, λ는 같은 경유 조건에서 노반·궤도 공사비가 가장 낮은 대표값이다(최저값의 2% 안이면 가장 짧은 선형, v0.3.5). 채택 선형의 λ(경의 0.3, 동해선 1)는 고정했다(v0.3.14). v0.3.17에서 모든 직선화·경로안에 시가지·수면 가중을 넣었고, 채택 경로안(K1·K3 1안)만 도시 안에서 기존 철도 자리를 따른다. 그래서 채택안의 곡선 제한 주행시간은 도시 안 감속을 포함하며 다른 안과 조건이 다르다. 경의고속철도 2안은 1안과 같은 λ=0.3 값을 적었다. 모든 λ와 경유 조건의 결과, 법정 최대 25‰ 민감도, 구간별 값은 <code>data/alignment_alternatives.csv</code>와 <code>data/alignment_alternatives_legs.csv</code>, Excel <code>노선대안</code> 시트에 있다. 채택 경로의 터널·교량 후보 구간과 하천 교차 목록은 <code>data/alignment_structures.csv</code>, <code>data/alignment_crossings.csv</code>에 있다.</p>
+<p>터널·교량 후보는 모두 35‰(여객전용, v0.3.18), 깎기 50 m 기준이다(v0.3.14). 주행시간은 최고 260 km/h 기준이며(v0.3.15, 종전 200 km/h), 경의고속철도 경로안은 350 km/h 값을 같이 적었다. 굵은 행이 채택 경로다. 채택은 경유 도시에 대한 결정이고, λ는 같은 경유 조건에서 노반·궤도 공사비가 가장 낮은 대표값이다(최저값의 2% 안이면 가장 짧은 선형, v0.3.5). 채택 선형의 λ(경의 0.3, 동해선 1)는 고정했다(v0.3.14). v0.3.17에서 모든 직선화·경로안에 시가지·수면 가중을 넣었고, 채택 경로안(K1·K3 1안)만 도시 안에서 기존 철도 자리를 따른다. 그래서 채택안의 곡선 제한 주행시간은 도시 안 감속을 포함하며 다른 안과 조건이 다르다. 경의고속철도 2안은 1안과 같은 λ=0.3 값을 적었다. 모든 λ와 경유 조건의 결과, 법정 최대 25‰ 민감도, 구간별 값은 <code>data/alignment_alternatives.csv</code>와 <code>data/alignment_alternatives_legs.csv</code>, Excel <code>노선대안</code> 시트에 있다. 채택 경로의 터널·교량 후보 구간과 하천 교차 목록은 <code>data/alignment_structures.csv</code>, <code>data/alignment_crossings.csv</code>에 있다.</p>
 <p><img alt="직선화 정도에 따른 연장과 노반·궤도 공사비" src="assets/alternatives_tradeoff.svg" /></p>
 <p><strong>더 직선화할 수 있는가.</strong> 할 수 있지만 끝까지 곧게 펴면 오히려 비싸다.</p>
 <ul>
-<li>지형을 무시한 최대 직선화(λ=0)는 기존 철도 회랑보다 서부 94 km(22%), 동부 202 km(25%) 짧다. 대신 터널·교량 후보가 서부 105 km(연장의 31%), 동부 440 km(74%)로 늘어 노반·궤도 공사비가 기존 회랑보다 서부 +11%, 동부 +38%다.</li>
+<li>지형을 무시한 최대 직선화(λ=0)는 기존 철도 회랑보다 서부 94 km(22%), 동부 202 km(25%) 짧다. 대신 터널·교량 후보가 서부 68 km(연장의 20%), 동부 347 km(59%)로 늘어 노반·궤도 공사비가 기존 회랑보다 서부 +0%, 동부 +26%다.</li>
 <li>직선화 수준 서부 λ=0.3~1, 동부 λ=1에서 기존 회랑보다 서부 58~74 km, 동부 138~139 km 짧고, 곡선 제한 주행시간은 서부 36~40분, 동부 109~109분 줄어든다.</li>
-<li>노반·궤도 공사비는 기존 회랑과 견주어 서부 직선화가 -9~-6%, 동부 직선화가 +10~+11%다. 동부는 해안 산지라 곧게 펴면 터널·교량 후보가 기존 회랑(27 km)보다 크게(207~207 km) 늘기 때문이다. 연장에 비례하는 전력·신호·통신비는 빠져 있으므로, 이를 넣으면 짧은 직선화 쪽이 유리해진다.</li>
-<li>동부에서 λ=0.3은 λ=1보다 38 km 짧고 9분 빠르며 노반·궤도 공사비는 +0.82조 원 차이다. λ=1을 대표로 두고 λ=0.3은 비교 후보로 남긴다.</li>
+<li>노반·궤도 공사비는 기존 회랑과 견주어 서부 직선화가 -10%, 동부 직선화가 +2%다. 동부는 해안 산지라 곧게 펴면 터널·교량 후보가 기존 회랑(22 km)보다 크게(136~138 km) 늘기 때문이다. 연장에 비례하는 전력·신호·통신비는 빠져 있으므로, 이를 넣으면 짧은 직선화 쪽이 유리해진다.</li>
+<li>동부에서 λ=0.3은 λ=1보다 38 km 짧고 9분 빠르며 노반·궤도 공사비는 +0.45조 원 차이다. λ=1을 대표로 두고 λ=0.3은 비교 후보로 남긴다.</li>
 </ul>
 <p><strong>사리원은 꼭 지나야 하는가.</strong> 반드시는 아니지만, 공사비가 가장 낮은 선은 사리원을 지난다.</p>
 <ul>
 <li>경유 조건 없는 λ=1 선형은 사리원역에서 4 km 떨어진 곳을 지난다(v0.3.17, 시가지 가중을 넣은 뒤). 사리원·황주 일대의 낮은 평야가 자연스러운 통로다.</li>
-<li>사리원을 피해 개성–평양을 곧게 이으면(λ=0.3) 선형이 사리원에서 약 20 km 떨어진 산지를 지난다. 연장은 10 km 짧아지지만 터널·교량 후보가 37 km에서 57 km로 바뀌고 노반·궤도 공사비는 +0.23조 원 차이다.</li>
+<li>사리원을 피해 개성–평양을 곧게 이으면(λ=0.3) 선형이 사리원에서 약 20 km 떨어진 산지를 지난다. 연장은 10 km 짧아지지만 터널·교량 후보가 21 km에서 34 km로 바뀌고 노반·궤도 공사비는 +0.10조 원 차이다.</li>
 </ul>
 <p><strong>원산·함흥은 꼭 지나야 하는가.</strong></p>
 <ul>
 <li>원산은 지형상 통과점이다. 경유 조건을 풀어도 모든 직선화 대안이 원산역 4.3 km 안을 지난다. 영흥만이 바다 쪽을 막고 내륙은 산지이기 때문이다.</li>
-<li>함흥은 비켜 갈 수 있다. 경유 조건을 풀면(λ=1) 선형이 함흥역에서 약 2 km 떨어진 곳을 지난다. 원산·함흥역을 모두 경유하는 선과 견주면 연장 +1.3 km, 주행시간 +0분, 노반·궤도 공사비 +0.04조 원이다(v0.3.17 재계산).</li>
+<li>함흥은 비켜 갈 수 있다. 경유 조건을 풀면(λ=1) 선형이 함흥역에서 약 2 km 떨어진 곳을 지난다. 원산·함흥역을 모두 경유하는 선과 견주면 연장 +1.3 km, 주행시간 +0분, 노반·궤도 공사비 -0.03조 원이다(v0.3.17 재계산).</li>
 <li>v0.3.1에서는 비켜 가는 쪽이 9 km 짧고 0.35조 원 적다고 적었다. 이 값은 선형 일부가 바다 위를 지나던 오류에서 나왔다(v0.3.2 수정). 고친 수치에서는 함흥을 비켜 가도 공사비 이득이 없지만, v0.3.3에서 함흥 미경유를 다시 확정했다. 함흥 시가지와 잇는 역 위치는 수요 검토(V02)에서 정한다.</li>
 </ul>
-<p><strong>경의고속철도 경로안.</strong> 고속 여객과 화물이 함께 쓰는 선로다(v0.3.14: 낮 여객, 밤 화물, 최대 기울기 12.5‰). 사용자가 지정한 예상 경로다. 정부가 확정한 노선이 아니다. 출처는 나무위키 '경의선' 문서의 고속화 항목이고, 그 문서는 동아일보 2018-04-30 보도(최고 350 km/h 신설 구상)를 근거로 든다 [R12].</p>
+<p><strong>경의고속철도 경로안.</strong> 여객전용 고속철도다(v0.3.18, 최대 기울기 35‰. v0.3.14~17은 밤 화물 공용 12.5‰). 사용자가 지정한 예상 경로다. 정부가 확정한 노선이 아니다. 출처는 나무위키 '경의선' 문서의 고속화 항목이고, 그 문서는 동아일보 2018-04-30 보도(최고 350 km/h 신설 구상)를 근거로 든다 [R12].</p>
 <ul>
 <li>사리원·평양역은 기존 사리원청년역·평양역 자리다. 도시 안에서 기존 철도 자리를 쓰므로 새 역을 따로 두지 않는다(v0.3.17).</li>
 <li>남측 광명–서울–행신–문산–도라산 구간은 기존 경부고속선·경의선을 따라 80.0 km다. 이 구간의 고속화는 남측 국내 사업으로 본다.</li>
 <li>1안(해주 미경유)은 북측 372.3 km다. 곡선 제한 주행시간은 최고 350 km/h에서 71분이고(도시 안 감속 포함), 남측 기존선 구간(최고 150 km/h 가정) 33분을 더하면 광명–신의주 약 104분이다.</li>
-<li>2안(해주 경유, 도시 안도 새로 놓는 비교안)은 1안과 견주어 연장 +16 km, 주행시간 -4분, 노반·궤도 공사비 +0.37조 원이다(같은 λ=0.3). v0.3.1에서 해주 미경유(1안)로 정했다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 V02에서 검토한다.</li>
+<li>2안(해주 경유, 도시 안도 새로 놓는 비교안)은 1안과 견주어 연장 +16 km, 주행시간 -4분, 노반·궤도 공사비 +0.34조 원이다(같은 λ=0.3). v0.3.1에서 해주 미경유(1안)로 정했다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 V02에서 검토한다.</li>
 <li>안주 일대는 신안주(신안주청년역)에서 꺾는다(v0.3.2). 신안주역은 안주역 남서쪽 약 5 km에 있다. 채택 선형은 기존 철도 자리로 신안주역을 지나고(v0.3.17) 안주역과는 3.6 km 떨어져 있다.</li>
-<li>평양–정주를 곧장 잇는 비교안(신안주 미경유, 도시 안도 새로 놓음)은 신안주역에서 13 km, 안주역에서 18 km 떨어진 곳을 지난다. 1안과 견주어 연장 -25.6 km, 주행시간 -11분, 노반·궤도 공사비 -0.48조 원이다. 신안주를 경유하기로 했다.</li>
+<li>평양–정주를 곧장 잇는 비교안(신안주 미경유, 도시 안도 새로 놓음)은 신안주역에서 13 km, 안주역에서 18 km 떨어진 곳을 지난다. 1안과 견주어 연장 -25.6 km, 주행시간 -11분, 노반·궤도 공사비 -0.40조 원이다. 신안주를 경유하기로 했다.</li>
 </ul>
 <p><strong>동해선 축(AH6 회랑).</strong> 아시안 하이웨이 6호선은 UNESCAP 협정 부속서 I에서 간성–고성–원산(–평양)–청진–선봉–하산으로 정해져 있다 [R13]. 철도 경로안은 같은 회랑을 따라 제진(고성)–고성(북)–원산–청진–라선–두만강 국경으로 그렸다. 기존 함흥역은 경유하지 않는다.</p>
 <ul>
-<li>채택 선형(λ=1)은 군사분계선–두만강 국경 657.4 km다(v0.3.17, 종전 638.3 km). 곡선 제한 주행시간은 최고 260 km/h에서 155분이고, 노반·궤도 공사비는 11.27조 원이다.</li>
-<li>터널·교량 후보는 197.4 km(연장의 30%)다. 그중 131 km가 원산–청진 구간에 있고, 비율은 라선–두만강 국경(46%)과 청진–라선(33%) 구간이 높다.</li>
+<li>채택 선형(λ=1)은 군사분계선–두만강 국경 657.4 km다(v0.3.17, 종전 638.3 km). 곡선 제한 주행시간은 최고 260 km/h에서 155분이고, 노반·궤도 공사비는 10.42조 원이다.</li>
+<li>터널·교량 후보는 132.1 km(연장의 20%)다. 그중 86 km가 원산–청진 구간에 있고, 비율은 라선–두만강 국경(40%)과 청진–라선(16%) 구간이 높다.</li>
 <li>선형은 기존 철도 자리로 원산역을 지나고, 기존 함흥역에서 약 2 km 떨어진 곳을 지난다.</li>
 <li>남측 제진–군사분계선은 6.2 km(기존 동해선, 약 3분)다.</li>
 <li>라선–두만강 국경 구간(채택 선형 41.7 km, 기존선 51 km)은 v0.3.6부터 기본 사업비에 포함된다(7.09조 원, 기타 인프라 배분 포함).</li>
@@ -646,7 +659,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td style="text-align: right;">372.3 km</td>
 <td style="text-align: right;">80.0 km</td>
 <td style="text-align: right;">71분 + 남측 33분</td>
-<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">5.06</td>
 </tr>
 <tr>
 <td>동해선 축(기존 함흥역 미경유)</td>
@@ -654,7 +667,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td style="text-align: right;">657.4 km</td>
 <td style="text-align: right;">6.2 km</td>
 <td style="text-align: right;">155분 + 남측 3분</td>
-<td style="text-align: right;">11.27</td>
+<td style="text-align: right;">10.42</td>
 </tr>
 </tbody>
 </table>
@@ -828,11 +841,11 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 - 정차시간은 역마다 2분이다. 고속열차 정차시간을 정한 공식 기준은 확인하지 못했고, KTX 시간표의 정차시간(1~2분, 주요역 2분)을 따른 가정이다.
 - 평균 가속도는 경의고속철도 0.26 m/s², 동해선 축 0.35 m/s², 감속도는 0.5 m/s²로 가정했다. 0.26 m/s²는 KTX-산천이 시속 300 km까지 316초에 가속하는 수준이다.
 - 기울기, 열차저항, 여유시분, 열차 교행·대피, 화물열차는 넣지 않았다. 종착역(신의주)에는 정차시간을 더하지 않았다.
-- 열차 교행·대피용 신호장, 보수기지, 국경역은 역 수에 넣지 않았다. 여객·화물 혼용인 동해선 축은 원산–청진에 신호장이 필요하며 설계에서 따로 정한다.
+- 열차 교행·대피용 신호장, 보수기지, 국경역은 역 수에 넣지 않았다. 역 사이가 먼 동해선 축 원산–청진의 신호장·대피선은 설계에서 따로 정한다.
 - 역사비는 기본 사업비의 지형 가중 단가(km당 총사업비)에 섞여 있고 따로 계산하지 않았다.
 </code></pre>
 <ul>
-<li>제외한 안(모두 도시 안도 새로 놓는 비교안이라 채택안과 조건이 다르다): 해주 경유(연장 +16 km, 노반·궤도 +0.37조 원), 평양–정주 직결(연장 -25.6 km, -0.48조 원, 신안주를 지나지 않음), 원산·함흥역 경유 직선화(연장 -1.4 km, +0.09조 원).</li>
+<li>제외한 안(모두 도시 안도 새로 놓는 비교안이라 채택안과 조건이 다르다): 해주 경유(연장 +16 km, 노반·궤도 +0.34조 원), 평양–정주 직결(연장 -25.6 km, -0.40조 원, 신안주를 지나지 않음), 원산·함흥역 경유 직선화(연장 -1.4 km, +0.07조 원).</li>
 <li>함흥 미경유는 v0.3.3에서 다시 확정했다(당시 수치로 함흥역 경유안이 0.11조 원 적었다).</li>
 <li>해주 제외는 기본 원칙의 "남포·해주 및 중부 종단축은 기본망에서 제외"와 같은 방향이다.</li>
 <li>구간 이름 "원산–함흥", "함흥–청진"과 61개 공구는 아직 v0.2 철도 참조선(기존 평라선, 함흥 경유) 기준이다. v0.3.4에서 채택 경로를 나눈 선형 공구를 따로 만들었고(아래 "공구 관리", v0.3.17 기준 51개), v0.3.5에서 기본 사업비를 이 공구 기준으로 바꿨다(v0.3.17 기준 160.35조 원).</li>
@@ -1303,7 +1316,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>예비비</td>
 <td>소계의 20%</td>
-<td style="text-align: right;">26.72</td>
+<td style="text-align: right;">26.73</td>
 </tr>
 <tr>
 <td>총계</td>
@@ -1430,7 +1443,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td style="text-align: right;">41.7</td>
 <td style="text-align: right;">77%</td>
 <td style="text-align: right;">649</td>
-<td style="text-align: right;">524</td>
+<td style="text-align: right;">525</td>
 <td style="text-align: right;">7.09</td>
 </tr>
 <tr>
@@ -1620,7 +1633,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <h3 id="채택-선형-공구v034-v036-갱신">채택 선형 공구(v0.3.4, v0.3.6 갱신)</h3>
 <p>채택 선형(경의고속철도 K1, 동해선 축 K3)을 나눈 선형 공구 51개다(v0.3.17에서 노선이 바뀌어 다시 나눴다). v0.3.5부터 기본 사업비는 이 공구의 합계이고, v0.3.6부터 국제연결(중국) 비용을 더한다. 선별용이며 발주 구간이 아니다.</p>
 <ul>
-<li>경유역은 항상 공구 경계다. 경유역 사이 구간을 약 20 km로 등분한 점을 기준 경계로 잡고, ±3 km 안에서 터널·교량 후보(끝에서 300 m)와 대·중하천 교차점(앞뒤 500 m)을 피한 가장 가까운 점으로 옮겼다. v0.3.17 기준으로 15곳을 옮겼다.</li>
+<li>경유역은 항상 공구 경계다. 경유역 사이 구간을 약 20 km로 등분한 점을 기준 경계로 잡고, ±3 km 안에서 터널·교량 후보(끝에서 300 m)와 대·중하천 교차점(앞뒤 500 m)을 피한 가장 가까운 점으로 옮겼다. v0.3.18 기준으로 15곳을 옮겼다.</li>
 <li>ID는 선형 코드와 군사분계선에서부터의 순번이다(<code>K1-05</code> = 경의고속철도 제5공구). 61개 개념 공구 ID(<code>W1-01</code> 등)와는 다른 체계다.</li>
 <li>공구 이름은 공구 선형에서 가장 가까운 북측 시·읍(OSM 지명)에서 땄다. 같은 이름이 둘 이상이면 군사분계선 쪽부터 번호를 붙였다(개성1공구, 개성2공구).</li>
 <li>공구 유형은 터널·교량 후보가 연장에서 차지하는 비율로 나눴다. 토공 위주(10% 미만), 일반(10~25%), 터널 집중·교량 집중(한쪽만 25% 이상), 터널·교량 혼합(합계 25% 이상인 나머지).</li>
@@ -1656,9 +1669,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>개성–사리원</td>
 <td>K1-02~06 개성2·봉량·린산1·린산2·사리원1</td>
 <td style="text-align: right;">95.0</td>
-<td style="text-align: right;">5.1</td>
-<td style="text-align: right;">12.6</td>
-<td style="text-align: right;">15,010</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">13,887</td>
 <td style="text-align: right;">14.82</td>
 </tr>
 <tr>
@@ -1667,8 +1680,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>K1-07~09 사리원2·황주·평양</td>
 <td style="text-align: right;">58.3</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">1.4</td>
-<td style="text-align: right;">7,589</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">7,313</td>
 <td style="text-align: right;">8.09</td>
 </tr>
 <tr>
@@ -1686,9 +1699,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>순안–신안주</td>
 <td>K1-11~12 순안2·신안주1</td>
 <td style="text-align: right;">49.7</td>
-<td style="text-align: right;">3.2</td>
-<td style="text-align: right;">5.3</td>
-<td style="text-align: right;">7,626</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">7,237</td>
 <td style="text-align: right;">7.53</td>
 </tr>
 <tr>
@@ -1696,9 +1709,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>신안주–정주</td>
 <td>K1-13~14 신안주2·정주</td>
 <td style="text-align: right;">41.4</td>
-<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.2</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">5,211</td>
+<td style="text-align: right;">5,202</td>
 <td style="text-align: right;">5.78</td>
 </tr>
 <tr>
@@ -1706,9 +1719,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>정주–신의주</td>
 <td>K1-15~18 곽산·선천·동림·신의주</td>
 <td style="text-align: right;">89.4</td>
-<td style="text-align: right;">2.5</td>
-<td style="text-align: right;">9.5</td>
-<td style="text-align: right;">13,418</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">12,181</td>
 <td style="text-align: right;">13.35</td>
 </tr>
 <tr>
@@ -1716,9 +1729,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td><strong>합계(18개)</strong></td>
 <td></td>
 <td style="text-align: right;"><strong>372.3</strong></td>
-<td style="text-align: right;"><strong>11.1</strong></td>
-<td style="text-align: right;"><strong>28.8</strong></td>
-<td style="text-align: right;"><strong>53,672</strong></td>
+<td style="text-align: right;"><strong>5.6</strong></td>
+<td style="text-align: right;"><strong>16.8</strong></td>
+<td style="text-align: right;"><strong>50,638</strong></td>
 <td style="text-align: right;"><strong>54.87</strong></td>
 </tr>
 <tr>
@@ -1726,9 +1739,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>군사분계선–고성</td>
 <td>K3-01 고성1</td>
 <td style="text-align: right;">22.1</td>
-<td style="text-align: right;">1.7</td>
-<td style="text-align: right;">0.2</td>
-<td style="text-align: right;">2,961</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">3,089</td>
 <td style="text-align: right;">3.60</td>
 </tr>
 <tr>
@@ -1736,9 +1749,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>고성–원산</td>
 <td>K3-02~05 고성2·통천1·통천2·원산</td>
 <td style="text-align: right;">87.9</td>
-<td style="text-align: right;">11.1</td>
-<td style="text-align: right;">10.3</td>
-<td style="text-align: right;">14,168</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">9.1</td>
+<td style="text-align: right;">13,451</td>
 <td style="text-align: right;">13.91</td>
 </tr>
 <tr>
@@ -1746,9 +1759,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>원산–청진</td>
 <td>K3-06~27 옥평동1·옥평동2 … 어랑2·청진1</td>
 <td style="text-align: right;">432.7</td>
-<td style="text-align: right;">62.4</td>
-<td style="text-align: right;">68.7</td>
-<td style="text-align: right;">74,249</td>
+<td style="text-align: right;">31.2</td>
+<td style="text-align: right;">55.2</td>
+<td style="text-align: right;">68,610</td>
 <td style="text-align: right;">68.42</td>
 </tr>
 <tr>
@@ -1756,9 +1769,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>청진–라선</td>
 <td>K3-28~31 청진2·청진3·라선1·라선2</td>
 <td style="text-align: right;">72.9</td>
-<td style="text-align: right;">8.0</td>
-<td style="text-align: right;">16.0</td>
-<td style="text-align: right;">13,229</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">11,171</td>
 <td style="text-align: right;">12.04</td>
 </tr>
 <tr>
@@ -1766,9 +1779,9 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>라선–두만강 국경</td>
 <td>K3-32~33 라선3·선봉</td>
 <td style="text-align: right;">41.7</td>
-<td style="text-align: right;">9.9</td>
-<td style="text-align: right;">9.1</td>
-<td style="text-align: right;">8,036</td>
+<td style="text-align: right;">7.8</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">7,828</td>
 <td style="text-align: right;">7.09</td>
 </tr>
 <tr>
@@ -1776,21 +1789,21 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td><strong>합계(33개)</strong></td>
 <td></td>
 <td style="text-align: right;"><strong>657.4</strong></td>
-<td style="text-align: right;"><strong>93.1</strong></td>
-<td style="text-align: right;"><strong>104.3</strong></td>
-<td style="text-align: right;"><strong>112,642</strong></td>
+<td style="text-align: right;"><strong>49.6</strong></td>
+<td style="text-align: right;"><strong>82.5</strong></td>
+<td style="text-align: right;"><strong>104,150</strong></td>
 <td style="text-align: right;"><strong>105.07</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>51개 공구가 모두 기본 사업비에 들어간다(v0.3.6). 공구 합계 159.94조 원에 국제연결(중국 단둥) 0.41조 원을 더한 160.35조 원이 기본 사업비다.</li>
-<li>경의고속철도는 18개 가운데 12개가 토공 위주다. 터널·교량 후보 비율이 가장 높은 공구는 K1-17 동림공구(33%)이고, 노반·궤도 km당 공사비는 K1-17 동림공구가 185억 원으로 가장 높다(노선 평균 144억 원). 최대 기울기는 12.5‰다.</li>
-<li>동해선 축은 33개 가운데 14개가 터널·교량 후보 25% 이상이다(터널 집중 1, 교량 집중 2, 혼합 11). 노반·궤도 km당 공사비는 K3-18 단천1공구가 246억 원으로 가장 높다(노선 평균 171억 원). 가장 긴 터널 후보는 K3-20 김책1공구의 7.7 km다.</li>
+<li>경의고속철도는 18개 가운데 12개가 토공 위주다. 터널·교량 후보 비율이 가장 높은 공구는 K1-04 린산1공구(21%)이고, 노반·궤도 km당 공사비는 K1-04 린산1공구가 157억 원으로 가장 높다(노선 평균 136억 원). 최대 기울기는 35‰다(v0.3.18).</li>
+<li>동해선 축은 33개 가운데 12개가 터널·교량 후보 25% 이상이다(터널 집중 0, 교량 집중 2, 혼합 10). 노반·궤도 km당 공사비는 K3-19 단천2공구가 230억 원으로 가장 높다(노선 평균 158억 원). 가장 긴 터널 후보는 K3-20 김책1공구의 6.2 km다.</li>
 <li>새로 놓는 구간의 원곡선은 기준 반경(경의 6,100 m, 동해선 2,900 m)을 지킨다. 도시 안 기존 철도 자리와 그 접속부가 있는 19개 공구에는 기준보다 작은 곡선이 있다(v0.3.17). 가장 급한 곳은 K1-12 신안주1공구의 반경 97 m(곡선 제한 약 46 km/h)다. OSM 선로를 그대로 따른 값이라 역 구내 분기부의 꺾임이 섞여 있을 수 있다.</li>
 <li>공구별 값은 <code>data/lot_register.csv</code>, 터널·교량 후보와 하천 교차 목록은 <code>data/lot_structures.csv</code>와 <code>data/lot_crossings.csv</code>, 100 m 측점은 <code>data/adopted_points_100m.csv</code>에 있다. 웹사이트 '공구'에 공구별 페이지가 있다.</li>
 </ul>
-<h3 id="변전소와-관리소-배치v0310-v0317-갱신">변전소와 관리소 배치(v0.3.10, v0.3.17 갱신)</h3>
+<h3 id="변전소와-관리소-배치v0310-v0318-갱신">변전소와 관리소 배치(v0.3.10, v0.3.18 갱신)</h3>
 <p>전철 변전소와 유지보수 관리소의 자리를 간격 규칙으로 잡았다. 배치 후보이며 설계가 아니다. 전압강하 계산과 부지 조사는 하지 않았다.</p>
 <table>
 <thead>
@@ -1808,7 +1821,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>경의고속철도</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">33.5~41.5</td>
 </tr>
@@ -1816,17 +1829,17 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td>동해선 축</td>
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">42</td>
+<td style="text-align: right;">41</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">34.9~44.4</td>
+<td style="text-align: right;">34.9~41.9</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>기준(가정):</strong> 급전은 교류 25 kV 단권변압기(AT) 방식이다. 변전소는 노선을 40 km 이하의 같은 길이 구간으로 나눠 구간 가운데에 하나씩 둔다. 구분소는 이웃한 변전소의 가운데와 노선 양 끝에, 보조구분소는 그 사이 10 km 이하 간격으로 둔다. 관리소는 역마다 하나를 두고 역 사이가 50 km를 넘으면 더 둔다.</li>
-<li><strong>자리:</strong> 기준 위치 부근에서 터널·교량 후보를 피하고 깎기·쌓기가 얕은 곳을 골랐다. 변전소는 5 km 안에 역이 있으면 역 구내에 둔다. 호수·저수지·넓은 하천 수면(OSM, 1 ha 이상)에서 300 m 안에는 두지 않는다(v0.3.16). 기존 역 자리인 순안(평양국제공항)역과 원산역의 관리소는 수면에서 300 m 안이지만 역에 붙여 뒀다(v0.3.17). 5곳은 토공 자리가 없어 구조물 후보 구간에 놓였고 다시 잡아야 한다. 급전 구간을 같은 길이로 나눈 뒤 자리를 옮기므로 실제 변전소 간격은 40 km를 조금 넘는 곳이 있다.</li>
-<li><strong>변전소(위치 km):</strong> 경의고속철도 개성(15), 린산1(55), 사리원1(93), 황주(130), 평양(168), 순안2(205), 신안주(242), 정주(283), 선천(316), 신의주(354). 동해선 축 고성(22), 통천1(57), 원산(97), 옥평동2(135), 정평(175), 함흥(215), 홍원2(251), 신북청(290), 리원(329), 단천(364), 김책2(409), 명천(445), 명간(484), 어랑2(522), 청진3(563), 라선2(600), 선봉(637).</li>
-<li><strong>관리소(위치 km):</strong> 경의고속철도 개성(15), 린산1(60), 사리원(110), 황주(139), 평양(168), 순안(평양국제공항)(192), 신안주(242), 정주(283), 동림(328), 신의주(372). 동해선 축 고성(22), 통천1(65), 원산(110), 옥평동2(145), 정평(175), 함흥(215), 홍원2(264), 라흥(314), 단천(364), 김책2(409), 명천(453), 어랑1(498), 청진(543), 청진3(579), 라선(616).</li>
+<li><strong>자리:</strong> 기준 위치 부근에서 터널·교량 후보를 피하고 깎기·쌓기가 얕은 곳을 골랐다. 변전소는 5 km 안에 역이 있으면 역 구내에 둔다. 호수·저수지·넓은 하천 수면(OSM, 1 ha 이상)에서 300 m 안에는 두지 않는다(v0.3.16). 기존 역 자리인 순안(평양국제공항)역과 원산역의 관리소는 수면에서 300 m 안이지만 역에 붙여 뒀다(v0.3.17). 2곳은 토공 자리가 없어 구조물 후보 구간에 놓였고 다시 잡아야 한다. 급전 구간을 같은 길이로 나눈 뒤 자리를 옮기므로 실제 변전소 간격은 40 km를 조금 넘는 곳이 있다.</li>
+<li><strong>변전소(위치 km):</strong> 경의고속철도 개성(15), 린산1(56), 사리원1(93), 황주(130), 평양(168), 순안2(205), 신안주(242), 정주(283), 선천(316), 신의주(354). 동해선 축 고성(22), 통천1(57), 원산(97), 옥평동2(135), 정평(174), 함흥(215), 홍원2(251), 신북청(290), 리원(328), 단천(364), 김책2(406), 명천(445), 어랑1(484), 어랑2(522), 청진3(562), 라선2(599), 라선3(636).</li>
+<li><strong>관리소(위치 km):</strong> 경의고속철도 개성(15), 린산1(61), 사리원(110), 황주(139), 평양(168), 순안(평양국제공항)(192), 신안주(242), 정주(283), 선천(327), 신의주(372). 동해선 축 고성(22), 통천1(64), 원산(110), 옥평동2(145), 정평(180), 함흥(215), 홍원2(263), 라흥(314), 단천(364), 김책2(406), 명천(455), 어랑1(498), 청진(543), 청진3(579), 라선(616).</li>
 <li>변전소 간격 40 km와 보조구분소 10 km는 국가철도공단 설계지침(KR E-03010)의 값이고, 관리소 50 km는 근거 기준을 찾지 못해 둔 가정이다.</li>
 <li>변전소가 전기를 받아 올 북측 송전망은 새로 지어야 한다. 수전 선로와 발전은 '전력·통신·가설·물류' 항목의 범위이며 경로를 정하지 않았다. 황해도 태양광 단지(아래)가 서부축의 전원 후보다.</li>
 <li>시설별 사업비는 따로 잡지 않았다. 좌표를 포함한 목록은 <code>data/facility_register.csv</code>와 웹사이트 '변전소·관리소'에 있다.</li>
@@ -1838,8 +1851,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li>경의고속철도가 황해도를 지난다(개성–사리원–평양). 이 구간 변전소(개성2·봉천2·사리원1·황주)의 수전과 송전선 경로를 단지 배치와 함께 정한다.</li>
 <li>남은 확인: 대상 농지의 토양 상태, 북측 식량 수급에서 황해도 평야가 맡는 몫, 일사량과 계통 연계.</li>
 </ul>
-<h3 id="터널-후보v038-v0317-갱신">터널 후보(v0.3.8, v0.3.17 갱신)</h3>
-<p>터널 후보는 계획 종단선이 지반고보다 50 m 넘게 낮은 구간이다(v0.3.14에서 25 m → 50 m). 그보다 얕은 곳은 터널을 뚫지 않고 깎는다. 공구 경계에서 갈린 후보를 합치면 108곳, 104.2 km다(v0.3.17. v0.3.16까지 114곳, 89.7 km). 구조물 수량이나 설계 제원이 아니다.</p>
+<h3 id="터널-후보v038-v0318-갱신">터널 후보(v0.3.8, v0.3.18 갱신)</h3>
+<p>터널 후보는 계획 종단선이 지반고보다 50 m 넘게 낮은 구간이다(v0.3.14에서 25 m → 50 m). 그보다 얕은 곳은 터널을 뚫지 않고 깎는다. 공구 경계에서 갈린 후보를 합치면 82곳, 55.2 km다(v0.3.18. v0.3.17은 108곳 104.2 km, v0.3.16까지 114곳 89.7 km). 구조물 수량이나 설계 제원이 아니다.</p>
 <table>
 <thead>
 <tr>
@@ -1851,38 +1864,38 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tbody>
 <tr>
 <td>터널 후보</td>
-<td>23곳, 11.1 km(연장의 3%)</td>
-<td>85곳, 93.1 km(연장의 14%)</td>
+<td>14곳, 5.6 km(연장의 2%)</td>
+<td>68곳, 49.6 km(연장의 8%)</td>
 </tr>
 <tr>
 <td>길이 분포</td>
-<td>0.5 km 이하 17곳 · 0.5~1 km 4곳 · 1~3 km 2곳 · 3~5 km 0곳</td>
-<td>0.5 km 이하 37곳 · 0.5~1 km 20곳 · 1~3 km 20곳 · 3~5 km 7곳</td>
+<td>0.5 km 이하 11곳 · 0.5~1 km 3곳 · 1~3 km 0곳 · 3~5 km 0곳</td>
+<td>0.5 km 이하 43곳 · 0.5~1 km 13곳 · 1~3 km 11곳 · 3~5 km 0곳</td>
 </tr>
 <tr>
 <td>가장 긴 후보</td>
-<td>1.1 km</td>
-<td>7.7 km</td>
+<td>1.0 km</td>
+<td>6.4 km</td>
 </tr>
 <tr>
 <td>1 km 이상</td>
-<td>4곳, 4.2 km</td>
-<td>33곳, 70.6 km</td>
+<td>1곳, 1.0 km</td>
+<td>14곳, 29.2 km</td>
 </tr>
 <tr>
 <td>최대 토피(지반고 − 계획고)</td>
-<td>196 m</td>
-<td>511 m</td>
+<td>173 m</td>
+<td>399 m</td>
 </tr>
 <tr>
 <td>선로·설계속도</td>
-<td>복선, 350 km/h(여객), 밤에는 화물</td>
+<td>복선, 350 km/h, 여객전용</td>
 <td>복선, 곡선 250 km/h급, 운행 최고 260 km/h</td>
 </tr>
 <tr>
 <td>최대 기울기</td>
-<td>12.5‰</td>
-<td>12.5‰</td>
+<td>35‰(여객전용)</td>
+<td>35‰(여객전용)</td>
 </tr>
 <tr>
 <td>최소 곡선반경</td>
@@ -1896,8 +1909,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 <tr>
 <td>노반·궤도 공사비(터널 후보분)</td>
-<td>0.24조 원</td>
-<td>1.99조 원</td>
+<td>0.12조 원</td>
+<td>1.06조 원</td>
 </tr>
 </tbody>
 </table>
@@ -1917,61 +1930,61 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </thead>
 <tbody>
 <tr>
-<td>K3-T049</td>
+<td>K3-T041</td>
 <td>K3-20</td>
-<td style="text-align: right;">384.9–392.6</td>
-<td style="text-align: right;">7.7</td>
-<td style="text-align: right;">511</td>
-<td style="text-align: right;">12.5</td>
-<td style="text-align: right;">40.6034°N 129.0274°E</td>
-<td style="text-align: right;">40.6512°N 129.0911°E</td>
+<td style="text-align: right;">385.5–392.0</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">40.6071°N 129.0326°E</td>
+<td style="text-align: right;">40.6468°N 129.0869°E</td>
 </tr>
 <tr>
-<td>K3-T047</td>
-<td>K3-18·K3-19</td>
-<td style="text-align: right;">364.8–369.4</td>
-<td style="text-align: right;">4.6</td>
-<td style="text-align: right;">313</td>
-<td style="text-align: right;">12.5</td>
-<td style="text-align: right;">40.4699°N 128.8803°E</td>
-<td style="text-align: right;">40.4993°N 128.9139°E</td>
+<td>K3-T063</td>
+<td>K3-32</td>
+<td style="text-align: right;">619.5–622.4</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">257</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">42.2759°N 130.2928°E</td>
+<td style="text-align: right;">42.2891°N 130.3246°E</td>
 </tr>
 <tr>
-<td>K3-T060</td>
-<td>K3-25</td>
-<td style="text-align: right;">485.1–489.6</td>
-<td style="text-align: right;">4.5</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">12.5</td>
-<td style="text-align: right;">41.3292°N 129.5844°E</td>
-<td style="text-align: right;">41.3656°N 129.6046°E</td>
+<td>K3-T038</td>
+<td>K3-19</td>
+<td style="text-align: right;">365.6–368.4</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">40.4767°N 128.8832°E</td>
+<td style="text-align: right;">40.4958°N 128.9030°E</td>
 </tr>
 <tr>
-<td>K3-T026</td>
-<td>K3-12</td>
-<td style="text-align: right;">239.5–243.8</td>
-<td style="text-align: right;">4.3</td>
-<td style="text-align: right;">370</td>
-<td style="text-align: right;">12.5</td>
-<td style="text-align: right;">40.0643°N 127.7433°E</td>
-<td style="text-align: right;">40.0564°N 127.7936°E</td>
+<td>K3-T057</td>
+<td>K3-28</td>
+<td style="text-align: right;">553.8–556.4</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">216</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">41.8637°N 129.8322°E</td>
+<td style="text-align: right;">41.8760°N 129.8588°E</td>
 </tr>
 <tr>
-<td>K3-T004</td>
-<td>K3-02</td>
-<td style="text-align: right;">28.6–32.0</td>
-<td style="text-align: right;">3.3</td>
-<td style="text-align: right;">241</td>
-<td style="text-align: right;">12.5</td>
-<td style="text-align: right;">38.7806°N 128.1230°E</td>
-<td style="text-align: right;">38.7996°N 128.0910°E</td>
+<td>K3-T066</td>
+<td>K3-33</td>
+<td style="text-align: right;">637.7–640.1</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">42.3756°N 130.4242°E</td>
+<td style="text-align: right;">42.3693°N 130.4534°E</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>가장 긴 후보는 7.7 km다. 5 km를 넘는 후보가 1곳 있다. 10 km 이상 초장대터널에는 KDI 단가(194억 원/km)를 쓸 수 없는데, 해당 후보가 없다.</li>
+<li>가장 긴 후보는 6.4 km다. 5 km를 넘는 후보가 1곳 있다. 10 km 이상 초장대터널에는 KDI 단가(194억 원/km)를 쓸 수 없는데, 해당 후보가 없다.</li>
 <li>단면적은 정하지 않았다. 표의 값은 같은 속도급 국내 터널의 사례다 [R15].</li>
-<li>방재는 검토하지 않았다. 「철도시설의 기술기준」은 1 km 이상 터널에 방재 세부기준을 적용하고, 대피통로 간격은 화재 안전성 분석으로 정하게 한다 [R15]. 1 km 이상 후보 37곳이 대상이다.</li>
+<li>방재는 검토하지 않았다. 「철도시설의 기술기준」은 1 km 이상 터널에 방재 세부기준을 적용하고, 대피통로 간격은 화재 안전성 분석으로 정하게 한다 [R15]. 1 km 이상 후보 15곳이 대상이다.</li>
 <li>공법은 발파 굴착(NATM)으로 가정했다. 주문 제작하는 TBM은 쓰지 않는 것으로 본다. 지질은 보지 않았다. 갱구 위치를 정하면 터널이 더 길어질 수 있다.</li>
 <li><strong>깊은 깎기(수치는 v0.3.16 선형 기준):</strong> 기준을 올리면서 깊이 25~50 m 구간(경의 약 17 km, 동해선 약 53 km)이 터널에서 깎기로 바뀌었다. 깎는 폭이 최대 130 m쯤 되고 파내는 양은 대략 1.5억 m³다(바닥 폭 14 m, 비탈 1:1.2로 어림). 노반·궤도 공사비는 이 구간도 토공 km당 105억 원으로 계산해 낮게 잡혀 있다. 비탈면 안정, 사토장, 용지는 검토하지 않았다.</li>
 <li>전체 목록은 <code>data/tunnel_register.csv</code>와 웹사이트 '터널'에 있다.</li>
@@ -2020,15 +2033,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K1-05</td>
 <td>린산2공구</td>
-<td style="text-align: right;">71.7–90.0</td>
+<td style="text-align: right;">71.7–91.0</td>
 <td style="text-align: right;">38.3369°N 126.1130°E</td>
-<td style="text-align: right;">38.4571°N 125.9740°E</td>
+<td style="text-align: right;">38.4607°N 125.9636°E</td>
 </tr>
 <tr>
 <td>K1-06</td>
 <td>사리원1공구</td>
-<td style="text-align: right;">90.0–109.7</td>
-<td style="text-align: right;">38.4571°N 125.9740°E</td>
+<td style="text-align: right;">91.0–109.7</td>
+<td style="text-align: right;">38.4607°N 125.9636°E</td>
 <td style="text-align: right;">38.5042°N 125.7637°E</td>
 </tr>
 <tr>
@@ -2062,15 +2075,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K1-11</td>
 <td>순안2공구</td>
-<td style="text-align: right;">191.8–215.9</td>
+<td style="text-align: right;">191.8–216.6</td>
 <td style="text-align: right;">39.1952°N 125.6837°E</td>
-<td style="text-align: right;">39.3975°N 125.6615°E</td>
+<td style="text-align: right;">39.4038°N 125.6601°E</td>
 </tr>
 <tr>
 <td>K1-12</td>
 <td>신안주1공구</td>
-<td style="text-align: right;">215.9–241.5</td>
-<td style="text-align: right;">39.3975°N 125.6615°E</td>
+<td style="text-align: right;">216.6–241.5</td>
+<td style="text-align: right;">39.4038°N 125.6601°E</td>
 <td style="text-align: right;">39.6015°N 125.6032°E</td>
 </tr>
 <tr>
@@ -2097,15 +2110,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K1-16</td>
 <td>선천공구</td>
-<td style="text-align: right;">305.3–327.6</td>
+<td style="text-align: right;">305.3–327.9</td>
 <td style="text-align: right;">39.7119°N 124.9733°E</td>
-<td style="text-align: right;">39.8372°N 124.7776°E</td>
+<td style="text-align: right;">39.8385°N 124.7745°E</td>
 </tr>
 <tr>
 <td>K1-17</td>
 <td>동림공구</td>
-<td style="text-align: right;">327.6–350.0</td>
-<td style="text-align: right;">39.8372°N 124.7776°E</td>
+<td style="text-align: right;">327.9–350.0</td>
+<td style="text-align: right;">39.8385°N 124.7745°E</td>
 <td style="text-align: right;">39.9810°N 124.6044°E</td>
 </tr>
 <tr>
@@ -2132,22 +2145,22 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K3-03</td>
 <td>통천1공구</td>
-<td style="text-align: right;">44.1–66.1</td>
+<td style="text-align: right;">44.1–65.8</td>
 <td style="text-align: right;">38.8684°N 127.9876°E</td>
-<td style="text-align: right;">38.9973°N 127.8221°E</td>
+<td style="text-align: right;">38.9955°N 127.8247°E</td>
 </tr>
 <tr>
 <td>K3-04</td>
 <td>통천2공구</td>
-<td style="text-align: right;">66.1–87.7</td>
-<td style="text-align: right;">38.9973°N 127.8221°E</td>
-<td style="text-align: right;">39.1176°N 127.6365°E</td>
+<td style="text-align: right;">65.8–87.4</td>
+<td style="text-align: right;">38.9955°N 127.8247°E</td>
+<td style="text-align: right;">39.1159°N 127.6392°E</td>
 </tr>
 <tr>
 <td>K3-05</td>
 <td>원산공구</td>
-<td style="text-align: right;">87.7–110.0</td>
-<td style="text-align: right;">39.1176°N 127.6365°E</td>
+<td style="text-align: right;">87.4–110.0</td>
+<td style="text-align: right;">39.1159°N 127.6392°E</td>
 <td style="text-align: right;">39.1622°N 127.4127°E</td>
 </tr>
 <tr>
@@ -2167,15 +2180,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K3-08</td>
 <td>고원공구</td>
-<td style="text-align: right;">149.4–168.1</td>
+<td style="text-align: right;">149.4–169.1</td>
 <td style="text-align: right;">39.4476°N 127.2249°E</td>
-<td style="text-align: right;">39.6072°N 127.2895°E</td>
+<td style="text-align: right;">39.6162°N 127.2899°E</td>
 </tr>
 <tr>
 <td>K3-09</td>
 <td>정평공구</td>
-<td style="text-align: right;">168.1–188.7</td>
-<td style="text-align: right;">39.6072°N 127.2895°E</td>
+<td style="text-align: right;">169.1–188.7</td>
+<td style="text-align: right;">39.6162°N 127.2899°E</td>
 <td style="text-align: right;">39.7720°N 127.3716°E</td>
 </tr>
 <tr>
@@ -2202,64 +2215,64 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K3-13</td>
 <td>홍원2공구</td>
-<td style="text-align: right;">247.7–267.4</td>
+<td style="text-align: right;">247.7–267.3</td>
 <td style="text-align: right;">40.0500°N 127.8373°E</td>
-<td style="text-align: right;">40.0746°N 128.0517°E</td>
+<td style="text-align: right;">40.0746°N 128.0505°E</td>
 </tr>
 <tr>
 <td>K3-14</td>
 <td>홍원3공구</td>
-<td style="text-align: right;">267.4–286.2</td>
-<td style="text-align: right;">40.0746°N 128.0517°E</td>
-<td style="text-align: right;">40.1706°N 128.2108°E</td>
+<td style="text-align: right;">267.3–287.7</td>
+<td style="text-align: right;">40.0746°N 128.0505°E</td>
+<td style="text-align: right;">40.1734°N 128.2281°E</td>
 </tr>
 <tr>
 <td>K3-15</td>
 <td>신북청공구</td>
-<td style="text-align: right;">286.2–306.3</td>
-<td style="text-align: right;">40.1706°N 128.2108°E</td>
-<td style="text-align: right;">40.1765°N 128.4291°E</td>
+<td style="text-align: right;">287.7–306.6</td>
+<td style="text-align: right;">40.1734°N 128.2281°E</td>
+<td style="text-align: right;">40.1772°N 128.4325°E</td>
 </tr>
 <tr>
 <td>K3-16</td>
 <td>라흥공구</td>
-<td style="text-align: right;">306.3–326.3</td>
-<td style="text-align: right;">40.1765°N 128.4291°E</td>
-<td style="text-align: right;">40.2423°N 128.6125°E</td>
+<td style="text-align: right;">306.6–325.8</td>
+<td style="text-align: right;">40.1772°N 128.4325°E</td>
+<td style="text-align: right;">40.2378°N 128.6125°E</td>
 </tr>
 <tr>
 <td>K3-17</td>
 <td>리원공구</td>
-<td style="text-align: right;">326.3–345.3</td>
-<td style="text-align: right;">40.2423°N 128.6125°E</td>
-<td style="text-align: right;">40.3466°N 128.7318°E</td>
+<td style="text-align: right;">325.8–346.1</td>
+<td style="text-align: right;">40.2378°N 128.6125°E</td>
+<td style="text-align: right;">40.3479°N 128.7411°E</td>
 </tr>
 <tr>
 <td>K3-18</td>
 <td>단천1공구</td>
-<td style="text-align: right;">345.3–365.7</td>
-<td style="text-align: right;">40.3466°N 128.7318°E</td>
-<td style="text-align: right;">40.4772°N 128.8834°E</td>
+<td style="text-align: right;">346.1–365.2</td>
+<td style="text-align: right;">40.3479°N 128.7411°E</td>
+<td style="text-align: right;">40.4729°N 128.8816°E</td>
 </tr>
 <tr>
 <td>K3-19</td>
 <td>단천2공구</td>
-<td style="text-align: right;">365.7–384.6</td>
-<td style="text-align: right;">40.4772°N 128.8834°E</td>
-<td style="text-align: right;">40.6011°N 129.0245°E</td>
+<td style="text-align: right;">365.2–385.2</td>
+<td style="text-align: right;">40.4729°N 128.8816°E</td>
+<td style="text-align: right;">40.6050°N 129.0295°E</td>
 </tr>
 <tr>
 <td>K3-20</td>
 <td>김책1공구</td>
-<td style="text-align: right;">384.6–406.0</td>
-<td style="text-align: right;">40.6011°N 129.0245°E</td>
-<td style="text-align: right;">40.7349°N 129.1991°E</td>
+<td style="text-align: right;">385.2–405.0</td>
+<td style="text-align: right;">40.6050°N 129.0295°E</td>
+<td style="text-align: right;">40.7274°N 129.1926°E</td>
 </tr>
 <tr>
 <td>K3-21</td>
 <td>김책2공구</td>
-<td style="text-align: right;">406.0–424.7</td>
-<td style="text-align: right;">40.7349°N 129.1991°E</td>
+<td style="text-align: right;">405.0–424.7</td>
+<td style="text-align: right;">40.7274°N 129.1926°E</td>
 <td style="text-align: right;">40.8654°N 129.2834°E</td>
 </tr>
 <tr>
@@ -2286,15 +2299,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K3-25</td>
 <td>어랑1공구</td>
-<td style="text-align: right;">483.7–502.4</td>
+<td style="text-align: right;">483.7–503.0</td>
 <td style="text-align: right;">41.3180°N 129.5782°E</td>
-<td style="text-align: right;">41.4724°N 129.6504°E</td>
+<td style="text-align: right;">41.4778°N 129.6504°E</td>
 </tr>
 <tr>
 <td>K3-26</td>
 <td>어랑2공구</td>
-<td style="text-align: right;">502.4–522.9</td>
-<td style="text-align: right;">41.4724°N 129.6504°E</td>
+<td style="text-align: right;">503.0–522.9</td>
+<td style="text-align: right;">41.4778°N 129.6504°E</td>
 <td style="text-align: right;">41.6473°N 129.6842°E</td>
 </tr>
 <tr>
@@ -2307,22 +2320,22 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K3-28</td>
 <td>청진2공구</td>
-<td style="text-align: right;">542.8–560.6</td>
+<td style="text-align: right;">542.8–561.0</td>
 <td style="text-align: right;">41.7928°N 129.7983°E</td>
-<td style="text-align: right;">41.9043°N 129.8897°E</td>
+<td style="text-align: right;">41.9072°N 129.8925°E</td>
 </tr>
 <tr>
 <td>K3-29</td>
 <td>청진3공구</td>
-<td style="text-align: right;">560.6–579.1</td>
-<td style="text-align: right;">41.9043°N 129.8897°E</td>
-<td style="text-align: right;">42.0342°N 130.0107°E</td>
+<td style="text-align: right;">561.0–579.2</td>
+<td style="text-align: right;">41.9072°N 129.8925°E</td>
+<td style="text-align: right;">42.0348°N 130.0115°E</td>
 </tr>
 <tr>
 <td>K3-30</td>
 <td>라선1공구</td>
-<td style="text-align: right;">579.1–597.4</td>
-<td style="text-align: right;">42.0342°N 130.0107°E</td>
+<td style="text-align: right;">579.2–597.4</td>
+<td style="text-align: right;">42.0348°N 130.0115°E</td>
 <td style="text-align: right;">42.1228°N 130.1846°E</td>
 </tr>
 <tr>
@@ -2335,15 +2348,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>K3-32</td>
 <td>라선3공구</td>
-<td style="text-align: right;">615.7–636.6</td>
+<td style="text-align: right;">615.7–636.3</td>
 <td style="text-align: right;">42.2486°N 130.2906°E</td>
-<td style="text-align: right;">42.3782°N 130.4120°E</td>
+<td style="text-align: right;">42.3790°N 130.4085°E</td>
 </tr>
 <tr>
 <td>K3-33</td>
 <td>선봉공구</td>
-<td style="text-align: right;">636.6–657.5</td>
-<td style="text-align: right;">42.3782°N 130.4120°E</td>
+<td style="text-align: right;">636.3–657.5</td>
+<td style="text-align: right;">42.3790°N 130.4085°E</td>
 <td style="text-align: right;">42.4160°N 130.6430°E</td>
 </tr>
 </tbody>
@@ -3066,6 +3079,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table></article></main>
-<footer><div class="in">개념계획 v0.3.17 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.18 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

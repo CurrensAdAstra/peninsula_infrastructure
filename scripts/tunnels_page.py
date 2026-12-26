@@ -18,10 +18,10 @@ AXIS_COLOR = {"서부": "#5b3fd1", "동부": "#008f75"}
 BANDS = [(0, 0.5, "0.5 km 이하"), (0.5, 1, "0.5~1 km"), (1, 3, "1~3 km"), (3, 5, "3~5 km"), (5, 1e9, "5 km 초과")]
 # 설계 가정(노선별). 단면적은 국내 사례의 참고값이며 정해진 값이 아니다.
 SPEC = {
-    "서부": dict(track="복선(상·하행을 한 터널에)", speed="350 km/h", grade="12.5‰ 이하(고속 여객·화물 공용)", radius="6,100 m 이상",
+    "서부": dict(track="복선(상·하행을 한 터널에)", speed="350 km/h", grade="35‰ 이하(여객전용)", radius="6,100 m 이상",
                section="96.7~107 m²", section_src="350 km/h로 설계한 호남고속철도(96.7 m²)와 경부고속철도(107 m²)의 복선 터널",
                spacing="4.8~5.0 m(호남·경부고속철도)"),
-    "동부": dict(track="복선(상·하행을 한 터널에)", speed="250 km/h급 곡선(운행 최고 260 km/h, KTX-이음)", grade="12.5‰ 이하", radius="2,900 m 이상",
+    "동부": dict(track="복선(상·하행을 한 터널에)", speed="250 km/h급 곡선(운행 최고 260 km/h, KTX-이음)", grade="35‰ 이하(여객전용)", radius="2,900 m 이상",
                section="63~68 m²", section_src="250 km/h급 중앙선(63.4~66 m²)과 경강선(68.0 m²)의 복선 터널",
                spacing="국내 250 km/h급 사례를 따름(미정)"),
 }
@@ -68,7 +68,7 @@ def build_register():
             L = round(m["L"], 2)
             cover = (G.z - G.p).clip(lower=0)
             gr = np.abs(np.diff(G.p.values) / np.diff(G.abs_km.values)) if len(G) > 1 else np.array([0.0])
-            net = abs(G.p.iloc[-1] - G.p.iloc[0]) / max(L, 0.1)
+            net = abs(G.p.iloc[-1] - G.p.iloc[0]) / max(G.abs_km.iloc[-1] - G.abs_km.iloc[0], 0.1)   # 갱구 표고를 읽은 두 점 사이 거리로 나눈다(v0.3.18: 후보 길이로 나누면 짧은 후보에서 한계보다 크게 나왔음)
             rad = G.radius_m[G.radius_m < 9e5]
             a, b = G.iloc[0], G.iloc[-1]
             rows.append(dict(

@@ -21,10 +21,10 @@ m03c = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m03c)
 UNIT, TARGET_KM = m03c.UNIT, m03c.TARGET_KM
 
-AX = {"서부": dict(id="west", title="경의고속철도", code="K1", vmax=350, grade_lim=12.5, grade_lab="12.5‰",
-                 r_min="6,100 m", r_std=6100, std="복선 고속철도(밤에는 화물)"),
-      "동부": dict(id="east", title="동해선 축", code="K3", vmax=260, grade_lim=12.5, grade_lab="12.5‰",
-                 r_min="2,900 m", r_std=2900, std="복선 고속철도(260 km/h, 여객·화물)")}
+AX = {"서부": dict(id="west", title="경의고속철도", code="K1", vmax=350, grade_lim=35.0, grade_lab="35‰",
+                 r_min="6,100 m", r_std=6100, std="여객전용 복선 고속철도"),
+      "동부": dict(id="east", title="동해선 축", code="K3", vmax=260, grade_lim=35.0, grade_lab="35‰",
+                 r_min="2,900 m", r_std=2900, std="여객전용 복선 고속철도(260 km/h)")}
 TYPE_NOTE = [("토공 위주", "터널·교량 후보가 연장의 10% 미만"), ("일반", "터널·교량 후보 10~25%"),
              ("터널·교량 혼합", "터널·교량 후보 합계 25% 이상(둘 다 25% 미만이거나 둘 다 25% 이상)"),
              ("터널 집중", "터널 후보만 25% 이상"), ("교량 집중", "교량 후보만 25% 이상")]

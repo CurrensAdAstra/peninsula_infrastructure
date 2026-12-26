@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.17</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.17: 선형 대안(경의고속철도·동해선 축), 채택 선형 51개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.18</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.18: 선형 대안(경의고속철도·동해선 축), 채택 선형 51개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -128,7 +128,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .xsec .dim{font-size:11.5px;fill:#52606d}
 .gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.17</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.18</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <h1>철로 구성: 고속철도·일반철도·고속도로</h1>
@@ -140,17 +140,17 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <div class="lane" role="img" aria-label="축별 구성: 서부축 고속철도와 고속도로 각 372.3 km, 동부축 고속철도와 고속도로 각 657.4 km. 일반철도는 두 축 모두 기존선"><div class="ax">서부축 · 군사분계선–신의주</div><div>고속철도</div><div class="bar"><i style="width:56.6%;background:#5b3fd1"></i></div><div class="v">372.3 km</div><div>일반철도</div><div class="bar"><i class="none" style="width:56.6%"></i></div><div class="v">기존선</div><div>고속도로</div><div class="bar"><i style="width:56.6%;background:#5f6b78"></i></div><div class="v">372.3 km</div><div class="ax">동부축 · 군사분계선–두만강 국경</div><div>고속철도</div><div class="bar"><i style="width:100.0%;background:#5b3fd1"></i></div><div class="v">657.4 km</div><div>일반철도</div><div class="bar"><i class="none" style="width:100.0%"></i></div><div class="v">기존선</div><div>고속도로</div><div class="bar"><i style="width:100.0%;background:#5f6b78"></i></div><div class="v">657.4 km</div></div>
 <div class="tw"><table class="cmx"><thead><tr><th>축</th><th>고속철도(신설)</th><th>일반철도</th><th>고속도로(신설)</th></tr></thead><tbody>
 <tr><td><b>서부축</b><small>군사분계선–신의주</small></td>
-<td><b>372.3 km</b><small>경의고속철도 · 복선 · 최고 350 km/h · 밤에는 화물 · 17.19조 원</small></td>
-<td class="no">새로 놓지 않음<small>기존 평부선·평의선이 일반열차를 맡습니다. 개량은 이 계획 범위 밖입니다</small></td>
+<td><b>372.3 km</b><small>경의고속철도 · 여객전용 복선 · 최고 350 km/h · 17.19조 원</small></td>
+<td class="no">새로 놓지 않음<small>기존 평부선·평의선이 화물·일반열차를 맡습니다. 개량은 이 계획 범위 밖입니다</small></td>
 <td><b>372.3 km</b><small>왕복 4차로 · 철도와 나란히 · 19.49조 원</small></td></tr>
 <tr><td><b>동부축</b><small>군사분계선–두만강 국경</small></td>
-<td><b>657.4 km</b><small>동해선 축 · 복선 · 최고 260 km/h(준고속) · 여객·화물 · 32.63조 원</small></td>
-<td class="no">새로 놓지 않음<small>기존 금강산청년선·강원선·평라선·함북선이 일반열차를 맡습니다</small></td>
+<td><b>657.4 km</b><small>동해선 축 · 여객전용 복선 · 최고 260 km/h(준고속) · 32.63조 원</small></td>
+<td class="no">새로 놓지 않음<small>기존 금강산청년선·강원선·평라선·함북선이 화물·일반열차를 맡습니다</small></td>
 <td><b>657.4 km</b><small>왕복 4차로 · 철도와 나란히 · 38.96조 원</small></td></tr>
 <tr><td><b>합계</b></td><td><b>1,029.7 km</b><small>49.82조 원</small></td><td class="no">신설 0 km</td>
 <td><b>1,029.7 km</b><small>58.46조 원</small></td></tr>
 </tbody></table></div>
-<p class="meta">금액은 예비비를 붙이기 전 값입니다. 철도 49.82 + 고속도로 58.46 + 전력·통신·가설·물류 25.00 + 국제연결 0.34 + 예비비 26.72 = 160.35조 원.
+<p class="meta">금액은 예비비를 붙이기 전 값입니다. 철도 49.82 + 고속도로 58.46 + 전력·통신·가설·물류 25.00 + 국제연결 0.34 + 예비비 26.73 = 160.35조 원.
 남측 구간(광명–도라산, 제진–군사분계선)은 기존선을 쓰므로 여기에 없습니다. 동부축은 최고 260 km/h라 남한 분류로는 준고속철도에 해당하지만, 새로 놓는 복선은 모두 고속철도 쪽에 적었습니다(v0.3.17).</p>
 
 <h2 id="layout">회랑 배치: 고속도로와 복선 고속철도를 나란히</h2>
@@ -167,58 +167,57 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr><td><b>나란히 놓는 구간</b></td><td class="n">299.3 km</td><td class="n">632.0 km</td><td>위 표준 단면. 도로는 한 공구 안에서 철도의 같은 쪽에 둡니다(엇갈려 넘는 구조물을 줄임)</td></tr>
 <tr><td>그중 기존 고속도로 옆</td><td class="n">43.1 km</td><td class="n">0.0 km</td><td>순안–신안주는 평양–향산 고속도로(AH1) 옆에 철도를 붙입니다. 도로는 기존 것을 넓혀 씁니다</td></tr>
 <tr><td>시가지(기존 철도 자리)</td><td class="n">73.0 km</td><td class="n">25.4 km</td><td>철도는 기존 선로 자리를 넓혀 다시 짓고, 고속도로는 시가지 밖으로 돌립니다. 나란히 놓지 않습니다</td></tr>
-<tr><td>교량 후보</td><td class="n">28.8 km</td><td class="n">104.3 km</td><td>도로교와 철도교를 따로 세워 나란히 놓습니다. 고속철도는 처짐·진동 기준이 달라 상부를 함께 쓰지 않습니다</td></tr>
-<tr><td>터널 후보</td><td class="n">11.1 km</td><td class="n">93.1 km</td><td>철도 복선 터널 1개와 도로 터널 2개를 따로 뚫습니다. 피난 연결통로는 함께 씁니다</td></tr>
+<tr><td>교량 후보</td><td class="n">16.8 km</td><td class="n">82.5 km</td><td>도로교와 철도교를 따로 세워 나란히 놓습니다. 고속철도는 처짐·진동 기준이 달라 상부를 함께 쓰지 않습니다</td></tr>
+<tr><td>터널 후보</td><td class="n">5.6 km</td><td class="n">49.6 km</td><td>철도 복선 터널 1개와 도로 터널 2개를 따로 뚫습니다. 피난 연결통로는 함께 씁니다</td></tr>
 </tbody></table></div>
 <p class="meta">나란히 놓으면 용지·가설도로·배수·통합관로·유지보수 진입로를 함께 쓸 수 있고, 고속도로 노반을 먼저 닦아 철도 공사의 운반로로 쓸 수 있습니다.
-대신 도로가 철도의 완만한 기울기(12.5‰)와 큰 곡선을 따라가므로 도로만 놓을 때보다 흙일이 늘 수 있습니다. 교량·터널 길이는 철도 기준 값이며 도로 구조물은 따로 계산하지 않았습니다.</p>
+대신 도로가 철도의 큰 곡선을 따라가므로 도로만 놓을 때보다 흙일이 늘 수 있습니다. 교량·터널 길이는 철도 기준 값이며 도로 구조물은 따로 계산하지 않았습니다.</p>
 
 <h2 id="hsr" style="color:#5b3fd1">고속철도</h2>
 <h3>서부축: 경의고속철도</h3>
-<p class="sec-lead">군사분계선에서 개성·평양을 거쳐 신의주까지 갑니다. 밤에는 장거리 화물열차도 이 선로를 씁니다. <a href="lines.html#west">노선 상세</a></p>
+<p class="sec-lead">군사분계선에서 개성·평양을 거쳐 신의주까지 갑니다. 여객열차만 다닙니다. <a href="lines.html#west">노선 상세</a></p>
 <div class="tw"><table class="spec"><tbody>
 <tr><th>구간·연장</th><td>군사분계선–신의주 372.3 km, 공구 18개</td></tr>
 <tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
-<tr><th>쓰임</th><td>낮에는 여객열차, 밤에는 화물열차(v0.3.14)</td></tr>
+<tr><th>쓰임</th><td>여객전용(v0.3.18). 화물·일반열차는 기존선</td></tr>
 <tr><th>최고속도</th><td>350 km/h</td></tr>
 <tr><th>최소 곡선반경</th><td>신설 구간 6,100 m. 시가지의 기존 철도 자리 73.0 km는 기존 곡선을 따라 속도를 줄입니다</td></tr>
-<tr><th>최대 기울기</th><td>12.5‰(화물열차 고려)</td></tr>
+<tr><th>최대 기울기</th><td>35‰(여객전용)</td></tr>
 <tr><th>역</th><td>7곳: 개성 · 사리원 · 평양 · 순안(평양국제공항) · 신안주 · 정주 · 신의주</td></tr>
 <tr><th>소요시간</th><td>모든 역 정차 118분, 정차 없이 71분</td></tr>
-<tr><th>터널·교량 후보</th><td>터널 11.1 km · 교량 28.8 km(연장의 11%)</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 5.6 km · 교량 16.8 km(연장의 6%)</td></tr>
 <tr><th>전력·유지보수</th><td>변전소 10곳 · 관리소 10곳</td></tr>
 <tr><th>철도 사업비</th><td>17.19조 원(예비비 전, km당 462억 원)</td></tr>
 <tr><th>연결</th><td>남쪽은 기존 경의선·경부고속선(광명–도라산), 북쪽은 신의주에서 중국 단둥</td></tr>
 </tbody></table></div>
 
 <h3>동부축: 동해선 축</h3>
-<p class="sec-lead">군사분계선에서 원산·청진을 거쳐 두만강 국경까지 갑니다. 최고 260 km/h(KTX-이음)이고 여객열차와 화물열차가 함께 씁니다. <a href="lines.html#east">노선 상세</a></p>
+<p class="sec-lead">군사분계선에서 원산·청진을 거쳐 두만강 국경까지 갑니다. 최고 260 km/h(KTX-이음)이고 여객열차만 다닙니다. <a href="lines.html#east">노선 상세</a></p>
 <div class="tw"><table class="spec"><tbody>
 <tr><th>구간·연장</th><td>군사분계선–두만강 국경 657.4 km, 공구 33개</td></tr>
 <tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
-<tr><th>쓰임</th><td>여객·화물 혼용</td></tr>
+<tr><th>쓰임</th><td>여객전용(v0.3.18). 화물·일반열차는 기존선</td></tr>
 <tr><th>최고속도</th><td>260 km/h(KTX-이음의 최고속도, v0.3.15). 가장 급한 곡선(반경 2,900 m)에서는 약 253 km/h로 줄입니다</td></tr>
 <tr><th>최소 곡선반경</th><td>신설 구간 2,900 m. 시가지의 기존 철도 자리 25.4 km는 기존 곡선을 따릅니다</td></tr>
-<tr><th>최대 기울기</th><td>12.5‰(화물열차 고려)</td></tr>
+<tr><th>최대 기울기</th><td>35‰(여객전용)</td></tr>
 <tr><th>역</th><td>6곳: 고성 · 원산 · 함흥 · 단천 · 청진 · 라선</td></tr>
 <tr><th>소요시간</th><td>모든 역 정차 186분, 정차 없이 155분</td></tr>
-<tr><th>터널·교량 후보</th><td>터널 93.1 km · 교량 104.3 km(연장의 30%)</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 49.6 km · 교량 82.5 km(연장의 20%)</td></tr>
 <tr><th>전력·유지보수</th><td>변전소 17곳 · 관리소 15곳</td></tr>
 <tr><th>철도 사업비</th><td>32.63조 원(예비비 전, km당 496억 원)</td></tr>
 <tr><th>연결</th><td>남쪽은 공사 중인 동해북부선(강릉–제진, 단선), 북쪽은 두만강에서 러시아 하산(궤간 1,520 mm와 접속)</td></tr>
 </tbody></table></div>
 <h2 id="conv" style="color:#008f75">일반철도: 기존선</h2>
-<p class="sec-lead">일반철도는 새로 놓지 않습니다. 북측에는 이미 일반철도망이 있으므로(서부 평부선·평의선, 동부 금강산청년선·강원선·평라선·함북선), 새로 놓는 복선은 고속철도로 하고 일반열차는 기존선이 맡습니다(v0.3.17).
+<p class="sec-lead">일반철도는 새로 놓지 않습니다. 북측에는 이미 일반철도망이 있으므로(서부 평부선·평의선, 동부 금강산청년선·강원선·평라선·함북선), 새로 놓는 복선은 고속철도로 하고 화물열차와 일반열차는 기존선이 맡습니다(v0.3.18).
 기존선의 상태 조사와 개량은 이 계획의 범위와 사업비에 들어 있지 않습니다.</p>
-<h3 id="share">서부축: 화물열차를 어디에 실을 것인가</h3>
-<p><b>장거리 화물은 경의고속철도를 함께 쓰기로 정했습니다(v0.3.14).</b> 기존 경의선(평부선·평의선)은 낡아서 당장 무거운 화물열차를 싣기 어렵다고 보고, 비용을 가장 적게 들이는 방법으로 고속철도를 함께 씁니다.
-낮에는 여객열차가, 밤에는 화물열차가 다닙니다. 기존선을 개량해 화물을 옮기면 고속철도를 여객전용 기울기(35‰)로 낮출 수 있는데, 이 비교는 아직 하지 않았습니다.</p>
-<div class="tw"><table><thead><tr><th>방법</th><th class="n">더 드는 돈</th><th>내용</th></tr></thead><tbody>
-<tr><td><b>함께 쓰기</b>(채택)</td><td class="n">약 0.31조 원</td><td>같은 선형을 화물열차가 오를 수 있는 기울기 12.5‰로 놓습니다. 여객전용 35‰일 때보다 터널 후보가 5.6 km에서 11.1 km로, 교량 후보가 16.8 km에서 28.8 km로 늘어납니다(노반·궤도 공사비 5.06 → 5.37조 원, 터널 기준 깎기 50 m).</td></tr>
-<tr><td>일반철도를 따로 놓기</td><td class="n">약 20.6조 원</td><td>복선전철 372 km를 한 줄 더 놓습니다(경의고속철도와 같은 단가, 예비비 포함으로 어림).</td></tr>
+<h3 id="share">화물열차를 어디에 실을 것인가</h3>
+<p><b>화물열차는 기존선이 맡습니다(v0.3.18).</b> 북측에 쓰는 철로가 이미 있으므로 새로 놓는 선로는 전부 여객전용 고속철도로 합니다. v0.3.14~17에서는 경의고속철도를 밤에 화물열차와 함께 쓰기로 했었습니다.</p>
+<div class="tw"><table><thead><tr><th>방법</th><th>기울기</th><th class="n">경의 터널·교량 후보</th><th class="n">동해선 터널·교량 후보</th><th class="n">노반·궤도 공사비</th></tr></thead><tbody>
+<tr><td><b>여객전용, 화물은 기존선</b>(채택)</td><td>35‰</td><td class="n">5.6 · 16.8 km</td><td class="n">49.6 · 82.5 km</td><td class="n">15.48조 원</td></tr>
+<tr><td>화물과 함께 쓰기(종전)</td><td>12.5‰</td><td class="n">11.1 · 28.8 km</td><td class="n">93.1 · 104.3 km</td><td class="n">16.64조 원</td></tr>
 </tbody></table></div>
-<div class="gap"><b>함께 쓰면 생기는 제약.</b> 밤 시간은 보통 선로 유지보수에 쓰므로 화물열차와 시간을 나눠야 합니다. 고속용으로 기울인 곡선(캔트)은 느린 화물열차에 맞지 않을 수 있고, 무거운 화물열차는 궤도 보수 주기를 줄입니다.
-완행 여객열차를 낮에 섞으면 고속열차 선로용량이 줄어듭니다. 선로용량과 야간 운영 계획은 계산하지 않았습니다.</div>
+<div class="gap"><b>이 결정이 기대는 것.</b> 기존선이 화물을 실어 나를 수 있어야 합니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>).
+기존선 개량비는 이 계획의 사업비에 없습니다. 기본 사업비는 km당 단가 방식이라 기울기를 바꿔도 달라지지 않고, 위 표의 노반·궤도 공사비(대안 비교용)만 줄어듭니다.</div>
 
 <h2 id="road" style="color:#5f6b78">고속도로</h2>
 <p class="sec-lead">두 축 모두에 있습니다. 철도와 <a href="#layout">나란히</a> 같은 길이로 지난다고 가정했고, 도로만의 선형은 아직 만들지 않았습니다.</p>
@@ -234,15 +233,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 
 <h2 id="limit">한계와 남은 일</h2>
 <ul class="caveat">
-<li><b>낮 여객·밤 화물 운영을 검증하지 않았습니다.</b> 선로용량, 야간 유지보수 시간, 화물역 위치, 곡선 기울임과 화물열차의 적합성이 남아 있습니다.</li>
 <li><b>두 고속철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
 <li><b>고속도로 선형이 없습니다.</b> 철도 선형의 길이를 그대로 빌렸습니다. 도로 선형을 따로 만들면 연장과 사업비가 달라집니다.</li>
-<li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다. 화물열차와 섞였을 때의 선로용량은 보지 않았습니다.</li>
+<li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다.</li>
 <li><b>회랑 배치의 치수는 가정입니다.</b> 고속도로 23.4 m, 고속철도 노반 14.0 m, 완충 10 m는 남한의 일반적인 값을 빌린 것이며 설계기준과 하나씩 대조하지 않았습니다. 도로를 철도의 어느 쪽에 둘지, 나들목과 역이 만나는 곳의 배치는 정하지 않았습니다.</li>
-<li><b>기존 일반철도의 상태를 모릅니다.</b> 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았습니다.</li>
+<li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>
 </ul>
-<p class="meta">개념계획 v0.3.17 · 2026-12-26. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
+<p class="meta">개념계획 v0.3.18 · 2026-12-26. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
 </main>
-<footer><div class="in">개념계획 v0.3.17 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.18 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>
