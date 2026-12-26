@@ -15,6 +15,7 @@
 | `alternatives_tradeoff.svg` | 직선화 정도(λ)에 따른 연장과 노반·궤도 공사비 |
 | `line_west.svg`, `line_east.svg` | 채택 경로 상세도: 음영기복(Copernicus GLO-90), 터널·교량 후보 구간, 대하천 교차, 50 km 거리표, 미경유 도시 |
 | `lots.geojson` | 채택 선형 공구 50개(K1-01~18, K3-01~32)의 선. 속성: 공구 이름, 위치(km), 시점·종점 이름, 유형, 터널·교량 후보 연장, 하천 교차 수, 노반·궤도 공사비, 개략 사업비. 전체 속성은 `data/lot_register.csv` |
+| `facilities.geojson` | 변전소·구분소·보조구분소·관리소 배치 후보(점). 속성은 `data/facility_register.csv`와 같다 |
 | `lot_maps/<공구>.svg` | 공구별 위치도: 음영기복, OSM 하천·기존 철도·지명, 터널·교량 후보, 대·중하천 교차, 5 km 거리표, 경위도 눈금(WGS84) |
 | `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다. 선형 대안은 레이어 목록에서 켜고 끈다. `map.html#west`, `#east`로 열면 채택 경로로, `map.html#K1-05`처럼 공구 ID로 열면 그 공구로 확대한다 |
 | `map_data.js` | 대화형 지도의 주제도 데이터(참조선·공구·하천 교차·경계) |
@@ -56,6 +57,7 @@ export PI_CACHE=/tmp/pi_cache    # 원본 다운로드 캐시(약 30 MB)
 .venv/bin/python scripts/03_packages_rivers_terrain.py   # HydroRIVERS 90 MB 내려받은 뒤 한반도만 남김
 .venv/bin/python scripts/03b_alignment_alternatives.py    # DEM 원격 판독, 수 분 소요
 .venv/bin/python scripts/03c_lots.py                     # 채택 선형 공구 분할(03b의 100 m 측점 사용)
+.venv/bin/python scripts/03d_facilities.py               # 변전소·구분소·관리소 배치 후보(간격 규칙)
 .venv/bin/python scripts/04_maps.py                      # Natural Earth 배경(5 MB) 자동 다운로드, 상세도 음영기복용 DEM 축소판 원격 판독
 .venv/bin/python scripts/04b_lot_maps.py                 # 공구별 위치도(DEM 원격 판독)
 .venv/bin/python scripts/05_build_model.py

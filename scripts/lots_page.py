@@ -114,6 +114,21 @@ def load():
     return reg, st, xs, pts
 
 
+_FAC = None
+
+
+def fac_text(lot_id):
+    """이 공구에 놓인 변전소·구분소·관리소(03d). 파일이 없으면 빈 값."""
+    global _FAC
+    if _FAC is None:
+        f = DATA / "facility_register.csv"
+        _FAC = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=["lot_id"])
+    g = _FAC[_FAC.lot_id == lot_id]
+    if not len(g):
+        return "없음"
+    return " · ".join(f"{q.name if q.kind in ('변전소', '관리소') else q.kind}({q.facility_id}, {q.km:,.1f} km)" for q in g.itertuples())
+
+
 def lot_name(r):
     """공구 이름(예: 광명공구)."""
     return r.lot_name
@@ -327,6 +342,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
            ("종점", f"{r.to_name} · {r.km_to:,.1f} km · {r.end_lat:.4f}°N {r.end_lon:.4f}°E"),
            ("가까운 시·읍(5 km 안)", r.places or "없음"),
            ("유형", f"{r.lot_type} — {dict(TYPE_NOTE)[r.lot_type]}"),
+           ("변전소·관리소", fac_text(r.lot_id)),
            ("단계", f"{r.gate} · {r.status}")]
     geo = [("지형 구분", f"평지 {r.terrain_flat:.0%} · 구릉 {r.terrain_hill:.0%} · 산지 {r.terrain_mount:.0%}(1 km 구간 기복 중앙값 {r.relief_median_m:.0f} m)"),
            ("지반고", f"{r.ground_min_m:,.0f}~{r.ground_max_m:,.0f} m"),

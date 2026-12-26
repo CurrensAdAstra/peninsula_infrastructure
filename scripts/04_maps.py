@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.9</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.10</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -437,7 +437,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.9)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.10)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -455,7 +455,7 @@ HTML = r"""<!DOCTYPE html>
   지형 구분은 참조선 ±1 km, 1 km 구간 기복 기준(평지 &lt;30 m, 구릉 30–100 m, 산지 ≥100 m) 선별값.</p>
 </div>
 <script>
-const {REF,PK,RX,BD,CITIES,ALT,LOTS}=window.MAPDATA, B=window.BASEMAP;
+const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC}=window.MAPDATA, B=window.BASEMAP;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AXIS={"서부":"#5b3fd1","동부":"#008f75"}, TER={"평지":"#e99a66","구릉":"#cf5f22","산지":"#8f3812"};
 const RIV={"소하천":["#84b9f3",3],"중하천":["#257de0",5],"대하천":["#0e3d7e",8]};
@@ -530,16 +530,25 @@ const lotLine=L.geoJSON(LOTS||{type:'FeatureCollection',features:[]},{style:{col
 const lotEnds=L.layerGroup((LOTS?LOTS.features:[]).map(f=>{const c=f.geometry.coordinates[0];
   return L.circleMarker([c[1],c[0]],{radius:3.2,color:AXIS[f.properties.axis],weight:1.6,fillColor:'#fff',fillOpacity:1,interactive:false});}));
 const lots=L.layerGroup([lotEnds,lotLine]);
+// 변전소·구분소·관리소 배치 후보(03d). 보조구분소는 줌 9 이상에서만 보인다
+const FACS={'변전소':['#b4451f',6],'구분소':['#1f5fa8',4.5],'보조구분소':['#6b7480',2.5],'관리소':['#191919',5.5]};
+const facs=L.layerGroup((FAC?FAC.features:[]).map(f=>{const p=f.properties,[c,r]=FACS[p.kind],g=f.geometry.coordinates;
+  const m=L.circleMarker([g[1],g[0]],{radius:r,color:p.kind==='관리소'?c:'#fff',weight:p.kind==='관리소'?2:1.2,fillColor:p.kind==='관리소'?'#fff':c,fillOpacity:1});
+  m.kind=p.kind;m.bindPopup(`<b>${esc(p.name)}</b> · ${p.facility_id}<br>${p.kind} · ${p.km} km · ${esc(p.site)}<br>공구 <a href="lot-${p.lot_id}.html" target="_top">${p.lot_id} ${esc(p.lot_name)}</a><br><a href="facilities.html" target="_top">배치 기준 보기</a>`);
+  m.bindTooltip(p.kind+' '+p.facility_id,{sticky:true});return m;}));
+function styleFac(){const z=map.getZoom();facs.eachLayer(l=>{if(l.kind==='보조구분소'){const h=z<9;l.setStyle({opacity:h?0:1,fillOpacity:h?0:1});}});}
+map.on('zoomend',styleFac);
 [placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3,lots].forEach(l=>l.addTo(map));
 // 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
-  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
+  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'변전소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=
   Object.entries(AXIS).map(([k,c])=>`<span class="sw" style="background:${c}"></span>${k}축 철도 참조선`).join('<br>')+
   '<br><span class="sw" style="background:#6b7480"></span>도로 참조선<br>'+
   `<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도 경로안(해주 미경유)<br>`+
   `<span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축(AH6) 경로안(함흥 미경유)<br>`+
   '<span class="dot" style="background:#fff;border:1.6px solid #191919;width:8px;height:8px"></span>선형 공구 경계(선을 누르면 상세)<br>'+
+  '<span class="dot" style="background:#b4451f;width:10px;height:10px"></span>변전소 · <span class="dot" style="background:#1f5fa8;width:8px;height:8px"></span>구분소 · <span class="dot" style="background:#fff;border:2px solid #191919;width:9px;height:9px"></span>관리소(레이어에서 켜기)<br>'+
   '<span class="sw" style="background:repeating-linear-gradient(90deg,#f47230 0 7px,transparent 7px 11px)"></span>최대 직선화(λ=0, 레이어에서 켜기)<br>'+
   Object.entries(TER).map(([k,c])=>`<span class="sw" style="background:${c};height:7px"></span>공구 지형: ${k}`).join('<br>')+'<br>'+
   [['대하천','≥1,000 km²'],['중하천','100–1,000 km²'],['소하천','10–100 km²']].map(([k,t])=>{const [c,r]=RIV[k];
@@ -827,6 +836,7 @@ def html(ne, ref, pk, rx, bd, pts):
                 BD=json.loads(bd[["geometry"]].to_json(drop_id=True)),
                 ALT=alt_json(),
                 LOTS=json.loads((GIS / "lots.geojson").read_text(encoding="utf-8")) if (GIS / "lots.geojson").exists() else None,
+                FAC=json.loads((GIS / "facilities.geojson").read_text(encoding="utf-8")) if (GIS / "facilities.geojson").exists() else None,
                 CITIES=[[n, round(x, 4), round(y, 4)] for n, (x, y) in pts.items()])
     (GIS / "map_data.js").write_text(
         "window.MAPDATA=" + json.dumps(_rnd(data, 5), ensure_ascii=False) + ";\n", encoding="utf-8")

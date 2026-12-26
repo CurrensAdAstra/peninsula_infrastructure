@@ -16,11 +16,12 @@ from render import BASE_CSS, DATE, VERSION, md_to_html
 import lines_page
 import lots_page
 import tunnels_page
+import facilities_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("map.html", "지도"), ("plan.html", "기본계획"),
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("plan.html", "기본계획"),
        ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
@@ -184,6 +185,7 @@ def index():
         ("downloads/lot_register.csv", "선형 공구 표", "채택 선형(K1·K3)을 나눈 공구: 공구명, 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비, 개략 사업비"),
         ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
         ("downloads/tunnel_register.csv", "터널 후보 목록", "터널별 위치, 연장, 입·출구 좌표와 표고, 기울기, 토피, 곡선반경, 공사비"),
+        ("downloads/facility_register.csv", "변전소·구분소·관리소 배치", "시설별 위치(km), 공구, 좌표, 지반고, 자리 구분"),
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
         ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
         ("downloads/lots.geojson", "선형 공구(GeoJSON)", "채택 선형 공구별 선 — QGIS에서 열기"),
@@ -228,6 +230,8 @@ def index():
            ("안주 일대", "신안주에서 꺾음", f"평양–정주 직결보다 {k1.length_km - k1a.length_km:,.1f} km 길고 {k1.cost_struct_tn - k1a.cost_struct_tn:,.2f}조 원 더 들지만 신안주를 지납니다."),
            ("함흥", "경유하지 않음", f"함흥역 경유안보다 {hv.length_km - k3.length_km:,.1f} km 짧고 {hv.run_min_200 - k3.run_min_200:,.0f}분 빠릅니다. 노반·궤도 공사비는 {hv_dc:,.2f}조 원 더 듭니다. 함흥 시가지는 역 위치 검토에서 잇습니다."),
            ("역", "최소한으로 둠", "북측 역은 경의고속철도 6곳(개성·사리원·평양·신안주·정주·신의주), 동해선 축 4곳(고성·원산·청진·라선)입니다. 그 사이에 역을 더 두지 않습니다."),
+           ("황해도 태양광", "대규모 발전단지 설치", "쌀 생산은 남쪽이 더 많고 이 지역 농지의 지력 회복을 기대하기 어렵다고 보아, 농지 복구보다 발전 용지로 씁니다. 규모와 사업비는 정하지 않았습니다."),
+           ("변전소·관리소", "배치 후보를 잡음", "전철 변전소 25곳과 유지보수 관리소 24곳입니다. <a href=\"facilities.html\">배치 보기</a>"),
            ("사리원·원산", "경유", "사리원은 비용이 가장 낮은 통로에, 원산은 지형상 모든 선형이 지나는 자리에 있습니다."),
            ("국경", "두만강 국경과 단둥 연결 포함", f"라선–두만강 국경 {bx['length_km']:,.1f} km({bx['total']:,.2f}조 원)와 신의주–단둥 국제연결({intl['total']:,.2f}조 원)이 사업비에 들어 있습니다.")]
     drows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in dec)
@@ -288,6 +292,7 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <a class="card" href="lines.html"><b>노선 상세</b><span>두 노선의 구간별 지형, 종단면도, 터널·교량 후보, 하천, 남측 구간, 국경 연결, 대안 비교</span></a>
 <a class="card" href="lots.html"><b>공구 50개</b><span>공구마다 위치도, 좌표, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
 <a class="card" href="tunnels.html"><b>터널</b><span>터널 후보의 길이·토피·기울기·입출구 좌표, 설계 가정, 방재 기준</span></a>
+<a class="card" href="facilities.html"><b>변전소·관리소</b><span>전철 변전소·구분소와 유지보수 관리소의 배치 후보, 좌표, 배치 기준</span></a>
 <a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증</span></a>
 <a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5)과 검증 과제 V01~V08</span></a>
 <a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준, 공종 단가, 남측 시설 현황</span></a>
@@ -340,6 +345,8 @@ def main():
     (SITE / "lots.html").write_text(page(f"공구 구성: 경의고속철도·동해선 축 — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
     tb_, th_ = tunnels_page.build(VERSION, DATE)
     (SITE / "tunnels.html").write_text(page(f"터널 후보 제원: 경의고속철도·동해선 축 — {VERSION}", tb_, "tunnels.html", th_), encoding="utf-8")
+    fb_, fh_ = facilities_page.build(VERSION, DATE)
+    (SITE / "facilities.html").write_text(page(f"변전소·관리소 배치: 경의고속철도·동해선 축 — {VERSION}", fb_, "facilities.html", fh_), encoding="utf-8")
     lots_page.write_downloads(SITE / "downloads" / "lots")
     for fname, title, lb, lh in lots_page.build_all(VERSION, DATE):
         (SITE / fname).write_text(page(f"{title} — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
@@ -359,7 +366,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", GIS / "facilities.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())
