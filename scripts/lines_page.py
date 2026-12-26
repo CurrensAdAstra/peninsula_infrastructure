@@ -1,6 +1,6 @@
 """노선 상세 페이지(site/lines.html) 본문 생성: 경의고속철도(서부)와 동해선 축(동부)의 채택 경로.
 
-입력: data/alignment_alternatives.csv(·_legs), alignment_structures.csv, alignment_crossings.csv,
+입력: data/alignment_alternatives.csv(·_legs), alignment_structures.csv, alignment_crossings.csv, lot_register.csv,
       alignment_profiles.json, gis/line_west.svg·line_east.svg(04 산출)
 07_build_site.py가 불러 쓴다.
 """
@@ -117,8 +117,13 @@ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
 function fmt(v,d){return v.toLocaleString('ko-KR',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});}
 document.querySelectorAll('.prof').forEach(box=>{
   const D=window.PROFILES[box.dataset.axis], svg=box.querySelector('svg'), tip=box.querySelector('.tip');
-  const X=D.x, Z=D.z, P=D.p, n=X.length, xmax=X[n-1];
-  const ymax=Math.ceil(Math.max(...Z,...P)*1.08/50)*50||50;
+  const X=D.x, Z=D.z, P=D.p, n=X.length, xmin=X[0], xmax=X[n-1], span=xmax-xmin;
+  // 공구 종단면(D.fit)은 표고 범위에 맞춰 세로축을 잡는다. 노선 전체는 0 m부터.
+  const zlo=Math.min(...Z,...P), zhi=Math.max(...Z,...P);
+  const fstep=(zhi-zlo)>600?200:((zhi-zlo)>250?100:((zhi-zlo)>100?50:25));
+  const ymin=D.fit?Math.max(0,Math.floor((zlo-fstep*.3)/fstep)*fstep):0;
+  const ymax=D.fit?Math.max(Math.ceil((zhi+fstep*.3)/fstep)*fstep,ymin+fstep*2):(Math.ceil(zhi*1.08/50)*50||50);
+  const rtol=D.rtol||1.5;
   function inRun(x){return D.runs.find(r=>x>=r[1]&&x<=r[2]);}
   function legOf(x){return (D.legs.find(l=>x>=l[1]&&x<=l[2])||D.legs[D.legs.length-1])[0];}
   function draw(){
@@ -126,28 +131,28 @@ document.querySelectorAll('.prof').forEach(box=>{
     const W=svg.clientWidth||900, Hh=svg.clientHeight||300, m={l:46,r:12,t:36,b:30};
     svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
     const iw=W-m.l-m.r, ih=Hh-m.t-m.b;
-    const sx=x=>m.l+x/xmax*iw, sy=y=>m.t+ih-y/ymax*ih;
+    const sx=x=>m.l+(x-xmin)/span*iw, sy=y=>m.t+ih-(y-ymin)/(ymax-ymin)*ih;
     const g=el('g',{},svg);
     // 격자·축
-    const step=ymax>600?200:(ymax>250?100:50);
-    for(let y=0;y<=ymax;y+=step){el('line',{x1:m.l,x2:m.l+iw,y1:sy(y),y2:sy(y),stroke:'#e7e7e7','stroke-width':1},g);
+    const step=D.fit?fstep:(ymax>600?200:(ymax>250?100:50));
+    for(let y=ymin;y<=ymax;y+=step){el('line',{x1:m.l,x2:m.l+iw,y1:sy(y),y2:sy(y),stroke:'#e7e7e7','stroke-width':1},g);
       const t=el('text',{x:m.l-6,y:sy(y)+4,'text-anchor':'end','font-size':11,fill:'#666'},g);t.textContent=fmt(y)+(y===ymax?' m':'');}
-    const xs=xmax>500?100:50;
-    for(let x=0;x<=xmax;x+=xs){const t=el('text',{x:sx(x),y:m.t+ih+18,'text-anchor':'middle','font-size':11,fill:'#666'},g);t.textContent=x+' km';}
+    const xs=span>500?100:(span>150?50:(span>60?10:(span>25?5:2)));
+    for(let x=Math.ceil(xmin/xs)*xs;x<=xmax;x+=xs){const t=el('text',{x:sx(x),y:m.t+ih+18,'text-anchor':'middle','font-size':11,fill:'#666'},g);t.textContent=x+' km';}
     // 터널·교량 후보 띠
     D.runs.forEach(r=>{const c=D.colors[r[0]];const x0=sx(r[1]),w=Math.max(sx(r[2])-x0,1);
       el('rect',{x:x0,y:m.t,width:w,height:ih,fill:c,'fill-opacity':r[0]==='터널 후보'?0.13:0.22},g);
       el('rect',{x:x0,y:m.t+ih-5,width:w,height:5,fill:c},g);});
     // 지반고(면)와 계획 종단선
-    let d=`M${sx(X[0])},${sy(0)}`;for(let i=0;i<n;i++)d+=`L${sx(X[i])},${sy(Math.max(Z[i],0))}`;d+=`L${sx(X[n-1])},${sy(0)}Z`;
+    let d=`M${sx(X[0])},${sy(ymin)}`;for(let i=0;i<n;i++)d+=`L${sx(X[i])},${sy(Math.max(Z[i],ymin))}`;d+=`L${sx(X[n-1])},${sy(ymin)}Z`;
     el('path',{d,fill:'#e3e8ec',stroke:'#9aa5b1','stroke-width':1},g);
     let q='';for(let i=0;i<n;i++)q+=(i?'L':'M')+sx(X[i])+','+sy(P[i]);
     el('path',{d:q,fill:'none',stroke:D.color,'stroke-width':2,'stroke-linejoin':'round'},g);
-    el('line',{x1:m.l,x2:m.l+iw,y1:sy(0),y2:sy(0),stroke:'#c2c2c2'},g);
+    el('line',{x1:m.l,x2:m.l+iw,y1:sy(ymin),y2:sy(ymin),stroke:'#c2c2c2'},g);
     // 역(구간 경계)
     // 역 라벨이 겹치면 윗줄로 올린다(두 줄)
     const right=[-1e9,-1e9];
-    D.stations.forEach(s=>{const x=sx(s[1]);const anc=s[1]<1?'start':(s[1]>xmax-1?'end':'middle');
+    D.stations.forEach(s=>{const x=sx(s[1]);const anc=s[1]<xmin+span*.02?'start':(s[1]>xmax-span*.02?'end':'middle');
       const w=s[0].length*11.5+4, x0=anc==='start'?x:(anc==='end'?x-w:x-w/2);
       let row=right[0]<x0-6?0:(right[1]<x0-6?1:(right[0]<=right[1]?0:1));right[row]=x0+w;
       const ty=m.t-7-row*15;
@@ -160,17 +165,17 @@ document.querySelectorAll('.prof').forEach(box=>{
     const dz=el('circle',{r:4,fill:'#fff',stroke:'#637080','stroke-width':2,visibility:'hidden'},svg);
     const dp=el('circle',{r:4,fill:'#fff',stroke:D.color,'stroke-width':2,visibility:'hidden'},svg);
     const hit=el('rect',{x:m.l,y:0,width:iw,height:Hh,fill:'transparent'},svg);
-    function show(ev){const b=svg.getBoundingClientRect();const px=ev.clientX-b.left;const x=Math.min(Math.max((px-m.l)/iw*xmax,0),xmax);
+    function show(ev){const b=svg.getBoundingClientRect();const px=ev.clientX-b.left;const x=Math.min(Math.max(xmin+(px-m.l)/iw*span,xmin),xmax);
       let i=0,best=1e9;for(let k=0;k<n;k++){const dd=Math.abs(X[k]-x);if(dd<best){best=dd;i=k;}}
       const cx=sx(X[i]);[cross].forEach(e=>{e.setAttribute('x1',cx);e.setAttribute('x2',cx);e.setAttribute('visibility','visible');});
-      dz.setAttribute('cx',cx);dz.setAttribute('cy',sy(Math.max(Z[i],0)));dp.setAttribute('cx',cx);dp.setAttribute('cy',sy(P[i]));
+      dz.setAttribute('cx',cx);dz.setAttribute('cy',sy(Math.max(Z[i],ymin)));dp.setAttribute('cx',cx);dp.setAttribute('cy',sy(P[i]));
       dz.setAttribute('visibility','visible');dp.setAttribute('visibility','visible');
       const cut=Z[i]-P[i], r=inRun(X[i]);
-      const riv=D.rivers.filter(v=>Math.abs(v[1]-X[i])<1.5).map(v=>v[0]).join(', ');
+      const riv=D.rivers.filter(v=>Math.abs(v[1]-X[i])<rtol).map(v=>v[0]).join(', ');
       tip.innerHTML=`<div class="t">${fmt(X[i],1)} km · ${legOf(X[i])}</div>지반고 ${fmt(Z[i])} m · 계획고 ${fmt(P[i])} m<br>`+
         (cut>=0?`깎기 ${fmt(cut)} m`:`쌓기 ${fmt(-cut)} m`)+
         (r?`<br><b style="color:#191919">${r[0]}</b> ${fmt(r[1],1)}–${fmt(r[2],1)} km(${fmt(r[2]-r[1],1)} km, 최대 ${fmt(r[3])} m)`:'')+
-        (riv?`<br>대하천: ${riv}`:'');
+        (riv?`<br>${D.fit?'하천':'대하천'}: ${riv}`:'');
       tip.style.display='block';const bw=box.clientWidth,tw=tip.offsetWidth;let left=cx+14;if(left+tw>bw-6)left=cx-tw-14;
       tip.style.left=left+'px';tip.style.top=(m.t+30)+'px';}
     function hide(){tip.style.display='none';[cross,dz,dp].forEach(e=>e.setAttribute('visibility','hidden'));}
@@ -302,8 +307,12 @@ def _section(axis, alt, legs, st, xs, prof):
     F = _facts(axis, alt, row)
     dec = "".join(f"<li>{H.escape(d.format(**F))}</li>" for d in T["decisions"])
     # 구간 표와 설명
+    lots = pd.read_csv(DATA / "lot_register.csv")
+    lots = lots[lots.axis == axis]
     trs, descs = [], []
     for r in L.itertuples():
+        lg = lots[lots.leg == r.leg]
+        lot_links = " · ".join(f'<a href="lot-{q.lot_id}.html">{q.lot_id}</a>' for q in lg.itertuples())
         Sl = S[S.leg == r.leg]
         Xl = X[X.leg == r.leg]
         t_ = Sl[Sl.kind == "터널 후보"]
@@ -325,7 +334,8 @@ def _section(axis, alt, legs, st, xs, prof):
             bits.append("교량 후보 없음")
         descs.append(f"<h4>{H.escape(_leg_disp(r.leg))} <span class='tag'>{r.km0:,.0f}–{r.km1:,.0f} km · {r.length_km:,.1f} km</span></h4>"
                      f"<p>{' · '.join(bits)}.</p><p class='note'>하천: {H.escape(_rivers_text(Xl))}. "
-                     f"곡선 제한 주행시간 {getattr(r, tk):,.1f}분.</p>")
+                     f"곡선 제한 주행시간 {getattr(r, tk):,.1f}분.</p>"
+                     f"<p class='note'>공구 {len(lg)}개: {lot_links}</p>")
     # 긴 구조물 후보
     top = S.sort_values("length_km", ascending=False).head(10)
     tops = "".join(f"<tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:{STRUCT_COLOR[r.kind]};margin-right:6px'></span>{r.kind}</td>"
@@ -377,6 +387,7 @@ def _section(axis, alt, legs, st, xs, prof):
 <span><b style="background:#0e3d7e;width:10px"></b>대하천 교차</span></div>
 <svg></svg><div class="tip"></div></div>
 <h3>구간별 요약</h3>
+<p>경유역 사이 구간마다 약 20 km씩 공구로 나눴습니다({len(lots)}개). 공구별 위치도·종단면도·구조물 목록은 <a href="lots.html#{T['id']}">공구 구성</a>에 있습니다.</p>
 <table><thead><tr><th>구간</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">산지</th><th class="n">터널 후보(km)</th>
 <th class="n">교량 후보(km)</th><th class="n">하천 대/중/소</th><th class="n">주행(분)</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <div class="leg">{''.join(descs)}</div>

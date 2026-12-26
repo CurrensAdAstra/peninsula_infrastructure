@@ -1,6 +1,6 @@
 """GitHub Pages용 정적 사이트(site/) 생성.
 
-index.html(개요·지표·지도·다운로드), lines.html(노선 상세), plan/validation/sources.html(문서), map.html(대화형 지도)
+index.html(개요·지표·지도·다운로드), lines.html(노선 상세), lots.html·lot-*.html(선형 공구), plan/validation/sources.html(문서), map.html(대화형 지도)
 수치는 data/model_summary.json, data/segments.csv에서 읽는다.
 """
 from __future__ import annotations
@@ -14,11 +14,12 @@ import pandas as pd
 from common import DATA, GIS, ROOT
 from render import BASE_CSS, DATE, VERSION, md_to_html
 import lines_page
+import lots_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("map.html", "지도"), ("lines.html", "노선 상세"), ("plan.html", "기본계획"),
+NAV = [("index.html", "개요"), ("map.html", "지도"), ("lines.html", "노선 상세"), ("lots.html", "공구"), ("plan.html", "기본계획"),
        ("validation.html", "검증 실행계획"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
@@ -107,12 +108,17 @@ def index():
         ("downloads/package_register.csv", "공구 레지스터", "61개 공구: 위치(km), 남북 위치, 지형, 하천 교차, v0.1 ID 대응"),
         ("downloads/river_crossings.csv", "하천 교차 후보", "600곳: 유역면적, Strahler 차수, 평균유량, 규모, 공구"),
         ("downloads/reference_alignments.geojson", "참조선(GeoJSON)", "구간별 철도·도로 참조선 — QGIS에서 열기"),
-        ("downloads/alignment_alternatives.csv", "선형 대안 표", "32개 대안: 연장, 지형, 하천 교차, 터널·교량 후보, 주행시간, 노반·궤도 공사비"),
+        ("downloads/alignment_alternatives.csv", "선형 대안 표", "36개 대안: 연장, 지형, 하천 교차, 터널·교량 후보, 주행시간, 노반·궤도 공사비"),
         ("downloads/alignment_alternatives_legs.csv", "선형 대안 구간 표", "대안별 경유역 사이 구간 값"),
         ("downloads/alignment_structures.csv", "터널·교량 후보 구간", "대안·구간별 후보 구간의 위치(km), 연장, 최대 깊이"),
         ("downloads/alignment_crossings.csv", "선형 대안 하천 교차", "대안·구간별 하천 교차점: 위치(km), 규모, 이름, 좌표"),
         ("downloads/alignment_alternatives.geojson", "선형 대안(GeoJSON)", "대안 선형과 경유역 — QGIS에서 열기"),
-        ("downloads/packages.geojson", "공구(GeoJSON)", "참조 철도선 균등 등분"),
+        ("downloads/lot_register.csv", "선형 공구 표", "채택 선형(K1·K3)을 나눈 공구: 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비"),
+        ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
+        ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
+        ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
+        ("downloads/lots.geojson", "선형 공구(GeoJSON)", "채택 선형 공구별 선 — QGIS에서 열기"),
+        ("downloads/packages.geojson", "개념 공구(GeoJSON)", "참조 철도선 균등 등분(v0.2의 61개)"),
         ("downloads/river_crossings.geojson", "하천 교차(GeoJSON)", "교차 후보 점"),
     ]
     dl = "".join(f'<li><a href="{f}">{t}</a> — {d} <code>{f.split("/")[-1]}</code></li>' for f, t, d in data_files)
@@ -136,7 +142,7 @@ def index():
 λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
 <b>경로 결정: 해주와 함흥은 경유하지 않고, 안주 일대는 신안주에서 꺾습니다.</b> 경의고속철도는 해주 미경유·신안주 경유안(K1), 동해선 축은 함흥 미경유안(K3)을 채택했고, 해주 경유안(K2)과 평양–정주 직결안(K1A)은 비교 근거로만 표에 남겼습니다.
 v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 고친 자료에서는 함흥을 경유하는 선이 노반·궤도 공사비가 0.11조 원 적지만, v0.3.3에서 함흥 미경유를 다시 확정했습니다.
-두 채택 경로의 상세 설명은 <a href="lines.html">노선 상세</a>에 있습니다.
+두 채택 경로의 상세 설명은 <a href="lines.html">노선 상세</a>에, 채택 경로를 약 20 km씩 나눈 공구별 구성은 <a href="lots.html">공구 구성</a>에 있습니다.
 표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
 <table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
 <th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table>
@@ -149,6 +155,7 @@ v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 고친 자료�
 <h2>문서</h2>
 <div class="cards">
 <a class="card" href="lines.html"><b>노선 상세</b><span>경의고속철도·동해선 축 채택 경로: 구간별 지형·터널·교량 후보, 종단면도, 하천, 남측 구간, 국경 연결</span></a>
+<a class="card" href="lots.html"><b>공구 구성</b><span>채택 선형을 약 20 km씩 나눈 공구별 위치도·종단면도·공종 구성·터널·교량 후보·하천 교차·노반·궤도 공사비</span></a>
 <a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선·공구, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증 — 부록: 61개 공구표</span></a>
 <a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5), V01~V08 세부 작업·완료 기준·선후관계</span></a>
 <a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준·공종 단가, 남측 시설 현황(공식 자료 대조)</span></a>
@@ -175,6 +182,10 @@ def main():
     (SITE / "index.html").write_text(index(), encoding="utf-8")
     lb, lh = lines_page.build(VERSION, DATE)
     (SITE / "lines.html").write_text(page(f"노선 상세: 경의고속철도·동해선 축 — {VERSION}", lb, "lines.html", lh), encoding="utf-8")
+    lb, lh = lots_page.build_index(VERSION, DATE)
+    (SITE / "lots.html").write_text(page(f"공구 구성: 경의고속철도·동해선 축 — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
+    for fname, title, lb, lh in lots_page.build_all(VERSION, DATE):
+        (SITE / fname).write_text(page(f"{title} — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
     for md, out in (("01_master_plan.md", "plan.html"), ("02_validation_plan.md", "validation.html"),
                     ("03_sources.md", "sources.html")):
         name, htmltext = doc(md, out)
@@ -184,12 +195,14 @@ def main():
     shutil.copytree(GIS / "vendor", SITE / "vendor")
     for f in GIS.glob("*.svg"):
         shutil.copy(f, SITE / "assets" / f.name)
+    shutil.copytree(GIS / "lot_maps", SITE / "assets" / "lot_maps")
     for f in [ROOT / "docs" / "01_master_plan.pdf", ROOT / "models" / "planning_model.xlsx",
               DATA / "segments.csv", DATA / "package_register.csv", DATA / "river_crossings.csv",
               GIS / "reference_alignments.geojson", GIS / "packages.geojson", GIS / "river_crossings.geojson",
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
-              GIS / "alignment_alternatives.geojson"]:
+              GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
+              DATA / "lot_crossings.csv", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())

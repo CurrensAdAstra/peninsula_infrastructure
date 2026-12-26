@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.3</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.3: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
+<title>북한 지역 국가 기간 인프라 구축 기본계획 — v0.3.4</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.4: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -53,13 +53,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.3</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.4</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="on">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="북한-지역-국가-기간-인프라-구축-기본계획">북한 지역 국가 기간 인프라 구축 기본계획</h1>
-<p><strong>개념계획 v0.3.3 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
+<p><strong>개념계획 v0.3.4 | 2026-12-26 | 민간 재건·공공서비스</strong></p>
 <p>이 문서는 통일 이후 민간 행정과 안전한 건설이 가능한 상황을 가정한 독립 프로젝트 초안이다. 기존 북한 시설의 재사용 기여도는 0으로 가정한다. 이는 기존 시설 전체의 안전성 조사 결과가 아니다. 교통·전력·통신의 통합 기간망을 우선 검토하고 신규 생산공장 건설을 제외한다. 실제 시행 전 독립적인 타당성 조사 및 안전·환경·인권 검토가 필요하다.</p>
-<h2 id="v03v033에서-바뀐-점">v0.3~v0.3.3에서 바뀐 점</h2>
+<h2 id="v03v034에서-바뀐-점">v0.3~v0.3.4에서 바뀐 점</h2>
 <ul>
+<li><strong>채택 선형 공구(v0.3.4):</strong> 채택한 두 선형을 경유역 사이에서 약 20 km씩 나눠 선형 공구 50개(경의고속철도 K1-01~18, 동해선 축 K3-01~32)를 만들었다. 공구마다 위치, 지형, 선형, 공종 구성, 터널·교량 후보 목록, 하천 교차, 노반·궤도 공사비를 정리했다. 웹사이트 '공구'(lots.html)에 공구별 페이지가 있다. 기본 사업비와 61개 개념 공구는 그대로다.</li>
 <li><strong>함흥 미경유 재확정(v0.3.3):</strong> 고친 수치(함흥 경유가 5.3 km 길고 노반·궤도 0.11조 원 적음)를 보고 함흥 미경유를 다시 확정했다. 함흥 시가지 연결은 역 위치 검토(V02)에서 정한다.</li>
 <li><strong>해안 선형 오류 수정(v0.3.2):</strong> v0.3.1까지 동해선 축 선형 일부가 해안선 바깥 바다 위를 지났다. 일반화된 해안선 안에 DEM상 바다(0 m)가 섞인 칸을 통과 가능으로 둔 탓이다. 이런 칸을 통과할 수 없게 고치고 모든 대안을 다시 계산했다. 동부 수치가 크게 바뀌었고 서부는 조금 바뀌었다. 동부 채택 선형은 632 km에서 643 km로 길어지고 노반·궤도 공사비는 9.24조 원에서 10.68조 원으로 늘었다.</li>
 <li><strong>함흥 비교 정정(v0.3.2):</strong> 고친 자료에서는 함흥역을 경유하는 선이 비켜 가는 선보다 노반·궤도 공사비가 0.11조 원 적다. v0.3.1의 "비켜 가면 9 km 짧고 0.35조 원 적다"는 바다 위 선형에서 나온 값이었다. v0.3.3에서 이 수치를 보고 함흥 미경유를 다시 확정했다.</li>
@@ -71,14 +72,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><strong>경유 도시 검토:</strong> 사리원·원산·함흥을 반드시 지나야 하는지 확인했다. 원산은 지형상 통과점이다. 사리원은 공사비 최소 선형도 지나간다. 함흥은 비켜 갈 수 있지만 공사비 이득은 없다(v0.3.2 정정).</li>
 <li><strong>V01 공식 확인:</strong> 남측 시설 현황을 국토교통부·국가철도공단·코레일·통일부·국가기록원 자료와 대조해 고쳤다.</li>
 <li><strong>동부축 연장:</strong> 라선에서 두만강 국경(조러 친선교)까지 북측 구간을 대안에 포함했다. 러시아 구간은 계속 별도 사업이다.</li>
-<li>기본 시나리오 사업비(160.85조 원)와 공구 체계는 v0.2와 같다. v0.2의 변경 내용은 <code>02_validation_plan.md</code>의 수치 이력에 있다.</li>
+<li>기본 시나리오 사업비(160.85조 원)와 61개 개념 공구 체계는 v0.2와 같다. 채택 선형을 나눈 선형 공구(v0.3.4)는 따로 관리한다. v0.2의 변경 내용은 <code>02_validation_plan.md</code>의 수치 이력에 있다.</li>
 </ul>
 <h2 id="핵심-계획-지표">핵심 계획 지표</h2>
 <table>
 <thead>
 <tr>
 <th>항목</th>
-<th style="text-align: right;">v0.3.3 개념계획 값</th>
+<th style="text-align: right;">v0.3.4 개념계획 값</th>
 <th style="text-align: right;">v0.1</th>
 </tr>
 </thead>
@@ -571,7 +572,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li>제외한 안: 해주 경유(34 km 더 길고, 6분 더 걸리고, 0.40조 원 더 듦), 평양–정주 직결(8.5 km 짧고 1분 빠르고 0.17조 원 적지만 신안주를 지나지 않음), 함흥역 경유(5.3 km 길고 2분 더 걸리지만 0.11조 원 적음).</li>
 <li>함흥역 경유안은 노반·궤도 공사비가 0.11조 원 적다. 고친 수치를 보고도 v0.3.3에서 함흥 미경유를 다시 확정했다.</li>
 <li>해주 제외는 기본 원칙의 "남포·해주 및 중부 종단축은 기본망에서 제외"와 같은 방향이다.</li>
-<li>구간 이름 "원산–함흥", "함흥–청진"과 61개 공구는 아직 v0.2 철도 참조선(기존 평라선, 함흥 경유) 기준이다. 채택 경로 기준으로 구간과 공구를 다시 나누는 일은 v0.4에서 한다. 기본 사업비(160.85조 원)는 바뀌지 않았다.</li>
+<li>구간 이름 "원산–함흥", "함흥–청진"과 61개 공구는 아직 v0.2 철도 참조선(기존 평라선, 함흥 경유) 기준이다. v0.3.4에서 채택 경로를 나눈 선형 공구 50개를 따로 만들었다(아래 "공구 관리"). 기본 사업비(160.85조 원)를 선형 공구 기준으로 다시 계산하는 일은 v0.4에서 한다.</li>
 </ul>
 <p><strong>v0.1 계획 연장 점검.</strong> 기본 시나리오의 북측 적용 연장 1,050 km를 직선화 대안과 비교했다.</p>
 <ul>
@@ -1155,7 +1156,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <th>항목</th>
 <th>v0.1 상태</th>
-<th>v0.2~v0.3.3 상태</th>
+<th>v0.2~v0.3.4 상태</th>
 </tr>
 </thead>
 <tbody>
@@ -1167,7 +1168,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr>
 <td>실제 신규 노선 및 공구 경계</td>
 <td>미측량</td>
-<td>참조선 기반 개념 등분. v0.3에서 선형 대안 비교(선별용), v0.3.1에서 경유 도시 결정(해주·함흥 미경유), v0.3.2에서 신안주 경유, v0.3.3에서 함흥 미경유 재확정. 미측량</td>
+<td>참조선 기반 개념 등분. v0.3에서 선형 대안 비교(선별용), v0.3.1에서 경유 도시 결정(해주·함흥 미경유), v0.3.2에서 신안주 경유, v0.3.3에서 함흥 미경유 재확정, v0.3.4에서 채택 선형을 나눈 선형 공구 50개(선별용). 미측량</td>
 </tr>
 <tr>
 <td>하천 횡단 및 A/C 수량</td>
@@ -1201,12 +1202,158 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table>
+<h3 id="채택-선형-공구v034">채택 선형 공구(v0.3.4)</h3>
+<p>채택 선형(경의고속철도 K1, 동해선 축 K3)을 따로 나눈 선형 공구 50개다. 선별용이며 발주 구간이 아니다.</p>
+<ul>
+<li>경유역은 항상 공구 경계다. 경유역 사이 구간을 약 20 km로 등분한 점을 기준 경계로 잡고, ±3 km 안에서 터널·교량 후보(끝에서 300 m)와 대·중하천 교차점(앞뒤 500 m)을 피한 가장 가까운 점으로 옮겼다. 경계 34곳 가운데 14곳을 옮겼고, 동해선 축 2곳은 피할 자리가 없어 등분점을 그대로 썼다.</li>
+<li>ID는 선형 코드와 군사분계선에서부터의 순번이다(<code>K1-01</code>, <code>K3-01</code>). 61개 개념 공구 ID(<code>W1-01</code> 등)와는 다른 체계다.</li>
+<li>공구 유형은 터널·교량 후보가 연장에서 차지하는 비율로 나눴다. 토공 위주(10% 미만), 일반(10~25%), 터널 집중·교량 집중(한쪽만 25% 이상), 터널·교량 혼합(합계 25% 이상인 나머지).</li>
+<li>공사비는 KDI 공종 단가(2019년 가격)로 계산한 노반·궤도 값이며 기본 사업비에 넣지 않았다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>노선</th>
+<th>구간</th>
+<th>공구</th>
+<th style="text-align: right;">연장(km)</th>
+<th style="text-align: right;">터널 후보(km)</th>
+<th style="text-align: right;">교량 후보(km)</th>
+<th style="text-align: right;">노반·궤도(억 원)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>경의고속철도</td>
+<td>군사분계선–개성</td>
+<td>K1-01</td>
+<td style="text-align: right;">14.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,815</td>
+</tr>
+<tr>
+<td></td>
+<td>개성–사리원</td>
+<td>K1-02~06</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">13,371</td>
+</tr>
+<tr>
+<td></td>
+<td>사리원–평양</td>
+<td>K1-07~09</td>
+<td style="text-align: right;">56.3</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">7,167</td>
+</tr>
+<tr>
+<td></td>
+<td>평양–신안주</td>
+<td>K1-10~12</td>
+<td style="text-align: right;">67.1</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">9,029</td>
+</tr>
+<tr>
+<td></td>
+<td>신안주–정주</td>
+<td>K1-13~14</td>
+<td style="text-align: right;">34.2</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">4,464</td>
+</tr>
+<tr>
+<td></td>
+<td>정주–신의주</td>
+<td>K1-15~18</td>
+<td style="text-align: right;">88.1</td>
+<td style="text-align: right;">5.4</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">12,432</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>합계(18개)</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>354.3</strong></td>
+<td style="text-align: right;"><strong>15.2</strong></td>
+<td style="text-align: right;"><strong>12.3</strong></td>
+<td style="text-align: right;"><strong>48,278</strong></td>
+</tr>
+<tr>
+<td>동해선 축</td>
+<td>군사분계선–고성</td>
+<td>K3-01</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">3,218</td>
+</tr>
+<tr>
+<td></td>
+<td>고성–원산</td>
+<td>K3-02~05</td>
+<td style="text-align: right;">87.0</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">13,217</td>
+</tr>
+<tr>
+<td></td>
+<td>원산–청진</td>
+<td>K3-06~26</td>
+<td style="text-align: right;">424.7</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">50.6</td>
+<td style="text-align: right;">71,128</td>
+</tr>
+<tr>
+<td></td>
+<td>청진–라선</td>
+<td>K3-27~30</td>
+<td style="text-align: right;">70.6</td>
+<td style="text-align: right;">18.6</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">12,903</td>
+</tr>
+<tr>
+<td></td>
+<td>라선–두만강 국경</td>
+<td>K3-31~32</td>
+<td style="text-align: right;">38.2</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">6,357</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>합계(32개)</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>643.0</strong></td>
+<td style="text-align: right;"><strong>126.0</strong></td>
+<td style="text-align: right;"><strong>71.6</strong></td>
+<td style="text-align: right;"><strong>106,824</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>경의고속철도는 18개 가운데 13개가 토공 위주다. 터널·교량 후보가 25%를 넘는 공구는 K1-17(동림–피현, 32%) 하나이고, km당 공사비도 이 공구가 172억 원으로 가장 높다(노선 평균 136억 원).</li>
+<li>동해선 축은 32개 가운데 20개가 터널·교량 후보 25% 이상이다(터널 집중 8, 교량 집중 1, 혼합 11). km당 공사비는 K3-11(함흥 남동–락원 북동)이 235억 원으로 가장 높다(노선 평균 166억 원). 가장 긴 터널 후보는 K3-22의 4.7 km다.</li>
+<li>기준보다 작은 곡선(경의 6,100 m, 동해선 2,900 m 미만)이 경유역 접속부와 경로가 급히 꺾이는 곳에 남아 있다. 선별 단계에서 다듬지 않은 선형이며 역 위치와 함께 다시 잡는다(V02·V03).</li>
+<li>공구별 값은 <code>data/lot_register.csv</code>, 터널·교량 후보와 하천 교차 목록은 <code>data/lot_structures.csv</code>와 <code>data/lot_crossings.csv</code>, 100 m 측점은 <code>data/adopted_points_100m.csv</code>에 있다.</li>
+</ul>
 <p>OSM, DEM, 하천 자료는 공개 자료라 예비 조사에만 쓸 수 있다 [R4, R5, R7, R8]. 소하천이 빠질 수 있고, 시설 상태를 알 수 없으며, 현장 검증을 대신하지 못한다. 세부 수량은 허가된 민간 사업의 전문 설계 및 수리·지질조사 이후 산출한다.</p>
 <h2 id="다음-버전의-승인-조건">다음 버전의 승인 조건</h2>
-<p>민간 재건 목적, 주민 권리·안전 보장, 공공시설 적법성, 실제 교통 수요, 환경·사회영향 평가 및 사업비 검증을 충족해야 한다. v0.3은 V01 공식 대조와 축별 선형 대안 비교를 마쳤고, v0.3.1에서 경유 도시를 정했다. v0.3.2에서 해안 선형 오류를 고치고 신안주 경유로 정했으며, v0.3.3에서 고친 수치로 함흥 미경유를 다시 확정했다. v0.4에서는 다음을 목표로 한다.</p>
+<p>민간 재건 목적, 주민 권리·안전 보장, 공공시설 적법성, 실제 교통 수요, 환경·사회영향 평가 및 사업비 검증을 충족해야 한다. v0.3은 V01 공식 대조와 축별 선형 대안 비교를 마쳤고, v0.3.1에서 경유 도시를 정했다. v0.3.2에서 해안 선형 오류를 고치고 신안주 경유로 정했으며, v0.3.3에서 고친 수치로 함흥 미경유를 다시 확정했다. v0.3.4에서 채택 선형을 공구 50개로 나눴다. v0.4에서는 다음을 목표로 한다.</p>
 <ul>
 <li>채택 경로의 수요·편익과 역 위치(V02): 신사리원·신평양·신안주, 함흥 시가지 연결 역(미경유 전제), 해주 연결</li>
-<li>채택 경로 기준으로 구간·공구 재분할과 연장 시나리오 갱신</li>
+<li>선형 공구(v0.3.4)를 기준으로 구간 체계, 연장 시나리오, 기본 사업비 갱신</li>
 <li>라선–두만강 국경 구간을 기본 사업비에 넣을지 결정</li>
 <li>문산–도라산 고속도로와 동해북부선의 진행 상태를 공식 자료로 다시 확인</li>
 </ul>
@@ -1917,6 +2064,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tr>
 </tbody>
 </table></article></main>
-<footer><div class="in">개념계획 v0.3.3 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.4 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

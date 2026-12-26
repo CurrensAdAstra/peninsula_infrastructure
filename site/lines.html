@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 상세: 경의고속철도·동해선 축 — v0.3.3</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.3: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
+<title>노선 상세: 경의고속철도·동해선 축 — v0.3.4</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.4: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -82,12 +82,12 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .tag.ok{border-color:#0aac23;color:#006c10}
 .note{font-size:12.5px;color:var(--ink2)}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.3</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="on">노선 상세</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.4</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="on">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <section class="hero">
 <h1>노선 상세: 경의고속철도와 동해선 축</h1>
-<p class="meta">개념계획 v0.3.3 · 2026-12-26 · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
+<p class="meta">개념계획 v0.3.4 · 2026-12-26 · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
 <p class="warn">90 m 지형자료로 만든 <b>선별용 개념 선형</b>이며 시공선형이 아닙니다. 터널·교량은 깎기·쌓기 깊이로 고른 <b>후보</b>이고 구조물 수량이 아닙니다.
 공사비는 노반·궤도만의 비교값이며 기본 사업비(160.85조 원)에는 아직 반영하지 않았습니다.</p>
 </section>
@@ -114,9 +114,10 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <span><b style="background:#0e3d7e;width:10px"></b>대하천 교차</span></div>
 <svg></svg><div class="tip"></div></div>
 <h3>구간별 요약</h3>
+<p>경유역 사이 구간마다 약 20 km씩 공구로 나눴습니다(18개). 공구별 위치도·종단면도·구조물 목록은 <a href="lots.html#west">공구 구성</a>에 있습니다.</p>
 <table><thead><tr><th>구간</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">산지</th><th class="n">터널 후보(km)</th>
 <th class="n">교량 후보(km)</th><th class="n">하천 대/중/소</th><th class="n">주행(분)</th></tr></thead><tbody><tr><td>군사분계선–개성</td><td class='n'>0.0–14.5</td><td class='n'>14.5</td><td class='n'>27%</td><td class='n'>0.0</td><td class='n'>0.0</td><td class='n'>0/1/2</td><td class='n'>3</td></tr><tr><td>개성–사리원</td><td class='n'>14.5–108.5</td><td class='n'>94.0</td><td class='n'>45%</td><td class='n'>6.2</td><td class='n'>5.0</td><td class='n'>1/8/9</td><td class='n'>17</td></tr><tr><td>사리원–평양</td><td class='n'>108.5–164.8</td><td class='n'>56.3</td><td class='n'>9%</td><td class='n'>0.2</td><td class='n'>0.5</td><td class='n'>1/4/5</td><td class='n'>10</td></tr><tr><td>평양–신안주</td><td class='n'>164.8–231.9</td><td class='n'>67.1</td><td class='n'>9%</td><td class='n'>2.8</td><td class='n'>1.8</td><td class='n'>0/3/9</td><td class='n'>12</td></tr><tr><td>신안주–정주</td><td class='n'>231.9–266.1</td><td class='n'>34.2</td><td class='n'>23%</td><td class='n'>0.6</td><td class='n'>0.6</td><td class='n'>2/2/5</td><td class='n'>6</td></tr><tr><td>정주–신의주</td><td class='n'>266.1–354.2</td><td class='n'>88.1</td><td class='n'>24%</td><td class='n'>5.4</td><td class='n'>4.4</td><td class='n'>1/2/14</td><td class='n'>16</td></tr></tbody></table>
-<div class="leg"><h4>군사분계선–개성 <span class='tag'>0–14 km · 14.5 km</span></h4><p>산지 비율 27% · 터널 후보 없음 · 교량 후보 없음.</p><p class='note'>하천: 사천(중), 소하천 2곳. 곡선 제한 주행시간 2.7분.</p><h4>개성–사리원 <span class='tag'>14–108 km · 94.0 km</span></h4><p>산지 비율 45% · 터널 후보 20곳 6.2 km(최장 0.6 km, 최대 깎기 72 m) · 교량 후보 19곳 5.0 km(최장 0.6 km).</p><p class='note'>하천: 례성강(대), 고지천(중), 서흥강(중), 은파천(중), 소하천 9곳. 곡선 제한 주행시간 16.7분.</p><h4>사리원–평양 <span class='tag'>108–165 km · 56.3 km</span></h4><p>산지 비율 9% · 터널 후보 1곳 0.2 km(최장 0.2 km, 최대 깎기 29 m) · 교량 후보 2곳 0.5 km(최장 0.3 km).</p><p class='note'>하천: 대동강(대), 곤양강(중), 매상천(중), 황주천(중), 소하천 5곳. 곡선 제한 주행시간 9.7분.</p><h4>평양–신안주 <span class='tag'>165–232 km · 67.1 km</span></h4><p>산지 비율 9% · 터널 후보 6곳 2.8 km(최장 0.7 km, 최대 깎기 60 m) · 교량 후보 6곳 1.8 km(최장 0.7 km).</p><p class='note'>하천: 보통강(중), 소하천 9곳. 곡선 제한 주행시간 11.6분.</p><h4>신안주–정주 <span class='tag'>232–266 km · 34.2 km</span></h4><p>산지 비율 23% · 터널 후보 2곳 0.6 km(최장 0.3 km, 최대 깎기 33 m) · 교량 후보 2곳 0.6 km(최장 0.4 km).</p><p class='note'>하천: 대령강(대), 청천강(대), 달천강(중), 소하천 5곳. 곡선 제한 주행시간 6.0분.</p><h4>정주–신의주 <span class='tag'>266–354 km · 88.1 km</span></h4><p>산지 비율 24% · 터널 후보 16곳 5.4 km(최장 0.9 km, 최대 깎기 100 m) · 교량 후보 13곳 4.4 km(최장 0.9 km).</p><p class='note'>하천: 삼교천(대), 백현천(중), 이름 미확인 대·중하천 1곳, 소하천 14곳. 곡선 제한 주행시간 15.5분.</p></div>
+<div class="leg"><h4>군사분계선–개성 <span class='tag'>0–14 km · 14.5 km</span></h4><p>산지 비율 27% · 터널 후보 없음 · 교량 후보 없음.</p><p class='note'>하천: 사천(중), 소하천 2곳. 곡선 제한 주행시간 2.7분.</p><p class='note'>공구 1개: <a href="lot-K1-01.html">K1-01</a></p><h4>개성–사리원 <span class='tag'>14–108 km · 94.0 km</span></h4><p>산지 비율 45% · 터널 후보 20곳 6.2 km(최장 0.6 km, 최대 깎기 72 m) · 교량 후보 19곳 5.0 km(최장 0.6 km).</p><p class='note'>하천: 례성강(대), 고지천(중), 서흥강(중), 은파천(중), 소하천 9곳. 곡선 제한 주행시간 16.7분.</p><p class='note'>공구 5개: <a href="lot-K1-02.html">K1-02</a> · <a href="lot-K1-03.html">K1-03</a> · <a href="lot-K1-04.html">K1-04</a> · <a href="lot-K1-05.html">K1-05</a> · <a href="lot-K1-06.html">K1-06</a></p><h4>사리원–평양 <span class='tag'>108–165 km · 56.3 km</span></h4><p>산지 비율 9% · 터널 후보 1곳 0.2 km(최장 0.2 km, 최대 깎기 29 m) · 교량 후보 2곳 0.5 km(최장 0.3 km).</p><p class='note'>하천: 대동강(대), 곤양강(중), 매상천(중), 황주천(중), 소하천 5곳. 곡선 제한 주행시간 9.7분.</p><p class='note'>공구 3개: <a href="lot-K1-07.html">K1-07</a> · <a href="lot-K1-08.html">K1-08</a> · <a href="lot-K1-09.html">K1-09</a></p><h4>평양–신안주 <span class='tag'>165–232 km · 67.1 km</span></h4><p>산지 비율 9% · 터널 후보 6곳 2.8 km(최장 0.7 km, 최대 깎기 60 m) · 교량 후보 6곳 1.8 km(최장 0.7 km).</p><p class='note'>하천: 보통강(중), 소하천 9곳. 곡선 제한 주행시간 11.6분.</p><p class='note'>공구 3개: <a href="lot-K1-10.html">K1-10</a> · <a href="lot-K1-11.html">K1-11</a> · <a href="lot-K1-12.html">K1-12</a></p><h4>신안주–정주 <span class='tag'>232–266 km · 34.2 km</span></h4><p>산지 비율 23% · 터널 후보 2곳 0.6 km(최장 0.3 km, 최대 깎기 33 m) · 교량 후보 2곳 0.6 km(최장 0.4 km).</p><p class='note'>하천: 대령강(대), 청천강(대), 달천강(중), 소하천 5곳. 곡선 제한 주행시간 6.0분.</p><p class='note'>공구 2개: <a href="lot-K1-13.html">K1-13</a> · <a href="lot-K1-14.html">K1-14</a></p><h4>정주–신의주 <span class='tag'>266–354 km · 88.1 km</span></h4><p>산지 비율 24% · 터널 후보 16곳 5.4 km(최장 0.9 km, 최대 깎기 100 m) · 교량 후보 13곳 4.4 km(최장 0.9 km).</p><p class='note'>하천: 삼교천(대), 백현천(중), 이름 미확인 대·중하천 1곳, 소하천 14곳. 곡선 제한 주행시간 15.5분.</p><p class='note'>공구 4개: <a href="lot-K1-15.html">K1-15</a> · <a href="lot-K1-16.html">K1-16</a> · <a href="lot-K1-17.html">K1-17</a> · <a href="lot-K1-18.html">K1-18</a></p></div>
 <h3>긴 터널·교량 후보</h3>
 <table><thead><tr><th>구분</th><th>구간</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">최대 깊이(m)</th></tr></thead><tbody><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>정주–신의주</td><td class='n'>324.9–325.8</td><td class='n'>0.9</td><td class='n'>100</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>정주–신의주</td><td class='n'>318.4–319.3</td><td class='n'>0.9</td><td class='n'>25</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>평양–신안주</td><td class='n'>204.6–205.3</td><td class='n'>0.7</td><td class='n'>29</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>정주–신의주</td><td class='n'>320.8–321.5</td><td class='n'>0.7</td><td class='n'>46</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>평양–신안주</td><td class='n'>214.1–214.8</td><td class='n'>0.7</td><td class='n'>60</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>개성–사리원</td><td class='n'>39.2–39.8</td><td class='n'>0.6</td><td class='n'>72</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>정주–신의주</td><td class='n'>322.1–322.7</td><td class='n'>0.6</td><td class='n'>109</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>평양–신안주</td><td class='n'>203.8–204.4</td><td class='n'>0.6</td><td class='n'>66</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>개성–사리원</td><td class='n'>40.3–40.9</td><td class='n'>0.6</td><td class='n'>26</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>정주–신의주</td><td class='n'>326.0–326.5</td><td class='n'>0.5</td><td class='n'>29</td></tr></tbody></table>
 <p class="note">깊이는 지반고와 계획 종단선의 차이입니다. 90 m 지표면 자료(수목·건물 포함)라 실제 터널·교량의 위치와 길이는 측량·지질조사 뒤에 정합니다.</p>
@@ -153,9 +154,10 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <span><b style="background:#0e3d7e;width:10px"></b>대하천 교차</span></div>
 <svg></svg><div class="tip"></div></div>
 <h3>구간별 요약</h3>
+<p>경유역 사이 구간마다 약 20 km씩 공구로 나눴습니다(32개). 공구별 위치도·종단면도·구조물 목록은 <a href="lots.html#east">공구 구성</a>에 있습니다.</p>
 <table><thead><tr><th>구간</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">산지</th><th class="n">터널 후보(km)</th>
 <th class="n">교량 후보(km)</th><th class="n">하천 대/중/소</th><th class="n">주행(분)</th></tr></thead><tbody><tr><td>군사분계선–고성(북)</td><td class='n'>0.0–22.5</td><td class='n'>22.5</td><td class='n'>61%</td><td class='n'>3.6</td><td class='n'>0.4</td><td class='n'>0/1/3</td><td class='n'>7</td></tr><tr><td>고성(북)–원산</td><td class='n'>22.5–109.5</td><td class='n'>87.0</td><td class='n'>39%</td><td class='n'>13.6</td><td class='n'>5.3</td><td class='n'>0/5/17</td><td class='n'>27</td></tr><tr><td>원산–청진</td><td class='n'>109.5–534.2</td><td class='n'>424.7</td><td class='n'>41%</td><td class='n'>81.7</td><td class='n'>50.6</td><td class='n'>7/26/68</td><td class='n'>131</td></tr><tr><td>청진–라선(라진)</td><td class='n'>534.2–604.8</td><td class='n'>70.6</td><td class='n'>61%</td><td class='n'>18.6</td><td class='n'>11.4</td><td class='n'>0/2/9</td><td class='n'>22</td></tr><tr><td>라선(라진)–두만강 국경</td><td class='n'>604.8–643.0</td><td class='n'>38.2</td><td class='n'>64%</td><td class='n'>8.4</td><td class='n'>3.9</td><td class='n'>1/0/6</td><td class='n'>12</td></tr></tbody></table>
-<div class="leg"><h4>군사분계선–고성(북) <span class='tag'>0–22 km · 22.5 km</span></h4><p>산지 비율 61% · 터널 후보 6곳 3.6 km(최장 1.3 km, 최대 깎기 158 m) · 교량 후보 1곳 0.4 km(최장 0.4 km).</p><p class='note'>하천: 남강(중), 소하천 3곳. 곡선 제한 주행시간 7.1분.</p><h4>고성(북)–원산 <span class='tag'>22–110 km · 87.0 km</span></h4><p>산지 비율 39% · 터널 후보 19곳 13.6 km(최장 1.5 km, 최대 깎기 194 m) · 교량 후보 14곳 5.3 km(최장 1.0 km).</p><p class='note'>하천: 갈마천(중), 남대천(중), 이름 미확인 대·중하천 3곳, 소하천 17곳. 곡선 제한 주행시간 26.9분.</p><h4>원산–청진 <span class='tag'>110–534 km · 424.7 km</span></h4><p>산지 비율 41% · 터널 후보 80곳 81.7 km(최장 4.7 km, 최대 깎기 168 m) · 교량 후보 59곳 50.6 km(최장 5.1 km).</p><p class='note'>하천: 남대천(대), 북대천(대), 성천강(대), 수성천(대), 거산천(중), 금진천(중), 덕지강(중), 동대천(중), 라북천(중), 명간천(중), 부암천(중), 서대천(중), 쌍포천(중), 어랑천(중), 여위천(중), 오촌천(중), 우사천(중), 임명천(중), 전탄강(중), 주남천(중), 주북천(중), 주을온천(중), 주이천(중), 이름 미확인 대·중하천 7곳, 소하천 68곳. 곡선 제한 주행시간 130.7분.</p><h4>청진–라선(라진) <span class='tag'>534–605 km · 70.6 km</span></h4><p>산지 비율 61% · 터널 후보 22곳 18.6 km(최장 4.5 km, 최대 깎기 92 m) · 교량 후보 23곳 11.4 km(최장 1.7 km).</p><p class='note'>하천: 부거천(중), 소청천(중), 소하천 9곳. 곡선 제한 주행시간 21.9분.</p><h4>라선(라진)–두만강 국경 <span class='tag'>605–643 km · 38.2 km</span></h4><p>산지 비율 64% · 터널 후보 7곳 8.4 km(최장 2.5 km, 최대 깎기 285 m) · 교량 후보 6곳 3.9 km(최장 1.1 km).</p><p class='note'>하천: 두만강(대), 소하천 6곳. 곡선 제한 주행시간 12.0분.</p></div>
+<div class="leg"><h4>군사분계선–고성(북) <span class='tag'>0–22 km · 22.5 km</span></h4><p>산지 비율 61% · 터널 후보 6곳 3.6 km(최장 1.3 km, 최대 깎기 158 m) · 교량 후보 1곳 0.4 km(최장 0.4 km).</p><p class='note'>하천: 남강(중), 소하천 3곳. 곡선 제한 주행시간 7.1분.</p><p class='note'>공구 1개: <a href="lot-K3-01.html">K3-01</a></p><h4>고성(북)–원산 <span class='tag'>22–110 km · 87.0 km</span></h4><p>산지 비율 39% · 터널 후보 19곳 13.6 km(최장 1.5 km, 최대 깎기 194 m) · 교량 후보 14곳 5.3 km(최장 1.0 km).</p><p class='note'>하천: 갈마천(중), 남대천(중), 이름 미확인 대·중하천 3곳, 소하천 17곳. 곡선 제한 주행시간 26.9분.</p><p class='note'>공구 4개: <a href="lot-K3-02.html">K3-02</a> · <a href="lot-K3-03.html">K3-03</a> · <a href="lot-K3-04.html">K3-04</a> · <a href="lot-K3-05.html">K3-05</a></p><h4>원산–청진 <span class='tag'>110–534 km · 424.7 km</span></h4><p>산지 비율 41% · 터널 후보 80곳 81.7 km(최장 4.7 km, 최대 깎기 168 m) · 교량 후보 59곳 50.6 km(최장 5.1 km).</p><p class='note'>하천: 남대천(대), 북대천(대), 성천강(대), 수성천(대), 거산천(중), 금진천(중), 덕지강(중), 동대천(중), 라북천(중), 명간천(중), 부암천(중), 서대천(중), 쌍포천(중), 어랑천(중), 여위천(중), 오촌천(중), 우사천(중), 임명천(중), 전탄강(중), 주남천(중), 주북천(중), 주을온천(중), 주이천(중), 이름 미확인 대·중하천 7곳, 소하천 68곳. 곡선 제한 주행시간 130.7분.</p><p class='note'>공구 21개: <a href="lot-K3-06.html">K3-06</a> · <a href="lot-K3-07.html">K3-07</a> · <a href="lot-K3-08.html">K3-08</a> · <a href="lot-K3-09.html">K3-09</a> · <a href="lot-K3-10.html">K3-10</a> · <a href="lot-K3-11.html">K3-11</a> · <a href="lot-K3-12.html">K3-12</a> · <a href="lot-K3-13.html">K3-13</a> · <a href="lot-K3-14.html">K3-14</a> · <a href="lot-K3-15.html">K3-15</a> · <a href="lot-K3-16.html">K3-16</a> · <a href="lot-K3-17.html">K3-17</a> · <a href="lot-K3-18.html">K3-18</a> · <a href="lot-K3-19.html">K3-19</a> · <a href="lot-K3-20.html">K3-20</a> · <a href="lot-K3-21.html">K3-21</a> · <a href="lot-K3-22.html">K3-22</a> · <a href="lot-K3-23.html">K3-23</a> · <a href="lot-K3-24.html">K3-24</a> · <a href="lot-K3-25.html">K3-25</a> · <a href="lot-K3-26.html">K3-26</a></p><h4>청진–라선(라진) <span class='tag'>534–605 km · 70.6 km</span></h4><p>산지 비율 61% · 터널 후보 22곳 18.6 km(최장 4.5 km, 최대 깎기 92 m) · 교량 후보 23곳 11.4 km(최장 1.7 km).</p><p class='note'>하천: 부거천(중), 소청천(중), 소하천 9곳. 곡선 제한 주행시간 21.9분.</p><p class='note'>공구 4개: <a href="lot-K3-27.html">K3-27</a> · <a href="lot-K3-28.html">K3-28</a> · <a href="lot-K3-29.html">K3-29</a> · <a href="lot-K3-30.html">K3-30</a></p><h4>라선(라진)–두만강 국경 <span class='tag'>605–643 km · 38.2 km</span></h4><p>산지 비율 64% · 터널 후보 7곳 8.4 km(최장 2.5 km, 최대 깎기 285 m) · 교량 후보 6곳 3.9 km(최장 1.1 km).</p><p class='note'>하천: 두만강(대), 소하천 6곳. 곡선 제한 주행시간 12.0분.</p><p class='note'>공구 2개: <a href="lot-K3-31.html">K3-31</a> · <a href="lot-K3-32.html">K3-32</a></p></div>
 <h3>긴 터널·교량 후보</h3>
 <table><thead><tr><th>구분</th><th>구간</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">최대 깊이(m)</th></tr></thead><tbody><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>원산–청진</td><td class='n'>481.1–486.2</td><td class='n'>5.1</td><td class='n'>59</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>원산–청진</td><td class='n'>475.4–480.1</td><td class='n'>4.7</td><td class='n'>101</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>원산–청진</td><td class='n'>436.6–441.4</td><td class='n'>4.7</td><td class='n'>168</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>청진–라선(라진)</td><td class='n'>537.6–542.1</td><td class='n'>4.5</td><td class='n'>92</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a600;margin-right:6px'></span>교량 후보</td><td>원산–청진</td><td class='n'>220.3–224.7</td><td class='n'>4.3</td><td class='n'>37</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>청진–라선(라진)</td><td class='n'>542.5–546.6</td><td class='n'>4.1</td><td class='n'>318</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>원산–청진</td><td class='n'>402.1–405.6</td><td class='n'>3.6</td><td class='n'>192</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>원산–청진</td><td class='n'>161.9–165.6</td><td class='n'>3.6</td><td class='n'>191</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>원산–청진</td><td class='n'>369.9–373.4</td><td class='n'>3.5</td><td class='n'>161</td></tr><tr><td><span class='sw' style='display:inline-block;width:10px;height:10px;border-radius:2px;background:#ec4647;margin-right:6px'></span>터널 후보</td><td>원산–청진</td><td class='n'>443.4–446.8</td><td class='n'>3.4</td><td class='n'>118</td></tr></tbody></table>
 <p class="note">깊이는 지반고와 계획 종단선의 차이입니다. 90 m 지표면 자료(수목·건물 포함)라 실제 터널·교량의 위치와 길이는 측량·지질조사 뒤에 정합니다.</p>
@@ -196,8 +198,13 @@ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
 function fmt(v,d){return v.toLocaleString('ko-KR',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});}
 document.querySelectorAll('.prof').forEach(box=>{
   const D=window.PROFILES[box.dataset.axis], svg=box.querySelector('svg'), tip=box.querySelector('.tip');
-  const X=D.x, Z=D.z, P=D.p, n=X.length, xmax=X[n-1];
-  const ymax=Math.ceil(Math.max(...Z,...P)*1.08/50)*50||50;
+  const X=D.x, Z=D.z, P=D.p, n=X.length, xmin=X[0], xmax=X[n-1], span=xmax-xmin;
+  // 공구 종단면(D.fit)은 표고 범위에 맞춰 세로축을 잡는다. 노선 전체는 0 m부터.
+  const zlo=Math.min(...Z,...P), zhi=Math.max(...Z,...P);
+  const fstep=(zhi-zlo)>600?200:((zhi-zlo)>250?100:((zhi-zlo)>100?50:25));
+  const ymin=D.fit?Math.max(0,Math.floor((zlo-fstep*.3)/fstep)*fstep):0;
+  const ymax=D.fit?Math.max(Math.ceil((zhi+fstep*.3)/fstep)*fstep,ymin+fstep*2):(Math.ceil(zhi*1.08/50)*50||50);
+  const rtol=D.rtol||1.5;
   function inRun(x){return D.runs.find(r=>x>=r[1]&&x<=r[2]);}
   function legOf(x){return (D.legs.find(l=>x>=l[1]&&x<=l[2])||D.legs[D.legs.length-1])[0];}
   function draw(){
@@ -205,28 +212,28 @@ document.querySelectorAll('.prof').forEach(box=>{
     const W=svg.clientWidth||900, Hh=svg.clientHeight||300, m={l:46,r:12,t:36,b:30};
     svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
     const iw=W-m.l-m.r, ih=Hh-m.t-m.b;
-    const sx=x=>m.l+x/xmax*iw, sy=y=>m.t+ih-y/ymax*ih;
+    const sx=x=>m.l+(x-xmin)/span*iw, sy=y=>m.t+ih-(y-ymin)/(ymax-ymin)*ih;
     const g=el('g',{},svg);
     // 격자·축
-    const step=ymax>600?200:(ymax>250?100:50);
-    for(let y=0;y<=ymax;y+=step){el('line',{x1:m.l,x2:m.l+iw,y1:sy(y),y2:sy(y),stroke:'#e7e7e7','stroke-width':1},g);
+    const step=D.fit?fstep:(ymax>600?200:(ymax>250?100:50));
+    for(let y=ymin;y<=ymax;y+=step){el('line',{x1:m.l,x2:m.l+iw,y1:sy(y),y2:sy(y),stroke:'#e7e7e7','stroke-width':1},g);
       const t=el('text',{x:m.l-6,y:sy(y)+4,'text-anchor':'end','font-size':11,fill:'#666'},g);t.textContent=fmt(y)+(y===ymax?' m':'');}
-    const xs=xmax>500?100:50;
-    for(let x=0;x<=xmax;x+=xs){const t=el('text',{x:sx(x),y:m.t+ih+18,'text-anchor':'middle','font-size':11,fill:'#666'},g);t.textContent=x+' km';}
+    const xs=span>500?100:(span>150?50:(span>60?10:(span>25?5:2)));
+    for(let x=Math.ceil(xmin/xs)*xs;x<=xmax;x+=xs){const t=el('text',{x:sx(x),y:m.t+ih+18,'text-anchor':'middle','font-size':11,fill:'#666'},g);t.textContent=x+' km';}
     // 터널·교량 후보 띠
     D.runs.forEach(r=>{const c=D.colors[r[0]];const x0=sx(r[1]),w=Math.max(sx(r[2])-x0,1);
       el('rect',{x:x0,y:m.t,width:w,height:ih,fill:c,'fill-opacity':r[0]==='터널 후보'?0.13:0.22},g);
       el('rect',{x:x0,y:m.t+ih-5,width:w,height:5,fill:c},g);});
     // 지반고(면)와 계획 종단선
-    let d=`M${sx(X[0])},${sy(0)}`;for(let i=0;i<n;i++)d+=`L${sx(X[i])},${sy(Math.max(Z[i],0))}`;d+=`L${sx(X[n-1])},${sy(0)}Z`;
+    let d=`M${sx(X[0])},${sy(ymin)}`;for(let i=0;i<n;i++)d+=`L${sx(X[i])},${sy(Math.max(Z[i],ymin))}`;d+=`L${sx(X[n-1])},${sy(ymin)}Z`;
     el('path',{d,fill:'#e3e8ec',stroke:'#9aa5b1','stroke-width':1},g);
     let q='';for(let i=0;i<n;i++)q+=(i?'L':'M')+sx(X[i])+','+sy(P[i]);
     el('path',{d:q,fill:'none',stroke:D.color,'stroke-width':2,'stroke-linejoin':'round'},g);
-    el('line',{x1:m.l,x2:m.l+iw,y1:sy(0),y2:sy(0),stroke:'#c2c2c2'},g);
+    el('line',{x1:m.l,x2:m.l+iw,y1:sy(ymin),y2:sy(ymin),stroke:'#c2c2c2'},g);
     // 역(구간 경계)
     // 역 라벨이 겹치면 윗줄로 올린다(두 줄)
     const right=[-1e9,-1e9];
-    D.stations.forEach(s=>{const x=sx(s[1]);const anc=s[1]<1?'start':(s[1]>xmax-1?'end':'middle');
+    D.stations.forEach(s=>{const x=sx(s[1]);const anc=s[1]<xmin+span*.02?'start':(s[1]>xmax-span*.02?'end':'middle');
       const w=s[0].length*11.5+4, x0=anc==='start'?x:(anc==='end'?x-w:x-w/2);
       let row=right[0]<x0-6?0:(right[1]<x0-6?1:(right[0]<=right[1]?0:1));right[row]=x0+w;
       const ty=m.t-7-row*15;
@@ -239,17 +246,17 @@ document.querySelectorAll('.prof').forEach(box=>{
     const dz=el('circle',{r:4,fill:'#fff',stroke:'#637080','stroke-width':2,visibility:'hidden'},svg);
     const dp=el('circle',{r:4,fill:'#fff',stroke:D.color,'stroke-width':2,visibility:'hidden'},svg);
     const hit=el('rect',{x:m.l,y:0,width:iw,height:Hh,fill:'transparent'},svg);
-    function show(ev){const b=svg.getBoundingClientRect();const px=ev.clientX-b.left;const x=Math.min(Math.max((px-m.l)/iw*xmax,0),xmax);
+    function show(ev){const b=svg.getBoundingClientRect();const px=ev.clientX-b.left;const x=Math.min(Math.max(xmin+(px-m.l)/iw*span,xmin),xmax);
       let i=0,best=1e9;for(let k=0;k<n;k++){const dd=Math.abs(X[k]-x);if(dd<best){best=dd;i=k;}}
       const cx=sx(X[i]);[cross].forEach(e=>{e.setAttribute('x1',cx);e.setAttribute('x2',cx);e.setAttribute('visibility','visible');});
-      dz.setAttribute('cx',cx);dz.setAttribute('cy',sy(Math.max(Z[i],0)));dp.setAttribute('cx',cx);dp.setAttribute('cy',sy(P[i]));
+      dz.setAttribute('cx',cx);dz.setAttribute('cy',sy(Math.max(Z[i],ymin)));dp.setAttribute('cx',cx);dp.setAttribute('cy',sy(P[i]));
       dz.setAttribute('visibility','visible');dp.setAttribute('visibility','visible');
       const cut=Z[i]-P[i], r=inRun(X[i]);
-      const riv=D.rivers.filter(v=>Math.abs(v[1]-X[i])<1.5).map(v=>v[0]).join(', ');
+      const riv=D.rivers.filter(v=>Math.abs(v[1]-X[i])<rtol).map(v=>v[0]).join(', ');
       tip.innerHTML=`<div class="t">${fmt(X[i],1)} km · ${legOf(X[i])}</div>지반고 ${fmt(Z[i])} m · 계획고 ${fmt(P[i])} m<br>`+
         (cut>=0?`깎기 ${fmt(cut)} m`:`쌓기 ${fmt(-cut)} m`)+
         (r?`<br><b style="color:#191919">${r[0]}</b> ${fmt(r[1],1)}–${fmt(r[2],1)} km(${fmt(r[2]-r[1],1)} km, 최대 ${fmt(r[3])} m)`:'')+
-        (riv?`<br>대하천: ${riv}`:'');
+        (riv?`<br>${D.fit?'하천':'대하천'}: ${riv}`:'');
       tip.style.display='block';const bw=box.clientWidth,tw=tip.offsetWidth;let left=cx+14;if(left+tw>bw-6)left=cx-tw-14;
       tip.style.left=left+'px';tip.style.top=(m.t+30)+'px';}
     function hide(){tip.style.display='none';[cross,dz,dp].forEach(e=>e.setAttribute('visibility','hidden'));}
@@ -260,6 +267,6 @@ document.querySelectorAll('.prof').forEach(box=>{
 })();
 </script>
 </main>
-<footer><div class="in">개념계획 v0.3.3 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.4 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K1-05 광명로동자구 남동 10 km – 은파읍 남동 8 km — 경의고속철도 공구 — v0.3.4</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.4: OSM 참조선, 61개 개념 공구, 하천 교차·지형 선별, 선형 대안(경의고속철도·동해선 축), 사업비 시나리오.">
+<style>
+:root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
+      --west:#5b3fd1;--east:#008f75}
+body{font-family:"NanumGothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.65}
+h1{color:var(--head);letter-spacing:-.01em}
+h2{color:var(--head);border-bottom:1px solid var(--line);padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1.1em}
+th{background:var(--th);color:#fff;font-weight:700;text-align:left;padding:.45em .6em}
+td{border-bottom:1px solid var(--line);padding:.4em .6em;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--th)}
+td[style*="right"],th[style*="right"]{font-variant-numeric:tabular-nums}
+code{background:var(--soft);padding:.05em .3em;border-radius:3px;font-size:.92em}
+pre{background:var(--soft);padding:.8em;border-radius:6px;overflow:auto}
+img{max-width:100%}
+a{color:#1b64be}
+
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-size:16px}
+.top{background:var(--head);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px}
+.top a:hover,.top a.on{color:#fff;text-decoration:underline}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
+.hero h1{font-size:30px;margin:.2em 0 .1em}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
+.warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.mapframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card:hover{border-color:#9fb2c3;background:#fafcfd}
+.card b{display:block;color:var(--head);margin-bottom:4px}
+.card span{font-size:13px;color:var(--ink2)}
+table{font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc{max-width:860px}
+.doc table{font-size:13.5px;display:block;overflow-x:auto}
+.doc h1{font-size:26px;margin-top:1.6em}
+.doc h1:first-child{margin-top:.2em}
+.doc img{border:1px solid var(--line);border-radius:8px;margin:.4em 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.dl li{margin:.35em 0}
+.dl code{font-size:13px}
+</style><style>
+.lt-sec{border-top:1px solid var(--line);margin-top:34px;padding-top:6px}
+.lt-sec h2{font-size:24px;margin:.4em 0 .1em}
+.lt-sub{color:var(--ink2);font-size:14px;margin:0 0 10px}
+.kpis.k5{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.crumb{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+.crumb a{color:var(--ink2)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:14px 0;font-size:14px}
+.pn a,.pn span{border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:#9fb2c3;background:#fafcfd}
+.pn span{color:#b3bcc5}
+.pn small{display:block;color:var(--ink2);font-size:12px}
+.tag{display:inline-block;font-size:11.5px;border-radius:4px;padding:1px 6px;margin-left:6px;border:1px solid var(--line);color:var(--ink2);font-weight:400;vertical-align:middle}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink2);margin:6px 0}
+.lg b{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{position:relative;margin:8px 0 4px}
+.bars a.row{display:grid;grid-template-columns:minmax(150px,250px) 1fr 150px;gap:10px;align-items:center;padding:3px 4px;border-radius:6px;
+  color:inherit;text-decoration:none;font-size:13px}
+.bars a.row:hover{background:#f3f6f9}
+.bars .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .nm b{font-variant-numeric:tabular-nums;margin-right:6px}
+.bars .bar{display:flex;gap:2px;height:14px}
+.bars .bar i{display:block;height:100%}
+.bars .bar i:first-child{border-radius:4px 0 0 4px}.bars .bar i:last-child{border-radius:0 4px 4px 0}
+.bars .bar i:only-child{border-radius:4px}
+.bars .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px;white-space:nowrap}
+.bars .legsep{font-size:12px;color:var(--ink2);margin:10px 4px 2px;border-bottom:1px dashed var(--line)}
+.bars .ax{display:grid;grid-template-columns:minmax(150px,250px) 1fr 150px;gap:10px;padding:0 4px;font-size:11.5px;color:var(--ink2)}
+.bars .ax div{position:relative;height:16px}
+.bars .ax div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.bars .ax div span:first-child{transform:none}
+td.n,td a.id{white-space:nowrap}
+.btip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);
+  padding:7px 10px;font-size:12.5px;line-height:1.5;display:none;z-index:9;max-width:300px}
+.btip .t{font-weight:700}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px}
+.std{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px;margin:6px 0 12px}
+.std dt{color:var(--ink2)} .std dd{margin:0}
+.fig{margin:12px 0}
+.fig img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.fig figcaption{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.prof{position:relative;border:1px solid var(--line);border-radius:10px;padding:10px 10px 4px;margin:10px 0}
+.prof svg{display:block;width:100%;height:300px;touch-action:none}
+.prof .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);padding:7px 10px;font-size:12.5px;line-height:1.45;display:none;min-width:170px}
+.prof .tip .t{font-weight:700;margin-bottom:2px}
+.note{font-size:12.5px;color:var(--ink2)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+tr.tot td{font-weight:700;border-top:1.5px solid var(--th)}
+td a.id{font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.4</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="">노선 상세</a><a href="lots.html" class="on">공구</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
+<main>
+<p class="crumb"><a href="lots.html">공구 구성</a> › <a href="lots.html#west">경의고속철도</a> › K1-05</p>
+<section class="hero">
+<h1><span style="color:#5b3fd1">K1-05</span> 광명로동자구 남동 10 km – 은파읍 남동 8 km <span class="tag">일반</span></h1>
+<p class="meta">경의고속철도 · 개성–사리원 구간 · 군사분계선 기준 70.9–89.7 km · 개념계획 v0.3.4 · 2026-12-26</p>
+</section>
+<div class="pn"><a href="lot-K1-04.html">← K1-04<small>봉천읍 북 8 km – 광명로동자구 남동 10 km</small></a><a href="lots.html#west">공구 목록<small>경의고속철도 18개</small></a><a href="lot-K1-06.html">K1-06 →<small>은파읍 남동 8 km – 사리원</small></a></div>
+<div class="kpis k5"><div class="kpi"><div class="v">18.8 km</div><div class="l">공구 연장</div><div class="s">군사분계선 기준 70.9–89.7 km</div></div><div class="kpi"><div class="v">2.9 km</div><div class="l">터널·교량 후보</div><div class="s">터널 5곳 1.1 km · 교량 6곳 1.8 km · 연장의 15%</div></div><div class="kpi"><div class="v">2,834억 원</div><div class="l">노반·궤도 공사비(2019년 가격)</div><div class="s">km당 151억 원 · 노선 평균 136억 원</div></div><div class="kpi"><div class="v">3.3분</div><div class="l">곡선 제한 주행시간(최고 350 km/h)</div><div class="s">정차·가감속 제외</div></div><div class="kpi"><div class="v">0 / 0 / 1</div><div class="l">하천 교차 대 / 중 / 소</div><div class="s">HydroRIVERS 유역 1,000 / 100 / 10 km² 이상</div></div></div>
+<h2>위치도</h2>
+<figure class="fig"><img src="assets/lot_maps/K1-05.svg" alt="K1-05 공구 위치도: 음영기복 위에 선형, 터널·교량 후보, 하천 교차, 주변 지명">
+<figcaption><span class="lg"><span><b style="background:#5b3fd1"></b>이 공구(토공)</span><span><b style="background:#ec4647"></b>터널 후보</span>
+<span><b style="background:#f2a600"></b>교량 후보</span><span><b style="background:#5b3fd1;opacity:.45;height:4px"></b>이웃 공구</span>
+<span><b style="background:#0e3d7e;width:10px;transform:rotate(45deg)"></b>대·중하천 교차</span><span><b style="background:#7fb2e0;height:3px"></b>하천(OSM)</span>
+<span><b style="background:repeating-linear-gradient(90deg,#6b7480 0 5px,transparent 5px 8px);height:3px"></b>기존 철도(OSM)</span><span>○ 5 km 거리표</span></span>
+음영기복: Copernicus GLO-90 · 하천·철도·지명: © OpenStreetMap contributors · <a href="map.html#K1-05">대화형 지도에서 보기</a></figcaption></figure>
+<h2>종단면도</h2>
+<p class="note">회색 면은 지반고(100 m 측점), 선은 최대 기울기 35‰(10 km 평균 25‰)를 지키며 깎기·쌓기를 최소로 한 계획 종단선입니다. 세로축은 이 공구의 표고 범위에 맞췄습니다. 마우스를 올리거나 누르면 위치별 값이 나옵니다.</p>
+<div class="prof" data-axis="lot" role="img" aria-label="K1-05 공구 종단면도: 지반고와 계획 종단선, 터널·교량 후보 구간">
+<div class="lg"><span><b style="background:#e3e8ec;border:1px solid #9aa5b1"></b>지반고</span><span><b style="background:#5b3fd1;height:3px"></b>계획 종단선</span>
+<span><b style="background:#ec4647"></b>터널 후보(깎기 25 m 초과)</span><span><b style="background:#f2a600"></b>교량 후보(쌓기 12 m 초과)</span>
+<span><b style="background:#0e3d7e;width:10px"></b>대·중하천 교차</span></div>
+<svg></svg><div class="tip"></div></div>
+<h2>구성</h2>
+<div class="two"><div><h3>위치</h3><dl class='std'><dt>노선·구간</dt><dd>경의고속철도 · 개성–사리원</dd><dt>시점</dt><dd>광명로동자구 남동 10 km · 70.9 km · 38.2558°N 126.0340°E</dd><dt>종점</dt><dd>은파읍 남동 8 km · 89.7 km · 38.3648°N 125.8712°E</dd><dt>가까운 시·읍(5 km 안)</dt><dd>광명로동자구(2.1 km)</dd><dt>유형</dt><dd>일반 — 터널·교량 후보 10~25%</dd><dt>단계</dt><dd>G0 개념 · 미확정</dd></dl></div><div><h3>지형과 선형</h3><dl class='std'><dt>지형 구분</dt><dd>평지 0% · 구릉 56% · 산지 44%(1 km 구간 기복 중앙값 87 m)</dd><dt>지반고</dt><dd>43~198 m</dd><dt>계획고</dt><dd>시점 130 m → 종점 44 m(범위 43~153 m)</dd><dt>최대 기울기</dt><dd>35.0‰(기준 35‰(10 km 평균 25‰))</dd><dt>곡선</dt><dd>곡선 구간 4.2 km · 최소 반경 1,955 m(기준 6,100 m)</dd><dt>토공 구간</dt><dd>깎기 6.3 km(평균 9.4 m) · 쌓기 5.3 km(평균 5.9 m)</dd></dl></div></div>
+<h3>공종 구성과 노반·궤도 공사비</h3>
+<div class="bars"><div class="bar" style="height:18px"><i style="width:84.59%;background:#5b3fd1"></i><i style="width:5.84%;background:#ec4647"></i><i style="width:9.56%;background:#f2a600"></i></div></div>
+<div class="tw"><table><thead><tr><th>공종</th><th class="n">연장(km)</th><th class="n">연장 비율</th><th class="n">단가(억 원/km)</th><th class="n">금액(억 원)</th><th class="n">금액 비율</th></tr></thead>
+<tbody><tr><td><span class='sw' style='background:#5b3fd1'></span>토공</td><td class='n'>15.92</td><td class='n'>85%</td><td class='n'>105</td><td class='n'>1,672</td><td class='n'>59%</td></tr><tr><td><span class='sw' style='background:#ec4647'></span>터널 후보</td><td class='n'>1.10</td><td class='n'>6%</td><td class='n'>194</td><td class='n'>213</td><td class='n'>8%</td></tr><tr><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>1.80</td><td class='n'>10%</td><td class='n'>317</td><td class='n'>571</td><td class='n'>20%</td></tr><tr><td>궤도(전체 연장)</td><td class='n'>18.82</td><td class='n'>–</td><td class='n'>20.1</td><td class='n'>378</td><td class='n'>13%</td></tr><tr class='tot'><td>합계</td><td class='n'>18.82</td><td></td><td class='n'>151</td><td class='n'>2,834</td><td class='n'>100%</td></tr></tbody></table></div>
+<p class="note">KDI 2021 복선 공종 단가(2019년 가격). 전력·신호·통신·역사·용지비와 예비비는 들어 있지 않으며 기본 사업비에 넣지 않은 선별용 값입니다.</p>
+<h3>터널·교량 후보 11곳</h3>
+<div class='tw'><table><thead><tr><th class='n'>#</th><th>구분</th><th class='n'>위치(km)</th><th class='n'>연장(km)</th><th class='n'>최대 깎기·쌓기(m)</th><th class='n'>중간점 좌표</th></tr></thead><tbody><tr><td class='n'>1</td><td><span class='sw' style='background:#ec4647'></span>터널 후보</td><td class='n'>71.71–71.91</td><td class='n'>0.20</td><td class='n'>33</td><td class='n'>38.2587°N 126.0238°E</td></tr><tr><td class='n'>2</td><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>72.61–73.01</td><td class='n'>0.40</td><td class='n'>19</td><td class='n'>38.2621°N 126.0144°E</td></tr><tr><td class='n'>3</td><td><span class='sw' style='background:#ec4647'></span>터널 후보</td><td class='n'>75.81–75.91</td><td class='n'>0.10</td><td class='n'>27</td><td class='n'>38.2810°N 125.9884°E</td></tr><tr><td class='n'>4</td><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>83.02–83.12</td><td class='n'>0.10</td><td class='n'>15</td><td class='n'>38.3253°N 125.9283°E</td></tr><tr><td class='n'>5</td><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>83.22–83.32</td><td class='n'>0.10</td><td class='n'>13</td><td class='n'>38.3265°N 125.9266°E</td></tr><tr><td class='n'>6</td><td><span class='sw' style='background:#ec4647'></span>터널 후보</td><td class='n'>83.42–83.52</td><td class='n'>0.10</td><td class='n'>25</td><td class='n'>38.3278°N 125.9249°E</td></tr><tr><td class='n'>7</td><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>84.72–85.22</td><td class='n'>0.50</td><td class='n'>28</td><td class='n'>38.3360°N 125.9114°E</td></tr><tr><td class='n'>8</td><td><span class='sw' style='background:#ec4647'></span>터널 후보</td><td class='n'>85.32–85.72</td><td class='n'>0.40</td><td class='n'>64</td><td class='n'>38.3393°N 125.9059°E</td></tr><tr><td class='n'>9</td><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>85.92–86.22</td><td class='n'>0.30</td><td class='n'>30</td><td class='n'>38.3423°N 125.9017°E</td></tr><tr><td class='n'>10</td><td><span class='sw' style='background:#ec4647'></span>터널 후보</td><td class='n'>86.32–86.62</td><td class='n'>0.30</td><td class='n'>69</td><td class='n'>38.3448°N 125.8983°E</td></tr><tr><td class='n'>11</td><td><span class='sw' style='background:#f2a600'></span>교량 후보</td><td class='n'>86.72–87.12</td><td class='n'>0.40</td><td class='n'>25</td><td class='n'>38.3472°N 125.8950°E</td></tr></tbody></table></div>
+<h3>하천 교차 1곳</h3>
+<div class='tw'><table><thead><tr><th class='n'>위치(km)</th><th>하천</th><th>규모</th><th class='n'>상류 유역(km²)</th><th class='n'>좌표</th></tr></thead><tbody><tr><td class='n'>72.74</td><td>이름 미확인</td><td>소하천</td><td class='n'>25</td><td class='n'>38.2620°N 126.0146°E</td></tr></tbody></table></div>
+<h2>검토할 점</h2>
+<ul><li>최소 곡선반경 1,955 m 구간에서 곡선 제한속도가 208 km/h입니다. 기준(6,100 m)보다 작은 곡선은 경유역 접속부나 경로가 급히 꺾이는 곳으로, 선별 단계에서 다듬지 않은 선형입니다. 역 위치와 함께 다시 잡아야 합니다(V02·V03).</li></ul>
+<p class="note">90 m 지표면 자료(수목·건물 포함)로 만든 선별 결과입니다. 구조물의 위치·길이와 공구 경계는 측량·지질조사와 설계를 거쳐 다시 정합니다.</p>
+<div class="pn"><a href="lot-K1-04.html">← K1-04<small>봉천읍 북 8 km – 광명로동자구 남동 10 km</small></a><a href="lots.html#west">공구 목록<small>경의고속철도 18개</small></a><a href="lot-K1-06.html">K1-06 →<small>은파읍 남동 8 km – 사리원</small></a></div>
+<script>window.PROFILES={lot:{"color":"#5b3fd1","colors":{"터널 후보":"#ec4647","교량 후보":"#f2a600"},"fit":true,"rtol":0.3,"x":[70.96,71.06,71.16,71.26,71.36,71.46,71.56,71.66,71.76,71.86,71.96,72.06,72.16,72.26,72.36,72.46,72.56,72.66,72.76,72.86,72.96,73.06,73.16,73.26,73.36,73.46,73.56,73.66,73.76,73.86,73.96,74.06,74.16,74.26,74.36,74.46,74.56,74.66,74.76,74.86,74.96,75.06,75.16,75.26,75.36,75.46,75.56,75.66,75.76,75.86,75.96,76.06,76.16,76.26,76.36,76.46,76.56,76.66,76.76,76.86,76.96,77.06,77.16,77.26,77.36,77.46,77.56,77.66,77.76,77.86,77.96,78.06,78.16,78.26,78.36,78.46,78.56,78.66,78.76,78.86,78.96,79.06,79.16,79.26,79.36,79.46,79.56,79.66,79.76,79.86,79.96,80.06,80.16,80.26,80.36,80.46,80.56,80.67,80.77,80.87,80.97,81.07,81.17,81.27,81.37,81.47,81.57,81.67,81.77,81.87,81.97,82.07,82.17,82.27,82.37,82.47,82.57,82.67,82.77,82.87,82.97,83.07,83.17,83.27,83.37,83.47,83.57,83.67,83.77,83.87,83.97,84.07,84.17,84.27,84.37,84.47,84.57,84.67,84.77,84.87,84.97,85.07,85.17,85.27,85.37,85.47,85.57,85.67,85.77,85.87,85.97,86.07,86.17,86.27,86.37,86.47,86.57,86.67,86.77,86.87,86.97,87.07,87.17,87.27,87.37,87.47,87.57,87.67,87.77,87.87,87.97,88.07,88.17,88.27,88.37,88.47,88.57,88.67,88.77,88.87,88.97,89.07,89.17,89.27,89.37,89.47,89.57,89.67],"z":[130,130,134,136,140,144,159,170,182,182,155,142,136,136,136,130,126,107,99,98,98,98,98,106,120,120,101,101,101,103,108,116,120,120,120,106,93,93,107,109,116,116,110,109,109,109,108,108,113,145,145,134,134,130,105,105,114,114,122,129,129,114,110,108,108,118,118,121,124,133,133,132,127,118,113,112,111,92,91,92,88,88,84,82,82,87,100,113,119,119,103,95,91,86,84,86,100,123,123,105,92,86,82,86,96,108,109,109,101,101,109,119,127,119,111,91,85,81,78,76,76,77,86,86,111,131,131,130,129,122,111,106,103,103,112,117,131,131,94,88,88,94,99,126,182,198,198,184,153,128,94,94,94,124,182,182,178,117,87,75,73,73,80,93,96,112,112,93,74,66,66,66,73,73,74,76,76,75,75,75,68,55,51,43,43,43,43,44],"p":[130.3,130.3,133.8,136.8,140.3,143.8,147.3,150.8,152.7,149.2,145.7,142.2,138.7,135.2,131.7,128.2,124.7,121.1,117.6,114.1,110.6,107.1,103.6,105.6,109.1,107.8,104.2,100.7,100.8,104.4,107.9,111.4,114.9,113.0,109.5,106.0,102.5,103.6,107.1,110.6,114.1,116.3,112.8,109.4,109.4,109.4,108.0,111.5,115.0,118.5,122.0,125.5,122.0,118.5,115.0,111.5,114.2,114.2,117.7,120.9,117.4,113.9,110.4,107.5,111.0,114.5,118.0,120.9,124.4,127.9,127.2,123.7,120.2,116.7,113.2,109.7,106.2,102.7,99.2,95.7,92.2,88.7,85.2,88.3,91.8,95.3,98.8,102.3,105.8,102.3,98.8,95.3,91.8,88.3,91.8,95.3,98.8,102.3,99.0,95.5,92.0,88.5,88.5,92.0,95.5,99.0,102.5,106.0,102.5,105.8,109.3,112.8,109.3,105.8,102.3,98.8,95.3,91.8,88.3,84.8,88.3,91.8,95.3,98.8,102.3,105.8,109.3,112.8,116.3,114.9,111.4,107.9,105.3,108.8,112.3,115.8,119.3,119.3,115.8,112.3,115.8,119.3,122.8,126.3,129.8,133.3,136.8,134.8,131.3,127.8,124.3,120.8,117.3,120.8,117.3,113.8,110.3,106.8,103.3,99.8,96.3,92.8,89.2,92.8,95.8,92.3,88.8,85.3,81.8,78.3,74.8,71.3,73.0,73.0,74.3,75.6,75.6,72.1,68.6,65.1,61.6,58.1,54.6,51.1,47.6,44.0,42.8,44.3],"runs":[["터널 후보",71.71,71.91,32.9],["교량 후보",72.61,73.01,19.0],["터널 후보",75.81,75.91,26.9],["교량 후보",83.02,83.12,14.8],["교량 후보",83.22,83.32,12.9],["터널 후보",83.42,83.52,25.1],["교량 후보",84.72,85.22,27.7],["터널 후보",85.32,85.72,64.4],["교량 후보",85.92,86.22,30.3],["터널 후보",86.32,86.62,68.7],["교량 후보",86.72,87.12,24.6]],"stations":[],"rivers":[],"legs":[["K1-05",70.91,89.72]]}};</script>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function fmt(v,d){return v.toLocaleString('ko-KR',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});}
+document.querySelectorAll('.prof').forEach(box=>{
+  const D=window.PROFILES[box.dataset.axis], svg=box.querySelector('svg'), tip=box.querySelector('.tip');
+  const X=D.x, Z=D.z, P=D.p, n=X.length, xmin=X[0], xmax=X[n-1], span=xmax-xmin;
+  // 공구 종단면(D.fit)은 표고 범위에 맞춰 세로축을 잡는다. 노선 전체는 0 m부터.
+  const zlo=Math.min(...Z,...P), zhi=Math.max(...Z,...P);
+  const fstep=(zhi-zlo)>600?200:((zhi-zlo)>250?100:((zhi-zlo)>100?50:25));
+  const ymin=D.fit?Math.max(0,Math.floor((zlo-fstep*.3)/fstep)*fstep):0;
+  const ymax=D.fit?Math.max(Math.ceil((zhi+fstep*.3)/fstep)*fstep,ymin+fstep*2):(Math.ceil(zhi*1.08/50)*50||50);
+  const rtol=D.rtol||1.5;
+  function inRun(x){return D.runs.find(r=>x>=r[1]&&x<=r[2]);}
+  function legOf(x){return (D.legs.find(l=>x>=l[1]&&x<=l[2])||D.legs[D.legs.length-1])[0];}
+  function draw(){
+    svg.innerHTML='';
+    const W=svg.clientWidth||900, Hh=svg.clientHeight||300, m={l:46,r:12,t:36,b:30};
+    svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+    const iw=W-m.l-m.r, ih=Hh-m.t-m.b;
+    const sx=x=>m.l+(x-xmin)/span*iw, sy=y=>m.t+ih-(y-ymin)/(ymax-ymin)*ih;
+    const g=el('g',{},svg);
+    // 격자·축
+    const step=D.fit?fstep:(ymax>600?200:(ymax>250?100:50));
+    for(let y=ymin;y<=ymax;y+=step){el('line',{x1:m.l,x2:m.l+iw,y1:sy(y),y2:sy(y),stroke:'#e7e7e7','stroke-width':1},g);
+      const t=el('text',{x:m.l-6,y:sy(y)+4,'text-anchor':'end','font-size':11,fill:'#666'},g);t.textContent=fmt(y)+(y===ymax?' m':'');}
+    const xs=span>500?100:(span>150?50:(span>60?10:(span>25?5:2)));
+    for(let x=Math.ceil(xmin/xs)*xs;x<=xmax;x+=xs){const t=el('text',{x:sx(x),y:m.t+ih+18,'text-anchor':'middle','font-size':11,fill:'#666'},g);t.textContent=x+' km';}
+    // 터널·교량 후보 띠
+    D.runs.forEach(r=>{const c=D.colors[r[0]];const x0=sx(r[1]),w=Math.max(sx(r[2])-x0,1);
+      el('rect',{x:x0,y:m.t,width:w,height:ih,fill:c,'fill-opacity':r[0]==='터널 후보'?0.13:0.22},g);
+      el('rect',{x:x0,y:m.t+ih-5,width:w,height:5,fill:c},g);});
+    // 지반고(면)와 계획 종단선
+    let d=`M${sx(X[0])},${sy(ymin)}`;for(let i=0;i<n;i++)d+=`L${sx(X[i])},${sy(Math.max(Z[i],ymin))}`;d+=`L${sx(X[n-1])},${sy(ymin)}Z`;
+    el('path',{d,fill:'#e3e8ec',stroke:'#9aa5b1','stroke-width':1},g);
+    let q='';for(let i=0;i<n;i++)q+=(i?'L':'M')+sx(X[i])+','+sy(P[i]);
+    el('path',{d:q,fill:'none',stroke:D.color,'stroke-width':2,'stroke-linejoin':'round'},g);
+    el('line',{x1:m.l,x2:m.l+iw,y1:sy(ymin),y2:sy(ymin),stroke:'#c2c2c2'},g);
+    // 역(구간 경계)
+    // 역 라벨이 겹치면 윗줄로 올린다(두 줄)
+    const right=[-1e9,-1e9];
+    D.stations.forEach(s=>{const x=sx(s[1]);const anc=s[1]<xmin+span*.02?'start':(s[1]>xmax-span*.02?'end':'middle');
+      const w=s[0].length*11.5+4, x0=anc==='start'?x:(anc==='end'?x-w:x-w/2);
+      let row=right[0]<x0-6?0:(right[1]<x0-6?1:(right[0]<=right[1]?0:1));right[row]=x0+w;
+      const ty=m.t-7-row*15;
+      el('line',{x1:x,x2:x,y1:ty+3,y2:m.t+ih,stroke:'#191919','stroke-opacity':.35,'stroke-dasharray':'3 3'},g);
+      const t=el('text',{x:x,y:ty,'text-anchor':anc,'font-size':11.5,'font-weight':600,fill:'#191919'},g);t.textContent=s[0];});
+    // 대하천
+    D.rivers.forEach(r=>{const x=sx(r[1]);el('path',{d:`M${x-4},${m.t+ih-9}L${x},${m.t+ih-15}L${x+4},${m.t+ih-9}Z`,fill:'#0e3d7e'},g);});
+    // 상호작용
+    const cross=el('line',{y1:m.t,y2:m.t+ih,stroke:'#191919','stroke-width':1,visibility:'hidden'},svg);
+    const dz=el('circle',{r:4,fill:'#fff',stroke:'#637080','stroke-width':2,visibility:'hidden'},svg);
+    const dp=el('circle',{r:4,fill:'#fff',stroke:D.color,'stroke-width':2,visibility:'hidden'},svg);
+    const hit=el('rect',{x:m.l,y:0,width:iw,height:Hh,fill:'transparent'},svg);
+    function show(ev){const b=svg.getBoundingClientRect();const px=ev.clientX-b.left;const x=Math.min(Math.max(xmin+(px-m.l)/iw*span,xmin),xmax);
+      let i=0,best=1e9;for(let k=0;k<n;k++){const dd=Math.abs(X[k]-x);if(dd<best){best=dd;i=k;}}
+      const cx=sx(X[i]);[cross].forEach(e=>{e.setAttribute('x1',cx);e.setAttribute('x2',cx);e.setAttribute('visibility','visible');});
+      dz.setAttribute('cx',cx);dz.setAttribute('cy',sy(Math.max(Z[i],ymin)));dp.setAttribute('cx',cx);dp.setAttribute('cy',sy(P[i]));
+      dz.setAttribute('visibility','visible');dp.setAttribute('visibility','visible');
+      const cut=Z[i]-P[i], r=inRun(X[i]);
+      const riv=D.rivers.filter(v=>Math.abs(v[1]-X[i])<rtol).map(v=>v[0]).join(', ');
+      tip.innerHTML=`<div class="t">${fmt(X[i],1)} km · ${legOf(X[i])}</div>지반고 ${fmt(Z[i])} m · 계획고 ${fmt(P[i])} m<br>`+
+        (cut>=0?`깎기 ${fmt(cut)} m`:`쌓기 ${fmt(-cut)} m`)+
+        (r?`<br><b style="color:#191919">${r[0]}</b> ${fmt(r[1],1)}–${fmt(r[2],1)} km(${fmt(r[2]-r[1],1)} km, 최대 ${fmt(r[3])} m)`:'')+
+        (riv?`<br>${D.fit?'하천':'대하천'}: ${riv}`:'');
+      tip.style.display='block';const bw=box.clientWidth,tw=tip.offsetWidth;let left=cx+14;if(left+tw>bw-6)left=cx-tw-14;
+      tip.style.left=left+'px';tip.style.top=(m.t+30)+'px';}
+    function hide(){tip.style.display='none';[cross,dz,dp].forEach(e=>e.setAttribute('visibility','hidden'));}
+    hit.addEventListener('pointermove',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',hide);
+  }
+  draw();let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,120);});
+});
+})();
+</script>
+</main>
+<footer><div class="in">개념계획 v0.3.4 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
+</body></html>

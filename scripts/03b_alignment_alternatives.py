@@ -32,6 +32,7 @@ K2(해주 경유)는 비교 근거로만 남긴다(decision 열: 채택/제외).
   data/alignment_alternatives_legs.csv  대안 × 구간(경유 도시 사이) 상세
   data/alignment_profiles.json          종단(지반고·계획고) 1 km 간격
   data/alignment_structures.csv         대안 × 구간별 터널·교량 후보 구간(기준 기울기, 100 m 측점)
+  data/adopted_points_100m.csv          채택 대표 선형(K1·K3)의 100 m 측점: 좌표, 지반고, 계획고, 곡선 반경, 지형 구분
   data/alignment_crossings.csv          대안 × 구간별 하천 교차점(HydroRIVERS, 이름은 1 km 이내 OSM 하천)
 """
 from __future__ import annotations
@@ -436,6 +437,8 @@ def evaluate_leg(line_m, dem, hyr, hyr_m, osm=None):
                sea_km=float(w[z <= 0].sum() / 1000),
                x_large=xcls.count("대하천"), x_medium=xcls.count("중하천"), x_small=xcls.count("소하천"))
     out["profile"] = dict(ds=ds, z=zm)
+    out["pts"] = (pts.x.values, pts.y.values)
+    out["win"] = win
     out["xings"] = xings
     for tag, (g, g_avg) in GRADES.items():
         p = vprofile(ds, zm, g, g_avg)
@@ -451,6 +454,7 @@ def evaluate_leg(line_m, dem, hyr, hyr_m, osm=None):
     for tag, vmax in (("200", VMAX), ("350", VMAX_HSR)):
         v = np.minimum(vmax, vc)
         out[f"run_min_{tag}"] = float((w / 1000 / v).sum() * 60)
+    out["R"] = R
     out["curve_lt_v150_km"] = float(w[vc < 150].sum() / 1000)
     out["curve_lt_v200_km"] = float(w[vc < 200].sum() / 1000)
     return out
@@ -551,7 +555,7 @@ def main():
     RG, rc, _ = m02.build_rail_graph()
 
     feats, rows, leg_rows, profiles = [], [], [], {}
-    struct_rows, xing_rows = [], []
+    struct_rows, xing_rows, detail = [], [], {}
     for ax in AXES:
         print(f"== {ax['axis']}축")
         w, s, e, n = ax["bbox"]
@@ -614,6 +618,8 @@ def main():
                                      x_large=r["x_large"], x_medium=r["x_medium"], x_small=r["x_small"],
                                      run_min_200=round(r["run_min_200"], 1), run_min_350=round(r["run_min_350"], 1)))
             profiles[f"{ax['axis']}|{code}"] = [(lname, r["profile"]) for (lname, _), r in zip(a["legs"], ev)]
+            if a.get("decision") == "채택":
+                detail[(ax["axis"], code)] = [(lname, r) for (lname, _), r in zip(a["legs"], ev)]
             agg = aggregate(ev)
             line = concat([lg for _, lg in a["legs"]])
             near = {k: round(line.distance(st_m[k]) / 1000, 1) for k in ax.get("report", ax["optional"])}
@@ -679,7 +685,23 @@ def main():
     sdf = sdf.assign(_o=[leg_order[k] for k in zip(sdf.axis, sdf.alt, sdf.leg)]).sort_values(["_o", "from_km"]).drop(columns="_o")
     sdf.to_csv(DATA / "alignment_structures.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(xing_rows).to_csv(DATA / "alignment_crossings.csv", index=False, encoding="utf-8-sig")
-    # 종단 자료(지도·도표용, 1 km 간격으로 축약)
+    # 채택 대표 선형의 100 m 측점 자료(공구 분할 03c의 입력): 좌표, 지반고, 기준 기울기 계획고, 곡선 반경, 지형 구분
+    pts_rows = []
+    for (axn, code), legs_ in detail.items():
+        if (axn, code) not in reps:
+            continue
+        bg = df[(df.axis == axn) & (df.alt == code)].base_grade.iloc[0]
+        for lname, r in legs_:
+            p, (lon, lat), win = r["profile"], r["pts"], r["win"]
+            wi = np.minimum((p["ds"] // 1000).astype(int), win.index.max())
+            pts_rows.append(pd.DataFrame(dict(
+                axis=axn, alt=code, leg=lname, ch_km=np.round(p["ds"] / 1000, 4), w_km=np.round(np.gradient(p["ds"]) / 1000, 5),
+                lon=np.round(lon, 5), lat=np.round(lat, 5), z=np.round(p["z"], 1), p=np.round(p[f"p_{bg}"], 3),
+                radius_m=np.where(np.isfinite(r["R"]), np.round(np.minimum(r["R"], 1e6)), 1e6).astype(int),
+                kind=np.where(p["z"] - p[f"p_{bg}"] > CUT_TUNNEL, "터널 후보",
+                              np.where(p[f"p_{bg}"] - p["z"] > FILL_BRIDGE, "교량 후보", "토공")),
+                terrain=win.cls.reindex(wi).values, relief_m=np.round(win.relief.reindex(wi).values))))
+    pd.concat(pts_rows).to_csv(DATA / "adopted_points_100m.csv", index=False, encoding="utf-8-sig")
     prof = {k: [dict(leg=ln, ch=[round(float(x) / 1000, 2) for x in p["ds"][::10]],
                      z=[round(float(x)) for x in p["z"][::10]],
                      **{f"p_{t}": [round(float(x)) for x in p[f"p_{t}"][::10]] for t in GRADES})

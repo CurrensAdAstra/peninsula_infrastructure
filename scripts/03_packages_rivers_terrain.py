@@ -92,8 +92,9 @@ class DEM:
         la, lo = key
         url = DEM_URL.format(ns="N" if la >= 0 else "S", lat=abs(la),
                              ew="E" if lo >= 0 else "W", lon=abs(lo))
+        local = CACHE / "dem" / url.rsplit("/", 1)[1]     # 미리 받아 둔 타일이 있으면 그것을 쓴다(선택)
         try:
-            with rasterio.open("/vsicurl/" + url) as ds:
+            with rasterio.open(local if local.exists() else "/vsicurl/" + url) as ds:
                 arr = ds.read(1).astype("float32")
                 tr = ds.transform
             print(f"  DEM tile {la}N {lo}E {arr.shape}")

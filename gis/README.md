@@ -14,7 +14,9 @@
 | `alternatives_west.svg`, `alternatives_east.svg` | 축별 선형 대안 지도: 기존 철도·AH 도로 회랑, 최대 직선화, 채택 경로(경의고속철도 해주 미경유, 동해선 축 함흥 미경유) |
 | `alternatives_tradeoff.svg` | 직선화 정도(λ)에 따른 연장과 노반·궤도 공사비 |
 | `line_west.svg`, `line_east.svg` | 채택 경로 상세도: 음영기복(Copernicus GLO-90), 터널·교량 후보 구간, 대하천 교차, 50 km 거리표, 미경유 도시 |
-| `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다. 선형 대안은 레이어 목록에서 켜고 끈다. `map.html#west`, `#east`로 열면 채택 경로로 확대한다 |
+| `lots.geojson` | 채택 선형 공구 50개(K1-01~18, K3-01~32)의 선. 속성: 위치(km), 시점·종점 이름, 유형, 터널·교량 후보 연장, 하천 교차 수, 노반·궤도 공사비. 전체 속성은 `data/lot_register.csv` |
+| `lot_maps/<공구>.svg` | 공구별 위치도: 음영기복, OSM 하천·기존 철도·지명, 터널·교량 후보, 대·중하천 교차, 5 km 거리표 |
+| `map.html` | 대화형 지도. 파일을 더블클릭해 열면 인터넷 없이 작동한다. 선형 대안은 레이어 목록에서 켜고 끈다. `map.html#west`, `#east`로 열면 채택 경로로, `map.html#K1-05`처럼 공구 ID로 열면 그 공구로 확대한다 |
 | `map_data.js` | 대화형 지도의 주제도 데이터(참조선·공구·하천 교차·경계) |
 | `map_basemap.js` | 오프라인 배경지도: 내려받은 OSM 철도·도로·지명, HydroRIVERS 주요 하천(유역 300 km² 이상), Natural Earth 육지 |
 | `vendor/leaflet/` | Leaflet 1.9.4(BSD-2-Clause) 로컬 사본 |
@@ -53,8 +55,12 @@ export PI_CACHE=/tmp/pi_cache    # 원본 다운로드 캐시(약 30 MB)
 .venv/bin/python scripts/02_build_alignments.py
 .venv/bin/python scripts/03_packages_rivers_terrain.py   # HydroRIVERS 90 MB 내려받은 뒤 한반도만 남김
 .venv/bin/python scripts/03b_alignment_alternatives.py    # DEM 원격 판독, 수 분 소요
+.venv/bin/python scripts/03c_lots.py                     # 채택 선형 공구 분할(03b의 100 m 측점 사용)
 .venv/bin/python scripts/04_maps.py                      # Natural Earth 배경(5 MB) 자동 다운로드, 상세도 음영기복용 DEM 축소판 원격 판독
+.venv/bin/python scripts/04b_lot_maps.py                 # 공구별 위치도(DEM 원격 판독)
 .venv/bin/python scripts/05_build_model.py
 ```
+
+DEM 서버가 느리면 필요한 타일(`Copernicus_DSM_COG_30_N37_00_E124_00_DEM.tif` 형식)을 `$PI_CACHE/dem/`에 미리 받아 두면 03·03b·04b가 그 파일을 쓴다.
 
 `05_build_model.py`는 LibreOffice가 있으면 수식을 재계산해 저장한다. OSM은 계속 편집되므로 다시 추출하면 값이 조금 달라질 수 있다.

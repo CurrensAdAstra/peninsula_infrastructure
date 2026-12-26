@@ -1,17 +1,18 @@
 # 북한 지역 국가 기간 인프라 구축 프로젝트
 
-**v0.3.3 / 개념계획 / 2026-12-26** · 웹페이지: https://currensadastra.github.io/peninsula_infrastructure/
+**v0.3.4 / 개념계획 / 2026-12-26** · 웹페이지: https://currensadastra.github.io/peninsula_infrastructure/
 
-독립적으로 관리하기 위한 민간 재건 프로젝트 파일 모음이다. 정식 실시설계나 타당성 보고서가 아니다. v0.2는 OpenStreetMap(OSM) 기반 참조선과 공개 지형·하천 자료로 v0.1의 개념 가정을 구체화했다. v0.3은 선형 대안(직선화, 경의고속철도·동해선 축 경로안)을 비교하고 남측 시설 현황을 공식 자료와 대조했다. v0.3.1에서 해주·함흥 미경유로 경로를 정했다. v0.3.2에서 바다 위를 지나던 해안 선형 오류를 고치고, 경의고속철도를 신안주에서 꺾게 했으며, 노선 상세 웹페이지를 추가했다. v0.3.3에서 고친 수치로 함흥 미경유를 다시 확정했다.
+독립적으로 관리하기 위한 민간 재건 프로젝트 파일 모음이다. 정식 실시설계나 타당성 보고서가 아니다. v0.2는 OpenStreetMap(OSM) 기반 참조선과 공개 지형·하천 자료로 v0.1의 개념 가정을 구체화했다. v0.3은 선형 대안(직선화, 경의고속철도·동해선 축 경로안)을 비교하고 남측 시설 현황을 공식 자료와 대조했다. v0.3.1에서 해주·함흥 미경유로 경로를 정했다. v0.3.2에서 바다 위를 지나던 해안 선형 오류를 고치고, 경의고속철도를 신안주에서 꺾게 했으며, 노선 상세 웹페이지를 추가했다. v0.3.3에서 고친 수치로 함흥 미경유를 다시 확정했다. v0.3.4에서 채택 선형을 공구 50개로 나누고 공구별 웹페이지를 추가했다.
 
 ## v0.3 요약
 
-| 항목 | v0.3.3 | v0.2 |
+| 항목 | v0.3.4 | v0.2 |
 |---|---|---|
 | 선형 대안 | 36개(기존 철도·AH 도로 회랑, 직선화 λ 4단계 × 경유 조건, 경로안 4개) | 참조선만 |
 | 서부 채택 경로(북측) | 경의고속철도(해주 미경유, 신안주 경유) 354 km, 노반·궤도 4.83조 원(기존 철도 회랑 428 km) | – |
 | 동부 채택 경로(국경까지) | 동해선 축(AH6 회랑, 함흥 미경유) 643 km, 10.68조 원(기존 철도 회랑 796 km, 10.45조 원) | 라선까지 |
 | 경유 도시 | 해주·함흥 미경유(v0.3.1), 신안주 경유(v0.3.2). 원산은 지형상 통과점, 사리원은 비용 최적 통로. 함흥은 경유하는 쪽이 0.11조 원 적지만 미경유 재확정(v0.3.3) | – |
+| 채택 선형 공구 | 50개(경의고속철도 K1-01~18, 동해선 축 K3-01~32), 약 20 km 단위, 공구별 웹페이지(v0.3.4) | – |
 | V01 | 남측 시설 공식 자료 대조(일부 미확인) | 웹 조사 |
 | 기본 사업비 | 160.85조 원(변동 없음) | 160.85조 원 |
 
@@ -32,11 +33,14 @@ v0.2에서는 OSM 참조선(철도 1,282.5 km), 공구 61개(`W1-01` 형식), �
 | `data/alignment_profiles.json` | 대안별 종단(지반고·계획고, 1 km 간격) |
 | `data/alignment_structures.csv` | 대안별 터널·교량 후보 구간(구간 내 위치, 길이, 최대 깎기·쌓기 깊이) |
 | `data/alignment_crossings.csv` | 대안별 하천 교차(위치, 규모, 유역면적, 이름) |
+| `data/adopted_points_100m.csv` | 채택 선형(K1·K3) 100 m 측점: 좌표, 지반고, 계획고, 곡선 반경, 공종, 지형 구분 |
+| `data/lot_register.csv` | 채택 선형 공구 50개: 위치, 지형, 선형, 공종 구성, 하천 교차, 노반·궤도 공사비 |
+| `data/lot_structures.csv` / `lot_crossings.csv` | 공구별 터널·교량 후보 목록 / 하천 교차 목록 |
 | `data/model_summary.json` | 사업비 모델 결과 요약(문서·웹페이지 수치 출처) |
 | `gis/` | 참조선·공구·교차점·경계 GeoJSON, 개요·상세 지도(SVG), 대화형 지도(`map.html`). `gis/README.md` 참고 |
 | `models/planning_model.xlsx` | 가정(파란색) → 구간 → 사업비 → 재원·철도자재. 공구·하천교차·노선대안·단가근거·검증 시트 포함 |
 | `scripts/` | 데이터 수집부터 웹사이트까지 재현 스크립트 |
-| `site/` | GitHub Pages로 배포되는 정적 웹사이트(스크립트 07이 생성). 노선 상세 페이지 `lines.html` 포함 |
+| `site/` | GitHub Pages로 배포되는 정적 웹사이트(스크립트 07이 생성). 노선 상세 `lines.html`, 공구 구성 `lots.html`과 공구별 `lot-K1-01.html` 등 포함 |
 
 ## 사용 순서
 
@@ -47,12 +51,12 @@ PDF나 웹페이지로 전체 계획을 읽고 Markdown에서 수정한다. Exce
 ```bash
 python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
 export PI_CACHE=/tmp/pi_cache
-for s in 01_fetch_osm 02_build_alignments 03_packages_rivers_terrain 03b_alignment_alternatives 04_maps 05_build_model 06_build_pdf 07_build_site; do
+for s in 01_fetch_osm 02_build_alignments 03_packages_rivers_terrain 03b_alignment_alternatives 03c_lots 04_maps 04b_lot_maps 05_build_model 06_build_pdf 07_build_site; do
   .venv/bin/python scripts/$s.py
 done
 ```
 
-`main` 브랜치에 올리면 GitHub Actions(`.github/workflows/pages.yml`)가 `site/`를 GitHub Pages로 배포한다. 버전 이력은 git 태그(`v0.1`, `v0.2`, `v0.3`, `v0.3.1`, `v0.3.2`, `v0.3.3`)로 관리한다.
+`main` 브랜치에 올리면 GitHub Actions(`.github/workflows/pages.yml`)가 `site/`를 GitHub Pages로 배포한다. 버전 이력은 git 태그(`v0.1`, `v0.2`, `v0.3`, `v0.3.1`, `v0.3.2`, `v0.3.3`, `v0.3.4`)로 관리한다.
 
 ## 적용 범위
 

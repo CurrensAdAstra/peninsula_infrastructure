@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.3</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.4</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -437,8 +437,8 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.3)</h1>
-<p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화). 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.4)</h1>
+<p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
   <div class="filters">
@@ -455,7 +455,7 @@ HTML = r"""<!DOCTYPE html>
   지형 구분은 참조선 ±1 km, 1 km 구간 기복 기준(평지 &lt;30 m, 구릉 30–100 m, 산지 ≥100 m) 선별값.</p>
 </div>
 <script>
-const {REF,PK,RX,BD,CITIES,ALT}=window.MAPDATA, B=window.BASEMAP;
+const {REF,PK,RX,BD,CITIES,ALT,LOTS}=window.MAPDATA, B=window.BASEMAP;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AXIS={"서부":"#5b3fd1","동부":"#008f75"}, TER={"평지":"#e99a66","구릉":"#cf5f22","산지":"#8f3812"};
 const RIV={"소하천":["#84b9f3",3],"중하천":["#257de0",5],"대하천":["#0e3d7e",8]};
@@ -519,15 +519,27 @@ const altK1=altLayer(p=>p.alt.startsWith('K1-'),kst(AXIS['서부'],null));
 const altK3=altLayer(p=>p.alt.startsWith('K3-'),kst(AXIS['동부'],null));
 const altS=altLayer(p=>p.alt==='S0-자유',p=>({color:'#f47230',weight:2.6,dashArray:'7 4'}));
 const altB=altLayer(p=>p.alt==='B',p=>({color:'#8d96a0',weight:2.6,dashArray:'2 4'}));
-[placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3].forEach(l=>l.addTo(map));
+// 선형 공구(v0.3.4): 채택 선형을 약 20 km씩 나눈 공구. 선을 누르면 공구 요약과 상세 페이지 링크
+const lotIdx={};
+const lotLine=L.geoJSON(LOTS||{type:'FeatureCollection',features:[]},{style:{color:'#000',weight:16,opacity:0},
+  onEachFeature:(f,l)=>{const p=f.properties;lotIdx[p.lot_id]=l;
+  l.bindPopup(`<b>${p.lot_id}</b> · ${esc(p.line)}<br>${esc(p.from_name)} – ${esc(p.to_name)}<br>${p.km_from}–${p.km_to} km · ${p.length_km} km · ${esc(p.lot_type)}<br>
+    터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km · 하천 대/중/소 ${p.x_large}/${p.x_medium}/${p.x_small}<br>
+    노반·궤도 ${Number(p.cost_civil_eok).toLocaleString('ko-KR')}억 원<br><a href="lot-${p.lot_id}.html" target="_top">공구 상세 보기</a>`);
+  l.bindTooltip(p.lot_id,{sticky:true});}});
+const lotEnds=L.layerGroup((LOTS?LOTS.features:[]).map(f=>{const c=f.geometry.coordinates[0];
+  return L.circleMarker([c[1],c[0]],{radius:3.2,color:AXIS[f.properties.axis],weight:1.6,fillColor:'#fff',fillOpacity:1,interactive:false});}));
+const lots=L.layerGroup([lotEnds,lotLine]);
+[placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3,lots].forEach(l=>l.addTo(map));
 // 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
-  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
+  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB},{collapsed:false}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=
   Object.entries(AXIS).map(([k,c])=>`<span class="sw" style="background:${c}"></span>${k}축 철도 참조선`).join('<br>')+
   '<br><span class="sw" style="background:#6b7480"></span>도로 참조선<br>'+
   `<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도 경로안(해주 미경유)<br>`+
   `<span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축(AH6) 경로안(함흥 미경유)<br>`+
+  '<span class="dot" style="background:#fff;border:1.6px solid #191919;width:8px;height:8px"></span>선형 공구 경계(선을 누르면 상세)<br>'+
   '<span class="sw" style="background:repeating-linear-gradient(90deg,#f47230 0 7px,transparent 7px 11px)"></span>최대 직선화(λ=0, 레이어에서 켜기)<br>'+
   Object.entries(TER).map(([k,c])=>`<span class="sw" style="background:${c};height:7px"></span>공구 지형: ${k}`).join('<br>')+'<br>'+
   [['대하천','≥1,000 km²'],['중하천','100–1,000 km²'],['소하천','10–100 km²']].map(([k,t])=>{const [c,r]=RIV[k];
@@ -540,6 +552,9 @@ map.fitBounds(rail.getBounds(),{padding:[20,20],animate:false});styleRx();
 // 노선 상세 페이지에서 map.html#west, #east로 오면 채택 경로로 확대
 const HZ={'#west':altK1,'#east':altK3}[location.hash];
 if(HZ&&HZ.getLayers().length)map.fitBounds(HZ.getBounds(),{padding:[24,24],animate:false});
+// 공구 상세 페이지에서 map.html#K1-05처럼 오면 그 공구로 확대
+const HL=lotIdx[decodeURIComponent(location.hash.slice(1))];
+if(HL){map.fitBounds(HL.getBounds(),{padding:[60,60],animate:false});HL.openPopup();}
 // 표
 const rows=PK.features.map(f=>f.properties);
 function render(){const a=fAxis.value,t=fTer.value,lc=fLoc.value;const tb=document.querySelector('#tbl tbody');tb.innerHTML='';let n=0;
@@ -811,6 +826,7 @@ def html(ne, ref, pk, rx, bd, pts):
                                                  "strahler", "dis_avg_cms", "size_class", "package_id"]),
                 BD=json.loads(bd[["geometry"]].to_json(drop_id=True)),
                 ALT=alt_json(),
+                LOTS=json.loads((GIS / "lots.geojson").read_text(encoding="utf-8")) if (GIS / "lots.geojson").exists() else None,
                 CITIES=[[n, round(x, 4), round(y, 4)] for n, (x, y) in pts.items()])
     (GIS / "map_data.js").write_text(
         "window.MAPDATA=" + json.dumps(_rnd(data, 5), ensure_ascii=False) + ";\n", encoding="utf-8")

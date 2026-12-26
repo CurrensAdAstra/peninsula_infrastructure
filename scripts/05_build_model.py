@@ -312,6 +312,39 @@ def main():
                           "경로 결정(2026-12-26): 해주·함흥 미경유, 신안주 경유 — K1·K3 채택, K2(해주 경유)·K1A(평양–정주 직결) 제외. "
                           "v0.3.2: DEM 0 m(바다) 화소가 섞인 해안 칸을 막아 다시 계산(sea_km 1 km 이하).", align=WRAP)
 
+    # ---------------- 선형공구(03c 산출): 채택 선형 K1·K3을 나눈 공구
+    lot_csv = DATA / "lot_register.csv"
+    if lot_csv.exists():
+        lot = pd.read_csv(lot_csv).fillna("")
+        ws = wb.create_sheet("선형공구")
+        cols = ["공구", "노선", "구간", "시점", "종점", "시점(km)", "종점(km)", "연장(km)", "유형", "산지 비율",
+                "터널 후보(km)", "교량 후보(km)", "토공(km)", "터널 후보(곳)", "교량 후보(곳)", "하천 대", "하천 중", "하천 소",
+                "주행(분)", "노반·궤도(억 원, 2019)", "km당(억 원)"]
+        header(ws, cols, [8, 12, 13, 22, 22, 9, 9, 9, 13, 8, 10, 10, 9, 9, 9, 7, 7, 7, 8, 14, 10])
+        A_ = REF
+        for i, r in enumerate(lot.itertuples(index=False), start=2):
+            vals = [r.lot_id, r.line, r.leg, r.from_name, r.to_name, r.km_from, r.km_to, r.length_km, r.lot_type,
+                    r.terrain_mount, r.tunnel_km, r.bridge_km]
+            for j, v in enumerate(vals, start=1):
+                put(ws, i, j, v, GIS_F if j >= 6 else BASE, "0%" if j == 10 else ("#,##0.00" if j >= 6 and j != 9 else None))
+            put(ws, i, 13, f"=MAX(H{i}-K{i}-L{i},0)", fmt="#,##0.00")
+            for j, v in enumerate([r.n_tunnel, r.n_bridge, r.x_large, r.x_medium, r.x_small], start=14):
+                put(ws, i, j, int(v), GIS_F)
+            put(ws, i, 19, r.run_min, GIS_F, "#,##0.0")
+            put(ws, i, 20, f"=M{i}*{A_['civ_earth']}+L{i}*{A_['civ_bridge']}+K{i}*{A_['civ_tunnel']}+H{i}*{A_['civ_track']}", fmt="#,##0")
+            put(ws, i, 21, f"=T{i}/H{i}", fmt="#,##0")
+        n = len(lot) + 1
+        for k, (lab, crit) in enumerate((("합계(경의고속철도)", "경의고속철도"), ("합계(동해선 축)", "동해선 축")), start=1):
+            rr = n + k
+            put(ws, rr, 1, lab, BOLD)
+            for j in (8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20):
+                c = get_column_letter(j)
+                put(ws, rr, j, f'=SUMIF(B2:B{n},"{crit}",{c}2:{c}{n})', BOLD, "#,##0" if j >= 14 and j != 19 else "#,##0.0")
+            put(ws, rr, 21, f"=T{rr}/H{rr}", BOLD, "#,##0")
+        put(ws, n + 4, 1, "채택 선형(경의고속철도 K1, 동해선 축 K3)을 경유역 사이에서 약 20 km씩 나눈 선별용 공구(v0.3.4). 발주 구간이 아니다. "
+                          "경계는 터널·교량 후보와 대·중하천 교차를 피해 ±3 km 안에서 옮겼다. 공사비는 '가정' 시트의 KDI 공종 단가로 계산하며 "
+                          "기본 사업비에는 넣지 않았다. 기본 사업비는 '공구' 시트의 61개 개념 공구(기존 철도 참조선) 기준이다.", align=WRAP)
+
     # ---------------- 단가근거
     ws = wb.create_sheet("단가근거")
     header(ws, ["구분", "사업", "연장(km)", "총사업비(억 원)", "억 원/km", "시점", "비고", "출처"],
@@ -344,12 +377,13 @@ def main():
 
     # ---------------- 검증
     ws = wb.create_sheet("검증")
-    header(ws, ["검증 항목", "상태(v0.3.3)", "자료 / 출처"], [26, 40, 70])
+    header(ws, ["검증 항목", "상태(v0.3.4)", "자료 / 출처"], [26, 40, 70])
     checks = [
         ("V01 남측 중복 구간", "남측 연장 철도 110.0 km(OSM). 시설 현황 공식 자료 대조 완료(일부 미확인)", "03 문서 '남측 시설 현황(V01)' — 국토부·국가철도공단·코레일·통일부·국가기록원"),
         ("회랑 대안(G1 조건)", "축별 대안 비교 완료: 기존 철도·AH 도로·직선화(λ 4단계×경유 2)·경로안. "
          "경로 결정: 경의고속철도 해주 미경유·신안주 경유, 동해선 축 함흥 미경유(v0.3.3 재확정, 함흥 경유가 노반·궤도 0.11조 원 적음)", "노선대안 시트, data/alignment_alternatives.csv"),
-        ("노선·공구 경계", "참조선 기반 균등 등분(개념)", "gis/packages.geojson; 측량 전"),
+        ("노선·공구 경계", "참조선 기반 균등 등분(개념) 61개. 채택 선형 기준 선형 공구 50개(K1 18, K3 32)를 따로 나눔(v0.3.4, 선별용)",
+         "gis/packages.geojson, 선형공구 시트, data/lot_register.csv; 측량 전"),
         ("하천 교차(A형·C형 후보)", "선별 완료, 수량 미산정", "HydroRIVERS v1.0 + OSM 하천명"),
         ("지형 구분", "선별 완료(DEM 90 m)", "Copernicus GLO-90; 신규 선형 미반영"),
         ("단가", "벤치마크 1차 수집 + KDI 공종 단가(노선대안 비교용)", "단가근거 시트; 기준년도·보상비 정리 필요"),
