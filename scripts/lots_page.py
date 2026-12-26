@@ -23,7 +23,7 @@ UNIT, TARGET_KM = m03c.UNIT, m03c.TARGET_KM
 
 AX = {"서부": dict(id="west", title="경의고속철도", code="K1", vmax=350, grade_lim=12.5, grade_lab="12.5‰",
                  r_min="6,100 m", r_std=6100, std="고속 여객·화물 공용선"),
-      "동부": dict(id="east", title="동해선 축", code="K3", vmax=200, grade_lim=12.5, grade_lab="12.5‰",
+      "동부": dict(id="east", title="동해선 축", code="K3", vmax=260, grade_lim=12.5, grade_lab="12.5‰",
                  r_min="2,900 m", r_std=2900, std="여객·화물 혼용선")}
 TYPE_NOTE = [("토공 위주", "터널·교량 후보가 연장의 10% 미만"), ("일반", "터널·교량 후보 10~25%"),
              ("터널·교량 혼합", "터널·교량 후보 합계 25% 이상(둘 다 25% 미만이거나 둘 다 25% 이상)"),

@@ -81,7 +81,7 @@ GRADES = {                        # 종단 최대 기울기(선형계획 제약)
 BASE_GRADE = {"mix": "f", "hsr": "f"}     # v0.3.14: 경의고속철도도 여객·화물 공용(낮 여객, 밤 화물)이라 12.5‰. 35‰(h)는 비교용으로 남긴다
 CUT_TUNNEL = 50.0                 # 깎기 깊이가 이 값을 넘으면 터널 후보(m). v0.3.14에서 25 → 50: 어지간한 곳은 터널 대신 깎는다(사용자 결정)
 FILL_BRIDGE = 12.0                # 쌓기 높이가 이 값을 넘으면 교량 후보(m)
-VMAX = 200.0                      # 주행시간 산정 최고속도(km/h): 여객·화물 혼용 간선
+VMAX = 260.0                      # 주행시간 산정 최고속도(km/h): KTX-이음 최고속도(v0.3.15, 종전 200)
 VMAX_HSR = 350.0                  # 고속철도 최고속도(km/h)
 VMAX_SOUTH = 150.0                # 경의고속철도 경로안의 남측 기존선 구간 최고속도 가정
 CANT_SUM = 260.0                  # 설정캔트 160 + 부족캔트 100 mm: R = 11.8 V²/합 (고시 표값과 3% 이내 일치)
@@ -508,7 +508,7 @@ def evaluate_leg(line_m, dem, hyr, hyr_m, osm=None):
     # 곡선과 제한 속도
     R = radii(line_m, ds)
     vc = np.sqrt(R * CANT_SUM / 11.8)
-    for tag, vmax in (("200", VMAX), ("350", VMAX_HSR)):
+    for tag, vmax in (("260", VMAX), ("350", VMAX_HSR)):
         v = np.minimum(vmax, vc)
         out[f"run_min_{tag}"] = float((w / 1000 / v).sum() * 60)
     out["R"] = R
@@ -518,7 +518,7 @@ def evaluate_leg(line_m, dem, hyr, hyr_m, osm=None):
 
 
 SUM_KEYS = ("sea_km", "x_large", "x_medium", "x_small", *[f"{k}_km_{t}" for t in GRADES for k in ("tunnel", "bridge")],
-            "curve_lt_v150_km", "curve_lt_v200_km", "run_min_200", "run_min_350")
+            "curve_lt_v150_km", "curve_lt_v200_km", "run_min_260", "run_min_350")
 
 
 def aggregate(legs):
@@ -674,7 +674,7 @@ def main():
                                      mount_share=round(r["terrain"]["산지"], 2),
                                      **{f"{k}_km_{t}": round(r[f"{k}_km_{t}"], 1) for t in GRADES for k in ("tunnel", "bridge")},
                                      x_large=r["x_large"], x_medium=r["x_medium"], x_small=r["x_small"],
-                                     run_min_200=round(r["run_min_200"], 1), run_min_350=round(r["run_min_350"], 1)))
+                                     run_min_260=round(r["run_min_260"], 1), run_min_350=round(r["run_min_350"], 1)))
             profiles[f"{ax['axis']}|{code}"] = [(lname, r["profile"]) for (lname, _), r in zip(a["legs"], ev)]
             if a.get("decision") == "채택":
                 detail[(ax["axis"], code)] = [(lname, r) for (lname, _), r in zip(a["legs"], ev)]
@@ -708,7 +708,7 @@ def main():
                   f"25‰ {agg['tunnel_km_m']:5.1f}/{agg['bridge_km_m']:5.1f} 35‰ {agg['tunnel_km_h']:5.1f}/{agg['bridge_km_h']:5.1f} "
                   f"노반 {row['cost_struct_tn']:.2f}조 "
                   f"교차 {agg['x_large']}/{agg['x_medium']}/{agg['x_small']} "
-                  f"시간 {agg['run_min_200']:5.1f}/{agg['run_min_350']:5.1f}분 "
+                  f"시간 {agg['run_min_260']:5.1f}/{agg['run_min_350']:5.1f}분 "
                   f"지형단가 {row['cost_terrain_tn']:.2f}조 | " + ", ".join(f"{k} {v}km" for k, v in near.items()))
             props = dict(axis=ax["axis"], alt=code, name=a["name"], variant=a["variant"], lam=a["lam"], via=a["via"],
                          std=a["std"], decision=a.get("decision", ""), length_km=round(agg["length_km"], 1), part="북측",

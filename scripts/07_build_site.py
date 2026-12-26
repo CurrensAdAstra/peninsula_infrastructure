@@ -169,7 +169,7 @@ def index():
     arows = "".join(
         f"<tr><td>{a['axis']}</td><td>{a['alt']}</td><td>{H.escape(a['name'])}</td><td class='n'>{num(a['lam'], '{:g}')}</td>"
         f"<td class='n'>{a['length_km']:,.1f}</td><td class='n'>{a['tunnel_km']:,.1f}</td><td class='n'>{a['bridge_km']:,.1f}</td>"
-        f"<td class='n'>{a['run_min_350' if a['alt'][:2] in ('K1', 'K2') else 'run_min_200']:,.0f}</td>"
+        f"<td class='n'>{a['run_min_350' if a['alt'][:2] in ('K1', 'K2') else 'run_min_260']:,.0f}</td>"
         f"<td class='n'>{a['civil_tn']:,.2f}</td><td>{a.get('decision') or ''}</td></tr>" for a in alt)
     data_files = [
         ("downloads/01_master_plan.pdf", "기본계획 PDF", "인쇄·열람용 전체 보고서"),
@@ -225,7 +225,7 @@ def index():
     cards2 = (lcard("서부", "경의고속철도", "서부축 · 고속 여객·화물 공용 · 광명·서울에서 신의주, 중국 단둥 연결",
                     ["~광명", "~서울", "~도라산", "|군사분계선", "개성", "사리원", "평양", "신안주", "정주", "신의주"], k1, exw, "run_min_350", 350, "line_west.svg", "west", "#5b3fd1")
               + lcard("동부", "동해선 축", "동부축 · 여객·화물 혼용선 · 제진에서 두만강 국경, 러시아 하산 연결",
-                      ["~제진", "|군사분계선", "고성", "원산", "함흥", "단천", "청진", "라선", "두만강 국경"], k3, exe, "run_min_200", 200, "line_east.svg", "east", "#008f75"))
+                      ["~제진", "|군사분계선", "고성", "원산", "함흥", "단천", "청진", "라선", "두만강 국경"], k3, exe, "run_min_260", 260, "line_east.svg", "east", "#008f75"))
     cost_items = [("고속도로", sc["road"], f"{sc['length_km']:,.1f} km, 철도와 같은 회랑으로 가정"), ("철도", sc["rail"], "복선전철, 지형 가중 단가"),
                   ("전력·통신·가설·물류", sc["other"], "일괄 가정"), ("국제연결(중국 단둥)", sc["intl"], "접속선과 국경 철도교 분담분"),
                   ("예비비", sc["contingency"], "위 합계의 20%")]
@@ -234,10 +234,11 @@ def index():
     cbars += f'<div class="t">총계</div><div class="t"></div><div class="v t">{sc["total"]:,.2f}조 원</div>'
     dec = [("해주", "경유하지 않음", f"경유하면 {k2.length_km - k1.length_km:,.0f} km 길어지고 {k2.run_min_350 - k1.run_min_350:,.0f}분 더 걸리며 노반·궤도 공사비가 {k2.cost_struct_tn - k1.cost_struct_tn:,.2f}조 원 늘어납니다."),
            ("안주 일대", "신안주에서 꺾음", f"평양–정주 직결보다 {k1.length_km - k1a.length_km:,.1f} km 길고 {k1.cost_struct_tn - k1a.cost_struct_tn:,.2f}조 원 더 들지만 신안주를 지납니다."),
-           ("함흥", "경유하지 않음", f"함흥역 경유안보다 {hv.length_km - k3.length_km:,.1f} km 짧고 {hv.run_min_200 - k3.run_min_200:,.0f}분 빠릅니다. 노반·궤도 공사비는 {hv_dc:,.2f}조 원 더 듭니다. 기존 함흥역 대신 선형 위에 새 함흥역을 둡니다."),
+           ("함흥", "경유하지 않음", f"함흥역 경유안보다 {hv.length_km - k3.length_km:,.1f} km 짧고 {hv.run_min_260 - k3.run_min_260:,.0f}분 빠릅니다. 노반·궤도 공사비는 {hv_dc:,.2f}조 원 더 듭니다. 기존 함흥역 대신 선형 위에 새 함흥역을 둡니다."),
            ("선로 공용", "고속철도와 일반철도가 함께 씀", "서부축에 일반철도를 따로 놓지 않습니다. 경의고속철도를 낮에는 여객열차, 밤에는 화물열차가 씁니다. 그래서 기울기를 12.5‰로 낮췄습니다. <a href=\"composition.html\">철로 구성</a>"),
            ("터널", "깎기 50 m까지는 깎음", "깎기 깊이 50 m를 넘는 곳만 터널 후보로 둡니다(종전 25 m). 터널은 발파 굴착(NATM)을 가정하며 주문 제작하는 TBM은 쓰지 않습니다. <a href=\"tunnels.html\">터널</a>"),
            ("역", "12곳", f"경의고속철도 6곳(개성·사리원·평양·신안주·정주·신의주), 동해선 축 6곳(고성·원산·함흥·단천·청진·라선)입니다. 원산–청진이 너무 멀어 함흥역과 단천역을 더했습니다. 노선은 그대로이며 함흥역은 시가지 중심에서 {SR.city_dist_km['함흥역']:.1f} km, 단천역은 {SR.city_dist_km['단천역']:.1f} km 떨어진 선로 위에 있습니다."),
+           ("동해선 속도", "KTX-이음에 맞춤", "부산–강릉 동해선을 달리는 KTX-이음의 최고속도 260 km/h를 동해선 축에 씁니다(종전 200 km/h)."),
            ("소요시간", "모든 역 정차 기준", f"역마다 {TT['서부']['dwell_per_stop']:g}분 서고 가속·감속을 넣으면 군사분계선–신의주 {TT['서부']['allstop_min']:,.0f}분, 군사분계선–두만강 국경 {TT['동부']['allstop_min']:,.0f}분입니다. 정차 없이 곡선 제한만 보면 {TT['서부']['nonstop_min']:,.0f}분, {TT['동부']['nonstop_min']:,.0f}분입니다. <a href=\"lines.html\">역별 시각</a>"),
            ("황해도 태양광", "대규모 발전단지 설치", "쌀 생산은 남쪽이 더 많고 이 지역 농지의 지력 회복을 기대하기 어렵다고 보아, 농지 복구보다 발전 용지로 씁니다. 규모와 사업비는 정하지 않았습니다."),
            ("변전소·관리소", "배치 후보를 잡음", f"전철 변전소 {int((FC.kind == '변전소').sum())}곳과 유지보수 관리소 {int((FC.kind == '관리소').sum())}곳입니다. <a href=\"facilities.html\">배치 보기</a>"),
@@ -325,7 +326,7 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
 <div class="tw"><table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
 <th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table></div>
-<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
+<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 260 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
 시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다.</p>
 <h2 id="altmap">대안 지도</h2>
 <p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도" loading="lazy"></p>

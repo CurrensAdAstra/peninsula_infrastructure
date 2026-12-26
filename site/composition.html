@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.14</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.14: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.15</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.15: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -125,7 +125,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .spec th{width:11em}
 .gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.14</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.15</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <h1>철로 구성: 고속철도·일반철도·고속도로</h1>
@@ -142,7 +142,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <td><b>353.8 km</b><small>왕복 4차로 · 철도와 같은 회랑 · 18.73조 원</small></td></tr>
 <tr><td><b>동부축</b><small>군사분계선–두만강 국경</small></td>
 <td class="no">없음<small>동해선 축은 고속선이 아니라 혼용선입니다</small></td>
-<td><b>638.2 km</b><small>동해선 축 · 여객·화물 혼용 · 최고 200 km/h · 30.93조 원</small></td>
+<td><b>638.2 km</b><small>동해선 축 · 여객·화물 혼용 · 최고 260 km/h · 30.93조 원</small></td>
 <td><b>638.2 km</b><small>왕복 4차로 · 철도와 같은 회랑 · 36.32조 원</small></td></tr>
 <tr><td><b>합계</b></td><td><b>353.8 km</b><small>16.44조 원</small></td><td><b>638.2 km</b><small>30.93조 원</small></td>
 <td><b>992.1 km</b><small>55.05조 원</small></td></tr>
@@ -173,11 +173,11 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr><th>구간·연장</th><td>군사분계선–두만강 국경 638.2 km, 공구 32개</td></tr>
 <tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
 <tr><th>쓰임</th><td>여객·화물 혼용</td></tr>
-<tr><th>최고속도</th><td>200 km/h로 소요시간을 계산했습니다. 곡선은 250 km/h급으로 잡았습니다</td></tr>
+<tr><th>최고속도</th><td>260 km/h(KTX-이음의 최고속도, v0.3.15). 가장 급한 곡선(반경 2,900 m)에서는 약 253 km/h로 줄입니다</td></tr>
 <tr><th>최소 곡선반경</th><td>2,900 m</td></tr>
 <tr><th>최대 기울기</th><td>12.5‰(화물열차 고려)</td></tr>
 <tr><th>역</th><td>6곳: 고성 · 원산 · 함흥 · 단천 · 청진 · 라선</td></tr>
-<tr><th>소요시간</th><td>모든 역 정차 217분, 정차 없이 192분</td></tr>
+<tr><th>소요시간</th><td>모든 역 정차 178분, 정차 없이 148분</td></tr>
 <tr><th>터널·교량 후보</th><td>터널 79.3 km · 교량 82.2 km(연장의 25%)</td></tr>
 <tr><th>전력·유지보수</th><td>변전소 16곳 · 관리소 15곳</td></tr>
 <tr><th>철도 사업비</th><td>30.93조 원(예비비 전, km당 485억 원)</td></tr>
@@ -210,11 +210,11 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><b>낮 여객·밤 화물 운영을 검증하지 않았습니다.</b> 선로용량, 야간 유지보수 시간, 화물역 위치, 곡선 기울임과 화물열차의 적합성이 남아 있습니다.</li>
 <li><b>고속철도와 일반철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
 <li><b>고속도로 선형이 없습니다.</b> 철도 선형의 길이를 그대로 빌렸습니다. 도로 선형을 따로 만들면 연장과 사업비가 달라집니다.</li>
-<li><b>동부축은 속도 등급이 정해지지 않았습니다.</b> 곡선은 250 km/h급으로, 소요시간은 200 km/h로 계산했습니다. 화물열차와 섞였을 때의 선로용량은 보지 않았습니다.</li>
+<li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다. 화물열차와 섞였을 때의 선로용량은 보지 않았습니다.</li>
 <li><b>도로와 철도를 한 회랑에 나란히 놓는 배치</b>(간격, 공용 구조물, 통합관로)는 설계하지 않았습니다.</li>
 </ul>
-<p class="meta">개념계획 v0.3.14 · 2026-12-26. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
+<p class="meta">개념계획 v0.3.15 · 2026-12-26. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
 </main>
-<footer><div class="in">개념계획 v0.3.14 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.15 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

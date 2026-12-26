@@ -303,7 +303,7 @@ def main():
         ws = wb.create_sheet("노선대안")
         cols = ["축", "ID", "대안", "λ", "경유", "대표안", "북측 연장(km)", "평지 비율", "구릉 비율", "산지 비율",
                 "터널 후보(km)", "교량 후보(km)", "토공(km)", "노반·궤도 공사비(조 원, 2019)",
-                "지형 단가 철도 사업비(조 원, 예비비 포함)", "주행시간 최고 200(분)", "주행시간 최고 350(분)",
+                "지형 단가 철도 사업비(조 원, 예비비 포함)", "주행시간 최고 260(분)", "주행시간 최고 350(분)",
                 "남측 기존선(km)", "종단 기준", "경로 결정"]
         header(ws, cols, [6, 9, 28, 6, 30, 7, 11, 8, 8, 8, 10, 10, 9, 16, 18, 12, 12, 11, 18, 9])
         A_ = REF
@@ -318,7 +318,7 @@ def main():
                            f"+G{i}*{A_['civ_track']})/{A_['eok']}", fmt="#,##0.00")
             put(ws, i, 15, f"=G{i}*(H{i}*{A_['rail_flat']}+I{i}*{A_['rail_hill']}+J{i}*{A_['rail_mount']})"
                            f"*(1+{A_['contingency']})/{A_['eok']}", fmt="#,##0.00")
-            put(ws, i, 16, round(r.run_min_200, 1), GIS_F, "#,##0.0")
+            put(ws, i, 16, round(r.run_min_260, 1), GIS_F, "#,##0.0")
             put(ws, i, 17, round(r.run_min_350, 1), GIS_F, "#,##0.0")
             put(ws, i, 18, None if pd.isna(r.south_km) else r.south_km, GIS_F, "#,##0.0")
             put(ws, i, 19, {"f": "혼용 12.5‰(화물 고려)", "h": "여객전용 35‰(10 km 평균 25‰)"}[r.base_grade])
@@ -330,7 +330,7 @@ def main():
             alt_rows.append(dict(axis=r.axis, alt=r.alt, name=r.name, lam=None if pd.isna(r.lam) else r.lam,
                                  rep=bool(r.rep), decision=dec, length_km=round(r.length_km, 1), tunnel_km=r.tunnel_km,
                                  bridge_km=r.bridge_km, civil_tn=round(civ, 2),
-                                 run_min_200=round(r.run_min_200, 1), run_min_350=round(r.run_min_350, 1),
+                                 run_min_260=round(r.run_min_260, 1), run_min_350=round(r.run_min_350, 1),
                                  south_km=None if pd.isna(r.south_km) else r.south_km))
         n = len(alt) + 1
         put(ws, n + 2, 1, "회색 값은 scripts/03b_alignment_alternatives.py 산출(GIS). 공사비 수식은 가정 시트의 공종 단가를 참조. "
@@ -410,7 +410,7 @@ def main():
 
     # ---------------- 검증
     ws = wb.create_sheet("검증")
-    header(ws, ["검증 항목", "상태(v0.3.14)", "자료 / 출처"], [26, 40, 70])
+    header(ws, ["검증 항목", "상태(v0.3.15)", "자료 / 출처"], [26, 40, 70])
     checks = [
         ("V01 남측 중복 구간", "남측 연장 철도 110.0 km(OSM). 시설 현황 공식 자료 대조 완료(일부 미확인)", "03 문서 '남측 시설 현황(V01)' — 국토부·국가철도공단·코레일·통일부·국가기록원"),
         ("회랑 대안(G1 조건)", "축별 대안 비교 완료: 기존 철도·AH 도로·직선화(λ 4단계×경유 2)·경로안. "

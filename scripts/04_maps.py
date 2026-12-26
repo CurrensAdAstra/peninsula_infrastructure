@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.14</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.15</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -441,7 +441,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.14)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.15)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -521,7 +521,7 @@ const ct=L.layerGroup(CITIES.map(c=>L.circleMarker([c[2],c[1]],{radius:5,color:'
 const HSR=p=>/^K1-/.test(p.alt);
 function altLayer(test,style){return L.geoJSON(ALT||{type:'FeatureCollection',features:[]},{filter:f=>test(f.properties),
   style:f=>style(f.properties),onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${esc(p.name)}</b> · ${esc(p.part)} ${p.length_km} km`+
-  (p.part==='북측'?`<br>터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km<br>곡선 제한 주행시간 ${HSR(p)?p.run_min_350+'분(최고 350 km/h)':p.run_min_200+'분(최고 200 km/h)'}<br>노반·궤도 공사비 ${p.cost_struct_tn}조 원(2019년 가격)${p.lam!=null?' · 지형 가중 λ='+p.lam:''}`:'<br>남측 기존선(경부고속선·경의선·동해선) 경로')
+  (p.part==='북측'?`<br>터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km<br>곡선 제한 주행시간 ${HSR(p)?p.run_min_350+'분(최고 350 km/h)':p.run_min_260+'분(최고 260 km/h)'}<br>노반·궤도 공사비 ${p.cost_struct_tn}조 원(2019년 가격)${p.lam!=null?' · 지형 가중 λ='+p.lam:''}`:'<br>남측 기존선(경부고속선·경의선·동해선) 경로')
   +'<br><span style="color:#637080">선별용 대안 선형 — 시공선형 아님</span>',{sticky:true})}})}
 const kst=(c,dash)=>p=>({color:c,weight:p.part==='북측'?3.4:2,opacity:1,dashArray:p.part==='북측'?dash:'1 5',lineCap:'round'});
 const altK1=altLayer(p=>p.alt.startsWith('K1-'),kst(AXIS['서부'],null));
@@ -857,10 +857,10 @@ def alt_json():
         return None
     ln = ln[ln.decision.fillna("") != "제외"]
     r = ln[ln.rep.astype(bool) | ln.alt.eq("S0-자유")].drop(columns=["length_km"]).merge(
-        tab[["axis", "alt", "length_km", "south_km", "tunnel_km", "bridge_km", "run_min_200", "run_min_350",
+        tab[["axis", "alt", "length_km", "south_km", "tunnel_km", "bridge_km", "run_min_260", "run_min_350",
              "cost_struct_tn"]], on=["axis", "alt"], how="left")
     r.loc[r.part != "북측", "length_km"] = r.loc[r.part != "북측", "south_km"]
-    cols = ["axis", "alt", "name", "part", "lam", "via", "length_km", "tunnel_km", "bridge_km", "run_min_200",
+    cols = ["axis", "alt", "name", "part", "lam", "via", "length_km", "tunnel_km", "bridge_km", "run_min_260",
             "run_min_350", "cost_struct_tn"]
     return json.loads(r[cols + ["geometry"]].to_json(drop_id=True, na="null"))
 

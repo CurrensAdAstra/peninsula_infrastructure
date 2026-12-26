@@ -21,7 +21,7 @@ SPEC = {
     "서부": dict(track="복선(상·하행을 한 터널에)", speed="350 km/h", grade="12.5‰ 이하(고속 여객·화물 공용)", radius="6,100 m 이상",
                section="96.7~107 m²", section_src="350 km/h로 설계한 호남고속철도(96.7 m²)와 경부고속철도(107 m²)의 복선 터널",
                spacing="4.8~5.0 m(호남·경부고속철도)"),
-    "동부": dict(track="복선(상·하행을 한 터널에)", speed="250 km/h(운행 최고 200 km/h로 주행시간 계산)", grade="12.5‰ 이하", radius="2,900 m 이상",
+    "동부": dict(track="복선(상·하행을 한 터널에)", speed="250 km/h급 곡선(운행 최고 260 km/h, KTX-이음)", grade="12.5‰ 이하", radius="2,900 m 이상",
                section="63~68 m²", section_src="250 km/h급 중앙선(63.4~66 m²)과 경강선(68.0 m²)의 복선 터널",
                spacing="국내 250 km/h급 사례를 따름(미정)"),
 }

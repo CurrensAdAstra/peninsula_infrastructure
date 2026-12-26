@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>검증 실행계획 — v0.3.14</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.14: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>검증 실행계획 — v0.3.15</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.15: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -112,10 +112,10 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl code{font-size:13px}
 @media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.14</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="on">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.15</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="on">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="검증-실행계획">검증 실행계획</h1>
-<p><strong>v0.3.14 | 2026-12-26 | 기본계획 v0.3.14의 수치를 확정 수치로 바꾸기 위한 작업 계획</strong></p>
+<p><strong>v0.3.15 | 2026-12-26 | 기본계획 v0.3.15의 수치를 확정 수치로 바꾸기 위한 작업 계획</strong></p>
 <p>v0.1은 V01~V08 검증 과제의 이름과 산출물만 정했다. v0.2에서는 과제별 세부 작업, 입력 자료, 완료 기준, 선후관계와 계획용 기간을 정하고, 공개 자료로 먼저 수행할 수 있는 데스크 검증을 진행했다. v0.3에서는 V01을 공식 자료와 대조했고, G1 조건인 회랑 대안 비교를 데스크 수준에서 수행했다. v0.3.1에서는 경유 도시를 정했다(해주·함흥 미경유). v0.3.2에서는 바다 위를 지나던 해안 선형 오류를 고치고 신안주 경유로 정했다. v0.3.3에서는 고친 수치로 함흥 미경유를 다시 확정했다. v0.3.4에서는 채택 선형을 공구 50개로 나눴다. v0.3.5에서는 기준 미달 곡선을 고치고, 공구에 이름을 붙이고, 기본 사업비를 채택 선형 공구 기준으로 바꿨다. v0.3.6에서는 라선–두만강 국경 구간과 중국 단둥 국제연결 비용을 기본 사업비에 넣었다. 기간은 착수 여건(접근 허가, 조사 인력, 예산)이 갖춰졌다고 가정한 계획용 값이며 확정 일정이 아니다.</p>
 <h2 id="1-단계-승인-체계">1. 단계 승인 체계</h2>
 <p>모든 공구는 아래 단계를 순서대로 통과해야 다음 단계로 간다. 공구 레지스터(<code>data/package_register.csv</code>)의 <code>gate</code> 열이 현재 단계를 기록한다. v0.3 기준 61개 공구는 모두 G0이다. G1 조건 중 '회랑 대안 2개 이상'은 데스크 수준에서 충족했고, 공식 지형·수문 자료 확보는 남아 있다.</p>
@@ -350,6 +350,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><strong>교량 후보 1,678개:</strong> 폐기한다. v0.2의 하천 교차 후보 294곳(철도 참조선)은 선별값이며 교량 수량이 아니다.</li>
 <li><strong>사업비:</strong> 148.32조 원(v0.1, 단일 단가)에서 160.85조 원(v0.2 기본 시나리오, 지형 가중 단가, 남측 차감)으로 바뀌었다. 비교 시나리오는 계획 연장 174.10조 원, OSM 참조선 188.70조 원이다.</li>
 <li><strong>투자기간:</strong> v0.1의 단일 5년을 서부 5년, 동부 7년으로 나눴다. 둘 다 정책 범위의 상한이다.</li>
+<li><strong>v0.3.15 변경:</strong> 동해선 축의 최고속도를 KTX-이음에 맞춰 200 → 260 km/h로 올렸다. 노선과 사업비는 그대로다. 군사분계선–두만강 국경은 모든 역 정차 217 → 178분, 정차 없이 192 → 148분. 남은 검증: 반경 2,900 m 곡선에서의 실제 허용속도, 260 km/h 여객과 화물 혼용 시 선로용량, 차량 가속 성능(평균 0.35 m/s² 가정).</li>
 <li><strong>v0.3.14 변경:</strong> 경의고속철도를 고속 여객·화물 공용으로 정했다(낮 여객, 밤 화물, 최대 기울기 35‰ → 12.5‰). 터널 후보 기준을 깎기 25 m → 50 m로 올렸다. 노선은 그대로다. 터널 후보 170곳·148.2 km → 114곳·89.7 km, 노반·궤도 공사비 경의 4.87 → 4.97조 원, 동해선 10.90 → 10.43조 원. 기본 사업비는 바뀌지 않았다. 남은 검증: 낮 여객·밤 화물의 선로용량과 야간 유지보수 시간, 깊이 25~50 m 깎기의 비용(토공 단가를 그대로 써서 낮게 잡힘)·비탈면 안정·사토장.</li>
 <li><strong>v0.3.13 변경:</strong> 웹사이트에 '철로 구성' 페이지를 더했다(고속철도 353.8 km, 일반철도 638.2 km, 고속도로 992.1 km). 서부축에는 화물·완행용 일반철도가 없다는 점을 적고, 비용을 줄이려면 경의고속철도를 여객·화물이 함께 쓰는 쪽을 권고로 뒀다(미확정). 수치는 바뀌지 않았다.</li>
 <li><strong>v0.3.12 변경:</strong> 동해선 축에 함흥역(202.2 km)과 단천역(352.2 km)을 더했다. 노선은 그대로다. 북측 역은 12곳, 관리소는 25곳이다. 소요시간을 모든 역 정차(역당 2분, 가감속 포함)로 다시 계산해 경의고속철도 96분, 동해선 축 217분이 됐다(<code>data/station_register.csv</code>). 정차시간 2분, 가속도·감속도는 가정이며 운전 시뮬레이션(TPS)으로 확인해야 한다. 사업비는 바뀌지 않았다.</li>
@@ -398,6 +399,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </ul>
 <h2 id="7-사업-범위">7. 사업 범위</h2>
 <p>민간 재건 및 생활 서비스 사업만 포함한다. 강제노동, 무보상 수용, 군용 장비 재고 및 배치 계획은 제외한다. OSM 수집 단계에서도 군용 선로(<code>usage=military</code>)는 경로 탐색에서 제외했다.</p></article></main>
-<footer><div class="in">개념계획 v0.3.14 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.15 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>
