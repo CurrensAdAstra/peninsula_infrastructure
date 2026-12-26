@@ -29,34 +29,47 @@
    "total": 160.85
   },
   "4": {
-   "length_km": 954.5,
-   "road": 52.74,
-   "rail": 45.46,
+   "length_km": 992.1,
+   "road": 55.05,
+   "rail": 47.37,
    "other": 25,
-   "subtotal": 123.19,
-   "contingency": 24.64,
-   "total": 147.83
+   "intl": 0.34,
+   "subtotal": 127.76,
+   "contingency": 25.55,
+   "total": 153.31
   }
  },
  "border_ext": {
   "length_km": 37.6,
-  "total": 5.07
+  "total": 6.2
+ },
+ "intl": {
+  "rail_km": 0.66,
+  "road_km": 6.2,
+  "bridge_km": 0.95,
+  "bridge_share": 0.5,
+  "bridge_unit": 1464,
+  "rail_eok": 264,
+  "road_eok": 2480,
+  "bridge_eok": 695,
+  "subtotal_eok": 3439,
+  "total": 0.41
  },
  "by_axis": {
   "서부": {
    "length_km": 353.8,
-   "total": 53.32,
+   "total": 53.31,
    "period": 5,
    "annual": 10.66
   },
   "동부": {
-   "length_km": 600.6,
-   "total": 94.51,
+   "length_km": 638.2,
+   "total": 100.0,
    "period": 7,
-   "annual": 13.5
+   "annual": 14.29
   }
  },
- "peak_annual": 24.16,
+ "peak_annual": 24.95,
  "v01_total": 148.32,
  "segments": [
   {
@@ -111,16 +124,16 @@
  ],
  "funding": {
   "100%": {
-   "domestic": 147.83,
+   "domestic": 153.31,
    "foreign": 0.0
   },
   "70%": {
-   "domestic": 103.48,
-   "foreign": 44.35
+   "domestic": 107.32,
+   "foreign": 45.99
   },
   "30%": {
-   "domestic": 44.35,
-   "foreign": 103.48
+   "domestic": 45.99,
+   "foreign": 107.32
   }
  },
  "alternatives": [
@@ -666,8 +679,8 @@
   }
  ],
  "rail_material": {
-  "track_km": 1909.0,
-  "rail_t": 229080.0,
-  "sleepers": 3181667
+  "track_km": 1984.2,
+  "rail_t": 238104.0,
+  "sleepers": 3307000
  }
 }

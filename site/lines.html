@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 상세: 경의고속철도·동해선 축 — v0.3.5</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.5: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>노선 상세: 경의고속철도·동해선 축 — v0.3.6</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.6: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -82,12 +82,12 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .tag.ok{border-color:#0aac23;color:#006c10}
 .note{font-size:12.5px;color:var(--ink2)}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.5</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="on">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.6</a><a href="index.html" class="">개요</a><a href="map.html" class="">지도</a><a href="lines.html" class="on">노선 상세</a><a href="lots.html" class="">공구</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증 실행계획</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <section class="hero">
 <h1>노선 상세: 경의고속철도와 동해선 축</h1>
-<p class="meta">개념계획 v0.3.5 · 2026-12-26 · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
+<p class="meta">개념계획 v0.3.6 · 2026-12-26 · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
 <p class="warn">90 m 지형자료로 만든 <b>선별용 개념 선형</b>이며 시공선형이 아닙니다. 터널·교량은 깎기·쌓기 깊이로 고른 <b>후보</b>이고 구조물 수량이 아닙니다.
 공사비는 노반·궤도만의 대안 비교값입니다. 기본 사업비는 이 선형을 나눈 <a href="lots.html">공구</a>의 개략 사업비 합계입니다.</p>
 </section>
@@ -124,14 +124,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <h3>남측 구간</h3>
 <p>광명–서울–행신–문산–도라산–군사분계선 80.0 km는 기존 경부고속선·경의선을 따릅니다(OSM 철도망 최단경로). 경의선 서울–도라산은 영업거리 56.0 km의 복선 전철이며 임진강–도라산 전철화는 2021-11-27에 끝났습니다(코레일·국가철도공단). 도라산역에서 군사분계선까지는 1.8 km입니다. 최고 150 km/h로 가정하면 이 구간은 약 33분입니다. 남측 구간의 고속화는 남측 국내 사업으로 봅니다.</p>
 <h3>국경 연결</h3>
-<p>신의주에서는 압록강의 조중친선다리(中朝友谊桥)로 중국 단둥과 이어집니다. OSM은 이 다리를 표준궤(1,435 mm) 철도로, 건너편을 선양–단둥선(沈丹线)으로 표시합니다. 국경역·통관과 중국 측 연결은 이 계획의 범위 밖이며 별도 협의 대상입니다.</p>
+<p>신의주에서는 압록강의 조중친선다리(中朝友谊桥)로 중국 단둥과 이어집니다. OSM은 이 다리를 표준궤(1,435 mm) 철도로, 건너편을 선양–단둥선(沈丹线)으로 표시합니다. v0.3.6부터 국제연결 비용 0.41조 원(예비비 포함)을 기본 사업비에 넣었습니다. 신의주역–친선다리 북단 철도 접속선 0.66 km(264억 원), 친선다리 옆 복선 철도교 0.95 km 신설의 북측 분담분 50%(695억 원, 신압록강대교 공사비에서 구한 km당 1,464억 원 적용), 2026년 10월 개통한 신압록강대교까지의 도로 접속선 6.2 km(2,480억 원)입니다. 연장은 OSM에서 잰 직선거리이고 분담률과 교량 단가는 가정입니다. 국경역·통관 시설과 중국 측 구간은 들어 있지 않으며 별도 협의 대상입니다.</p>
 <h3>왜 이 경로인가: 대안 비교</h3>
 <table class="cmp"><thead><tr><th>대안</th><th>지형 가중</th><th class="n">북측 연장(km)</th><th class="n">터널 후보</th><th class="n">교량 후보</th>
 <th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th class="n">채택안 대비</th></tr></thead><tbody><tr><td>경의고속철도 1안(해주 미경유)<span class="tag ok">채택</span></td><td>λ=0.3</td><td class='n'>353.9</td><td class='n'>16.4</td><td class='n'>13.8</td><td class='n'>61</td><td class='n'>4.87</td><td class='n'></td></tr><tr><td>기존 철도 회랑</td><td>–</td><td class='n'>427.9</td><td class='n'>0.0</td><td class='n'>0.0</td><td class='n'>106</td><td class='n'>5.35</td><td class='n'>+74.0 km / +0.48조</td></tr><tr><td>도로 회랑(AH1)</td><td>–</td><td class='n'>398.8</td><td class='n'>2.8</td><td class='n'>4.1</td><td class='n'>108</td><td class='n'>5.10</td><td class='n'>+44.9 km / +0.23조</td></tr><tr><td>직선화 S3(자유)</td><td>λ=1</td><td class='n'>364.7</td><td class='n'>6.8</td><td class='n'>6.0</td><td class='n'>67</td><td class='n'>4.75</td><td class='n'>+10.9 km / -0.12조</td></tr><tr><td>직선화 S2(경유)</td><td>λ=0.3</td><td class='n'>347.3</td><td class='n'>13.9</td><td class='n'>8.1</td><td class='n'>61</td><td class='n'>4.64</td><td class='n'>-6.5 km / -0.23조</td></tr><tr><td>경의고속철도 2안(해주 경유)<span class="tag">제외</span></td><td>λ=1</td><td class='n'>406.5</td><td class='n'>9.4</td><td class='n'>4.0</td><td class='n'>70</td><td class='n'>5.25</td><td class='n'>+52.6 km / +0.38조</td></tr><tr><td>경의고속철도 비교안(평양–정주 직결, 신안주 미경유)<span class="tag">제외</span></td><td>λ=0.3</td><td class='n'>344.8</td><td class='n'>13.9</td><td class='n'>12.1</td><td class='n'>59</td><td class='n'>4.69</td><td class='n'>-9.0 km / -0.18조</td></tr></tbody></table>
 <p class="note">모든 대안을 같은 종단 기준(여객전용 35‰(10 km 평균 25‰))과 최고 350 km/h로 다시 계산한 값입니다. 기존 철도·도로 회랑은 현재 선형 그대로 평가했습니다.
 λ는 지형 가중치(0=지형 무시 최대 직선화)이며 각 계열에서 공사비가 가장 낮은 값을 대표로 보였습니다.</p>
 <h3>남은 과제</h3>
-<ul><li>신사리원·신평양·신안주 역 위치와 기존역 환승(V02)</li><li>해주 연결: 황해청년선(사리원–해주) 개량 또는 지선 비교(V02)</li><li>화물 수송 방식: 이 선형은 여객전용 기준이므로 기존 평부선·평의선 개량 등과 함께 정함(V02)</li><li>고해상 지형·지질로 터널·교량 후보 재평가(V03)</li><li>신의주 국경역·통관, 남측 문산–도라산 구간 고속화 여부</li></ul>
+<ul><li>신사리원·신평양·신안주 역 위치와 기존역 환승(V02)</li><li>해주 연결: 황해청년선(사리원–해주) 개량 또는 지선 비교(V02)</li><li>화물 수송 방식: 이 선형은 여객전용 기준이므로 기존 평부선·평의선 개량 등과 함께 정함(V02)</li><li>고해상 지형·지질로 터널·교량 후보 재평가(V03)</li><li>신의주 국경역·통관 시설, 국경 철도교 분담 방식(중국 측 협의), 남측 문산–도라산 구간 고속화 여부</li></ul>
 </section>
 <section class="lp-sec" id="east">
 <h2 style="color:#008f75">동해선 축</h2>
@@ -164,14 +164,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <h3>남측 구간</h3>
 <p>제진–군사분계선은 기존 동해선 단선 구간입니다. 2005-12에 본공사를 마쳤고 2007-05-17 시험운행을 했습니다(국가기록원·통일부). OSM 경로로는 6.2 km, 약 3분입니다. 남쪽으로는 동해북부선 강릉–제진 110.9 km 단선전철이 공사 중입니다(사업기간 2021–2029, 공정률 23.4%, 2026-09, 국가철도공단).</p>
 <h3>국경 연결</h3>
-<p>북쪽 끝은 두만강의 조로친선교로 러시아 하산과 이어집니다. OSM은 이 다리와 국경 부근 선로를 표준궤·광궤(1,435/1,520 mm) 혼합 선로로 표시합니다. 궤간 접속과 국경 시설은 러시아 구간과 함께 별도 협의 대상입니다. 라선–두만강 국경 구간은 아직 기본 사업비에 넣지 않았습니다.</p>
+<p>북쪽 끝은 두만강의 조로친선교로 러시아 하산과 이어집니다. OSM은 이 다리와 국경 부근 선로를 표준궤·광궤(1,435/1,520 mm) 혼합 선로로 표시합니다. 라선–두만강 국경 구간(K3-31·32)은 v0.3.6부터 기본 사업비에 들어갑니다. 선형은 조로친선교 북측 끝까지이며, 국경 교량 개량, 궤간 접속, 국경 시설은 들어 있지 않고 러시아 구간과 함께 별도 협의 대상입니다.</p>
 <h3>왜 이 경로인가: 대안 비교</h3>
 <table class="cmp"><thead><tr><th>대안</th><th>지형 가중</th><th class="n">북측 연장(km)</th><th class="n">터널 후보</th><th class="n">교량 후보</th>
 <th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th class="n">채택안 대비</th></tr></thead><tbody><tr><td>동해선 축(AH6 회랑, 함흥 미경유)<span class="tag ok">채택</span></td><td>λ=1</td><td class='n'>638.3</td><td class='n'>131.8</td><td class='n'>82.2</td><td class='n'>192</td><td class='n'>10.90</td><td class='n'></td></tr><tr><td>기존 철도 회랑</td><td>–</td><td class='n'>795.5</td><td class='n'>37.0</td><td class='n'>8.2</td><td class='n'>293</td><td class='n'>10.45</td><td class='n'>+157.2 km / -0.45조</td></tr><tr><td>도로 회랑(AH6)</td><td>–</td><td class='n'>805.7</td><td class='n'>77.7</td><td class='n'>45.6</td><td class='n'>351</td><td class='n'>11.74</td><td class='n'>+167.4 km / +0.84조</td></tr><tr><td>직선화 S3(자유)</td><td>λ=1</td><td class='n'>639.3</td><td class='n'>129.4</td><td class='n'>79.3</td><td class='n'>192</td><td class='n'>10.83</td><td class='n'>+0.9 km / -0.07조</td></tr><tr><td>직선화 S3(경유)</td><td>λ=1</td><td class='n'>643.5</td><td class='n'>126.1</td><td class='n'>73.9</td><td class='n'>193</td><td class='n'>10.74</td><td class='n'>+5.2 km / -0.16조</td></tr></tbody></table>
 <p class="note">모든 대안을 같은 종단 기준(혼용 12.5‰)과 최고 200 km/h로 다시 계산한 값입니다. 기존 철도·도로 회랑은 현재 선형 그대로 평가했습니다.
 λ는 지형 가중치(0=지형 무시 최대 직선화)이며 각 계열에서 공사비가 가장 낮은 값을 대표로 보였습니다.</p>
 <h3>남은 과제</h3>
-<ul><li>함흥 시가지·흥남항과 잇는 역 위치(V02, 함흥역 미경유 전제)</li><li>동해북부선(강릉–제진, 2021–2029) 완공 시점과 운행 계획 연계</li><li>라선–두만강 국경 구간을 기본 사업비에 넣을지 결정, 궤간 접속(1,435/1,520 mm)과 국경 시설</li><li>해안 구간의 파랑·해일 등 재해 검토와 고해상 지형·지질로 재평가(V03)</li><li>산지 구간(원산–청진)의 장대터널 방재·환기 검토</li></ul>
+<ul><li>함흥 시가지·흥남항과 잇는 역 위치(V02, 함흥역 미경유 전제)</li><li>동해북부선(강릉–제진, 2021–2029) 완공 시점과 운행 계획 연계</li><li>두만강 국경 교량 개량과 궤간 접속(1,435/1,520 mm), 국경 시설</li><li>해안 구간의 파랑·해일 등 재해 검토와 고해상 지형·지질로 재평가(V03)</li><li>산지 구간(원산–청진)의 장대터널 방재·환기 검토</li></ul>
 </section>
 <section class="lp-sec">
 <h2>방법과 출처</h2>
@@ -267,6 +267,6 @@ document.querySelectorAll('.prof').forEach(box=>{
 })();
 </script>
 </main>
-<footer><div class="in">개념계획 v0.3.5 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.6 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

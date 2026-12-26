@@ -10,6 +10,7 @@
 - **R6** ILO 대한민국 비준 협약 목록(C029 포함): https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103123
 - **R10** 국토교통부고시 「철도의 건설기준에 관한 규정」(제2025-244호, 2025-05-16 시행): https://www.law.go.kr/행정규칙/철도의건설기준에관한규정 (본문 https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000259150). 국토교통부령 「철도건설규칙」(제1480호) 제4조가 세부 수치를 이 고시에 위임한다: https://www.law.go.kr/법령/철도건설규칙
 - **R11** KDI 공공투자관리센터 「예비타당성조사 수행을 위한 세부지침 도로·철도부문 연구」(2021.5): https://pimac.kdi.re.kr/study/study_view.jsp?pub_no=17190&pageNo=2&classcd=F7
+- **R14** 신압록강대교(국제연결 교량 단가 벤치마크): 총연장 3,026 m, 폭 33 m, 왕복 4차로 사장교, 약 22억 위안(약 4,430억 원, 중국 부담), 2014년 완공, 2026-10-15 개통. 경향신문 2026-10-15: https://www.khan.co.kr/article/202610151129001/ . 조중친선다리 길이 0.95 km와 접속 거리는 OpenStreetMap(way 288979790, 45763861, 485636800)에서 쟀다
 
 ### 선형 기준(R10, 대안 분석에 적용)
 

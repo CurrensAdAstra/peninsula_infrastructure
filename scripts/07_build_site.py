@@ -89,9 +89,9 @@ def index():
     hv = alt_df[(alt_df.axis == "동부") & (alt_df.alt == f"S{[0.0, 0.1, 0.3, 1.0].index(float(k3.lam))}-경유")].iloc[0]
     hv_dc = k3.cost_struct_tn - hv.cost_struct_tn
     kpis = [
-        (f"{sc['length_km']:,.1f} km", "북측 신설 연장(채택 선형)", f"경의고속철도 {ax['서부']['length_km']:,.1f} km · 동해선 축 {ax['동부']['length_km']:,.1f} km(라선까지) · 라선–두만강 국경 {sm['border_ext']['length_km']:.1f} km 별도"),
-        (f"{sc['total']:,.2f}조 원", "개략 사업비(예비비 포함)", f"서부 {ax['서부']['total']:.2f} · 동부 {ax['동부']['total']:.2f} · v0.3.4까지 {sm['scenarios']['3']['total']:.2f} · v0.1 {sm['v01_total']:.2f}"),
-        (f"{len(lot)}개", "채택 선형 공구(약 20 km)", f"경의 {nw}개 · 동해선 {ne_}개 + 국경 연장 {len(lot) - nw - ne_}개 · 공구별 사업비·구조물 후보"),
+        (f"{sc['length_km']:,.1f} km", "북측 신설 연장(채택 선형)", f"경의고속철도 {ax['서부']['length_km']:,.1f} km · 동해선 축 {ax['동부']['length_km']:,.1f} km(두만강 국경까지, 라선–국경 {sm['border_ext']['length_km']:.1f} km 포함)"),
+        (f"{sc['total']:,.2f}조 원", "개략 사업비(예비비 포함)", f"서부 {ax['서부']['total']:.2f} · 동부 {ax['동부']['total']:.2f} · 국제연결(중국) {sm['intl']['total']:.2f} 포함 · v0.3.4까지 {sm['scenarios']['3']['total']:.2f} · v0.1 {sm['v01_total']:.2f}"),
+        (f"{len(lot)}개", "채택 선형 공구(약 20 km)", f"경의 {nw}개 · 동해선 {ne_}개 · 공구별 사업비·구조물 후보"),
         (f"{int(lot.x_large.sum() + lot.x_medium.sum() + lot.x_small.sum())}곳", "하천 교차 후보(채택 선형)", f"대 {int(lot.x_large.sum())} · 중 {int(lot.x_medium.sum())} · 소 {int(lot.x_small.sum())} — 교량 수량 아님"),
     ]
     kp = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>'
@@ -151,7 +151,7 @@ def index():
 λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
 <b>경로 결정: 해주와 함흥은 경유하지 않고, 안주 일대는 신안주에서 꺾습니다.</b> 경의고속철도는 해주 미경유·신안주 경유안(K1), 동해선 축은 함흥 미경유안(K3)을 채택했고, 해주 경유안(K2)과 평양–정주 직결안(K1A)은 비교 근거로만 표에 남겼습니다.
 v0.3.2에서 바다 위를 지나던 해안 선형을 고쳤고, 함흥을 경유하는 선이 노반·궤도 공사비가 {hv_dc:.2f}조 원 적지만 v0.3.3에서 함흥 미경유를 다시 확정했습니다.
-v0.3.5에서 직선화·경로안 선형의 기준 미달 곡선을 없애고(원곡선 반경 2,900 m, 경의고속철도 6,100 m) 모든 대안을 다시 계산했으며, 기본 사업비를 채택 선형 공구 기준으로 바꿨습니다.
+v0.3.5에서 직선화·경로안 선형의 기준 미달 곡선을 없애고(원곡선 반경 2,900 m, 경의고속철도 6,100 m) 모든 대안을 다시 계산했으며, 기본 사업비를 채택 선형 공구 기준으로 바꿨습니다. v0.3.6에서 라선–두만강 국경 구간과 중국 단둥 국제연결 비용을 기본 사업비에 넣었습니다.
 두 채택 경로의 상세 설명은 <a href="lines.html">노선 상세</a>에, 채택 경로를 약 20 km씩 나눈 공구별 구성은 <a href="lots.html">공구 구성</a>에 있습니다.
 표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
 <table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
