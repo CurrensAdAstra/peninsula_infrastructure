@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.13</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.13: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<style>
+:root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
+      --west:#5b3fd1;--east:#008f75}
+body{font-family:"NanumGothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.65}
+h1{color:var(--head);letter-spacing:-.01em}
+h2{color:var(--head);border-bottom:1px solid var(--line);padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1.1em}
+th{background:var(--th);color:#fff;font-weight:700;text-align:left;padding:.45em .6em}
+td{border-bottom:1px solid var(--line);padding:.4em .6em;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--th)}
+td[style*="right"],th[style*="right"]{font-variant-numeric:tabular-nums}
+code{background:var(--soft);padding:.05em .3em;border-radius:3px;font-size:.92em}
+pre{background:var(--soft);padding:.8em;border-radius:6px;overflow:auto}
+img{max-width:100%}
+a{color:#1b64be}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:#fff;font-size:16px}
+.top{background:var(--head);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none;padding:4px 0}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px}
+.top a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.top a.on{color:var(--head);background:#fff;font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
+main h2{font-size:23px;margin:2.1em 0 .5em}
+main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
+.hero h1{font-size:31px;line-height:1.3;margin:.2em 0 .25em}
+.lead{font-size:18px;line-height:1.7;margin:.3em 0 .7em;max-width:860px}
+.lead b{color:var(--head)}
+.sec-lead{color:var(--ink);margin:.2em 0 .9em;max-width:860px}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
+.warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
+.badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
+.premise{border:1.5px solid var(--head);border-left-width:6px;border-radius:10px;padding:14px 20px 10px;margin:16px 0 6px;background:#f7fafc}
+.premise h2{font-size:20px;margin:0 0 .35em;border:0;padding:0}
+.premise p{margin:.2em 0 .5em;max-width:880px}
+.premise ul{margin:.3em 0 .4em;padding-left:1.2em;font-size:14.5px;max-width:880px}
+.premise li{margin:.3em 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.big3 div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.big3 b{display:block;font-size:34px;line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.big3 span{display:block;font-size:14.5px;margin-top:4px}
+.big3 small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin:12px 0}
+.lcard{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 2px;font-size:21px;color:var(--c)}
+.lcard .sub{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.lcard .stops{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;font-size:13px;margin:0 0 10px}
+.lcard .stops span{border:1px solid var(--c);border-radius:999px;padding:1px 9px;font-weight:600}
+.lcard .stops span.s{border-color:var(--line);font-weight:400;color:var(--ink2)}
+.lcard .stops i{font-style:normal;color:var(--ink2)}
+.lcard .stops em{font-style:normal;font-size:12px;color:#8a6c45}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;font-size:14.5px;margin:0 0 10px}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0}
+.facts dd b{font-size:17px;color:var(--head);font-variant-numeric:tabular-nums}
+.facts dd small{color:var(--ink2);font-size:12.5px}
+.lcard img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:auto}
+.lcard .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--head);font-weight:600;background:#fff}
+.btn:hover{background:var(--soft);border-color:#9fb2c3}
+.cbars{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px 12px;align-items:center;font-size:14.5px;margin:10px 0;max-width:860px}
+.cbars .bar{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cbars .bar i{display:block;height:100%;background:#2a6f97;border-radius:0 4px 4px 0;min-width:2px}
+.cbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars .t{font-weight:700;border-top:1.5px solid var(--th);padding-top:6px}
+.cbars small{color:var(--ink2);font-weight:400}
+.tw{overflow-x:auto}
+table.dec td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+table.dec td:nth-child(2){white-space:nowrap}
+.yes{color:#0b6b3a;font-weight:700}.no{color:#a33a2b;font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+details.more>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head)}
+details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.more img{width:100%;border:1px solid var(--line);border-radius:8px}
+ul.caveat{max-width:860px;padding-left:1.2em}
+ul.caveat li{margin:.35em 0}
+.subnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);margin:14px -20px 6px;padding:8px 20px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.subnav a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.subnav a:hover{background:var(--soft)}
+.mapframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card:hover{border-color:#9fb2c3;background:#fafcfd}
+.card b{display:block;color:var(--head);margin-bottom:4px}
+.card span{font-size:13px;color:var(--ink2)}
+table{font-size:14px}
+tbody tr:hover td{background:#f8fafb}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc{max-width:860px}
+.doc table{font-size:13.5px;display:block;overflow-x:auto}
+.doc h1{font-size:26px;margin-top:1.6em}
+.doc h1:first-child{margin-top:.2em}
+.doc img{border:1px solid var(--line);border-radius:8px;margin:.4em 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.dl li{margin:.35em 0}
+.dl code{font-size:13px}
+@media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
+</style><style>
+.cmx td,.cmx th{vertical-align:top}
+.cmx td b{font-size:17px}
+.cmx td small{display:block;color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:2px}
+.cmx td.no{color:var(--mut)}
+.lane{display:grid;grid-template-columns:9.5em 1fr 5.5em;gap:6px 12px;align-items:center;margin:.6em 0 1.2em;font-size:14px}
+.lane .bar{height:14px;background:#eef1f4;border-radius:3px;position:relative}
+.lane .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.lane .bar i.none{background:repeating-linear-gradient(135deg,#c9d0d8 0 4px,transparent 4px 8px);border:1px dashed #9aa5b1}
+.lane .v{text-align:right;font-variant-numeric:tabular-nums}
+.lane .ax{grid-column:1/-1;font-weight:700;margin-top:.5em}
+.spec th{width:11em}
+.gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
+</style></head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.13</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
+<main>
+<h1>철로 구성: 고속철도·일반철도·고속도로</h1>
+<p class="lead">두 축의 회랑에 무엇을 놓는지 종류별로 정리했습니다. 서부축은 <b>고속철도와 고속도로</b>, 동부축은 <b>일반철도와 고속도로</b>입니다.
+북측 신설은 고속철도 353.8 km, 일반철도 638.2 km, 고속도로 992.1 km입니다.</p>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#sum">한눈에</a><a href="#hsr">고속철도</a><a href="#conv">일반철도</a><a href="#road">고속도로</a><a href="#limit">한계와 남은 일</a></nav>
+
+<h2 id="sum">한눈에</h2>
+<div class="lane" role="img" aria-label="축별 구성: 서부축 고속철도와 고속도로 각 353.8 km, 일반철도 계획 없음. 동부축 일반철도와 고속도로 각 638.2 km"><div class="ax">서부축 · 군사분계선–신의주</div><div>고속철도</div><div class="bar"><i style="width:55.4%;background:#5b3fd1"></i></div><div class="v">353.8 km</div><div>일반철도</div><div class="bar"><i class="none" style="width:55.4%"></i></div><div class="v">계획 없음</div><div>고속도로</div><div class="bar"><i style="width:55.4%;background:#5f6b78"></i></div><div class="v">353.8 km</div><div class="ax">동부축 · 군사분계선–두만강 국경</div><div>일반철도</div><div class="bar"><i style="width:100.0%;background:#008f75"></i></div><div class="v">638.2 km</div><div>고속도로</div><div class="bar"><i style="width:100.0%;background:#5f6b78"></i></div><div class="v">638.2 km</div></div>
+<div class="tw"><table class="cmx"><thead><tr><th>축</th><th>고속철도</th><th>일반철도</th><th>고속도로</th></tr></thead><tbody>
+<tr><td><b>서부축</b><small>군사분계선–신의주</small></td>
+<td><b>353.8 km</b><small>경의고속철도 · 여객전용 · 최고 350 km/h · 16.44조 원</small></td>
+<td class="no">따로 놓지 않음<small>비용을 줄이려면 고속철도 선로를 함께 쓰는 쪽이 낫습니다(<a href="#share">비교</a>)</small></td>
+<td><b>353.8 km</b><small>왕복 4차로 · 철도와 같은 회랑 · 18.73조 원</small></td></tr>
+<tr><td><b>동부축</b><small>군사분계선–두만강 국경</small></td>
+<td class="no">없음<small>동해선 축은 고속선이 아니라 혼용선입니다</small></td>
+<td><b>638.2 km</b><small>동해선 축 · 여객·화물 혼용 · 최고 200 km/h · 30.93조 원</small></td>
+<td><b>638.2 km</b><small>왕복 4차로 · 철도와 같은 회랑 · 36.32조 원</small></td></tr>
+<tr><td><b>합계</b></td><td><b>353.8 km</b><small>16.44조 원</small></td><td><b>638.2 km</b><small>30.93조 원</small></td>
+<td><b>992.1 km</b><small>55.05조 원</small></td></tr>
+</tbody></table></div>
+<p class="meta">금액은 예비비를 붙이기 전 값입니다. 철도 47.37 + 고속도로 55.05 + 전력·통신·가설·물류 25.00 + 국제연결 0.34 + 예비비 25.55 = 153.31조 원.
+남측 구간(광명–도라산, 제진–군사분계선)은 기존선을 쓰므로 여기에 없습니다.</p>
+
+<h2 id="hsr" style="color:#5b3fd1">고속철도: 경의고속철도</h2>
+<p class="sec-lead">서부축에만 있습니다. 군사분계선에서 개성·평양을 거쳐 신의주까지 가는 여객전용 고속 신선입니다. <a href="lines.html#west">노선 상세</a></p>
+<div class="tw"><table class="spec"><tbody>
+<tr><th>구간·연장</th><td>군사분계선–신의주 353.8 km, 공구 18개</td></tr>
+<tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
+<tr><th>쓰임</th><td>여객전용. 화물열차는 다니지 않습니다</td></tr>
+<tr><th>최고속도</th><td>350 km/h</td></tr>
+<tr><th>최소 곡선반경</th><td>6,100 m</td></tr>
+<tr><th>최대 기울기</th><td>35‰, 연속 10 km 평균 25‰ 이하</td></tr>
+<tr><th>역</th><td>6곳: 개성 · 사리원 · 평양 · 신안주 · 정주 · 신의주</td></tr>
+<tr><th>소요시간</th><td>모든 역 정차 96분, 정차 없이 61분</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 16.4 km · 교량 13.8 km(연장의 9%)</td></tr>
+<tr><th>전력·유지보수</th><td>변전소 9곳 · 관리소 10곳</td></tr>
+<tr><th>철도 사업비</th><td>16.44조 원(예비비 전, km당 465억 원)</td></tr>
+<tr><th>연결</th><td>남쪽은 기존 경의선·경부고속선(광명–도라산), 북쪽은 신의주에서 중국 단둥</td></tr>
+</tbody></table></div>
+
+<h2 id="conv" style="color:#008f75">일반철도: 동해선 축</h2>
+<p class="sec-lead">동부축에만 있습니다. 여객열차와 화물열차가 같은 선로를 쓰는 복선 전철입니다. <a href="lines.html#east">노선 상세</a></p>
+<div class="tw"><table class="spec"><tbody>
+<tr><th>구간·연장</th><td>군사분계선–두만강 국경 638.2 km, 공구 32개</td></tr>
+<tr><th>선로</th><td>복선, 표준궤 1,435 mm, 교류 25 kV 전철</td></tr>
+<tr><th>쓰임</th><td>여객·화물 혼용</td></tr>
+<tr><th>최고속도</th><td>200 km/h로 소요시간을 계산했습니다. 곡선은 250 km/h급으로 잡았습니다</td></tr>
+<tr><th>최소 곡선반경</th><td>2,900 m</td></tr>
+<tr><th>최대 기울기</th><td>12.5‰(화물열차 고려)</td></tr>
+<tr><th>역</th><td>6곳: 고성 · 원산 · 함흥 · 단천 · 청진 · 라선</td></tr>
+<tr><th>소요시간</th><td>모든 역 정차 217분, 정차 없이 192분</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 131.8 km · 교량 82.2 km(연장의 34%)</td></tr>
+<tr><th>전력·유지보수</th><td>변전소 16곳 · 관리소 15곳</td></tr>
+<tr><th>철도 사업비</th><td>30.93조 원(예비비 전, km당 485억 원)</td></tr>
+<tr><th>연결</th><td>남쪽은 공사 중인 동해북부선(강릉–제진, 단선), 북쪽은 두만강에서 러시아 하산(궤간 1,520 mm와 접속)</td></tr>
+</tbody></table></div>
+<h3 id="share">서부축: 고속철도와 일반철도가 선로를 함께 쓸 것인가</h3>
+<p>경의고속철도는 여객전용이고 기존 경의선(평부선·평의선)은 쓰지 않는 것이 전제라, 지금 계획대로면 서부축에 화물열차와 완행 여객열차가 다닐 선로가 없습니다.
+비용을 가장 적게 들이는 방법은 <b>선로를 따로 놓지 않고 경의고속철도를 여객·화물이 함께 쓰는 것</b>입니다.</p>
+<div class="tw"><table><thead><tr><th>방법</th><th class="n">더 드는 돈</th><th>내용</th></tr></thead><tbody>
+<tr><td><b>함께 쓰기</b>(권고)</td><td class="n">약 0.25조 원</td><td>같은 선형을 화물열차가 오를 수 있는 기울기 12.5‰로 놓습니다. 터널 후보가 16.4 km에서 27.8 km로, 교량 후보가 13.8 km에서 21.2 km로 늘어납니다(노반·궤도 공사비 4.87 → 5.12조 원).</td></tr>
+<tr><td>일반철도를 따로 놓기</td><td class="n">약 19.7조 원</td><td>복선전철 354 km를 한 줄 더 놓습니다(경의고속철도와 같은 단가, 예비비 포함으로 어림).</td></tr>
+</tbody></table></div>
+<div class="gap"><b>함께 쓰면 생기는 제약.</b> 시속 350 km 여객열차와 느린 화물열차를 같은 시간대에 섞으면 선로용량이 크게 줄고, 고속용으로 기울인 곡선은 느린 화물열차에 맞지 않습니다.
+그래서 화물은 밤에만 다니게 하거나 최고속도를 250~300 km/h로 낮추는 선택이 따릅니다. 아직 계획 수치(종단면, 터널·교량 후보, 소요시간)는 여객전용 35‰ 기준 그대로이며, 함께 쓰기로 확정하면 다시 계산합니다.</div>
+
+<h2 id="road" style="color:#5f6b78">고속도로</h2>
+<p class="sec-lead">두 축 모두에 있습니다. 철도와 같은 회랑을 같은 길이로 지난다고 가정했고, 도로만의 선형은 아직 만들지 않았습니다.</p>
+<div class="tw"><table class="spec"><thead><tr><th></th><th>서부축</th><th>동부축</th></tr></thead><tbody>
+<tr><th>구간</th><td>군사분계선–개성–평양–신의주</td><td>군사분계선–원산–청진–두만강 국경</td></tr>
+<tr><th>연장</th><td>353.8 km</td><td>638.2 km</td></tr>
+<tr><th>차로</th><td colspan="2">왕복 4차로 기본</td></tr>
+<tr><th>사업비</th><td>18.73조 원(km당 529억 원)</td><td>36.32조 원(km당 569억 원)</td></tr>
+<tr><th>남측 연결</th><td>서울–문산 고속도로(운영), 문산–도라산 고속도로(착공 미확인)</td><td>동해고속도로 속초–고성(건설계획 반영, 예비타당성조사 전)</td></tr>
+<tr><th>국경</th><td>신압록강대교 접속 6.2 km는 국제연결 비용에 따로 있음</td><td>국경 도로 연결은 계획에 없음</td></tr>
+</tbody></table></div>
+<p class="meta">나들목, 분기점, 휴게소, 도로 터널·교량은 정하지 않았습니다. 도로는 철도보다 급한 기울기와 작은 곡선을 쓸 수 있어 실제 선형과 구조물 비율은 철도와 다릅니다.</p>
+
+<h2 id="limit">한계와 남은 일</h2>
+<ul class="caveat">
+<li><b>서부축 화물·완행 수송이 확정되지 않았습니다.</b> 고속철도 선로를 함께 쓰는 쪽을 권고로 적었고, 확정하면 종단면과 구조물 후보를 12.5‰ 기준으로 다시 계산해야 합니다.</li>
+<li><b>고속철도와 일반철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
+<li><b>고속도로 선형이 없습니다.</b> 철도 선형의 길이를 그대로 빌렸습니다. 도로 선형을 따로 만들면 연장과 사업비가 달라집니다.</li>
+<li><b>동부축은 속도 등급이 정해지지 않았습니다.</b> 곡선은 250 km/h급으로, 소요시간은 200 km/h로 계산했습니다. 화물열차와 섞였을 때의 선로용량은 보지 않았습니다.</li>
+<li><b>도로와 철도를 한 회랑에 나란히 놓는 배치</b>(간격, 공용 구조물, 통합관로)는 설계하지 않았습니다.</li>
+</ul>
+<p class="meta">개념계획 v0.3.13 · 2026-12-26. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
+</main>
+<footer><div class="in">개념계획 v0.3.13 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
+</body></html>

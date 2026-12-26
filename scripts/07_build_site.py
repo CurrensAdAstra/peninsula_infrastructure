@@ -17,11 +17,12 @@ import lines_page
 import lots_page
 import tunnels_page
 import facilities_page
+import composition_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
        ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
@@ -294,6 +295,7 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <h2 id="more">더 자세히</h2>
 <div class="cards">
 <a class="card" href="lines.html"><b>노선 상세</b><span>두 노선의 구간별 지형, 종단면도, 터널·교량 후보, 하천, 남측 구간, 국경 연결, 대안 비교</span></a>
+<a class="card" href="composition.html"><b>철로 구성</b><span>회랑을 고속철도·일반철도·고속도로로 나눈 연장, 규격, 역, 사업비</span></a>
 <a class="card" href="lots.html"><b>공구 50개</b><span>공구마다 위치도, 좌표, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
 <a class="card" href="tunnels.html"><b>터널</b><span>터널 후보의 길이·토피·기울기·입출구 좌표, 설계 가정, 방재 기준</span></a>
 <a class="card" href="facilities.html"><b>변전소·관리소</b><span>전철 변전소·구분소와 유지보수 관리소의 배치 후보, 좌표, 배치 기준</span></a>
@@ -364,6 +366,8 @@ def main():
     tb_, th_ = tunnels_page.build(VERSION, DATE)
     (SITE / "tunnels.html").write_text(page(f"터널 후보 제원: 경의고속철도·동해선 축 — {VERSION}", tb_, "tunnels.html", th_), encoding="utf-8")
     fb_, fh_ = facilities_page.build(VERSION, DATE)
+    cb_, ch_ = composition_page.build(VERSION, DATE)
+    (SITE / "composition.html").write_text(page(f"철로 구성: 고속철도·일반철도·고속도로 — {VERSION}", cb_, "composition.html", ch_), encoding="utf-8")
     (SITE / "facilities.html").write_text(page(f"변전소·관리소 배치: 경의고속철도·동해선 축 — {VERSION}", fb_, "facilities.html", fh_), encoding="utf-8")
     lots_page.write_downloads(SITE / "downloads" / "lots")
     for fname, title, lb, lh in lots_page.build_all(VERSION, DATE):
