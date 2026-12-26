@@ -78,10 +78,10 @@ V_MAX = {"화물": 100.0, "일반열차": 150.0}   # 소요시간 어림에 쓰�
 
 EXTRA = {"백마고지": 1939806959, "평강": 1974906192, "강계": 1906055052, "혜산": 4252336537, "길주": 2310180007,
          "만포": 2088193237, "삼지연": 14357696072, "무산": 1932707324, "회령": 4262142388, "두만강": 4260775818,
-         "청량리": 3436803670, "강릉": 8223919750, "제진": 2272337436}
+         "백암": 2109986240, "청량리": 3436803670, "강릉": 8223919750, "제진": 2272337436}
 # code, 이름, 기존선 이름, 쓰임, 기울기 기호, 경로를 잡는 역
 LINES = [
-    dict(code="P2-A", name="평양–원산", lines="평라선·강원선", use="화물", grade="f", via=["평양", "원산"]),
+    dict(code="P2-A", name="평양–원산", lines="평라선·강원선", use="화물", grade="f", via=["평양", "원산"], adopt="as"),   # v0.3.23(사용자 결정): 기존 노선을 그대로 이용
     dict(code="P2-B", name="서울–원산(북측: 군사분계선–평강–원산)", lines="경원선·강원선", use="화물", grade="f", via=["평강", "원산"]),
     dict(code="P2-C", name="신안주–강계", lines="개천선·만포선", use="화물", grade="f", via=["신안주", "강계"]),
     dict(code="P2-D", name="길주–혜산", lines="백두산청년선", use="일반열차", grade="m", via=["길주", "혜산"]),
@@ -91,6 +91,7 @@ BORDER = [
     dict(code="P2-E1", name="강계–만포", lines="만포선", via=["강계", "만포"]),
     dict(code="P2-E2", name="만포–혜산", lines="북부내륙선", via=["만포", "혜산"]),
     dict(code="P2-E3", name="혜산–삼지연", lines="삼지연선", via=["혜산", "삼지연"]),
+    dict(code="P2-E6", name="백암–무산(개궤)", lines="백무선(협궤 762 mm → 표준궤)", via=["백암", "무산"], narrow=True),   # v0.3.23(사용자 결정)
     dict(code="P2-E4", name="무산–회령", lines="무산선·함북선", via=["무산", "회령"]),
     dict(code="P2-E5", name="회령–두만강", lines="함북선·홍의선", via=["회령", "두만강"]),
 ]
@@ -100,7 +101,7 @@ SOUTH = [
     dict(code="S-2", name="청량리역–백마고지역", lines="경원선", via=["청량리", "백마고지"], to="서울–원산"),
     dict(code="S-3", name="강릉역–제진역", lines="동해선(동해북부선)", via=["강릉", "제진"], to="동해선 축(1단계)"),
 ]
-BORDER_GAP = ("삼지연", "무산")     # 표준궤 선로가 이어지지 않는 구간(OSM 철도망 기준)
+BORDER_GAP = ("삼지연", "무산")     # 곧바로 잇는 선로가 없는 구간. v0.3.23부터 백무선 개궤(백암–무산)로 돌아서 잇는다
 GRADE_LAB = {"f": 12.5, "m": 25.0}
 
 
@@ -188,7 +189,7 @@ def main():
             civ = (km(new & ~tun & ~bri) * U["earth"] + km(new & bri) * U["bridge"] + km(new & tun) * U["tunnel"] + L * U["track"]) / B.m05.VAL["eok"]
             o = "m" if tag == "f" else "f"
             po = ev["profile"][f"p_{o}"]
-            row = dict(code=ln["code"], name=ln["name"], lines=ln["lines"], use=ln["use"], towns=" · ".join(ln["towns"]), grade_permil=GRADE_LAB[tag], level=key, level_name=lab, adopted=key == ADOPT,
+            row = dict(code=ln["code"], name=ln["name"], lines=ln["lines"], use=ln["use"], towns=" · ".join(ln["towns"]), grade_permil=GRADE_LAB[tag], level=key, level_name=lab, adopted=key == ln.get("adopt", ADOPT),
                        tol_m=tol, radius_m=R, length_km=round(L, 1), exist_km=round(ex.length / 1000 + (gap.length / 1000 if ln["code"] == "P2-B" else 0), 1),
                        new_km=round(km(new), 1), dev_max_m=round(float(dev.max())), tunnel_km=round(km(tun), 1), bridge_km=round(km(bri), 1),
                        tunnel_new_km=round(km(new & tun), 1), bridge_new_km=round(km(new & bri), 1), n_tunnel=len(tl), longest_tunnel_km=round(max((t[2] for t in tl), default=0.0), 1),
@@ -199,7 +200,10 @@ def main():
             rows.append(row)
             print(f"  {ln['code']} {key}: {row['length_km']} km(기존 {row['exist_km']}) 새 노반 {row['new_km']} 터널 {row['tunnel_km']}(새 {row['tunnel_new_km']}) 교량 {row['bridge_km']}(새 {row['bridge_new_km']}) "
                   f"최장 {row['longest_tunnel_km']} R<600 {row['r_lt600_km']} R<1100 {row['r_lt1100_km']} 노반 {row['cost_civil_tn']}조 벤치 {row['cost_bench_tn']}조 {row['run_min']}분", flush=True)
-            if key == ADOPT:
+            if key == ln.get("adopt", ADOPT) and key == "as":
+                feats.append(dict(type="Feature", properties=dict(code=ln["code"], name=ln["name"], lines=ln["lines"], use="그대로", adopted=True, kind="기존선 그대로 이용", keep_km=row["exist_km"]),
+                                  geometry=mapping(B.to_wgs(line).simplify(0.0002))))
+            elif key == ADOPT and ln.get("adopt", ADOPT) == ADOPT:
                 trows += [dict(code=ln["code"], from_km=round(t0, 1), to_km=round(t1, 1), length_km=round(Lt, 1), cover_max_m=round(d)) for t0, t1, Lt, d in tl]
                 feats.append(dict(type="Feature", properties=dict(code=ln["code"], name=ln["name"], lines=ln["lines"], use=ln["use"], adopted=True, kind=f"기존선 직선화({ln['use']})",
                                                                   length_km=row["length_km"], exist_km=row["exist_km"], new_km=row["new_km"], tunnel_km=row["tunnel_km"], bridge_km=row["bridge_km"]),
@@ -210,8 +214,9 @@ def main():
         feats.append(dict(type="Feature", properties=dict(code="P2-N", name=k, kind="접속역"), geometry=dict(type="Point", coordinates=[round(wp.x, 5), round(wp.y, 5)])))
     # 국경 철도: 기존 선형 그대로(개량 대상)의 현황만 잰다
     urows = []
+    NG, nc = B.m02.build_graph(B.m02.load("rail"), lambda t: t.get("railway") == "narrow_gauge")   # 협궤만의 그래프: 백무선 경로용
     for ln in BORDER:
-        g = B.graph_route(RG, rc, st, ln["via"])
+        g = B.graph_route(NG, nc, st, ln["via"]) if ln.get("narrow") else B.graph_route(RG, rc, st, ln["via"])
         line = g.simplify(15.0)
         ev = B.evaluate_leg(line, dem, hyr, hyr_m, osm)
         ds, z = ev["profile"]["ds"], ev["profile"]["z"]
@@ -222,12 +227,14 @@ def main():
             nm, dk = near(g.interpolate(d))
             if dk < 2.5 and nm not in seq:
                 seq.append(nm)
-        urows.append(dict(code=ln["code"], name=ln["name"], lines=ln["lines"], towns=" · ".join(seq), length_km=round(g.length / 1000, 1),
+        pm = ev["profile"]["p_m"]
+        urows.append(dict(code=ln["code"], name=ln["name"], lines=ln["lines"], gauge="762→1435" if ln.get("narrow") else "1435", towns=" · ".join(seq), length_km=round(g.length / 1000, 1),
+                          tunnel_25_km=round(km((z - pm) > B.CUT_TUNNEL), 1), bridge_25_km=round(km((pm - z) > B.FILL_BRIDGE), 1),
                           direct_km=round(st_m[ln["via"][0]].distance(st_m[ln["via"][1]]) / 1000, 1), mount_share=round(ev["terrain"]["산지"], 3),
                           r_lt300_km=round(km(ev["R"] < 300), 1), r_lt600_km=round(km(ev["R"] < 600), 1), elev_min_m=round(float(z.min())), elev_max_m=round(float(z.max())),
                           x_large=ev["x_large"], x_medium=ev["x_medium"], town_km=round(line.intersection(built).length / 1000, 1)))
         print(f"  {ln['code']} {ln['name']}: {urows[-1]}", flush=True)
-        feats.append(dict(type="Feature", properties=dict(code=ln["code"], name="국경 철도: " + ln["name"], lines=ln["lines"], use="국경", adopted=True, kind="기존선 개량(노반·현대화·용량 확대)",
+        feats.append(dict(type="Feature", properties=dict(code=ln["code"], name="국경 철도: " + ln["name"], lines=ln["lines"], use="국경", adopted=True, kind="협궤를 표준궤로 개궤" if ln.get("narrow") else "기존선 개량(노반·현대화·용량 확대)",
                                                           keep_km=urows[-1]["length_km"]), geometry=mapping(B.to_wgs(line).simplify(0.0002))))
     srows = []
     for ln in SOUTH:
@@ -243,9 +250,9 @@ def main():
         feats.append(dict(type="Feature", properties=dict(code="P2-N", name=k + "역", kind="접속역"), geometry=dict(type="Point", coordinates=[round(wp.x, 5), round(wp.y, 5)])))
     ga, gb = st_m[BORDER_GAP[0]], st_m[BORDER_GAP[1]]
     bgap = dict(a=BORDER_GAP[0], b=BORDER_GAP[1], direct_km=round(ga.distance(gb) / 1000, 1), detour_km=round(B.graph_route(RG, rc, st, list(BORDER_GAP)).length / 1000, 1))
-    feats.append(dict(type="Feature", properties=dict(code="P2-EX", name=f"끊긴 구간: {bgap['a']}–{bgap['b']}(표준궤 없음, 곧게 이은 선)", use="끊김", adopted=True, kind="선로 없음(이번에 그리지 않음)"),
+    feats.append(dict(type="Feature", properties=dict(code="P2-EX", name=f"곧바로 잇는 선로 없음: {bgap['a']}–{bgap['b']}(백암–무산 개궤로 돌아서 이음)", use="끊김", adopted=True, kind="선로 없음(이번에 그리지 않음)"),
                       geometry=mapping(B.to_wgs(LineString([ga, gb])))))
-    for k in ("만포", "삼지연", "무산", "회령", "두만강"):
+    for k in ("만포", "삼지연", "백암", "무산", "회령", "두만강"):
         wp = B.to_wgs(st_m[k])
         feats.append(dict(type="Feature", properties=dict(code="P2-N", name=k, kind="접속역"), geometry=dict(type="Point", coordinates=[round(wp.x, 5), round(wp.y, 5)])))
     pd.DataFrame(urows).to_csv(DATA / "phase2_border.csv", index=False, encoding="utf-8-sig")
@@ -254,7 +261,7 @@ def main():
     pd.DataFrame(trows).to_csv(DATA / "phase2_tunnels.csv", index=False, encoding="utf-8-sig")
     (GIS / "phase2_lines.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=feats), ensure_ascii=False), encoding="utf-8")
     (DATA / "phase2_summary.json").write_text(json.dumps(dict(adopt=ADOPT, levels=[dict(key=k, name=n, tol_m=t, radius_m=r) for k, n, t, r in LEVELS], new_m=NEW_M,
-                                                              south_km=round(south.length / 1000, 1), border_gap=bgap, south=srows, south_gap_km=round(south_gap / 1000, 1),
+                                                              south_km=round(south.length / 1000, 1), border_gap=bgap, a_direct_km=round(st_m['평양'].distance(st_m['원산']) / 1000, 1), south=srows, south_gap_km=round(south_gap / 1000, 1),
                                                               gap_km=round(gap.length / 1000, 1), mdl=[round(mw.x, 4), round(mw.y, 4)], bench_eok_km=round(BENCH_EOK_KM),
                                                               v_max=V_MAX), ensure_ascii=False, indent=1), encoding="utf-8")
     print("phase2 written")
