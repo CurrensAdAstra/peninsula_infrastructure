@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대체 계획: 선형 대안과 참조선 — v0.3.11</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.11: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<style>
+:root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
+      --west:#5b3fd1;--east:#008f75}
+body{font-family:"NanumGothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.65}
+h1{color:var(--head);letter-spacing:-.01em}
+h2{color:var(--head);border-bottom:1px solid var(--line);padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1.1em}
+th{background:var(--th);color:#fff;font-weight:700;text-align:left;padding:.45em .6em}
+td{border-bottom:1px solid var(--line);padding:.4em .6em;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--th)}
+td[style*="right"],th[style*="right"]{font-variant-numeric:tabular-nums}
+code{background:var(--soft);padding:.05em .3em;border-radius:3px;font-size:.92em}
+pre{background:var(--soft);padding:.8em;border-radius:6px;overflow:auto}
+img{max-width:100%}
+a{color:#1b64be}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:#fff;font-size:16px}
+.top{background:var(--head);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:15px;margin-right:auto;color:#fff;text-decoration:none;padding:4px 0}
+.top a{color:#dfe8ef;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px}
+.top a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.top a.on{color:var(--head);background:#fff;font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+main > p > img{width:100%;border:1px solid var(--line);border-radius:8px}
+main h2{font-size:23px;margin:2.1em 0 .5em}
+main h3{font-size:17.5px;margin:1.6em 0 .4em;color:var(--head)}
+.hero h1{font-size:31px;line-height:1.3;margin:.2em 0 .25em}
+.lead{font-size:18px;line-height:1.7;margin:.3em 0 .7em;max-width:860px}
+.lead b{color:var(--head)}
+.sec-lead{color:var(--ink);margin:.2em 0 .9em;max-width:860px}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 1em}
+.warn{background:#fff8e6;border-left:4px solid #f2c46b;padding:10px 14px;font-size:14px;border-radius:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em}
+.badges span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--soft)}
+.premise{border:1.5px solid var(--head);border-left-width:6px;border-radius:10px;padding:14px 20px 10px;margin:16px 0 6px;background:#f7fafc}
+.premise h2{font-size:20px;margin:0 0 .35em;border:0;padding:0}
+.premise p{margin:.2em 0 .5em;max-width:880px}
+.premise ul{margin:.3em 0 .4em;padding-left:1.2em;font-size:14.5px;max-width:880px}
+.premise li{margin:.3em 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.big3 div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.big3 b{display:block;font-size:34px;line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.big3 span{display:block;font-size:14.5px;margin-top:4px}
+.big3 small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin:12px 0}
+.lcard{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 2px;font-size:21px;color:var(--c)}
+.lcard .sub{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.lcard .stops{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;font-size:13px;margin:0 0 10px}
+.lcard .stops span{border:1px solid var(--c);border-radius:999px;padding:1px 9px;font-weight:600}
+.lcard .stops span.s{border-color:var(--line);font-weight:400;color:var(--ink2)}
+.lcard .stops i{font-style:normal;color:var(--ink2)}
+.lcard .stops em{font-style:normal;font-size:12px;color:#8a6c45}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;font-size:14.5px;margin:0 0 10px}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0}
+.facts dd b{font-size:17px;color:var(--head);font-variant-numeric:tabular-nums}
+.facts dd small{color:var(--ink2);font-size:12.5px}
+.lcard img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:auto}
+.lcard .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--head);font-weight:600;background:#fff}
+.btn:hover{background:var(--soft);border-color:#9fb2c3}
+.cbars{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px 12px;align-items:center;font-size:14.5px;margin:10px 0;max-width:860px}
+.cbars .bar{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cbars .bar i{display:block;height:100%;background:#2a6f97;border-radius:0 4px 4px 0;min-width:2px}
+.cbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars .t{font-weight:700;border-top:1.5px solid var(--th);padding-top:6px}
+.cbars small{color:var(--ink2);font-weight:400}
+.tw{overflow-x:auto}
+table.dec td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+table.dec td:nth-child(2){white-space:nowrap}
+.yes{color:#0b6b3a;font-weight:700}.no{color:#a33a2b;font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+details.more>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head)}
+details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.more img{width:100%;border:1px solid var(--line);border-radius:8px}
+ul.caveat{max-width:860px;padding-left:1.2em}
+ul.caveat li{margin:.35em 0}
+.subnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);margin:14px -20px 6px;padding:8px 20px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.subnav a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.subnav a:hover{background:var(--soft)}
+.mapframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card:hover{border-color:#9fb2c3;background:#fafcfd}
+.card b{display:block;color:var(--head);margin-bottom:4px}
+.card span{font-size:13px;color:var(--ink2)}
+table{font-size:14px}
+tbody tr:hover td{background:#f8fafb}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.doc{max-width:860px}
+.doc table{font-size:13.5px;display:block;overflow-x:auto}
+.doc h1{font-size:26px;margin-top:1.6em}
+.doc h1:first-child{margin-top:.2em}
+.doc img{border:1px solid var(--line);border-radius:8px;margin:.4em 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.dl li{margin:.35em 0}
+.dl code{font-size:13px}
+@media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
+</style></head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.11</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="on">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
+<main>
+<h1>대체 계획: 채택하지 않은 선형과 참조선</h1>
+<p class="lead">최종 계획을 정하면서 견주어 본 선형과, 기존 철도·도로를 따른 참조선을 모은 페이지입니다.
+여기 있는 것은 <b>최종 계획이 아닙니다</b>. 최종 계획은 <a href="index.html">개요</a>와 <a href="map.html">지도</a>에 있습니다.</p>
+<nav class="subnav"><a href="#alt">선형 대안</a><a href="#altmap">대안 지도</a><a href="#ref">참조선 구간</a><a href="#refmap">참조 지도</a></nav>
+
+<h2 id="alt">선형 대안 비교: 얼마나 곧게 펼 수 있나</h2>
+<p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
+λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
+표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
+<div class="tw"><table><thead><tr><th>축</th><th>대안</th><th>이름</th><th class="n">λ</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th>
+<th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody><tr><td>서부</td><td>A</td><td>기존 철도 회랑</td><td class='n'>–</td><td class='n'>427.9</td><td class='n'>0.9</td><td class='n'>0.0</td><td class='n'>143</td><td class='n'>5.36</td><td></td></tr><tr><td>서부</td><td>B</td><td>도로 회랑(AH1)</td><td class='n'>–</td><td class='n'>398.8</td><td class='n'>12.2</td><td class='n'>13.3</td><td class='n'>143</td><td class='n'>5.38</td><td></td></tr><tr><td>서부</td><td>S0-자유</td><td>직선화 S0(자유)</td><td class='n'>0</td><td class='n'>325.0</td><td class='n'>67.7</td><td class='n'>65.9</td><td class='n'>98</td><td class='n'>6.07</td><td></td></tr><tr><td>서부</td><td>S3-자유</td><td>직선화 S3(자유)</td><td class='n'>1</td><td class='n'>364.7</td><td class='n'>14.9</td><td class='n'>7.0</td><td class='n'>110</td><td class='n'>4.84</td><td></td></tr><tr><td>서부</td><td>S2-경유</td><td>직선화 S2(경유)</td><td class='n'>0.3</td><td class='n'>347.3</td><td class='n'>23.0</td><td class='n'>14.6</td><td class='n'>104</td><td class='n'>4.86</td><td></td></tr><tr><td>서부</td><td>K1-S2</td><td>경의고속철도 1안(해주 미경유)</td><td class='n'>0.3</td><td class='n'>353.9</td><td class='n'>16.4</td><td class='n'>13.8</td><td class='n'>61</td><td class='n'>4.87</td><td>채택</td></tr><tr><td>서부</td><td>K2-S3</td><td>경의고속철도 2안(해주 경유)</td><td class='n'>1</td><td class='n'>406.5</td><td class='n'>9.4</td><td class='n'>4.0</td><td class='n'>70</td><td class='n'>5.25</td><td>제외</td></tr><tr><td>서부</td><td>K1A-S2</td><td>경의고속철도 비교안(평양–정주 직결, 신안주 미경유)</td><td class='n'>0.3</td><td class='n'>344.8</td><td class='n'>13.9</td><td class='n'>12.1</td><td class='n'>59</td><td class='n'>4.69</td><td>제외</td></tr><tr><td>동부</td><td>A</td><td>기존 철도 회랑</td><td class='n'>–</td><td class='n'>795.5</td><td class='n'>37.0</td><td class='n'>8.2</td><td class='n'>293</td><td class='n'>10.45</td><td></td></tr><tr><td>동부</td><td>B</td><td>도로 회랑(AH6)</td><td class='n'>–</td><td class='n'>805.7</td><td class='n'>77.7</td><td class='n'>45.6</td><td class='n'>351</td><td class='n'>11.74</td><td></td></tr><tr><td>동부</td><td>S0-자유</td><td>직선화 S0(자유)</td><td class='n'>0</td><td class='n'>580.0</td><td class='n'>217.5</td><td class='n'>205.3</td><td class='n'>174</td><td class='n'>13.54</td><td></td></tr><tr><td>동부</td><td>S3-자유</td><td>직선화 S3(자유)</td><td class='n'>1</td><td class='n'>639.3</td><td class='n'>129.4</td><td class='n'>79.3</td><td class='n'>192</td><td class='n'>10.83</td><td></td></tr><tr><td>동부</td><td>S3-경유</td><td>직선화 S3(경유)</td><td class='n'>1</td><td class='n'>643.5</td><td class='n'>126.1</td><td class='n'>73.9</td><td class='n'>193</td><td class='n'>10.74</td><td></td></tr><tr><td>동부</td><td>K3-S3</td><td>동해선 축(AH6 회랑, 함흥 미경유)</td><td class='n'>1</td><td class='n'>638.3</td><td class='n'>131.8</td><td class='n'>82.2</td><td class='n'>192</td><td class='n'>10.90</td><td>채택</td></tr></tbody></table></div>
+<p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
+시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다.</p>
+<h2 id="altmap">대안 지도</h2>
+<p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도" loading="lazy"></p>
+<p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도" loading="lazy"></p>
+<p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비" loading="lazy"></p>
+<p>방법·한계와 경유 도시 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
+
+<h2 id="ref">참조선 구간 요약(v0.2): 기존 철도를 따른 7개 구간</h2>
+<p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
+<div class="tw"><table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
+<th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody><tr><td>서울–개성</td><td>서부</td><td class='n'>70</td><td class='n'>73.6</td><td class='n'>58.2</td><td class='n'>4</td><td class='n'>10%</td><td class='n'>20</td></tr><tr><td>개성–평양</td><td>서부</td><td class='n'>160</td><td class='n'>186.7</td><td class='n'>0.0</td><td class='n'>8</td><td class='n'>26%</td><td class='n'>45</td></tr><tr><td>평양–신의주</td><td>서부</td><td class='n'>190</td><td class='n'>225.8</td><td class='n'>0.0</td><td class='n'>10</td><td class='n'>14%</td><td class='n'>52</td></tr><tr><td>속초–원산</td><td>동부</td><td class='n'>190</td><td class='n'>188.2</td><td class='n'>51.8</td><td class='n'>10</td><td class='n'>47%</td><td class='n'>40</td></tr><tr><td>원산–함흥</td><td>동부</td><td class='n'>100</td><td class='n'>121.9</td><td class='n'>0.0</td><td class='n'>5</td><td class='n'>16%</td><td class='n'>40</td></tr><tr><td>함흥–청진</td><td>동부</td><td class='n'>365</td><td class='n'>404.9</td><td class='n'>0.0</td><td class='n'>19</td><td class='n'>56%</td><td class='n'>86</td></tr><tr><td>청진–라선</td><td>동부</td><td class='n'>85</td><td class='n'>81.4</td><td class='n'>0.0</td><td class='n'>5</td><td class='n'>76%</td><td class='n'>11</td></tr></tbody></table></div>
+<p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
+
+<h2 id="refmap">참조 지도</h2>
+<p class="sec-lead">기존 철도·도로 참조선, 61개 개념 공구, 하천 교차 후보, 선형 대안을 모두 켠 지도입니다. 오른쪽 위 목록에서 최대 직선화와 도로 회랑 대안을 켤 수 있습니다. <a href="map.html?ref">전체 화면으로 열기</a></p>
+<iframe class="mapframe" src="map.html?ref" title="참조 지도: 참조선·개념 공구·선형 대안" loading="lazy"></iframe>
+</main>
+<footer><div class="in">개념계획 v0.3.11 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
+</body></html>

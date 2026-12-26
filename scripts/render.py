@@ -6,7 +6,7 @@ from pathlib import Path
 
 import markdown
 
-VERSION = "v0.3.10"
+VERSION = "v0.3.11"
 DATE = "2026-12-26"
 
 MD_EXT = ["tables", "attr_list", "sane_lists", "toc", "fenced_code"]

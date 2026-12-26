@@ -21,7 +21,7 @@ import facilities_page
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("plan.html", "기본계획"),
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
        ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
@@ -209,8 +209,8 @@ def index():
         st_ = "".join((f"<em>{n[1:]}</em>" if n.startswith("|") else f'<span class="{"s" if n.startswith("~") else ""}">{n.lstrip("~")}</span>') + ("<i>–</i>" if k < len(stops) - 1 else "")
                       for k, n in enumerate(stops))
         return f"""<div class="lcard" style="--c:{c}"><h3>{title}</h3><p class="sub">{sub}</p><div class="stops">{st_}</div>
-<dl class="facts"><dt>북측 신설</dt><dd><b>{L:,.1f} km</b> <small>기존 철도 회랑 {ex.length_km:,.0f} km보다 {ex.length_km - L:,.0f} km 짧음</small></dd>
-<dt>주행시간</dt><dd><b>{row[run_key]:,.0f}분</b> <small>북측 구간, 최고 {vmax} km/h · 기존 회랑 선형이면 {ex[run_key]:,.0f}분</small></dd>
+<dl class="facts"><dt>북측 신설</dt><dd><b>{L:,.1f} km</b> <small>군사분계선부터 국경까지</small></dd>
+<dt>주행시간</dt><dd><b>{row[run_key]:,.0f}분</b> <small>북측 구간, 최고 {vmax} km/h</small></dd>
 <dt>터널·교량 후보</dt><dd><b>{tb:,.0f} km</b> <small>연장의 {tb / L:.0%}(터널 {g.tunnel_km.sum():,.0f} · 교량 {g.bridge_km.sum():,.0f} km)</small></dd>
 <dt>개략 사업비</dt><dd><b>{ax[axis]['total']:,.2f}조 원</b> <small>철도·고속도로·기타 인프라, 예비비 포함</small></dd>
 <dt>공구</dt><dd><b>{len(g)}개</b> <small>약 20 km 단위</small></dd></dl>
@@ -238,6 +238,8 @@ def index():
     body = f"""
 <section class="hero">
 <h1>북한 지역 국가 기간 인프라 개념계획</h1>
+<iframe class="mapframe" id="map" src="map.html" title="최종 계획 지도: 채택 선형, 역, 변전소·관리소" loading="eager"></iframe>
+<p class="meta mapcap">최종 계획 지도입니다. 선을 누르면 공구 요약이, 표식을 누르면 역·변전소·관리소 이름이 나옵니다. <a href="map.html">전체 화면으로 열기</a> · 채택하지 않은 선형은 <a href="alternatives.html">대체 계획</a></p>
 <p class="lead">통일 이후를 가정해, 군사분계선에서 신의주와 두만강 국경까지 <b>철도와 고속도로 {sc['length_km']:,.0f} km</b>를 새로 놓는 민간 개념계획입니다.
 서쪽의 경의고속철도와 동쪽의 동해선 축, 두 노선으로 이루어지며 개략 사업비는 <b>{sc['total']:,.0f}조 원</b>입니다.</p>
 <div class="badges"><span>{VERSION} · {DATE}</span><span>단계: 개념(G0), 승인·설계 전</span><span>선형: 90 m 지형자료로 만든 선별용</span><span>민간 재건·공공서비스 목적</span></div>
@@ -251,7 +253,7 @@ def index():
 운행 속도는 시속 30~50 km였고, 교량은 지은 지 60~110년 된 것이 그대로 쓰였으며, 터널에는 균열·누수·배수 문제가 겹쳐 있었습니다
 (<a href="https://www.hankookilbo.com/news/article/201903291571047929" target="_blank" rel="noopener">한국일보 2019-03-29</a>,
 <a href="https://www.tongilnews.com/news/articleView.html?idxno=128274" target="_blank" rel="noopener">통일뉴스 2019-03-29</a>).</li>
-<li><b>선형.</b> 그래서 기존 선로를 따라가지 않고 지형을 보고 곧게 편 새 선형을 씁니다. 기존 철도·도로는 지도에서 위치를 견주는 참조선으로만 나옵니다.</li>
+<li><b>선형.</b> 그래서 기존 선로를 따라가지 않고 지형을 보고 곧게 편 새 선형을 씁니다. 기존 철도·도로를 따른 참조선과 채택하지 않은 선형은 <a href="alternatives.html">대체 계획</a>에 따로 모았습니다.</li>
 <li><b>남은 확인.</b> 공동조사는 두 간선만 봤고, 통일부는 보고서가 문제 구간 위주라고 설명했습니다. 개별 시설의 상태는 이 계획에서 조사하지 않았습니다.</li>
 </ul>
 </div>
@@ -283,10 +285,6 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <li><b>전제가 있습니다.</b> 민간 행정과 안전한 건설이 가능한 상황을 가정했습니다. 강제동원, 무보상 수용, 군사적 용도는 범위에 없습니다.</li>
 </ul>
 
-<h2 id="map">지도에서 보기</h2>
-<p class="sec-lead">선을 누르면 공구 요약이 나옵니다. <a href="map.html">전체 화면으로 열기</a></p>
-<iframe class="mapframe" src="map.html" title="개념 회랑 대화형 지도" loading="lazy"></iframe>
-
 <h2 id="more">더 자세히</h2>
 <div class="cards">
 <a class="card" href="lines.html"><b>노선 상세</b><span>두 노선의 구간별 지형, 종단면도, 터널·교량 후보, 하천, 남측 구간, 국경 연결, 대안 비교</span></a>
@@ -299,7 +297,19 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <a class="card" href="downloads/01_master_plan.pdf"><b>PDF 내려받기</b><span>인쇄용 기본계획 전체</span></a>
 </div>
 
-<details class="more"><summary>선형 대안 비교: 얼마나 곧게 펼 수 있나</summary>
+<details class="more" id="data"><summary>데이터 내려받기</summary>
+<ul class="dl">{dl}</ul>
+<p class="meta">GIS·표 데이터는 OpenStreetMap 파생 데이터로 ODbL 1.0을 따릅니다. 원본과 재현 스크립트는 <a href="{REPO}">GitHub 저장소</a>에 있습니다.</p>
+</details>
+<script>if(location.hash==='#data')document.getElementById('data').open=true;addEventListener('hashchange',()=>{{if(location.hash==='#data')document.getElementById('data').open=true}});</script>
+"""
+    alt_body = f"""
+<h1>대체 계획: 채택하지 않은 선형과 참조선</h1>
+<p class="lead">최종 계획을 정하면서 견주어 본 선형과, 기존 철도·도로를 따른 참조선을 모은 페이지입니다.
+여기 있는 것은 <b>최종 계획이 아닙니다</b>. 최종 계획은 <a href="index.html">개요</a>와 <a href="map.html">지도</a>에 있습니다.</p>
+<nav class="subnav"><a href="#alt">선형 대안</a><a href="#altmap">대안 지도</a><a href="#ref">참조선 구간</a><a href="#refmap">참조 지도</a></nav>
+
+<h2 id="alt">선형 대안 비교: 얼마나 곧게 펼 수 있나</h2>
 <p>기존 철도·도로 회랑 외에, 지형 기복에 비용을 매긴 최소비용 경로로 직선화 정도(λ)를 4단계로 바꿔 가며 선형을 만들었습니다.
 λ=0은 지형을 무시한 최대 직선화이고, λ가 클수록 기복이 큰 곳을 돌아갑니다. 경의고속철도 경로안(K1·K2·K1A)과 동해선 축(K3, 아시안 하이웨이 6호선 회랑)도 같은 방법으로 비교했습니다.
 표는 북측 구간 기준이며, 동부는 군사분계선에서 두만강 국경(조러 친선교)까지입니다.</p>
@@ -307,24 +317,24 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <th class="n">교량 후보(km)</th><th class="n">주행(분)</th><th class="n">노반·궤도(조 원)</th><th>결정</th></tr></thead><tbody>{arows}</tbody></table></div>
 <p class="meta">대표안과 최대 직선화(S0-자유)만 표시. 주행시간은 최고속도 200 km/h, 경의고속철도(K1·K2·K1A)는 350 km/h 기준. 노반·궤도 공사비는 KDI 2021 복선 공종 단가(2019년 가격)이며
 시스템·역사·용지비를 뺀 대안 비교용 값으로, 기본 사업비(지형 가중 단가 방식)와는 다른 방법입니다.</p>
+<h2 id="altmap">대안 지도</h2>
 <p><img src="assets/alternatives_west.svg" alt="서부 축 선형 대안 지도" loading="lazy"></p>
 <p><img src="assets/alternatives_east.svg" alt="동부 축 선형 대안 지도" loading="lazy"></p>
 <p><img src="assets/alternatives_tradeoff.svg" alt="직선화 정도에 따른 연장과 노반·궤도 공사비" loading="lazy"></p>
 <p>방법·한계와 경유 도시 검토는 <a href="plan.html#선형-대안-직선화와-경유-도시">기본계획의 선형 대안 장</a>에 있습니다.</p>
-</details>
-<details class="more"><summary>참조선 구간 요약(v0.2): 기존 철도를 따른 7개 구간</summary>
+
+<h2 id="ref">참조선 구간 요약(v0.2): 기존 철도를 따른 7개 구간</h2>
 <p class="meta">기존 철도 참조선을 나눈 7개 구간과 61개 개념 공구입니다. 기본 사업비는 v0.3.5부터 채택 선형을 나눈 <a href="lots.html">공구</a> 기준으로 계산합니다.</p>
 <div class="tw"><table><thead><tr><th>구간</th><th>축</th><th class="n">계획(km)</th><th class="n">OSM 철도 참조선</th><th class="n">남측(km)</th>
 <th class="n">공구</th><th class="n">산지 비율</th><th class="n">하천 교차</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">하천 교차는 유역 10 km² 이상 하천과 철도 참조선의 교차 후보(HydroRIVERS). 산지 비율은 참조선 ±1 km, 1 km 구간 기복 100 m 이상 비율.</p>
-</details>
-<details class="more" id="data"><summary>데이터 내려받기</summary>
-<ul class="dl">{dl}</ul>
-<p class="meta">GIS·표 데이터는 OpenStreetMap 파생 데이터로 ODbL 1.0을 따릅니다. 원본과 재현 스크립트는 <a href="{REPO}">GitHub 저장소</a>에 있습니다.</p>
-</details>
-<script>if(location.hash==='#data')document.getElementById('data').open=true;addEventListener('hashchange',()=>{{if(location.hash==='#data')document.getElementById('data').open=true}});</script>
+
+<h2 id="refmap">참조 지도</h2>
+<p class="sec-lead">기존 철도·도로 참조선, 61개 개념 공구, 하천 교차 후보, 선형 대안을 모두 켠 지도입니다. 오른쪽 위 목록에서 최대 직선화와 도로 회랑 대안을 켤 수 있습니다. <a href="map.html?ref">전체 화면으로 열기</a></p>
+<iframe class="mapframe" src="map.html?ref" title="참조 지도: 참조선·개념 공구·선형 대안" loading="lazy"></iframe>
 """
-    return page(f"국가 기간 인프라 개념계획 {VERSION}", body, "index.html")
+    return (page(f"국가 기간 인프라 개념계획 {VERSION}", body, "index.html"),
+            page(f"대체 계획: 선형 대안과 참조선 — {VERSION}", alt_body, "alternatives.html"))
 
 
 def doc(md_name, out_name):
@@ -338,7 +348,9 @@ def main():
         shutil.rmtree(SITE)
     (SITE / "assets").mkdir(parents=True)
     (SITE / "downloads").mkdir()
-    (SITE / "index.html").write_text(index(), encoding="utf-8")
+    ix, alt_page = index()
+    (SITE / "index.html").write_text(ix, encoding="utf-8")
+    (SITE / "alternatives.html").write_text(alt_page, encoding="utf-8")
     lb, lh = lines_page.build(VERSION, DATE)
     (SITE / "lines.html").write_text(page(f"노선 상세: 경의고속철도·동해선 축 — {VERSION}", lb, "lines.html", lh), encoding="utf-8")
     lb, lh = lots_page.build_index(VERSION, DATE)

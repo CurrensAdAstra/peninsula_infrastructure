@@ -130,6 +130,7 @@ def main():
     reg = pd.read_csv(DATA / "lot_register.csv").fillna("")
     P = pd.read_csv(DATA / "adopted_points_100m.csv")
     XS = pd.read_csv(DATA / "lot_crossings.csv").fillna("")
+    FAC = pd.read_csv(DATA / "facility_register.csv").fillna("") if (DATA / "facility_register.csv").exists() else pd.DataFrame(columns=["axis", "lon", "lat"])
     lots = {f["properties"]["lot_id"]: f for f in json.loads((GIS / "lots.geojson").read_text(encoding="utf-8"))["features"]}
     rivers = osm_lines("river", lambda t: t.get("waterway") in ("river", "stream", None) or True)
     rails = osm_lines("rail", lambda t: t.get("railway") == "rail" and not t.get("service") and t.get("usage") != "military")
@@ -178,7 +179,7 @@ def main():
         jpg = hillshade_jpeg(dem_window(ext, f"{r.lot_id}_{abs(hash(tuple(round(v, 4) for v in ext))) % 10**8:08d}"), ext)
         s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {HT}" font-family="NanumGothic,\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif">',
              '<style>text{fill:#191919;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}'
-             '.pl{fill:#3d4853}.rv{fill:#0e3d7e}.km{fill:#191919;font-weight:700}.st{font-weight:700}.nb{fill:#5f6b76}</style>',
+             '.pl{fill:#3d4853}.rv{fill:#0e3d7e}.km{fill:#191919;font-weight:700}.fc{fill:#7a2c10;font-weight:700}.st{font-weight:700}.nb{fill:#5f6b76}</style>',
              f'<image href="data:image/jpeg;base64,{jpg}" x="0" y="0" width="{W}" height="{HT}" preserveAspectRatio="none"/>']
         d = "".join(path(g.intersection(bb), tol) for g in rivers if g.intersects(bb))
         s.append(f'<path d="{d}" fill="none" stroke="#7fb2e0" stroke-width="1.1" stroke-linejoin="round"/>')
@@ -224,7 +225,31 @@ def main():
             a, b = px(lon, lat)
             s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{6 if stn else 4.5}" fill="{"#191919" if stn else "#fff"}" stroke="{"#fff" if stn else "#191919"}" stroke-width="1.8"/>')
             lab.block(a, b, 7)
-            texts.append(lab.place(a, b, f"{stn} · {km:,.1f} km" if stn else f"{km:,.1f} km", 12.5, 10, "km"))
+            texts.append(lab.place(a, b, f"{stn}{'' if stn in ('군사분계선', '두만강 국경') else '역'} · {km:,.1f} km" if stn else f"{km:,.1f} km", 12.5, 10, "km"))
+        # 변전소·구분소·관리소(03d 배치 후보): 이 지도 범위 안의 같은 노선 시설
+        for q in FAC[(FAC.axis == r.axis) & (FAC.lon > x0) & (FAC.lon < x1) & (FAC.lat > y0) & (FAC.lat < y1)].itertuples():
+            a, b = px(q.lon, q.lat)
+            if q.kind == "변전소":
+                if q.site == "역 구내":
+                    a, b = a - 11, b - 11         # 역 표식을 가리지 않게 옆에 둔다
+                s.append(f'<rect x="{a - 6:.1f}" y="{b - 6:.1f}" width="12" height="12" fill="#b4451f" stroke="#fff" stroke-width="1.5"/>')
+            elif q.kind == "구분소":
+                s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="6" fill="#fff" stroke="#1f5fa8" stroke-width="3.2"/>')      # 하천 교차(마름모)와 헷갈리지 않게 고리 모양
+            elif q.kind == "보조구분소":
+                s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3.6" fill="#6b7480" stroke="#fff" stroke-width="1.3"/>')
+            else:
+                if q.site == "역 구내":
+                    continue                      # 역 표식과 겹치므로 역 이름표로 대신한다
+                dy = -15 if q.site == "변전소와 공용" else 0
+                s.append(f'<path d="M{a:.1f},{b - 7 + dy:.1f}L{a + 7:.1f},{b + 6 + dy:.1f}L{a - 7:.1f},{b + 6 + dy:.1f}Z" fill="#fff" stroke="#191919" stroke-width="1.8"/>')
+            lab.block(a, b, 8)
+            if q.kind in ("변전소", "관리소") and q.site != "변전소와 공용":
+                nm_ = q.name + ("·관리소" if q.kind == "변전소" and ((FAC.kind == "관리소") & (FAC.site == "변전소와 공용") & (FAC.km == q.km) & (FAC.axis == q.axis)).any() else "")
+                texts.append(next((t for t in (lab.place(a, b, nm_, 11.5, gp, "fc", ("b", "t", "r", "l")) for gp in (9, 20, 32, 46)) if t), ""))
+            elif q.kind == "관리소":
+                pass
+            elif q.lot_id == r.lot_id:
+                texts.append(lab.place(a, b, q.kind, 10.5, 8, "fc", ("b", "t", "r", "l")))
         # 대·중하천 교차
         for q in XS[(XS.lot_id == r.lot_id) & (XS.size_class != "소하천")].itertuples():
             a, b = px(q.lon, q.lat)

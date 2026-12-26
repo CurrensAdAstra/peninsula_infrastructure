@@ -429,7 +429,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <figcaption><span class="lg"><span><b style="background:{col}"></b>이 공구(토공)</span><span><b style="background:{STRUCT_COLOR['터널 후보']}"></b>터널 후보</span>
 <span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보</span><span><b style="background:{col};opacity:.45;height:4px"></b>이웃 공구</span>
 <span><b style="background:#0e3d7e;width:10px;transform:rotate(45deg)"></b>대·중하천 교차</span><span><b style="background:#7fb2e0;height:3px"></b>하천(OSM)</span>
-<span><b style="background:repeating-linear-gradient(90deg,#6b7480 0 5px,transparent 5px 8px);height:3px"></b>기존 철도(OSM)</span><span>○ 5 km 거리표</span></span>
+<span><b style="background:repeating-linear-gradient(90deg,#6b7480 0 5px,transparent 5px 8px);height:3px"></b>기존 철도(OSM)</span><span>○ 5 km 거리표</span><span>● 역</span><span><b style="background:#b4451f;width:10px;height:10px;border-radius:0"></b>변전소</span><span><b style="background:#fff;border:3px solid #1f5fa8;width:11px;height:11px;border-radius:50%"></b>구분소</span><span><b style="background:#6b7480;width:8px;height:8px;border-radius:50%"></b>보조구분소</span><span>△ 관리소</span></span>
 음영기복: Copernicus GLO-90 · 하천·철도·지명: © OpenStreetMap contributors · <a href="map.html#{r.lot_id}">대화형 지도에서 보기</a></figcaption></figure>
 <h2 id="s-prof">종단면도</h2>
 <p class="note">회색 면은 지반고(100 m 측점), 선은 최대 기울기 {T['grade_lab']}를 지키며 깎기·쌓기를 최소로 한 계획 종단선입니다. 세로축은 이 공구의 표고 범위에 맞췄습니다. 마우스를 올리거나 누르면 위치별 값이 나옵니다.</p>
