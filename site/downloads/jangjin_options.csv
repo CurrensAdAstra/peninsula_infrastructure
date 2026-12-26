@@ -1,0 +1,4 @@
+﻿key,name,max_grade_permil,length_km,exist_km,rise_m,tunnel_km,bridge_km,n_tunnel,longest_tunnel_km,n_bridge,max_fill_m,max_cover_m,turn_deg,loops,rack_km,full_grade_km,dev_max_km,cost_civil_tn,run_min,v_adhesion,v_rack
+a25,점착식 25‰ 굽이 선형,25.0,46.7,41.7,1098,18.2,4.6,29,5.5,36,87,314,2118,5.9,0.0,41.4,6.8,0.84,40,70.0,
+a35,점착식 35‰ 굽이 선형,35.0,36.2,41.7,1098,11.0,4.4,16,5.2,40,87,330,1269,3.5,0.0,29.8,5.7,0.64,31,70.0,
+rack,톱니궤도(최대 120‰),120.0,35.9,41.7,1098,3.6,2.8,6,1.8,23,58,205,917,2.5,9.1,6.6,1.4,0.54,41,70.0,30.0

@@ -9,6 +9,7 @@ import json
 
 import pandas as pd
 
+import jangjin_page
 from common import DATA
 
 CSS = """
@@ -121,11 +122,13 @@ def build(version, date):
              f"<tr class='on'><td>서울역–원산</td><td></td><td></td><td class='n'>{bseo + S['south_gap_km'] + b_n:,.1f}</td><td></td></tr>"
              f"<tr><td>서울역–도라산역</td><td>경의선</td><td>고속전철 계획 구간(지금은 기존 경의선)</td><td class='n'>{so['S-4']['length_km']:,.1f}</td><td>1단계 경의고속철도(개성)</td></tr>"
              f"<tr><td>강릉역–제진역</td><td>{so['S-3']['lines']}</td><td>OSM 철도망 경로(건설 중 구간 포함)</td><td class='n'>{so['S-3']['length_km']:,.1f}</td><td>1단계 동해선 축</td></tr>")
+    jj_body, jj_css = jangjin_page.section()
+    jj_nav = '<a href="#jangjin">함흥–장진</a>' if jj_body else ""
     body = f"""
 <h1>2단계 장기계획: 기존선 직선화</h1>
 <p class="lead">1단계(경의고속철도·동해선 축)가 끝난 뒤를 내다본 <b>장기계획</b>입니다. 새 노선은 청수–만포 하나만 놓습니다. 지금 있는 일반철도의 굽은 곳을 펴고, 경원선(서울–원산)만 고속전철로 올리며, 평양–원산은 추가령구조곡을 이용하며, 압록강–두만강 국경 철도는 선형을 둔 채 고칩니다.
 1단계의 기본 사업비·공구·일정에는 들어 있지 않습니다.</p>
-<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#trunk">기준 노선망</a><a href="#sum">다섯 구간</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#f">평양–남포–해주</a><a href="#level">직선화 정도</a><a href="#border">국경 철도</a><a href="#south">남측 연결</a><a href="#limits">한계와 남은 일</a></nav>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#trunk">기준 노선망</a><a href="#sum">다섯 구간</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#f">평양–남포–해주</a><a href="#level">직선화 정도</a><a href="#border">국경 철도</a>{jj_nav}<a href="#south">남측 연결</a><a href="#limits">한계와 남은 일</a></nav>
 
 <div class="p2k">
 <div><b>{tot.exist_km:,.0f} → {tot.length_km:,.0f} km</b><span>직선화하는 다섯 구간의 연장(기존 → 직선화 뒤)</span></div>
@@ -214,6 +217,7 @@ def build(version, date):
 참고로 선형까지 고친 국내 사례 단가(km당 {S['bench_eok_km']:,.0f}억 원)를 곱하면 {ut * S['bench_eok_km'] / 10000:,.1f}조 원인데, 선형을 두는 사업이므로 이보다 적어야 합니다.
 회령–두만강의 북위 42.8° 이북은 철도 자료만 추가로 받았고 지명·시가지 자료는 없습니다.</p>
 
+{jj_body}
 <h2 id="south">남측 연결: 서울역, 청량리역, 강릉역</h2>
 <p class="sec-lead">2단계 서울–원산은 남측 경원선으로 서울역·청량리역에 닿고, 1단계 동해선 축은 제진에서 남측 동해선으로 강릉역에 닿습니다. 남측 구간은 경로와 연장만 실었습니다.</p>
 <div class="tw"><table class="p2"><thead><tr><th>구간</th><th>선로</th><th>상태</th><th class="n">연장(km)</th><th>이어지는 노선</th></tr></thead><tbody>
@@ -235,8 +239,8 @@ def build(version, date):
 <li><b>수요를 보지 않았습니다.</b> 화물 물동량과 여객 수요 추정이 없습니다.</li>
 <li><b>수면을 보지 않았습니다.</b> 호수·저수지 자료는 1단계 선형 둘레만 받아 두었습니다.</li>
 <li><b>서울–원산 남측.</b> 백마고지–군사분계선 복원과 서울–백마고지 구간은 남측 사업으로 따로 봐야 합니다.</li>
-<li><b>이번에 없는 것.</b> 개마고원 안쪽(장진·부전) 지선, 삼지연–무산 직접 연결, 신천–해주 지름길, 평양–원산의 지름길은 없습니다. 평라선(평양–순천–고원)은 2단계에서 손대지 않습니다.</li>
+<li><b>이번에 없는 것.</b> 개마고원 안쪽(장진·부전) 지선은 방법만 비교했고(<a href="#jangjin">함흥–장진</a>) 사업에 넣지 않았습니다. 삼지연–무산 직접 연결, 신천–해주 지름길, 평양–원산의 지름길은 없습니다. 평라선(평양–순천–고원)은 2단계에서 손대지 않습니다.</li>
 </ul>
 <p class="meta">개념계획 {version} · {date} · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_border.csv">phase2_border.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
 """
-    return body, f"<style>{CSS}</style>"
+    return body, f"<style>{CSS}{jj_css}</style>"

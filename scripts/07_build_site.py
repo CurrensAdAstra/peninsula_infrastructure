@@ -191,6 +191,10 @@ def index():
         ("downloads/station_register.csv", "역과 시간표", "역 13곳의 위치(km), 좌표, 앞 역과의 거리, 모든 역 정차 열차의 도착·출발 시각(분)"),
         ("downloads/phase2_lines.csv", "2단계 장기계획: 기존선 직선화", "평양–원산, 서울–원산, 신안주–강계, 길주–혜산: 직선화 정도별 연장, 새 노반, 터널·교량 후보, 공사비"),
         ("downloads/phase2_border.csv", "압록강–두만강 국경 철도 현황", "강계–만포–혜산–삼지연, 무산–회령–두만강: 기존 선형의 연장, 급한 곡선, 지형"),
+        ("downloads/expressway_sections.csv", "고속도로: 역 근처 분리 구간", "역 13곳 둘레에서 철도와 떨어뜨린 도로 선형의 연장, 철도와의 차이, 나들목–역 거리"),
+        ("downloads/expressway.geojson", "고속도로 선형(GeoJSON)", "철도와 나란한 구간, 역 근처 분리 구간, 나들목(구상) — QGIS에서 열기"),
+        ("downloads/jangjin_options.csv", "함흥–장진 황초령 오르막 비교(검토)", "점착식 25‰·35‰ 굽이 선형, 톱니궤도: 연장, 터널·교량 후보, 공사비 어림"),
+        ("downloads/jangjin_options.geojson", "함흥–장진 검토 선형(GeoJSON)", "세 가지 검토 선형과 기존 장진선 — QGIS에서 열기"),
         ("downloads/phase2_lines.geojson", "2단계 직선화 선형(GeoJSON)", "기존선 네 노선을 직선화한 선형 — QGIS에서 열기"),
         ("downloads/water_corridor.geojson", "선형 주변 수면(GeoJSON)", "채택 선형 3 km 안의 호수·저수지·넓은 하천 수면(OSM)"),
         ("downloads/facility_register.csv", "변전소·구분소·관리소 배치", "시설별 위치(km), 공구, 좌표, 지반고, 자리 구분"),
@@ -251,6 +255,7 @@ def index():
            ("2단계", "장기계획: 기존 간선을 고쳐 쓰고 경원선만 고속전철", "새 노선은 청수–만포 하나뿐입니다. 서울–원산, 신안주–강계, 길주–혜산의 기존 선형을 최대한 곧게 폅니다(v0.3.21). 평양–원산은 추가령구조곡을 이용해 평산–세포–원산으로 갑니다(v0.3.24). 경원선(서울–원산)만 고속전철이고 나머지는 일반열차입니다. 평양–남포–해주 일반철도와 신의주–만포 연결(청수–만포 신설)을 더했습니다(v0.3.25). 압록강–두만강 국경 철도는 선형을 두고 노반 공사·현대화·용량 확대만 하고, 남측 서울역·청량리역·강릉역 연결을 함께 실었습니다(v0.3.22). 1단계 사업비에는 없습니다. <a href=\"phase2.html\">2단계 장기계획</a>"),
            ("기존선을 따르는 공구", "서부 일곱 개 공구", f"군사분계선–개성, 사리원 남쪽 19 km, 황주–평양, 순안–신안주, 신안주 서쪽 21 km는 공구 전체가 기존 철도 자리를 따릅니다(v0.3.19). 서부 연장 372.3 → {k1.length_km:,.1f} km, 정차 없이 71 → {k1.run_min_350:,.0f}분. 순안–신안주의 고속도로 옆 선형은 쓰지 않습니다. <a href=\"lines.html#west\">노선</a>"),
            ("회랑 배치", "고속도로와 복선 고속철도를 나란히", "한 회랑에 왕복 4차로 고속도로와 복선 고속철도를 나란히 놓습니다(평지 용지 폭 약 57 m). 일반열차는 기존선이 맡으므로 새로 놓는 복선은 고속철도입니다. <a href=\"composition.html#layout\">배치 단면</a>"),
+           ("고속도로 선형", "역 근처에서만 철도와 분리", "고속도로는 역 13곳 둘레에서만 철도와 떨어져 시가지 밖을 돌고, 나머지는 철도와 나란히 갑니다(v0.3.26). 도로 선형은 서부축에서 철도보다 약 18 km 깁니다(대부분 평양). 사업비는 바꾸지 않았습니다. <a href=\"composition.html#road\">고속도로</a>"),
            ("화물·일반열차", "기존선이 맡음", "새로 놓는 선로는 전부 여객전용 고속철도입니다(v0.3.18). 북측에 쓰는 철로가 이미 있으므로 화물열차와 일반열차는 기존선이 맡습니다. 그래서 기울기를 12.5‰에서 35‰로 되돌렸고 터널·교량 후보가 줄었습니다. <a href=\"composition.html#share\">비교</a>"),
            ("터널", "깎기 50 m까지는 깎음", "깎기 깊이 50 m를 넘는 곳만 터널 후보로 둡니다(종전 25 m). 터널은 발파 굴착(NATM)을 가정하며 주문 제작하는 TBM은 쓰지 않습니다. <a href=\"tunnels.html\">터널</a>"),
            ("역", f"{n_w + n_e}곳", f"경의고속철도 {n_w}곳(개성·사리원·평양·순안(평양국제공항)·신안주·정주·신의주), 동해선 축 {n_e}곳(고성·원산·함흥·단천·청진·라선)입니다. 원산–청진이 너무 멀어 함흥역과 단천역을 더했습니다. 함흥역은 시가지 중심에서 {SR.city_dist_km['함흥역']:.1f} km, 단천역은 {SR.city_dist_km['단천역']:.1f} km 떨어진 선로 위에 있습니다."),
@@ -416,7 +421,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", DATA / "phase2_border.csv", GIS / "phase2_lines.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", DATA / "phase2_border.csv", GIS / "phase2_lines.geojson", DATA / "expressway_sections.csv", GIS / "expressway.geojson", DATA / "jangjin_options.csv", GIS / "jangjin_options.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())

@@ -83,6 +83,9 @@ def build(version, date):
                      stn=" · ".join(n[:-1] for n in sr[sr.axis == ax].name), n_stn=int((sr.axis == ax).sum()),
                      ss=int(((fc.axis == ax) & (fc.kind == "변전소")).sum()), mo=int(((fc.axis == ax) & (fc.kind == "관리소")).sum()))
     W, E = A["서부"], A["동부"]
+    xf = DATA / "expressway_sections.csv"                       # 03e: 역 근처 분리 선형(v0.3.26)
+    XS = pd.read_csv(xf).fillna("") if xf.exists() else None
+    XT = json.loads((DATA / "expressway_summary.json").read_text(encoding="utf-8")) if xf.exists() else None
     alt = pd.read_csv(DATA / "alignment_alternatives.csv")
     k1 = alt[(alt.axis == "서부") & (alt.decision == "채택") & alt.rep.astype(bool)].iloc[0]
     k3 = alt[(alt.axis == "동부") & (alt.decision == "채택") & alt.rep.astype(bool)].iloc[0]
@@ -101,6 +104,31 @@ def build(version, date):
         if km is None:
             return f'<div>{mode}</div><div class="bar"><i class="none" style="width:{ref / Lmax * 100:.1f}%"></i></div><div class="v">기존선</div>'
         return f'<div>{mode}</div><div class="bar"><i style="width:{km / Lmax * 100:.1f}%;background:{COL[mode]}"></i></div><div class="v">{km:,.1f} km</div>'
+    xrow_len = xsec_tbl = ""
+    xlimit = "<li><b>고속도로 선형이 없습니다.</b> 철도 선형의 길이를 그대로 빌렸습니다. 도로 선형을 따로 만들면 연장과 사업비가 달라집니다.</li>"
+    if XS is not None:
+        xw, xe = XT["axes"]["서부"], XT["axes"]["동부"]
+        xrow_len = (f"<tr><th>도로 선형의 연장</th><td>{W['L'] + xw['diff_km']:,.1f} km<small>철도보다 {xw['diff_km']:+,.1f} km</small></td><td>{E['L'] + xe['diff_km']:,.1f} km<small>철도보다 {xe['diff_km']:+,.1f} km</small></td></tr>"
+                    f"<tr><th>철도와 나란한 구간</th><td>{xw['parallel_km']:,.1f} km</td><td>{xe['parallel_km']:,.1f} km</td></tr>"
+                    f"<tr><th>역 근처 분리 구간</th><td>{xw['split_n']}곳 · 도로 {xw['split_road_km']:,.1f} km</td><td>{xe['split_n']}곳 · 도로 {xe['split_road_km']:,.1f} km</td></tr>")
+        xr = "".join(f'<tr><td>{r.axis}</td><td><b>{r.stations}</b></td><td class="n">{r.rail_km_from:,.1f}–{r.rail_km_to:,.1f}</td><td class="n">{r.rail_km:,.1f}</td><td class="n">{r.road_km:,.1f}</td><td class="n">{r.diff_km:+,.1f}</td>'
+                     f'<td class="n">{r.sep_max_km:,.1f}</td><td class="n">{r.ic_link_km}</td><td>{("도로는 " + r.end_at + "으로 갑니다") if r.end_at else ""}</td></tr>' for r in XS.itertuples())
+        dc = (xw["diff_cost_eok"] + xe["diff_cost_eok"]) / 1e4
+        xsec_tbl = f"""<h3>역 근처 분리 구간</h3>
+<p>철도는 역이 있는 도시에서 기존 선로 자리를 따라 시가지 안으로 들어갑니다. 고속도로는 그 앞에서 갈라져 시가지 밖을 돌고, 역을 지난 뒤 다시 철도 옆으로 돌아옵니다. 역마다 나들목을 하나씩 뒀습니다.</p>
+<div class="tw"><table><thead><tr><th>축</th><th>역</th><th class="n">철도 위치(km)</th><th class="n">철도(km)</th><th class="n">도로(km)</th><th class="n">차이(km)</th><th class="n">철도에서 가장 멀리(km)</th><th class="n">나들목–역(km)</th><th>비고</th></tr></thead><tbody>{xr}</tbody></table></div>
+<ul>
+<li><b>분리 구간을 잡는 법.</b> 역에서 앞뒤로 선로가 시가지(시가지 다각형과 그 둘레 {XT['town_margin_m']:,.0f} m)와 역 둘레 {XT['stn_r_m']:,.0f} m를 벗어나는 곳까지 가고, 거기에 접속 길이 {XT['lead_m'] / 1000:g} km를 더했습니다.</li>
+<li><b>도로 선형.</b> 구간의 양 끝을 시가지와 수면을 피하는 최소비용 경로로 잇고 곡선반경 {XT['r_road_m']:,.0f} m(설계속도 120 km/h의 최소값)를 맞췄습니다. 분리 구간의 도로가 시가지 다각형을 지나는 길이는 {XS.road_in_town_km.sum():,.1f} km입니다(같은 구간의 철도는 {XS.rail_in_town_km.sum():,.1f} km).</li>
+<li><b>평양.</b> 시가지가 넓어 도로가 서쪽으로 크게 돕니다(철도 {XS[XS.stations == '평양역'].rail_km.iloc[0]:g} km 구간에 도로 {XS[XS.stations == '평양역'].road_km.iloc[0]:g} km). 서부축 차이의 대부분이 여기서 나옵니다.</li>
+<li><b>나들목–역 거리</b>는 곧은 거리입니다. 연결도로는 그리지 않았습니다.</li>
+<li><b>사업비는 바꾸지 않았습니다.</b> 기본 사업비의 고속도로 금액은 여전히 철도와 같은 연장으로 셈한 값입니다. 도로 선형의 연장 차이({xw['diff_km'] + xe['diff_km']:+,.1f} km)를 공구 도로 단가로 곱하면 약 {dc:+,.2f}조 원(예비비 포함)입니다.</li>
+</ul>
+<p><a href="map.html">지도</a>에서 회색 선이 분리 구간이고 흰 점이 나들목입니다. 자료: <a href="downloads/expressway_sections.csv">expressway_sections.csv</a> · <a href="downloads/expressway.geojson">expressway.geojson</a></p>
+"""
+        xlimit = (f"<li><b>고속도로 선형은 역 근처만 따로 그렸습니다.</b> 나머지 구간은 철도 선형을 그대로 빌렸습니다. 도로의 종단, 터널·교량, 나들목 형식, 기존 도로와의 접속은 다루지 않았습니다. "
+                  f"사업비도 철도와 같은 연장으로 셈한 값 그대로입니다(차이 약 {dc:+,.2f}조 원은 반영하지 않음).</li>"
+                  f"<li><b>역이 없는 읍·시가지.</b> 철도가 기존 선로 자리를 따라 지나는 곳 가운데 역이 없는 시가지에서는 도로도 철도 옆에 그대로 뒀습니다. 나란한 구간이 시가지 다각형을 지나는 길이는 서부 {xw['parallel_in_town_km']:,.1f} km, 동부 {xe['parallel_in_town_km']:,.1f} km입니다. 이런 곳에서 도로를 돌릴지는 정하지 않았습니다.</li>")
     lanes = ('<div class="ax">서부축 · 군사분계선–신의주</div>' + lane("고속철도", W["L"]) + lane("일반철도", None, W["L"]) + lane("고속도로", W["L"])
              + '<div class="ax">동부축 · 군사분계선–두만강 국경</div>' + lane("고속철도", E["L"]) + lane("일반철도", None, E["L"]) + lane("고속도로", E["L"]))
     body = f"""
@@ -139,7 +167,7 @@ def build(version, date):
 <div class="tw"><table><thead><tr><th>구간</th><th class="n">서부축</th><th class="n">동부축</th><th>배치</th></tr></thead><tbody>
 <tr><td><b>나란히 놓는 구간</b></td><td class="n">{W['side']:,.1f} km</td><td class="n">{E['side']:,.1f} km</td><td>위 표준 단면. 도로는 한 공구 안에서 철도의 같은 쪽에 둡니다(엇갈려 넘는 구조물을 줄임)</td></tr>
 <tr><td>그중 기존 고속도로 옆</td><td class="n">{W['rd']:,.1f} km</td><td class="n">{E['rd']:,.1f} km</td><td>v0.3.19부터 없습니다. 순안–신안주도 기존 철도 자리를 따릅니다</td></tr>
-<tr><td>기존 철도 자리</td><td class="n">{W['old']:,.1f} km</td><td class="n">{E['old']:,.1f} km</td><td>철도는 기존 선로 자리를 넓혀 다시 짓습니다. 고속도로는 시가지에서는 밖으로 돌리고, 그 밖의 구간에서 철도 옆에 붙일지는 정하지 않았습니다</td></tr>
+<tr><td>기존 철도 자리</td><td class="n">{W['old']:,.1f} km</td><td class="n">{E['old']:,.1f} km</td><td>철도는 기존 선로 자리를 넓혀 다시 짓습니다. 고속도로는 역 근처에서만 시가지 밖으로 돌리고(v0.3.26, <a href="#road">고속도로</a>) 나머지는 철도 옆에 둡니다</td></tr>
 <tr><td>교량 후보</td><td class="n">{W['br']:,.1f} km</td><td class="n">{E['br']:,.1f} km</td><td>도로교와 철도교를 따로 세워 나란히 놓습니다. 고속철도는 처짐·진동 기준이 달라 상부를 함께 쓰지 않습니다</td></tr>
 <tr><td>터널 후보</td><td class="n">{W['tn']:,.1f} km</td><td class="n">{E['tn']:,.1f} km</td><td>철도 복선 터널 1개와 도로 터널 2개를 따로 뚫습니다. 피난 연결통로는 함께 씁니다</td></tr>
 </tbody></table></div>
@@ -193,21 +221,21 @@ def build(version, date):
 기존선 개량비는 이 계획의 사업비에 없습니다. 기본 사업비는 km당 단가 방식이라 기울기를 바꿔도 달라지지 않고, 위 표의 노반·궤도 공사비(대안 비교용)만 줄어듭니다.</div>
 
 <h2 id="road" style="color:{COL['고속도로']}">고속도로</h2>
-<p class="sec-lead">두 축 모두에 있습니다. 철도와 <a href="#layout">나란히</a> 같은 길이로 지난다고 가정했고, 도로만의 선형은 아직 만들지 않았습니다.</p>
+<p class="sec-lead">두 축 모두에 있습니다. <b>역 근처에서만 철도와 떨어뜨려 따로 그렸고</b>(v0.3.26), 나머지 구간은 철도와 <a href="#layout">나란히</a> 지납니다.</p>
 <div class="tw"><table class="spec"><thead><tr><th></th><th>서부축</th><th>동부축</th></tr></thead><tbody>
 <tr><th>구간</th><td>군사분계선–개성–평양–신의주</td><td>군사분계선–원산–청진–두만강 국경</td></tr>
-<tr><th>연장</th><td>{W['L']:,.1f} km</td><td>{E['L']:,.1f} km</td></tr>
+<tr><th>연장(사업비 기준)</th><td>{W['L']:,.1f} km</td><td>{E['L']:,.1f} km</td></tr>{xrow_len}
 <tr><th>차로</th><td colspan="2">왕복 4차로 기본</td></tr>
 <tr><th>사업비</th><td>{W['road']:,.2f}조 원(km당 {W['road_u']:,.0f}억 원)</td><td>{E['road']:,.2f}조 원(km당 {E['road_u']:,.0f}억 원)</td></tr>
 <tr><th>남측 연결</th><td>서울–문산 고속도로(운영), 문산–도라산 고속도로(착공 미확인)</td><td>동해고속도로 속초–고성(건설계획 반영, 예비타당성조사 전)</td></tr>
 <tr><th>국경</th><td>신압록강대교 접속 6.2 km는 국제연결 비용에 따로 있음</td><td>국경 도로 연결은 계획에 없음</td></tr>
 </tbody></table></div>
-<p class="meta">나들목, 분기점, 휴게소, 도로 터널·교량은 정하지 않았습니다. 도로는 철도보다 급한 기울기와 작은 곡선을 쓸 수 있어 실제 선형과 구조물 비율은 철도와 다릅니다.</p>
+{xsec_tbl}<p class="meta">나들목 형식, 분기점, 휴게소, 도로 터널·교량은 정하지 않았습니다. 도로는 철도보다 급한 기울기와 작은 곡선을 쓸 수 있어 실제 선형과 구조물 비율은 철도와 다릅니다.</p>
 
 <h2 id="limit">한계와 남은 일</h2>
 <ul class="caveat">
 <li><b>두 고속철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
-<li><b>고속도로 선형이 없습니다.</b> 철도 선형의 길이를 그대로 빌렸습니다. 도로 선형을 따로 만들면 연장과 사업비가 달라집니다.</li>
+{xlimit}
 <li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다.</li>
 <li><b>회랑 배치의 치수는 가정입니다.</b> 고속도로 23.4 m, 고속철도 노반 14.0 m, 완충 10 m는 남한의 일반적인 값을 빌린 것이며 설계기준과 하나씩 대조하지 않았습니다. 도로를 철도의 어느 쪽에 둘지, 나들목과 역이 만나는 곳의 배치는 정하지 않았습니다.</li>
 <li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>

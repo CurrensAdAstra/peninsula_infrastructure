@@ -1,0 +1,33 @@
+{
+ "axes": {
+  "서부": {
+   "rail_km": 380.6,
+   "road_km": 398.8,
+   "diff_km": 18.2,
+   "split_n": 7,
+   "split_road_km": 98.2,
+   "split_rail_km": 79.9,
+   "parallel_km": 300.7,
+   "diff_cost_eok": 10128,
+   "parallel_in_town_km": 18.8
+  },
+  "동부": {
+   "rail_km": 657.4,
+   "road_km": 657.8,
+   "diff_km": 0.4,
+   "split_n": 6,
+   "split_road_km": 68.5,
+   "split_rail_km": 68.1,
+   "parallel_km": 589.3,
+   "diff_cost_eok": 301,
+   "parallel_in_town_km": 2.1
+  }
+ },
+ "stn_r_m": 800.0,
+ "lead_m": 2000.0,
+ "r_road_m": 710.0,
+ "lam": 0.3,
+ "town_margin_m": 300.0,
+ "par_offset_m": 33.0,
+ "contingency": 0.19999999999999996
+}

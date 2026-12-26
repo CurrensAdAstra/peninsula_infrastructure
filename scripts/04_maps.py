@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.25</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.26</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -442,7 +442,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.25)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.26)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -460,7 +460,7 @@ HTML = r"""<!DOCTYPE html>
   지형 구분은 참조선 ±1 km, 1 km 구간 기복 기준(평지 &lt;30 m, 구릉 30–100 m, 산지 ≥100 m) 선별값.</p>
 </div>
 <script>
-const {REF,PK,RX,BD,NB,CNR,EXR,SHS,CITIES,ALT,LOTS,FAC,STN,SEC,PH2}=window.MAPDATA, B=window.BASEMAP;
+const {REF,PK,RX,BD,NB,CNR,EXR,SHS,CITIES,ALT,LOTS,FAC,STN,SEC,PH2,EXW,JJ}=window.MAPDATA, B=window.BASEMAP;
 // 기본은 최종 계획 지도(채택 선형·역·시설만). map.html?ref 로 열면 참조선·개념 공구·대안까지 보이는 참조 지도
 const REFM=/[?&]ref\b/.test(location.search);
 if(!REFM){document.body.classList.add('final');const H=document.querySelector('header');
@@ -579,7 +579,7 @@ const stn=L.layerGroup((STN||[]).map(s=>{const m=L.circleMarker([s.lat,s.lon],{r
 const LC=L.control.layers({'지형도(고도)':terr,'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm,'등고선 지형도(OpenTopoMap, 웹 배포 시)':topo},REFM?{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'경계·중국 철도':bd,'도시':ct,
   '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'경계·중국 철도':bd,'경의고속철도':altK1,'동해선 축':altK3,'기존 철도 자리 구간':sec,'공구(선을 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소':facs,'2단계 장기계획·남측 연결':ph2},{collapsed:!REFM}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');
-  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>기존 철도 자리<br><span class="sw" style="background:repeating-linear-gradient(90deg,#4a3a28 0 2px,transparent 2px 6px);height:3px"></span>국경(중국·러시아)<br><span class="sw" style="background:#8c8c8c;height:3px"></span>중국 기존 철도<br><span class="sw" style="background:#2b2b2b;height:4px"></span>기존 철도 주요 간선<br><span class="sw" style="background:#2b2b2b;height:2px"></span>기존 철도(북측)<br><span class="sw" style="background:#5b3fd1;height:3px;opacity:.8"></span>남측 고속전철<br>`+
+  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>기존 철도 자리<br><span class="sw" style="background:repeating-linear-gradient(90deg,#4a3a28 0 2px,transparent 2px 6px);height:3px"></span>국경(중국·러시아)<br><span class="sw" style="background:#8c8c8c;height:3px"></span>중국 기존 철도<br><span class="sw" style="background:#2b2b2b;height:4px"></span>기존 철도 주요 간선<br><span class="sw" style="background:#2b2b2b;height:2px"></span>기존 철도(북측)<br><span class="sw" style="background:#5b3fd1;height:3px;opacity:.8"></span>남측 고속전철<br><span class="sw" style="background:#5f6b78;height:4px"></span>고속도로(역 근처 분리 구간)<br>`+
   '<span class="dot" style="background:#191919;border:2px solid #fff;box-shadow:0 0 0 1px #191919;width:9px;height:9px"></span>역<br>'+
   '<span class="dot" style="background:#b4451f;width:10px;height:10px"></span>변전소<br><span class="dot" style="background:#1f5fa8;width:8px;height:8px"></span>구분소<br>'+
   '<span class="dot" style="background:#fff;border:2px solid #191919;width:9px;height:9px"></span>관리소<br>'+
@@ -601,14 +601,24 @@ function styleRx(){const z=map.getZoom();rx.eachLayer(l=>{const k=l.feature.prop
 map.on('zoomend',styleRx);
 map.fitBounds((REFM?rail:lotLine).getBounds(),{padding:[20,20],animate:false});styleRx();
 // 기존 철도노선(북측, v0.3.23): 사용자가 넣은 KOREA RAILROAD DB(Zermoth)에서 뽑은 표시용 선
-if(EXR&&!REFM){const TRUNK=new Set(['경의선','평라선','만포선','북부내륙선','백두산청년선','함북선','강원선','금강산청년선','청년이천선']);  // 주요 간선(v0.3.25): 굵게
+if(EXR&&!REFM){const TRUNK=new Set(['경의선','평라선','만포선','북부내륙선','백두산청년선','함북선','강원선','금강산청년선','청년이천선']);  // 주요 간선(v0.3.26): 굵게
   const exr=L.geoJSON(EXR,{style:f=>{const p=f.properties,t=p.cls==='국철'&&TRUNK.has(p.name);return {color:'#2b2b2b',weight:t?2.8:(p.cls==='국철'?1.3:.8),opacity:t?.9:(p.cls==='국철'?.7:.5)};},
   onEachFeature:(f,l)=>l.bindPopup(`<b>${esc(f.properties.name)}</b><br>기존 철도(${esc(f.properties.cls)})<br><small>KOREA RAILROAD DB Ver 2021.04, Zermoth</small>`)}).addTo(map);
   exr.bringToBack();LC.addOverlay(exr,'기존 철도(북측)');map.attributionControl.addAttribution('기존 철도: KOREA RAILROAD DB 2021.04 (Zermoth)');}
-// 남측 고속전철 노선(v0.3.25): 경부고속선·호남고속선·수서평택선
+// 남측 고속전철 노선(v0.3.26): 경부고속선·호남고속선·수서평택선
 if(SHS&&!REFM){const shs=L.geoJSON(SHS,{style:{color:'#5b3fd1',weight:2.5,opacity:.8},
   onEachFeature:(f,l)=>l.bindPopup(`<b>${esc(f.properties.name)}</b><br>남측 고속전철(운영 중)<br><small>KOREA RAILROAD DB Ver 2021.04, Zermoth</small>`)}).addTo(map);
   shs.bringToBack();LC.addOverlay(shs,'남측 고속전철');}
+// 고속도로(v0.3.26, 사용자 결정): 역 근처에서만 철도와 떨어뜨려 그린다. 나란한 구간은 철도 선 밑에 깔리는 넓은 띠
+if(EXW&&!REFM){const exw=L.geoJSON(EXW,{style:f=>f.properties.kind==='분리'?{color:'#5f6b78',weight:3.5,opacity:.95}:{color:'#5f6b78',weight:11,opacity:.45},
+  pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#5f6b78',weight:2.5,fillColor:'#fff',fillOpacity:1}),
+  onEachFeature:(f,l)=>{const p=f.properties;l.bindPopup(`<b>${esc(p.name)}</b><br>`+(p.kind==='나들목'?`역까지 곧은 거리 ${p.link_km} km`:p.kind==='분리'?`도로 ${p.length_km} km · 같은 구간 철도 ${p.rail_km} km<br>철도에서 가장 멀리 ${p.sep_max_km} km`:`${p.length_km} km`)+`<br><a href="composition.html#road" target="_top">고속도로</a>`);}}).addTo(map);
+  exw.bringToBack();LC.addOverlay(exw,'고속도로(역 근처 분리)');}
+// 함흥–장진 황초령 오르막 검토(v0.3.26): 2단계 층에 넣는다
+if(JJ){const JC={a25:'#00897b',a35:'#c026d3',rack:'#ea580c',ex:'#2b2b2b'};L.geoJSON(JJ,{style:f=>({color:JC[f.properties.key]||'#2b2b2b',weight:f.properties.key==='ex'?2:3.5,dashArray:f.properties.key==='ex'?'3 5':null,opacity:.95}),
+  pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4.5,color:'#191919',weight:1.5,fillColor:'#fff',fillOpacity:1}),
+  onEachFeature:(f,l)=>{const p=f.properties;l.bindPopup(`<b>${esc(p.name)}</b>`+(p.kind?`<br>${esc(p.kind)}`:'')+(p.length_km?`<br>${p.length_km} km · 터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km`+(p.rack_km?` · 톱니 구간 ${p.rack_km} km`:''):'')+`<br><a href="phase2.html#jangjin" target="_top">함흥–장진 검토</a>`);}}).addTo(ph2);
+  if(location.hash==='#jangjin'){ph2.addTo(map);map.fitBounds([[40.0,127.2],[40.42,127.55]],{animate:false});}}
 // 2단계(장기계획) 기존선 직선화(v0.3.21): 기본은 꺼 둔다. map.html#phase2로 열면 켜고 그쪽으로 확대
 if(PH2){const g=L.geoJSON(PH2,{filter:f=>f.properties.adopted!==false,
   style:f=>{const u=f.properties.use;return {color:{'일반열차':'#7a5b12','국경':'#1f5f8b','남측':'#444','끊김':'#666','고속전철':'#5b3fd1','남측고속':'#5b3fd1','신설':'#b4451f','그대로':'#7a5b12'}[u]||'#b4451f',weight:u==='끊김'?3:4,dashArray:u==='끊김'?'2 7':(u==='국경'||u==='남측'||u==='그대로'?null:'9 6'),opacity:.95};},
@@ -1018,6 +1028,8 @@ def html(ne, ref, pk, rx, bd, pts):
                 LOTS=json.loads((GIS / "lots.geojson").read_text(encoding="utf-8")) if (GIS / "lots.geojson").exists() else None,
                 FAC=json.loads((GIS / "facilities.geojson").read_text(encoding="utf-8")) if (GIS / "facilities.geojson").exists() else None,
                 STN=station_list(), SEC=section_list(),
+                EXW=json.loads((GIS / "expressway.geojson").read_text(encoding="utf-8")) if (GIS / "expressway.geojson").exists() else None,
+                JJ=json.loads((GIS / "jangjin_options.geojson").read_text(encoding="utf-8")) if (GIS / "jangjin_options.geojson").exists() else None,
                 PH2=json.loads((GIS / "phase2_lines.geojson").read_text(encoding="utf-8")) if (GIS / "phase2_lines.geojson").exists() else None,
                 CITIES=[[n, round(x, 4), round(y, 4)] for n, (x, y) in pts.items()])
     (GIS / "map_data.js").write_text(
