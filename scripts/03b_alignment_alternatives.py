@@ -78,13 +78,14 @@ GRADES = {                        # 종단 최대 기울기(선형계획 제약)
     "m": (0.025, None),           # 여객·화물 혼용 법정 최대 25‰ — 민감도
     "h": (0.035, 0.025),          # 여객전용 35‰, 연속 10 km 평균 25‰ 이하
 }
-BASE_GRADE = {"mix": "f", "hsr": "h"}
-CUT_TUNNEL = 25.0                 # 깎기 깊이가 이 값을 넘으면 터널 후보(m)
+BASE_GRADE = {"mix": "f", "hsr": "f"}     # v0.3.14: 경의고속철도도 여객·화물 공용(낮 여객, 밤 화물)이라 12.5‰. 35‰(h)는 비교용으로 남긴다
+CUT_TUNNEL = 50.0                 # 깎기 깊이가 이 값을 넘으면 터널 후보(m). v0.3.14에서 25 → 50: 어지간한 곳은 터널 대신 깎는다(사용자 결정)
 FILL_BRIDGE = 12.0                # 쌓기 높이가 이 값을 넘으면 교량 후보(m)
 VMAX = 200.0                      # 주행시간 산정 최고속도(km/h): 여객·화물 혼용 간선
 VMAX_HSR = 350.0                  # 고속철도 최고속도(km/h)
 VMAX_SOUTH = 150.0                # 경의고속철도 경로안의 남측 기존선 구간 최고속도 가정
 CANT_SUM = 260.0                  # 설정캔트 160 + 부족캔트 100 mm: R = 11.8 V²/합 (고시 표값과 3% 이내 일치)
+PIN_REP = {("서부", "K1"): 0.3, ("동부", "K3"): 1.0}   # 채택 선형의 λ 고정: 기준을 바꿔도 노선은 바꾸지 않는다(v0.3.14)
 REP_TOL = 0.02                    # 대표안 선정: 최저 공사비의 2% 안에서는 가장 짧은 선형
 STEP = 100.0                      # 종단·곡선 측점 간격(m)
 
@@ -132,7 +133,7 @@ ROUTES = [
 ]
 
 STD = {"mix": dict(R=R_FILLET, label="여객·화물 혼용(250 km/h 곡선 2,900 m, 기울기 12.5‰ 기본·25‰ 민감도)"),
-       "hsr": dict(R=R_FILLET_HSR, label="여객전용 고속(350 km/h 곡선 6,100 m, 기울기 35‰·10 km 평균 25‰)")}
+       "hsr": dict(R=R_FILLET_HSR, label="고속·화물 공용(350 km/h 곡선 6,100 m, 기울기 12.5‰ 기본, 여객전용 35‰는 비교)")}
 
 
 # ---------------------------------------------------------------- 공통 자료
@@ -725,7 +726,9 @@ def main():
     df["rep"] = df.alt.isin(["A", "B"])
     for (axn, fam), g in df[~df.alt.isin(["A", "B"])].groupby(["axis", "family"]):
         key = "cost_struct_tn" if g.cost_struct_tn.notna().all() else None
-        if key:   # 공사비가 최저값의 2% 안이면 선별 오차 범위로 보고 그중 가장 짧은 선형을 대표로 한다(v0.3.5)
+        if (axn, fam) in PIN_REP:
+            best = g.loc[(g.lam - PIN_REP[(axn, fam)]).abs().idxmin()]
+        elif key:   # 공사비가 최저값의 2% 안이면 선별 오차 범위로 보고 그중 가장 짧은 선형을 대표로 한다(v0.3.5)
             near = g[g[key] <= g[key].min() * (1 + REP_TOL)]
             best = near.loc[near.length_km.idxmin()]
         else:

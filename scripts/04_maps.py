@@ -400,7 +400,7 @@ def alt_tradeoff():
         ax.margins(x=0.08, y=0.1)
     axs[0].set_ylabel("노반·궤도 공사비(조 원, 2019년 가격)", fontsize=7.5, color=INK2)
     fig.text(0.01, 0.01, "노반·궤도 공사비: KDI 예타 세부지침(2021) 복선 일반부 공종 단가(토공 105, 교량 317, 터널 194, 궤도 20.1억 원/km). "
-             "전력·신호·역사·용지비 제외.\n터널·교량: DEM 종단 선형계획(혼용 12.5‰, 고속 35‰·10 km 평균 25‰)에서 깎기 >25 m, 쌓기 >12 m 구간. λ: 지형 가중치(0=지형 무시).",
+             "전력·신호·역사·용지비 제외.\n터널·교량: DEM 종단 선형계획(혼용·공용 12.5‰)에서 깎기 >50 m, 쌓기 >12 m 구간. λ: 지형 가중치(0=지형 무시).",
              fontsize=5.6, color=INK2, va="bottom")
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     fig.savefig(GIS / "alternatives_tradeoff.svg")
@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.13</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.14</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -441,7 +441,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.13)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.14)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -770,7 +770,7 @@ def line_maps(ne, bd):
         ax.set_ylabel("")
         ax.set_title(f"{row['name']} — 채택 선형(λ={row.lam:g}), 북측 {row.length_km:.0f} km", fontsize=9, color=INK, loc="left")
         handles = [Line2D([], [], color=col, lw=2.8, label="토공(일반) 구간"),
-                   Line2D([], [], color=STRUCT_COLOR["터널 후보"], lw=3.4, label="터널 후보(깎기 25 m 초과)"),
+                   Line2D([], [], color=STRUCT_COLOR["터널 후보"], lw=3.4, label="터널 후보(깎기 50 m 초과)"),
                    Line2D([], [], color=STRUCT_COLOR["교량 후보"], lw=3.4, label="교량 후보(쌓기 12 m 초과)"),
                    Line2D([], [], color=col, lw=1.6, ls=(0, (1, 1.4)), label="남측 기존선 구간"),
                    Line2D([], [], color="#9aa5b1", lw=0.9, label="기존 철도(참고)"),

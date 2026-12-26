@@ -21,8 +21,8 @@ m03c = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m03c)
 UNIT, TARGET_KM = m03c.UNIT, m03c.TARGET_KM
 
-AX = {"서부": dict(id="west", title="경의고속철도", code="K1", vmax=350, grade_lim=35.0, grade_lab="35‰(10 km 평균 25‰)",
-                 r_min="6,100 m", r_std=6100, std="여객전용 고속선"),
+AX = {"서부": dict(id="west", title="경의고속철도", code="K1", vmax=350, grade_lim=12.5, grade_lab="12.5‰",
+                 r_min="6,100 m", r_std=6100, std="고속 여객·화물 공용선"),
       "동부": dict(id="east", title="동해선 축", code="K3", vmax=200, grade_lim=12.5, grade_lab="12.5‰",
                  r_min="2,900 m", r_std=2900, std="여객·화물 혼용선")}
 TYPE_NOTE = [("토공 위주", "터널·교량 후보가 연장의 10% 미만"), ("일반", "터널·교량 후보 10~25%"),
@@ -449,7 +449,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
 <p class="note">회색 면은 지반고(100 m 측점), 선은 최대 기울기 {T['grade_lab']}를 지키며 깎기·쌓기를 최소로 한 계획 종단선입니다. 세로축은 이 공구의 표고 범위에 맞췄습니다. 마우스를 올리거나 누르면 위치별 값이 나옵니다.</p>
 <div class="prof" data-axis="lot" role="img" aria-label="{r.lot_id} 공구 종단면도: 지반고와 계획 종단선, 터널·교량 후보 구간">
 <div class="lg"><span><b style="background:#e3e8ec;border:1px solid #9aa5b1"></b>지반고</span><span><b style="background:{col};height:3px"></b>계획 종단선</span>
-<span><b style="background:{STRUCT_COLOR['터널 후보']}"></b>터널 후보(깎기 25 m 초과)</span><span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보(쌓기 12 m 초과)</span>
+<span><b style="background:{STRUCT_COLOR['터널 후보']}"></b>터널 후보(깎기 50 m 초과)</span><span><b style="background:{STRUCT_COLOR['교량 후보']}"></b>교량 후보(쌓기 12 m 초과)</span>
 <span><b style="background:#0e3d7e;width:10px"></b>대·중하천 교차</span></div>
 <svg></svg><div class="tip"></div></div>
 <h2 id="s-comp">구성</h2>
