@@ -18,11 +18,12 @@ import lots_page
 import tunnels_page
 import facilities_page
 import composition_page
+import phase2_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("phase2.html", "2단계"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
        ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
@@ -187,6 +188,8 @@ def index():
         ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
         ("downloads/tunnel_register.csv", "터널 후보 목록", "터널별 위치, 연장, 입·출구 좌표와 표고, 기울기, 토피, 곡선반경, 공사비"),
         ("downloads/station_register.csv", "역과 시간표", "역 13곳의 위치(km), 좌표, 앞 역과의 거리, 모든 역 정차 열차의 도착·출발 시각(분)"),
+        ("downloads/phase2_lines.csv", "2단계 장기계획 구상선", "평양–원산 화물선·중앙 내륙 화물선: 직진 정도별 연장, 터널·교량 후보, 공사비"),
+        ("downloads/phase2_lines.geojson", "2단계 구상선(GeoJSON)", "화물선 선형과 개마고원 접속 기존선 — QGIS에서 열기"),
         ("downloads/water_corridor.geojson", "선형 주변 수면(GeoJSON)", "채택 선형 3 km 안의 호수·저수지·넓은 하천 수면(OSM)"),
         ("downloads/facility_register.csv", "변전소·구분소·관리소 배치", "시설별 위치(km), 공구, 좌표, 지반고, 자리 구분"),
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
@@ -243,6 +246,7 @@ def index():
            ("함흥", "기존 함흥역은 경유하지 않음", f"선형은 기존 함흥역에서 {k3['dist_함흥_km']:,.1f} km 떨어진 곳을 지나고, 선형 위에 새 함흥역을 둡니다."),
            ("도시", "헐지 않고 기존 철도 자리를 넓힘", f"역이 있는 도시에서는 기존 철도 자리를 넓혀 다시 짓습니다(서부 {old_w:,.1f} km, 동부 {old_e:,.1f} km). 역이 없는 읍·시가지는 돌아갑니다. 새로 놓는 구간이 시가지를 지나는 길이가 서부 약 37 → {town_w:,.1f} km, 동부 약 58 → {town_e:,.1f} km로 줄었습니다. 대신 이 구간에서는 열차가 속도를 줄입니다. <a href=\"lines.html\">노선</a>"),
            ("평양 북쪽", "공항 역", "순안에 순안(평양국제공항)역을 둡니다."),
+           ("2단계", "장기계획으로 화물선 2개와 개마고원 접속", "평양–원산과 중간 세로 축에 화물 위주 선로를 최대한 곧게 놓고, 개마고원은 기존 일반철도를 고쳐 일반열차로 닿게 합니다(v0.3.20). 1단계 사업비에는 없습니다. <a href=\"phase2.html\">2단계 장기계획</a>"),
            ("기존선을 따르는 공구", "서부 일곱 개 공구", f"군사분계선–개성, 사리원 남쪽 19 km, 황주–평양, 순안–신안주, 신안주 서쪽 21 km는 공구 전체가 기존 철도 자리를 따릅니다(v0.3.19). 서부 연장 372.3 → {k1.length_km:,.1f} km, 정차 없이 71 → {k1.run_min_350:,.0f}분. 순안–신안주의 고속도로 옆 선형은 쓰지 않습니다. <a href=\"lines.html#west\">노선</a>"),
            ("회랑 배치", "고속도로와 복선 고속철도를 나란히", "한 회랑에 왕복 4차로 고속도로와 복선 고속철도를 나란히 놓습니다(평지 용지 폭 약 57 m). 일반열차는 기존선이 맡으므로 새로 놓는 복선은 고속철도입니다. <a href=\"composition.html#layout\">배치 단면</a>"),
            ("화물·일반열차", "기존선이 맡음", "새로 놓는 선로는 전부 여객전용 고속철도입니다(v0.3.18). 북측에 쓰는 철로가 이미 있으므로 화물열차와 일반열차는 기존선이 맡습니다. 그래서 기울기를 12.5‰에서 35‰로 되돌렸고 터널·교량 후보가 줄었습니다. <a href=\"composition.html#share\">비교</a>"),
@@ -378,6 +382,9 @@ def main():
     (SITE / "lots.html").write_text(page(f"공구 구성: 경의고속철도·동해선 축 — {VERSION}", lb, "lots.html", lh), encoding="utf-8")
     tb_, th_ = tunnels_page.build(VERSION, DATE)
     (SITE / "tunnels.html").write_text(page(f"터널 후보 제원: 경의고속철도·동해선 축 — {VERSION}", tb_, "tunnels.html", th_), encoding="utf-8")
+    if (DATA / "phase2_lines.csv").exists():
+        pb_, ph_ = phase2_page.build(VERSION, DATE)
+        (SITE / "phase2.html").write_text(page(f"2단계 장기계획: 화물선과 개마고원 접속 — {VERSION}", pb_, "phase2.html", ph_), encoding="utf-8")
     fb_, fh_ = facilities_page.build(VERSION, DATE)
     cb_, ch_ = composition_page.build(VERSION, DATE)
     (SITE / "composition.html").write_text(page(f"철로 구성: 고속철도·일반철도·고속도로 — {VERSION}", cb_, "composition.html", ch_), encoding="utf-8")
@@ -389,7 +396,7 @@ def main():
                     ("03_sources.md", "sources.html")):
         name, htmltext = doc(md, out)
         (SITE / name).write_text(htmltext, encoding="utf-8")
-    for f in ("map.html", "map_data.js", "map_basemap.js"):
+    for f in ("map.html", "map_data.js", "map_basemap.js", "map_terrain.js", "map_terrain.jpg"):
         shutil.copy(GIS / f, SITE / f)
     shutil.copytree(GIS / "vendor", SITE / "vendor")
     for f in GIS.glob("*.svg"):
@@ -401,7 +408,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", GIS / "phase2_lines.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())

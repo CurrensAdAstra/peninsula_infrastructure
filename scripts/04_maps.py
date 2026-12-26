@@ -410,11 +410,12 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.19</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.20</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
 <script src="map_data.js"></script>
+<script src="map_terrain.js"></script>
 <style>
   :root{--ink:#191919;--ink2:#637080;--line:#dce2e7;--head:#142f43}
   body{margin:0;font-family:"NanumGothic","Apple SD Gothic Neo",sans-serif;color:var(--ink)}
@@ -441,7 +442,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.19)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.20)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -459,7 +460,7 @@ HTML = r"""<!DOCTYPE html>
   지형 구분은 참조선 ±1 km, 1 km 구간 기복 기준(평지 &lt;30 m, 구릉 30–100 m, 산지 ≥100 m) 선별값.</p>
 </div>
 <script>
-const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC,STN,SEC}=window.MAPDATA, B=window.BASEMAP;
+const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC,STN,SEC,PH2}=window.MAPDATA, B=window.BASEMAP;
 // 기본은 최종 계획 지도(채택 선형·역·시설만). map.html?ref 로 열면 참조선·개념 공구·대안까지 보이는 참조 지도
 const REFM=/[?&]ref\b/.test(location.search);
 if(!REFM){document.body.classList.add('final');const H=document.querySelector('header');
@@ -490,8 +491,27 @@ offline.attribution=ATTR_OFF; offline.getAttribution=()=>ATTR_OFF;
 // 배경 2: OSM 타일 — 웹(https)으로 배포했을 때만 사용 가능. file:// 로 열면 OSM 서버가 403을 돌려준다.
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+const ph2=L.layerGroup();
 const online=location.protocol.startsWith('http');
-(online?osm:offline).addTo(map);
+// 배경 3: 지형도(고도) — DEM으로 만든 고도 채색·음영 그림 한 장(v0.3.20). 타일 서버 없이 file://에서도 보인다
+const TB=window.TERRAIN;
+const terr=L.imageOverlay('map_terrain.jpg',[[TB.b[1],TB.b[0]],[TB.b[3],TB.b[2]]],{attribution:'지형: Copernicus GLO-90 DEM'});
+// 배경 4: 등고선 지형도(OpenTopoMap 타일) — 웹(https)에서만
+const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',referrerPolicy:'strict-origin-when-cross-origin',
+  attribution:'지도 자료: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · 지도 표현: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'});
+terr.addTo(map);
+// 고도 읽기: 약 1 km 격자(TB.k m 단위)를 base64로 실어 두고 커서 위치의 값을 보인다
+const TZ=Uint8Array.from(atob(TB.d),c=>c.charCodeAt(0));
+function elevAt(ll){const x=Math.floor((ll.lng-TB.b[0])/(TB.b[2]-TB.b[0])*TB.w),y=Math.floor((TB.b[3]-ll.lat)/(TB.b[3]-TB.b[1])*TB.h);
+  return (x<0||y<0||x>=TB.w||y>=TB.h)?null:TZ[y*TB.w+x]*TB.k;}
+const elv=L.control({position:'bottomright'});elv.onAdd=()=>{const d=L.DomUtil.create('div','legend elv');d.textContent='고도: 지도 위에 커서를 올리세요';return d;};elv.addTo(map);
+function showElev(e){const z=elevAt(e.latlng),d=document.querySelector('.elv');if(!d)return;
+  d.textContent=z===null?'고도: 자료 범위 밖':`고도 약 ${z} m · ${e.latlng.lat.toFixed(3)}°N ${e.latlng.lng.toFixed(3)}°E`;}
+map.on('mousemove',showElev);map.on('click',showElev);
+const hyp=L.control({position:'bottomright'});hyp.onAdd=()=>{const d=L.DomUtil.create('div','legend hyp');
+  d.innerHTML='<b>고도(m)</b><br>'+TB.stops.map((s,i)=>`<span class="sw" style="background:${s[1]};height:10px;border:1px solid #c8c8c8"></span>${s[0].toLocaleString()}${i<TB.stops.length-1?'~'+TB.stops[i+1][0].toLocaleString():' 이상'}`).join('<br>');return d;};
+hyp.addTo(map);
+map.on('baselayerchange',e=>{const d=document.querySelector('.hyp');if(d)d.style.display=e.layer===terr?'':'none';});
 function showNotice(t){const n=L.control({position:'topright'});n.onAdd=()=>{const d=L.DomUtil.create('div','notice');d.innerHTML=t;return d};n.addTo(map);setTimeout(()=>n.remove(),9000)}
 let tileErr=0;
 osm.on('tileerror',()=>{if(++tileErr===3&&map.hasLayer(osm)){map.removeLayer(osm);offline.addTo(map);
@@ -556,10 +576,10 @@ const stn=L.layerGroup((STN||[]).map(s=>{const m=L.circleMarker([s.lat,s.lon],{r
   m.bindPopup(`<b>${esc(s.name)}역</b><br>${esc(s.line)} · 군사분계선에서 ${s.km} km<br>모든 역 정차 열차로 군사분계선에서 ${Math.round(s.arr)}분${s.city!==''?'<br>시가지 중심에서 '+s.city+' km(선로 위에 둔 새 역)':''}<br>관리소 함께 둠 · <a href="lot-${s.lot_id}.html" target="_top">${s.lot_id} 공구</a>`);return m;}));
 (REFM?[placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3,sec,lots,facs,stn]:[placeLayer,bd,altK1,altK3,sec,lots,facs,stn]).forEach(l=>l.addTo(map));styleFac();
 // 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
-L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},REFM?{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
-  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'기존 철도 자리·고속도로 옆 구간':sec,'공구(선을 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소':facs},{collapsed:!REFM}).addTo(map);
+L.control.layers({'지형도(고도)':terr,'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm,'등고선 지형도(OpenTopoMap, 웹 배포 시)':topo},REFM?{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
+  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'기존 철도 자리 구간':sec,'공구(선을 누르면 상세)':lots,'역(북측 13곳)':stn,'변전소·구분소·관리소':facs,'2단계 장기계획 구상(화물선·개마고원 접속)':ph2},{collapsed:!REFM}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');
-  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>기존 철도 자리<br><span class="sw" style="background:repeating-linear-gradient(90deg,#f2b705 0 3px,transparent 3px 7px);height:4px"></span>고속도로(AH1) 옆<br>`+
+  if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br><span class="sw" style="background:repeating-linear-gradient(90deg,#191919 0 3px,transparent 3px 7px);height:4px"></span>기존 철도 자리<br>`+
   '<span class="dot" style="background:#191919;border:2px solid #fff;box-shadow:0 0 0 1px #191919;width:9px;height:9px"></span>역<br>'+
   '<span class="dot" style="background:#b4451f;width:10px;height:10px"></span>변전소<br><span class="dot" style="background:#1f5fa8;width:8px;height:8px"></span>구분소<br>'+
   '<span class="dot" style="background:#fff;border:2px solid #191919;width:9px;height:9px"></span>관리소<br>'+
@@ -580,6 +600,12 @@ function styleRx(){const z=map.getZoom();rx.eachLayer(l=>{const k=l.feature.prop
   l.setStyle({opacity:hide?0:1,fillOpacity:hide?0:.95});l.setRadius(hide?0:(z<8?Math.max(2.5,r*.6):r));});}
 map.on('zoomend',styleRx);
 map.fitBounds((REFM?rail:lotLine).getBounds(),{padding:[20,20],animate:false});styleRx();
+// 2단계(장기계획) 구상선(v0.3.20): 기본은 꺼 둔다. map.html#phase2로 열면 켜고 그쪽으로 확대
+if(PH2){const g=L.geoJSON(PH2,{filter:f=>f.properties.adopted!==false,
+  style:f=>({color:f.properties.kind.startsWith('기존선')?'#7a5b12':'#b4451f',weight:4,dashArray:'9 6',opacity:.95}),
+  pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:f.properties.kind==='분기점'?6:4.5,color:'#191919',weight:1.5,fillColor:f.properties.kind==='분기점'?'#b4451f':'#fff',fillOpacity:1}),
+  onEachFeature:(f,l)=>{const p=f.properties;l.bindPopup(`<b>${esc(p.name)}</b><br>2단계 장기계획 · ${esc(p.kind)}`+(p.length_km?`<br>${p.length_km} km`:'')+(p.tunnel_km!==undefined?` · 터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km`:'')+`<br><a href="phase2.html" target="_top">2단계 장기계획</a>`);}}).addTo(ph2);
+  if(location.hash==='#phase2'){ph2.addTo(map);map.fitBounds(g.getBounds().extend(lotLine.getBounds()),{padding:[20,20],animate:false});}}
 // 노선 상세 페이지에서 map.html#west, #east로 오면 채택 경로로 확대
 const HZ={'#west':altK1,'#east':altK3}[location.hash];
 if(HZ&&HZ.getLayers().length)map.fitBounds(HZ.getBounds(),{padding:[24,24],animate:false});
@@ -611,6 +637,70 @@ BYPASS = {  # 상세도의 미경유 참고점: 이름 → (경도, 위도 또�
     "서부": {"해주": (None, 0.06, -0.04, "left"), "안주": ((125.6523, 39.6238), 0.06, 0.04, "left")},
     "동부": {"함흥": (None, -0.06, 0.08, "right")},
 }
+
+
+TERR_BOX = (124, 37, 131, 43)          # 지형도 범위(경도·위도, 도 단위 정수)
+TERR_N = 400                           # 1°를 나누는 화소 수(위도 방향 약 280 m)
+TERR_K = 11                            # 고도 읽기 격자의 단위(m). 1바이트로 2,805 m까지
+# 고도 채색 단(m, 색). 선과 표식이 묻히지 않도록 옅게 잡았다
+TERR_STOPS = [(0, "#dfe9d2"), (100, "#cfdfbd"), (200, "#e3e2b4"), (500, "#e6cf9c"), (1000, "#cfa77c"), (1500, "#b58a6c"), (2000, "#a59690"), (2500, "#f2f2f2")]
+
+
+def terrain_files():
+    """대화형 지도의 지형도 배경(map_terrain.jpg: 고도 채색 + 음영, 웹 메르카토르)과 고도 읽기 격자(map_terrain.js)."""
+    import base64
+    import io
+    import os
+    import rasterio
+    from rasterio.enums import Resampling
+    from PIL import Image
+    jpg, js = GIS / "map_terrain.jpg", GIS / "map_terrain.js"
+    if jpg.exists() and js.exists():
+        return
+    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
+    os.environ.setdefault("CPL_VSIL_CURL_ALLOWED_EXTENSIONS", ".tif")
+    lo0, la0, lo1, la1 = TERR_BOX
+    n = TERR_N
+    Z = np.zeros(((la1 - la0) * n, (lo1 - lo0) * n), "float32")
+    for la in range(la0, la1):
+        for lo in range(lo0, lo1):
+            url = DEM_URL.format(ns="N", lat=la, ew="E", lon=lo)
+            local = CACHE / "dem" / url.rsplit("/", 1)[1]
+            try:
+                with rasterio.open(local if local.exists() else "/vsicurl/" + url) as ds:
+                    a = ds.read(1, out_shape=(n, n), resampling=Resampling.average)
+            except Exception:
+                continue                                   # 바다만 있는 칸은 타일이 없다
+            Z[(la1 - 1 - la) * n:(la1 - la) * n, (lo - lo0) * n:(lo - lo0 + 1) * n] = np.nan_to_num(a, nan=0.0)
+    # 고도 읽기 격자: 4화소 평균(약 1 km)
+    q = Z.reshape(Z.shape[0] // 4, 4, Z.shape[1] // 4, 4).mean(axis=(1, 3))
+    b = np.clip(np.round(q / TERR_K), 0, 255).astype("uint8")
+    js.write_text("window.TERRAIN=" + json.dumps(dict(b=list(TERR_BOX), w=b.shape[1], h=b.shape[0], k=TERR_K, stops=[[m, c] for m, c in TERR_STOPS],
+                                                      d=base64.b64encode(b.tobytes()).decode())) + ";\n", encoding="utf-8")
+    # 음영(북서 조명, 연직 과장 2배)
+    dy = 111320.0 / n
+    dx = dy * math.cos(math.radians((la0 + la1) / 2))
+    gy, gx = np.gradient(Z * 2.0, dy, dx)
+    slope = np.pi / 2 - np.arctan(np.hypot(gx, gy))
+    aspect = np.arctan2(-gx, gy)
+    az, alt = math.radians(315), math.radians(45)
+    hs = np.clip(np.sin(alt) * np.sin(slope) + np.cos(alt) * np.cos(slope) * np.cos(az - np.pi / 2 - aspect), 0, 1)
+    # 고도 채색: 단 사이를 선형 보간
+    xs = np.array([m for m, _ in TERR_STOPS], float)
+    cs = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for _, c in TERR_STOPS], float)
+    rgb = np.stack([np.interp(Z, xs, cs[:, k]) for k in range(3)], axis=-1) * (0.62 + 0.38 * hs / hs[Z <= 0].mean().clip(0.5, 1.0)).clip(0, 1.08)[..., None]
+    sea = np.array([0xdb, 0xe7, 0xf0], float)          # 지도 바탕색(#map 배경)과 같게
+    rgb = np.where((Z <= 0)[..., None], sea, rgb.clip(0, 255))
+    # 웹 메르카토르: 위도 간격이 고르지 않으므로 행을 다시 뽑는다
+    my = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+    H = int(round(Z.shape[1] * (my(la1) - my(la0)) / math.radians(lo1 - lo0)))
+    yy = my(la1) - (np.arange(H) + 0.5) * (my(la1) - my(la0)) / H
+    lat = np.degrees(2 * np.arctan(np.exp(yy)) - np.pi / 2)
+    rows = np.clip(((la1 - lat) * n).astype(int), 0, Z.shape[0] - 1)
+    buf = io.BytesIO()
+    Image.fromarray(rgb[rows].astype("uint8")).save(buf, "JPEG", quality=82, optimize=True)
+    jpg.write_bytes(buf.getvalue())
+    print(f"  지형도 {rgb[rows].shape[1]}×{H} px, {len(buf.getvalue()) / 1e6:.1f} MB")
 
 
 def relief(ext, n=200):
@@ -917,11 +1007,13 @@ def html(ne, ref, pk, rx, bd, pts):
                 LOTS=json.loads((GIS / "lots.geojson").read_text(encoding="utf-8")) if (GIS / "lots.geojson").exists() else None,
                 FAC=json.loads((GIS / "facilities.geojson").read_text(encoding="utf-8")) if (GIS / "facilities.geojson").exists() else None,
                 STN=station_list(), SEC=section_list(),
+                PH2=json.loads((GIS / "phase2_lines.geojson").read_text(encoding="utf-8")) if (GIS / "phase2_lines.geojson").exists() else None,
                 CITIES=[[n, round(x, 4), round(y, 4)] for n, (x, y) in pts.items()])
     (GIS / "map_data.js").write_text(
         "window.MAPDATA=" + json.dumps(_rnd(data, 5), ensure_ascii=False) + ";\n", encoding="utf-8")
     (GIS / "map_basemap.js").write_text(
         "window.BASEMAP=" + json.dumps(basemap(ne), ensure_ascii=False) + ";\n", encoding="utf-8")
+    terrain_files()
     (GIS / "map.html").write_text(HTML, encoding="utf-8")
 
 
