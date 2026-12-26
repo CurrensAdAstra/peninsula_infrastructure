@@ -1,0 +1,28 @@
+{
+ "서부": {
+  "nonstop_min": 60.8,
+  "allstop_min": 96.0,
+  "stops": 6,
+  "dwell_min": 10.0,
+  "accel_loss_min": 25.2,
+  "length_km": 353.9,
+  "avg_kmh": 221,
+  "vmax": 350.0,
+  "acc": 0.26,
+  "dec": 0.5,
+  "dwell_per_stop": 2.0
+ },
+ "동부": {
+  "nonstop_min": 191.7,
+  "allstop_min": 217.0,
+  "stops": 6,
+  "dwell_min": 12.0,
+  "accel_loss_min": 13.3,
+  "length_km": 638.3,
+  "avg_kmh": 177,
+  "vmax": 200.0,
+  "acc": 0.35,
+  "dec": 0.5,
+  "dwell_per_stop": 2.0
+ }
+}

@@ -117,6 +117,19 @@ def load():
 _FAC = None
 
 
+_STN = None
+
+
+def mid_stn(lot_id):
+    """이 공구 안에 둔 중간역 [(이름, km, 시가지 거리)]. 경유역은 공구 끝에 있어 따로 다룬다."""
+    global _STN
+    if _STN is None:
+        f = DATA / "station_register.csv"
+        _STN = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=["lot_id", "kind", "name", "km", "city_dist_km"])
+    g = _STN[(_STN.lot_id == lot_id) & (_STN.kind == "중간역")]
+    return [(q.name, float(q.km), float(q.city_dist_km)) for q in g.itertuples()]
+
+
 def fac_text(lot_id):
     """이 공구에 놓인 변전소·구분소·관리소(03d). 파일이 없으면 빈 값."""
     global _FAC
@@ -342,6 +355,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
            ("종점", f"{r.to_name} · {r.km_to:,.1f} km · {r.end_lat:.4f}°N {r.end_lon:.4f}°E"),
            ("가까운 시·읍(5 km 안)", r.places or "없음"),
            ("유형", f"{r.lot_type} — {dict(TYPE_NOTE)[r.lot_type]}"),
+           *([("역", " · ".join(f"{n_} {k_:,.1f} km(공구 안에 둔 중간역, 시가지 중심에서 {c_:g} km)" for n_, k_, c_ in mid_stn(r.lot_id)))] if mid_stn(r.lot_id) else []),
            ("변전소·관리소", fac_text(r.lot_id)),
            ("단계", f"{r.gate} · {r.status}")]
     geo = [("지형 구분", f"평지 {r.terrain_flat:.0%} · 구릉 {r.terrain_hill:.0%} · 산지 {r.terrain_mount:.0%}(1 km 구간 기복 중앙값 {r.relief_median_m:.0f} m)"),
@@ -411,7 +425,7 @@ def build_lot(r, reg, st, xs, pts, version, date):
     js = dict(color=col, colors=STRUCT_COLOR, fit=True, rtol=0.3,
               x=[round(float(v), 2) for v in G.abs_km], z=[round(float(v)) for v in G.z], p=[round(float(v), 1) for v in G.p],
               runs=[[q.kind, q.from_km, q.to_km, q.max_depth_m] for q in S.itertuples()],
-              stations=[[n_, k_] for n_, k_ in ((r.station_from, r.km_from), (r.station_to, r.km_to)) if n_],
+              stations=[[n_, k_] for n_, k_ in ((r.station_from, r.km_from), (r.station_to, r.km_to)) if n_] + [[n_[:-1], k_] for n_, k_, _ in mid_stn(r.lot_id)],
               rivers=[[q.name or "이름 미확인", q.km] for q in X.itertuples() if q.size_class != "소하천"],
               legs=[[r.lot_id, r.km_from, r.km_to]])
     body = f"""

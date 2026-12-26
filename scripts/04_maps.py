@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.11</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.12</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -441,7 +441,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.11)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.12)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -464,7 +464,7 @@ const {REF,PK,RX,BD,CITIES,ALT,LOTS,FAC,STN}=window.MAPDATA, B=window.BASEMAP;
 const REFM=/[?&]ref\b/.test(location.search);
 if(!REFM){document.body.classList.add('final');const H=document.querySelector('header');
   H.querySelector('h1').textContent=H.querySelector('h1').textContent.replace('개념 회랑 지도','최종 계획 지도');
-  H.querySelector('p').textContent='채택 선형(경의고속철도·동해선 축), 공구 50개, 역 10곳, 변전소·구분소·관리소 배치 후보. 90 m 지형자료로 만든 선별용이며 시공선형이 아닙니다.';}
+  H.querySelector('p').textContent='채택 선형(경의고속철도·동해선 축), 공구 50개, 역 12곳, 변전소·구분소·관리소 배치 후보. 90 m 지형자료로 만든 선별용이며 시공선형이 아닙니다.';}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AXIS={"서부":"#5b3fd1","동부":"#008f75"}, TER={"평지":"#e99a66","구릉":"#cf5f22","산지":"#8f3812"};
 const RIV={"소하천":["#84b9f3",3],"중하천":["#257de0",5],"대하천":["#0e3d7e",8]};
@@ -547,14 +547,14 @@ const facs=L.layerGroup((FAC?FAC.features:[]).map(f=>{const p=f.properties,[c,r]
   m.bindTooltip(p.kind+' '+p.facility_id,{sticky:true});return m;}));
 function styleFac(){const z=map.getZoom();facs.eachLayer(l=>{if(l.kind==='보조구분소'){const h=z<9;l.setStyle({opacity:h?0:1,fillOpacity:h?0:1});}});}
 map.on('zoomend',styleFac);
-// 역(북측 경유역 10곳): 이름표를 항상 보인다
+// 역(북측 경유역 12곳): 이름표를 항상 보인다
 const stn=L.layerGroup((STN||[]).map(s=>{const m=L.circleMarker([s.lat,s.lon],{radius:7,color:'#fff',weight:2,fillColor:'#191919',fillOpacity:1});
   m.bindTooltip(s.name+'역',{permanent:true,direction:'right',offset:[8,0],className:'stn'});
-  m.bindPopup(`<b>${esc(s.name)}역</b><br>${esc(s.line)} · 군사분계선에서 ${s.km} km<br>관리소 함께 둠 · <a href="lot-${s.lot_id}.html" target="_top">${s.lot_id} 공구</a>`);return m;}));
+  m.bindPopup(`<b>${esc(s.name)}역</b><br>${esc(s.line)} · 군사분계선에서 ${s.km} km<br>모든 역 정차 열차로 군사분계선에서 ${Math.round(s.arr)}분${s.city!==''?'<br>시가지 중심에서 '+s.city+' km(노선은 그대로, 역만 둠)':''}<br>관리소 함께 둠 · <a href="lot-${s.lot_id}.html" target="_top">${s.lot_id} 공구</a>`);return m;}));
 (REFM?[placeLayer,road,pk,rail,rx,bd,ct,altK1,altK3,lots,facs,stn]:[placeLayer,bd,altK1,altK3,lots,facs,stn]).forEach(l=>l.addTo(map));styleFac();
 // 노선 상세 페이지에서 map.html#west, #east로 열면 해당 채택 경로로 확대
 L.control.layers({'오프라인 기본도(OSM 데이터)':offline,'OSM 타일(웹 배포 시)':osm},REFM?{'지명':placeLayer,'개념 공구(지형별)':pk,'철도 참조선':rail,'도로 참조선':road,'하천 교차 후보':rx,'남북 경계':bd,'도시':ct,
-  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 10곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'공구(선을 누르면 상세)':lots,'역(북측 10곳)':stn,'변전소·구분소·관리소':facs},{collapsed:!REFM}).addTo(map);
+  '대안: 경의고속철도(해주 미경유)':altK1,'대안: 동해선 축(AH6, 함흥 미경유)':altK3,'선형 공구(채택 경로, 누르면 상세)':lots,'역(북측 12곳)':stn,'변전소·구분소·관리소(배치 후보)':facs,'대안: 최대 직선화(λ=0)':altS,'대안: AH1·AH6 도로 회랑':altB}:{'지명':placeLayer,'남북 경계':bd,'경의고속철도':altK1,'동해선 축':altK3,'공구(선을 누르면 상세)':lots,'역(북측 12곳)':stn,'변전소·구분소·관리소':facs},{collapsed:!REFM}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');
   if(!REFM){d.innerHTML=`<span class="sw" style="background:${AXIS['서부']};height:5px"></span>경의고속철도<br><span class="sw" style="background:${AXIS['동부']};height:5px"></span>동해선 축<br>`+
   '<span class="dot" style="background:#191919;border:2px solid #fff;box-shadow:0 0 0 1px #191919;width:9px;height:9px"></span>역<br>'+
@@ -603,9 +603,10 @@ LINE_LABEL = {  # 상세도 역 라벨(dx, dy, ha)
     "신안주": (0.06, -0.03, "left"), "정주": (-0.04, -0.06, "right"), "안주": (0.06, 0.03, "left"),
     "고성": (0.07, 0.0, "left"), "제진": (0.07, -0.03, "left"), "원산": (-0.07, 0.0, "right"),
 }
+MID_LABEL = {"함흥역": (0.07, -0.05, "left"), "단천역": (0.07, -0.05, "left")}
 BYPASS = {  # 상세도의 미경유 참고점: 이름 → (경도, 위도 또는 None=GeoJSON 경유점, dx, dy, ha)
     "서부": {"해주": (None, 0.06, -0.04, "left"), "안주": ((125.6523, 39.6238), 0.06, 0.04, "left")},
-    "동부": {"함흥": (None, -0.08, 0.10, "right")},
+    "동부": {"함흥": (None, -0.06, 0.08, "right")},
 }
 
 
@@ -744,6 +745,16 @@ def line_maps(ne, bd):
             ax.scatter(q.lon, q.lat, s=20, marker="s", color="#b4451f", edgecolor="white", linewidth=0.7, zorder=8)
             q = fc[(fc.kind == "관리소") & (fc.site != "역 구내")]
             ax.scatter(q.lon, q.lat, s=26, marker="^", facecolor="white", edgecolor=INK, linewidth=1.0, zorder=8)
+        # 중간역(03d): 노선은 그대로 두고 선로 위에 둔 역
+        MID_NAMES = set()
+        sr_file = DATA / "station_register.csv"
+        if sr_file.exists():
+            sr = pd.read_csv(sr_file)
+            for q in sr[(sr.axis == axis) & (sr.kind == "중간역")].itertuples():
+                MID_NAMES.add(q.name[:-1])
+                dx, dy, ha = MID_LABEL.get(q.name, (0.07, -0.04, "left"))
+                ax.scatter([q.lon], [q.lat], s=22, color=INK, edgecolor="white", linewidth=1.0, zorder=9)
+                ax.text(q.lon + dx, q.lat + dy, q.name, fontsize=7.6, color=INK, ha=ha, va="center", path_effects=HALO, zorder=10, fontweight="bold")
         # 미경유 도시(참고)
         for nm, (xy, dx, dy, ha) in BYPASS.get(axis, {}).items():
             if xy is None:
@@ -752,7 +763,7 @@ def line_maps(ne, bd):
                     continue
                 xy = (w.geometry.iloc[0].x, w.geometry.iloc[0].y)
             ax.scatter([xy[0]], [xy[1]], s=18, facecolor="white", edgecolor="#7b8794", linewidth=1.2, zorder=9)
-            ax.text(xy[0] + dx, xy[1] + dy, f"{nm}(미경유)", fontsize=6.8, color="#5f6b78", ha=ha, va="center",
+            ax.text(xy[0] + dx, xy[1] + dy, f"{nm} 시가지" if nm in MID_NAMES else f"{nm}(미경유)", fontsize=6.8, color="#5f6b78", ha=ha, va="center",
                     path_effects=HALO, zorder=10)
         scalebar(ax, ext, km=50, pos=sbpos)
         ax.set_xlabel("")
@@ -768,7 +779,7 @@ def line_maps(ne, bd):
                    Line2D([], [], color=INK, marker="o", ls="", ms=4.5, mec="white", label="역(관리소 포함)"),
                    Line2D([], [], color="#b4451f", marker="s", ls="", ms=4.5, mec="white", label="변전소(배치 후보)"),
                    Line2D([], [], color="white", marker="^", ls="", ms=5, mec=INK, label="역 사이 관리소(배치 후보)"),
-                   Line2D([], [], color="white", marker="o", ls="", ms=4.5, mec="#7b8794", label="미경유 도시(참고)"),
+                   Line2D([], [], color="white", marker="o", ls="", ms=4.5, mec="#7b8794", label="선로에서 떨어진 도시(참고)"),
                    Line2D([], [], color=BORDER, lw=1.0, ls=(0, (4, 2)), label="남북 경계")]
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.035), ncol=2, fontsize=6.8, frameon=False)
         footer(fig, " 배경: Copernicus GLO-90 음영기복(해안선=DEM 0 m). 채택 선형은 선별용이며 시공선형 아님.")
@@ -856,12 +867,12 @@ def alt_json():
 
 def station_list():
     """북측 경유역: 관리소 가운데 역 구내에 둔 것(03d)에서 뽑는다."""
-    f = DATA / "facility_register.csv"
+    f = DATA / "station_register.csv"
     if not f.exists():
         return []
-    d = pd.read_csv(f)
-    d = d[(d.kind == "관리소") & (d.site == "역 구내")]
-    return [dict(name=r.name.replace(" 관리소", ""), line=r.line, km=r.km, lat=r.lat, lon=r.lon, lot_id=r.lot_id) for r in d.itertuples()]
+    d = pd.read_csv(f).fillna("")
+    return [dict(name=r.name[:-1], line=r.line, km=r.km, lat=r.lat, lon=r.lon, lot_id=r.lot_id, kind=r.kind, arr=r.arr_min, gap=r.gap_prev_km,
+                 city=r.city_dist_km) for r in d.itertuples()]
 
 
 def html(ne, ref, pk, rx, bd, pts):

@@ -131,6 +131,7 @@ def main():
     P = pd.read_csv(DATA / "adopted_points_100m.csv")
     XS = pd.read_csv(DATA / "lot_crossings.csv").fillna("")
     FAC = pd.read_csv(DATA / "facility_register.csv").fillna("") if (DATA / "facility_register.csv").exists() else pd.DataFrame(columns=["axis", "lon", "lat"])
+    STN = pd.read_csv(DATA / "station_register.csv") if (DATA / "station_register.csv").exists() else pd.DataFrame(columns=["axis", "kind", "lon", "lat", "name", "km"])
     lots = {f["properties"]["lot_id"]: f for f in json.loads((GIS / "lots.geojson").read_text(encoding="utf-8"))["features"]}
     rivers = osm_lines("river", lambda t: t.get("waterway") in ("river", "stream", None) or True)
     rails = osm_lines("rail", lambda t: t.get("railway") == "rail" and not t.get("service") and t.get("usage") != "military")
@@ -226,6 +227,12 @@ def main():
             s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{6 if stn else 4.5}" fill="{"#191919" if stn else "#fff"}" stroke="{"#fff" if stn else "#191919"}" stroke-width="1.8"/>')
             lab.block(a, b, 7)
             texts.append(lab.place(a, b, f"{stn}{'' if stn in ('군사분계선', '두만강 국경') else '역'} · {km:,.1f} km" if stn else f"{km:,.1f} km", 12.5, 10, "km"))
+        # 중간역(03d): 공구 안에 있는 역
+        for q in STN[(STN.axis == r.axis) & (STN.kind == "중간역") & (STN.lon > x0) & (STN.lon < x1) & (STN.lat > y0) & (STN.lat < y1)].itertuples():
+            a, b = px(q.lon, q.lat)
+            s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="6" fill="#191919" stroke="#fff" stroke-width="1.8"/>')
+            lab.block(a, b, 7)
+            texts.append(next((t for t in (lab.place(a, b, f"{q.name} · {q.km:,.1f} km", 12.5, gp, "km") for gp in (10, 20, 32)) if t), ""))
         # 변전소·구분소·관리소(03d 배치 후보): 이 지도 범위 안의 같은 노선 시설
         for q in FAC[(FAC.axis == r.axis) & (FAC.lon > x0) & (FAC.lon < x1) & (FAC.lat > y0) & (FAC.lat < y1)].itertuples():
             a, b = px(q.lon, q.lat)

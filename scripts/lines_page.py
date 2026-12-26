@@ -52,17 +52,19 @@ TEXT = {
     "동부": dict(
         id="east", title="동해선 축", sub="제진에서 두만강 국경까지 · 동부축 · 아시안 하이웨이 6호선(AH6) 회랑 · 여객·화물 혼용선 기준",
         grade="f", tkey="run_min_200", vmax="200 km/h",
-        route=["제진", "MDL", "고성", "원산", "청진", "라선", "국경"],
+        route=["제진", "MDL", "고성", "원산", "함흥", "단천", "청진", "라선", "국경"],
         intro=("공사 중인 동해북부선(강릉–제진)의 북쪽 끝 제진에서 군사분계선을 넘어 고성–원산–청진–라선을 거쳐 두만강 국경까지 "
                "동해안을 따라갑니다. 아시안 하이웨이 6호선(UNESCAP 협정 부속서 I: 간성–고성–원산(–평양)–청진–선봉–하산)과 같은 회랑입니다."),
         std=[("설계 기준", "여객·화물 혼용선, 최고 200 km/h로 주행시간 평가"),
              ("최소 곡선반경", "2,900 m(250 km/h급, 자갈도상)"),
              ("최대 기울기", "12.5‰ 기본(화물 고려), 법정 최대 25‰는 민감도"),
              ("근거", "「철도의 건설기준에 관한 규정」(국토교통부고시 제2025-244호)")],
-        decisions=["역은 최소한으로 둡니다(v0.3.9). 북측 역은 고성, 원산, 청진, 라선 4곳이며 그 사이에 역을 더 두지 않습니다. "
-                   "원산–청진 422 km에는 역이 없습니다. 열차 교행·대피용 신호장과 보수기지는 역 수에 넣지 않으며 설계에서 따로 정합니다.",
-                   "함흥역은 경유하지 않습니다(v0.3.1). 선형은 함흥역에서 남남동쪽으로 약 {d_hamhung:.1f} km 떨어진 곳을 지나며, "
-                   "함흥 부근에 역을 두지 않습니다. 함흥 시가지와 잇는 방식은 V02에서 정합니다.",
+        decisions=["북측 역은 고성, 원산, 함흥, 단천, 청진, 라선 6곳입니다(v0.3.12). 원산–청진 422 km가 너무 멀어 함흥역과 단천역을 더했습니다. "
+                   "역 사이 거리는 원산–함흥 {g_hh:,.0f} km, 함흥–단천 {g_dc:,.0f} km, 단천–청진 {g_cj:,.0f} km입니다. "
+                   "열차 교행·대피용 신호장과 보수기지는 역 수에 넣지 않으며 설계에서 따로 정합니다.",
+                   "노선은 바꾸지 않았습니다. 함흥역과 단천역은 채택 선형 위의 직선 토공 구간에 둔 새 역입니다. "
+                   "함흥역은 함흥 시가지 중심에서 약 {c_hh:.1f} km, 단천역은 단천 시가지 중심에서 약 {c_dc:.1f} km 떨어져 있습니다. 시가지와 잇는 방식은 V02에서 정합니다.",
+                   "기존 함흥역은 경유하지 않습니다(v0.3.1). 선형은 기존 함흥역에서 남남동쪽으로 약 {d_hamhung:.1f} km 떨어진 곳을 지납니다.",
                    "재확정(v0.3.3): 바다 위 선형을 고친 자료로 다시 계산하니, 원산·함흥역을 모두 경유하는 직선화(같은 지형 가중)는 "
                    "{hv_len:,.1f} km로 {hv_dl:,.1f} km 길지만 노반·궤도는 {hv_dc:,.2f}조 원 적고 주행시간은 {hv_dt:,.1f}분 늡니다. "
                    "v0.3.1에서 함흥을 비켜 가면 9 km 짧고 0.35조 원 적다고 한 수치는 바다 위를 지나던 선형에서 나온 값이었습니다. "
@@ -75,8 +77,8 @@ TEXT = {
         border=("북쪽 끝은 두만강의 조로친선교로 러시아 하산과 이어집니다. OSM은 이 다리와 국경 부근 선로를 표준궤·광궤(1,435/1,520 mm) "
                 "혼합 선로로 표시합니다. 라선–두만강 국경 구간(K3-31·32)은 v0.3.6부터 기본 사업비에 들어갑니다. 선형은 조로친선교 북측 끝까지이며, "
                 "국경 교량 개량, 궤간 접속, 국경 시설은 들어 있지 않고 러시아 구간과 함께 별도 협의 대상입니다."),
-        todo=["함흥 시가지·흥남항과 잇는 방식(V02, 본선에 역을 더 두지 않는 전제)",
-              "원산–청진 422 km의 신호장·대피선·보수기지 배치(혼용선 운전 계획)",
+        todo=["함흥역·단천역과 시가지·흥남항을 잇는 방식(V02)",
+              "함흥–단천 150 km, 단천–청진 178 km 구간의 신호장·대피선·보수기지 배치(혼용선 운전 계획)",
               "동해북부선(강릉–제진, 2021–2029) 완공 시점과 운행 계획 연계",
               "두만강 국경 교량 개량과 궤간 접속(1,435/1,520 mm), 국경 시설",
               "해안 구간의 파랑·해일 등 재해 검토와 고해상 지형·지질로 재평가(V03)",
@@ -275,8 +277,10 @@ def _facts(axis, alt, row):
                     k1a_len=k1a.length_km, k1a_dl=k1a_dl, k1a_dc=k1a_dc, k1a_dt=k1a_dt)
     hv, hv_dl, hv_dc, hv_dt = vs(f"{lam}-경유")
     S = alt[(alt.axis == axis) & alt.alt.str.match(r"^(S\d|K)")]
+    sr = pd.read_csv(DATA / "station_register.csv").set_index("name")
     return dict(d_hamhung=row["dist_함흥_km"], hv_len=hv.length_km, hv_dl=hv_dl, hv_dc=hv_dc, hv_dt=hv_dt,
-                wonsan_max=S["dist_원산_km"].max())
+                wonsan_max=S["dist_원산_km"].max(), g_hh=sr.gap_prev_km["함흥역"], g_dc=sr.gap_prev_km["단천역"], g_cj=sr.gap_prev_km["청진역"],
+                c_hh=sr.city_dist_km["함흥역"], c_dc=sr.city_dist_km["단천역"])
 
 
 def _section(axis, alt, legs, st, xs, prof):
@@ -299,9 +303,24 @@ def _section(axis, alt, legs, st, xs, prof):
                      f'<span style="color:#191919">{H.escape(_disp(nme))}</span></span>')
         if k < len(T["route"]) - 1 and T["route"][k + 1] != "MDL":
             chips.append("<i>–</i>")
+    TT = json.loads((DATA / "timetable_summary.json").read_text(encoding="utf-8"))[axis]
+    SR = pd.read_csv(DATA / "station_register.csv").fillna("")
+    SR = SR[SR.axis == axis]
+    strs = "".join(f"<tr><td>{H.escape(q.name)}{' <small>(중간역)</small>' if q.kind == '중간역' else ''}</td><td class='n'>{q.km:,.1f}</td><td class='n'>{q.gap_prev_km:,.1f}</td>"
+                   f"<td class='n'>{q.arr_min:,.0f}</td><td class='n'>{(format(q.dep_min, ',.0f') if q.dep_min != '' else '종착')}</td>"
+                   f"<td><a href='lot-{q.lot_id}.html'>{q.lot_id}</a></td></tr>" for q in SR.itertuples())
+    last_stop = SR.iloc[-1]
+    tail = "" if last_stop.dep_min == "" else f" 마지막 역을 떠난 뒤 국경까지 더해 북측 전 구간은 {TT['allstop_min']:,.0f}분입니다."
+    stn_html = f"""<h3>역과 소요시간</h3>
+<p>모든 역에 서는 열차 기준입니다. 군사분계선을 지나는 시각을 0분으로 잡았습니다.{tail}</p>
+<table><thead><tr><th>역</th><th class="n">위치(km)</th><th class="n">앞 역에서(km)</th><th class="n">도착(분)</th><th class="n">출발(분)</th><th>공구</th></tr></thead><tbody>{strs}</tbody></table>
+<p class="note">역마다 {TT['dwell_per_stop']:g}분 정차(KTX 시간표의 주요역 정차시간을 따른 가정), 평균 가속도 {TT['acc']:g} m/s², 감속도 {TT['dec']:g} m/s²(가정), 곡선 제한 속도 V = √(R × 260 ÷ 11.8).
+정차 없이 달리면 {TT['nonstop_min']:,.0f}분이고, 역 {TT['stops']}곳의 정차시간 {TT['dwell_min']:,.0f}분{'(종착역은 뺌)' if TT['dwell_min'] < TT['stops'] * TT['dwell_per_stop'] else ''}과 가감속 손실 {TT['accel_loss_min']:,.0f}분이 더해져 평균 시속 {TT['avg_kmh']} km입니다.
+기울기, 열차저항, 여유시분, 열차 교행은 넣지 않았습니다.</p>"""
     kpis = [
         (f"{north:,.1f} km", "북측 신설(군사분계선 이북)", f"남측 기존선 {south:,.1f} km 별도 · 합계 {north + south:,.1f} km"),
-        (f"{tmin + smin:,.0f}분", f"곡선 제한 주행시간(최고 {T['vmax']})", f"북측 {tmin:,.0f}분 + 남측 기존선 {smin:,.0f}분, 정차·가감속 제외"),
+        (f"{TT['allstop_min']:,.0f}분", f"북측 소요시간(모든 역 정차, 최고 {T['vmax']})",
+         f"정차 없이 {tmin:,.0f}분 + 정차 {TT['dwell_min']:,.0f}분 + 가감속 {TT['accel_loss_min']:,.0f}분 · 남측 기존선 {smin:,.0f}분 별도"),
         (f"{tun + bri:,.1f} km", "터널·교량 후보", f"터널 {tun:,.1f} km · 교량 {bri:,.1f} km · 북측 연장의 {(tun + bri) / north:.0%}"),
         (f"{cost:,.2f}조 원", "노반·궤도 공사비(2019년 가격)", "KDI 복선 공종 단가, 전력·신호·역사·용지비 제외"),
         (f"{int(row.x_large)} / {int(row.x_medium)} / {int(row.x_small)}", "하천 교차 대 / 중 / 소", "HydroRIVERS 유역 1,000 / 100 / 10 km² 이상"),
@@ -379,6 +398,7 @@ def _section(axis, alt, legs, st, xs, prof):
 <dl class="std">{std}</dl>
 <h3>경로 결정</h3>
 <ul>{dec}</ul>
+{stn_html}
 <figure class="fig"><img src="assets/line_{T['id']}.svg" alt="{H.escape(T['title'])} 채택 선형 상세도: 음영기복, 터널·교량 후보, 대하천 교차, 거리표">
 <figcaption>채택 선형(λ={row.lam:g}). 선의 빨간 부분은 터널 후보, 노란 부분은 교량 후보, 마름모는 대하천 교차입니다.
 <a href="map.html#{T['id']}">대화형 지도에서 크게 보기</a></figcaption></figure>

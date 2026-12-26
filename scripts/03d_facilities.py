@@ -11,8 +11,14 @@
   기준 위치에서 ±이동 한계(자리가 없으면 두 배) 안의 100 m 측점 가운데, 앞뒤 300 m가 모두 토공이고 깎기·쌓기가 얕은 곳을 고른다.
   변전소와 관리소는 가까운 역(±STATION_SNAP_KM)이 있으면 역 구내에 둔다. 중간 관리소는 가까운 변전소 자리와 함께 쓴다.
 
+
+역과 시간표(v0.3.12)
+  경유역은 공구 구간 끝(03c)에 있다. 중간역(MID_STATIONS)은 노선을 바꾸지 않고, 도시 중심에서 가장 가까운 선로 위 측점
+  ±STATION_SEARCH_KM 안에서 앞뒤 STATION_STRAIGHT_KM가 직선·토공인 자리를 고른다.
+  시간표는 모든 역에 서는 열차 기준이다. 곡선 제한 속도 아래에서 일정한 가속도·감속도로 달리고 역마다 DWELL_MIN 선다.
+
 입력  data/lot_register.csv, data/adopted_points_100m.csv
-출력  data/facility_register.csv, gis/facilities.geojson
+출력  data/facility_register.csv, gis/facilities.geojson, data/station_register.csv, data/timetable_summary.json
 """
 from __future__ import annotations
 
@@ -35,6 +41,16 @@ SHARE_KM = 5.0            # 중간 관리소가 변전소 자리를 함께 쓰�
 CODE = {"변전소": "SS", "구분소": "SP", "보조구분소": "SSP", "관리소": "MO"}
 LINE = {"서부": ("K1", "경의고속철도"), "동부": ("K3", "동해선 축")}
 UTM = Transformer.from_crs(4326, 32652, always_xy=True)
+
+# ---- 역과 시간표
+MID_STATIONS = {"동부": [("함흥", 39.918, 127.536), ("단천", 40.458, 128.911)]}     # (이름, 도시 중심 위도, 경도). 노선은 그대로 두고 선로 위에 역만 둔다
+STATION_SEARCH_KM = 3.0   # 도시에 가장 가까운 측점에서 이 거리 안을 찾는다
+STATION_STRAIGHT_KM = 0.5 # 역 중심 앞뒤로 직선·토공이어야 하는 길이
+DWELL_MIN = 2.0           # 역 정차시간(분). KTX 시간표의 주요역 정차 2분(가정)
+VMAX = {"서부": 350.0, "동부": 200.0}
+ACC = {"서부": 0.26, "동부": 0.35}   # 평균 가속도(m/s²), 가정. 0.26은 KTX-산천 0→300 km/h 316초에 해당
+DEC = 0.5                 # 상용 감속도(m/s²), 가정
+CANT_SUM = 260.0          # 03b·03c와 같음: V = √(R × 260 ÷ 11.8)
 
 
 def load():
@@ -59,6 +75,50 @@ def stations(g):
     return out
 
 
+def mid_stations(axis, P):
+    """중간역 자리: [(이름, km, 도시 중심까지 거리 km)]."""
+    out = []
+    a = P.abs_km.values
+    n = int(round(STATION_STRAIGHT_KM / 0.1))
+    ok = np.array([((P.kind.values[max(0, i - n):i + n + 1] == "토공").all() and (P.radius_m.values[max(0, i - n):i + n + 1] >= 1e6).all()
+                    and abs(P.z.values[i] - P.p.values[i]) <= 3.0) for i in range(len(P))])
+    for nm, la, lo in MID_STATIONS.get(axis, []):
+        d = np.hypot((P.lat.values - la) * 111.2, (P.lon.values - lo) * 111.2 * math.cos(math.radians(la)))
+        i0 = int(d.argmin())
+        cand = np.where((np.abs(a - a[i0]) <= STATION_SEARCH_KM) & ok)[0]
+        i = int(cand[d[cand].argmin()]) if len(cand) else i0
+        out.append((nm, float(a[i]), float(d[i])))
+    return out
+
+
+def timetable(axis, P, st, L):
+    """모든 역에 서는 열차의 도착·출발 시각(분). 군사분계선은 통과, 노선 끝에 역이 있으면 종착."""
+    a = P.abs_km.values
+    ds = np.diff(a) * 1000.0
+    vlim = np.minimum(VMAX[axis], np.sqrt(P.radius_m.values * CANT_SUM / 11.8)) / 3.6
+    stop = sorted(int(np.argmin(np.abs(a - km))) for _, km in st)
+    v = vlim.copy()
+    v[stop] = 0.0
+    for i in range(len(v) - 1):                      # 가속 한계
+        v[i + 1] = min(v[i + 1], math.sqrt(v[i] ** 2 + 2 * ACC[axis] * ds[i]))
+    for i in range(len(v) - 1, 0, -1):               # 감속 한계
+        v[i - 1] = min(v[i - 1], math.sqrt(v[i] ** 2 + 2 * DEC * ds[i - 1]))
+    vs = v[:-1] + v[1:]
+    t = np.concatenate([[0.0], np.cumsum(np.where(ds > 0, 2 * ds / np.where(vs > 0, vs, 1.0), 0.0))]) / 60.0
+    nonstop = float((P.w_km.values * 1000.0 / vlim).sum() / 60.0)      # 03c의 곡선 제한 주행시간과 같은 식
+    rows, dwell = [], 0.0
+    for k, i in enumerate(stop):
+        arr = float(t[i]) + dwell
+        last = k == len(stop) - 1 and L - a[i] < 1.0   # 노선 끝의 역은 종착이라 정차시간을 더하지 않는다
+        if not last:
+            dwell += DWELL_MIN
+        rows.append((arr, None if last else arr + DWELL_MIN))
+    total = float(t[-1]) + dwell
+    return rows, dict(nonstop_min=round(nonstop, 1), allstop_min=round(total, 1), stops=len(stop), dwell_min=round(dwell, 1),
+                      accel_loss_min=round(total - dwell - nonstop, 1), length_km=round(float(a[-1] - a[0]), 1),
+                      avg_kmh=round(float(a[-1] - a[0]) / total * 60), vmax=VMAX[axis], acc=ACC[axis], dec=DEC, dwell_per_stop=DWELL_MIN)
+
+
 def pick(P, clear, km, shift):
     """기준 위치 km에서 ±shift 안의 가장 알맞은 측점 색인과 이동 거리."""
     a = P.abs_km.values
@@ -79,7 +139,7 @@ def pick(P, clear, km, shift):
 
 def main():
     reg, pts = load()
-    rows = []
+    rows, srows, summ = [], [], {}
     for axis, (code, line) in LINE.items():
         g = reg[reg.axis == axis]
         P = pts[pts.axis == axis].sort_values("abs_km").reset_index(drop=True)
@@ -87,7 +147,24 @@ def main():
         earth = (P.kind == "토공").values
         n_c = int(round(CLEAR_KM / 0.1))
         clear = np.array([earth[max(0, i - n_c):i + n_c + 1].all() for i in range(len(P))])
-        st = stations(g)
+        via = stations(g)
+        mid = mid_stations(axis, P)
+        st = sorted(via + [(n_, k_) for n_, k_, _ in mid], key=lambda x: x[1])
+        tt, summ[axis] = timetable(axis, P, st, L)
+        prev = 0.0
+        for k, ((nm, km), (arr, dep)) in enumerate(zip(st, tt), 1):
+            i = int(np.argmin(np.abs(P.abs_km.values - km)))
+            q = P.iloc[i]
+            lot = g[(g.km_from <= km + 1e-6) & (g.km_to >= km - 1e-6)].iloc[0]
+            x, y = UTM.transform(q.lon, q.lat)
+            cd = next((c for n_, _, c in mid if n_ == nm), None)
+            srows.append(dict(station_id=f"{code}-ST{k:02d}", axis=axis, line=line, name=f"{nm}역", kind="중간역" if cd is not None else "경유역",
+                              km=round(km, 1), gap_prev_km=round(km - prev, 1), lot_id=lot.lot_id, lot_name=lot.lot_name,
+                              lat=round(float(q.lat), 5), lon=round(float(q.lon), 5), utm52n_x=round(x), utm52n_y=round(y),
+                              ground_m=round(float(q.z)), plan_m=round(float(q.p), 1), city_dist_km="" if cd is None else round(cd, 1),
+                              arr_min=round(arr, 1), dep_min="" if dep is None else round(dep, 1), dwell_min="" if dep is None else DWELL_MIN,
+                              note="" if cd is None else f"{nm} 시가지 중심에서 {cd:.1f} km. 노선은 그대로 두고 직선 토공 구간에 둠"))
+            prev = km
 
         def site(kind, km, snap=True):
             near = min(st, key=lambda s: abs(s[1] - km)) if st else None
@@ -161,6 +238,11 @@ def main():
                 site=("역 구내" if "역 구내" in note else ("변전소와 공용" if "함께" in note else "선로변")), note=note))
     d = pd.DataFrame(rows)
     d.to_csv(DATA / "facility_register.csv", index=False, encoding="utf-8-sig")
+    sd = pd.DataFrame(srows)
+    sd.to_csv(DATA / "station_register.csv", index=False, encoding="utf-8-sig")
+    (DATA / "timetable_summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(sd[["station_id", "name", "kind", "km", "gap_prev_km", "lot_id", "city_dist_km", "arr_min", "dep_min"]].to_string(index=False))
+    print(json.dumps(summ, ensure_ascii=False))
     feats = [dict(type="Feature", properties={k: (v if not isinstance(v, (np.integer, np.floating)) else float(v)) for k, v in r.items() if k not in ("lat", "lon")},
                   geometry=dict(type="Point", coordinates=[r["lon"], r["lat"]])) for r in rows]
     (GIS / "facilities.geojson").write_text(json.dumps(dict(type="FeatureCollection", name="facilities", features=feats), ensure_ascii=False), encoding="utf-8")

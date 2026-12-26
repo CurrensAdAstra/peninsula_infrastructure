@@ -185,6 +185,7 @@ def index():
         ("downloads/lot_register.csv", "선형 공구 표", "채택 선형(K1·K3)을 나눈 공구: 공구명, 위치, 지형, 선형, 공종 구성, 하천, 노반·궤도 공사비, 개략 사업비"),
         ("downloads/lot_structures.csv", "선형 공구별 터널·교량 후보", "공구별 후보 목록: 위치(km), 연장, 최대 깊이, 좌표"),
         ("downloads/tunnel_register.csv", "터널 후보 목록", "터널별 위치, 연장, 입·출구 좌표와 표고, 기울기, 토피, 곡선반경, 공사비"),
+        ("downloads/station_register.csv", "역과 시간표", "역 12곳의 위치(km), 좌표, 앞 역과의 거리, 모든 역 정차 열차의 도착·출발 시각(분)"),
         ("downloads/facility_register.csv", "변전소·구분소·관리소 배치", "시설별 위치(km), 공구, 좌표, 지반고, 자리 구분"),
         ("downloads/lot_crossings.csv", "선형 공구별 하천 교차", "공구별 교차점: 위치(km), 규모, 유역면적, 이름, 좌표"),
         ("downloads/adopted_points_100m.csv", "채택 선형 100 m 측점", "좌표, 지반고, 계획고, 곡선 반경, 지형 구분, 공종"),
@@ -203,6 +204,10 @@ def index():
     exw, exe = A_("서부", "A"), A_("동부", "A")
     intl, bx = sm["intl"], sm["border_ext"]
 
+    TT = json.loads((DATA / "timetable_summary.json").read_text(encoding="utf-8"))
+    SR = pd.read_csv(DATA / "station_register.csv").set_index("name")
+    FC = pd.read_csv(DATA / "facility_register.csv")
+
     def lcard(axis, title, sub, stops, row, ex, run_key, vmax, img, anchor, c):
         g = lot[lot.axis == axis]
         L, tb = g.length_km.sum(), g.tunnel_km.sum() + g.bridge_km.sum()
@@ -210,7 +215,7 @@ def index():
                       for k, n in enumerate(stops))
         return f"""<div class="lcard" style="--c:{c}"><h3>{title}</h3><p class="sub">{sub}</p><div class="stops">{st_}</div>
 <dl class="facts"><dt>북측 신설</dt><dd><b>{L:,.1f} km</b> <small>군사분계선부터 국경까지</small></dd>
-<dt>주행시간</dt><dd><b>{row[run_key]:,.0f}분</b> <small>북측 구간, 최고 {vmax} km/h</small></dd>
+<dt>소요시간</dt><dd><b>{TT[axis]['allstop_min']:,.0f}분</b> <small>북측 구간, 역 {TT[axis]['stops']}곳에 모두 정차(역당 {TT[axis]['dwell_per_stop']:g}분), 최고 {vmax} km/h · 정차 없이 {row[run_key]:,.0f}분</small></dd>
 <dt>터널·교량 후보</dt><dd><b>{tb:,.0f} km</b> <small>연장의 {tb / L:.0%}(터널 {g.tunnel_km.sum():,.0f} · 교량 {g.bridge_km.sum():,.0f} km)</small></dd>
 <dt>개략 사업비</dt><dd><b>{ax[axis]['total']:,.2f}조 원</b> <small>철도·고속도로·기타 인프라, 예비비 포함</small></dd>
 <dt>공구</dt><dd><b>{len(g)}개</b> <small>약 20 km 단위</small></dd></dl>
@@ -219,7 +224,7 @@ def index():
     cards2 = (lcard("서부", "경의고속철도", "서부축 · 여객전용 고속선 · 광명·서울에서 신의주, 중국 단둥 연결",
                     ["~광명", "~서울", "~도라산", "|군사분계선", "개성", "사리원", "평양", "신안주", "정주", "신의주"], k1, exw, "run_min_350", 350, "line_west.svg", "west", "#5b3fd1")
               + lcard("동부", "동해선 축", "동부축 · 여객·화물 혼용선 · 제진에서 두만강 국경, 러시아 하산 연결",
-                      ["~제진", "|군사분계선", "고성", "원산", "청진", "라선", "두만강 국경"], k3, exe, "run_min_200", 200, "line_east.svg", "east", "#008f75"))
+                      ["~제진", "|군사분계선", "고성", "원산", "함흥", "단천", "청진", "라선", "두만강 국경"], k3, exe, "run_min_200", 200, "line_east.svg", "east", "#008f75"))
     cost_items = [("고속도로", sc["road"], f"{sc['length_km']:,.1f} km, 철도와 같은 회랑으로 가정"), ("철도", sc["rail"], "복선전철, 지형 가중 단가"),
                   ("전력·통신·가설·물류", sc["other"], "일괄 가정"), ("국제연결(중국 단둥)", sc["intl"], "접속선과 국경 철도교 분담분"),
                   ("예비비", sc["contingency"], "위 합계의 20%")]
@@ -228,10 +233,11 @@ def index():
     cbars += f'<div class="t">총계</div><div class="t"></div><div class="v t">{sc["total"]:,.2f}조 원</div>'
     dec = [("해주", "경유하지 않음", f"경유하면 {k2.length_km - k1.length_km:,.0f} km 길어지고 {k2.run_min_350 - k1.run_min_350:,.0f}분 더 걸리며 노반·궤도 공사비가 {k2.cost_struct_tn - k1.cost_struct_tn:,.2f}조 원 늘어납니다."),
            ("안주 일대", "신안주에서 꺾음", f"평양–정주 직결보다 {k1.length_km - k1a.length_km:,.1f} km 길고 {k1.cost_struct_tn - k1a.cost_struct_tn:,.2f}조 원 더 들지만 신안주를 지납니다."),
-           ("함흥", "경유하지 않음", f"함흥역 경유안보다 {hv.length_km - k3.length_km:,.1f} km 짧고 {hv.run_min_200 - k3.run_min_200:,.0f}분 빠릅니다. 노반·궤도 공사비는 {hv_dc:,.2f}조 원 더 듭니다. 함흥 시가지는 역 위치 검토에서 잇습니다."),
-           ("역", "최소한으로 둠", "북측 역은 경의고속철도 6곳(개성·사리원·평양·신안주·정주·신의주), 동해선 축 4곳(고성·원산·청진·라선)입니다. 그 사이에 역을 더 두지 않습니다."),
+           ("함흥", "경유하지 않음", f"함흥역 경유안보다 {hv.length_km - k3.length_km:,.1f} km 짧고 {hv.run_min_200 - k3.run_min_200:,.0f}분 빠릅니다. 노반·궤도 공사비는 {hv_dc:,.2f}조 원 더 듭니다. 기존 함흥역 대신 선형 위에 새 함흥역을 둡니다."),
+           ("역", "12곳", f"경의고속철도 6곳(개성·사리원·평양·신안주·정주·신의주), 동해선 축 6곳(고성·원산·함흥·단천·청진·라선)입니다. 원산–청진이 너무 멀어 함흥역과 단천역을 더했습니다. 노선은 그대로이며 함흥역은 시가지 중심에서 {SR.city_dist_km['함흥역']:.1f} km, 단천역은 {SR.city_dist_km['단천역']:.1f} km 떨어진 선로 위에 있습니다."),
+           ("소요시간", "모든 역 정차 기준", f"역마다 {TT['서부']['dwell_per_stop']:g}분 서고 가속·감속을 넣으면 군사분계선–신의주 {TT['서부']['allstop_min']:,.0f}분, 군사분계선–두만강 국경 {TT['동부']['allstop_min']:,.0f}분입니다. 정차 없이 곡선 제한만 보면 {TT['서부']['nonstop_min']:,.0f}분, {TT['동부']['nonstop_min']:,.0f}분입니다. <a href=\"lines.html\">역별 시각</a>"),
            ("황해도 태양광", "대규모 발전단지 설치", "쌀 생산은 남쪽이 더 많고 이 지역 농지의 지력 회복을 기대하기 어렵다고 보아, 농지 복구보다 발전 용지로 씁니다. 규모와 사업비는 정하지 않았습니다."),
-           ("변전소·관리소", "배치 후보를 잡음", "전철 변전소 25곳과 유지보수 관리소 24곳입니다. <a href=\"facilities.html\">배치 보기</a>"),
+           ("변전소·관리소", "배치 후보를 잡음", f"전철 변전소 {int((FC.kind == '변전소').sum())}곳과 유지보수 관리소 {int((FC.kind == '관리소').sum())}곳입니다. <a href=\"facilities.html\">배치 보기</a>"),
            ("사리원·원산", "경유", "사리원은 비용이 가장 낮은 통로에, 원산은 지형상 모든 선형이 지나는 자리에 있습니다."),
            ("국경", "두만강 국경과 단둥 연결 포함", f"라선–두만강 국경 {bx['length_km']:,.1f} km({bx['total']:,.2f}조 원)와 신의주–단둥 국제연결({intl['total']:,.2f}조 원)이 사업비에 들어 있습니다.")]
     drows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in dec)
@@ -264,7 +270,7 @@ def index():
 </div>
 
 <h2 id="lines">두 노선</h2>
-<p class="sec-lead">기존 철도를 따라가지 않고 지형을 보고 곧게 편 새 선형입니다. 색이 칠해진 역이 북측 경유역입니다.</p>
+<p class="sec-lead">기존 철도를 따라가지 않고 지형을 보고 곧게 편 새 선형입니다. 색이 칠해진 역이 북측 역입니다.</p>
 <div class="lines2">{cards2}</div>
 
 <h2 id="cost">사업비 {sc['total']:,.2f}조 원의 구성</h2>
@@ -378,7 +384,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", GIS / "facilities.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "timetable_summary.json", GIS / "facilities.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())

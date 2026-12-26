@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 상세: 경의고속철도·동해선 축 — v0.3.11</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.11: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>노선 상세: 경의고속철도·동해선 축 — v0.3.12</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.12: 선형 대안(경의고속철도·동해선 축), 채택 선형 50개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -141,26 +141,32 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .tag.ok{border-color:#0aac23;color:#006c10}
 .note{font-size:12.5px;color:var(--ink2)}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.11</a><a href="index.html" class="">개요</a><a href="lines.html" class="on">노선</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.12</a><a href="index.html" class="">개요</a><a href="lines.html" class="on">노선</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <section class="hero">
 <h1>노선 상세: 경의고속철도와 동해선 축</h1>
-<p class="meta">개념계획 v0.3.11 · 2026-12-26 · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
+<p class="meta">개념계획 v0.3.12 · 2026-12-26 · 채택 경로 기준(해주·함흥 미경유, 신안주에서 꺾음)</p>
 <p class="warn">90 m 지형자료로 만든 <b>선별용 개념 선형</b>이며 시공선형이 아닙니다. 터널·교량은 깎기·쌓기 깊이로 고른 <b>후보</b>이고 구조물 수량이 아닙니다.
 공사비는 노반·궤도만의 대안 비교값입니다. 기본 사업비는 이 선형을 나눈 <a href="lots.html">공구</a>의 개략 사업비 합계입니다.</p>
 </section>
-<div class="lp-toc cards"><a class="card" href="#west" style="border-left:4px solid #5b3fd1"><b>경의고속철도</b><span>광명 – 서울 – 행신 – 문산 – 도라산 – 개성 – 사리원 – 평양 – 신안주 – 정주 – 신의주<br>북측 353.9 km + 남측 기존선 80.0 km · 노반·궤도 4.87조 원</span></a><a class="card" href="#east" style="border-left:4px solid #008f75"><b>동해선 축</b><span>제진 – 고성(북) – 원산 – 청진 – 라선(라진) – 두만강 국경<br>북측 638.3 km + 남측 기존선 6.2 km · 노반·궤도 10.90조 원</span></a></div>
+<div class="lp-toc cards"><a class="card" href="#west" style="border-left:4px solid #5b3fd1"><b>경의고속철도</b><span>광명 – 서울 – 행신 – 문산 – 도라산 – 개성 – 사리원 – 평양 – 신안주 – 정주 – 신의주<br>북측 353.9 km + 남측 기존선 80.0 km · 노반·궤도 4.87조 원</span></a><a class="card" href="#east" style="border-left:4px solid #008f75"><b>동해선 축</b><span>제진 – 고성(북) – 원산 – 함흥 – 단천 – 청진 – 라선(라진) – 두만강 국경<br>북측 638.3 km + 남측 기존선 6.2 km · 노반·궤도 10.90조 원</span></a></div>
 
 <section class="lp-sec" id="west">
 <h2 style="color:#5b3fd1">경의고속철도</h2>
 <p class="lp-sub">광명·서울에서 신의주까지 · 서부축 · 여객전용 고속선 기준</p>
 <div class="route"><span class="st" style=""><span style="color:#191919">광명</span></span><i>–</i><span class="st" style=""><span style="color:#191919">서울</span></span><i>–</i><span class="st" style=""><span style="color:#191919">행신</span></span><i>–</i><span class="st" style=""><span style="color:#191919">문산</span></span><i>–</i><span class="st" style=""><span style="color:#191919">도라산</span></span><span class="mdl">┆ 군사분계선 ┆</span><span class="st n" style="color:#5b3fd1"><span style="color:#191919">개성</span></span><i>–</i><span class="st n" style="color:#5b3fd1"><span style="color:#191919">사리원</span></span><i>–</i><span class="st n" style="color:#5b3fd1"><span style="color:#191919">평양</span></span><i>–</i><span class="st n" style="color:#5b3fd1"><span style="color:#191919">신안주</span></span><i>–</i><span class="st n" style="color:#5b3fd1"><span style="color:#191919">정주</span></span><i>–</i><span class="st n" style="color:#5b3fd1"><span style="color:#191919">신의주</span></span></div>
 <p>남측에서는 기존 경부고속선·경의선으로 도라산까지 오고, 군사분계선 북쪽은 고속 신선으로 개성–사리원–평양–신안주–정주를 거쳐 신의주까지 갑니다. 경로는 나무위키 &#x27;경의선&#x27; 문서 고속화 항목의 예상 경로(근거 보도: 동아일보 2018-04-30)를 따랐으며 정부가 확정한 노선이 아닙니다.</p>
-<div class="kpis"><div class="kpi"><div class="v">353.9 km</div><div class="l">북측 신설(군사분계선 이북)</div><div class="s">남측 기존선 80.0 km 별도 · 합계 433.9 km</div></div><div class="kpi"><div class="v">94분</div><div class="l">곡선 제한 주행시간(최고 350 km/h)</div><div class="s">북측 61분 + 남측 기존선 33분, 정차·가감속 제외</div></div><div class="kpi"><div class="v">30.2 km</div><div class="l">터널·교량 후보</div><div class="s">터널 16.4 km · 교량 13.8 km · 북측 연장의 9%</div></div><div class="kpi"><div class="v">4.87조 원</div><div class="l">노반·궤도 공사비(2019년 가격)</div><div class="s">KDI 복선 공종 단가, 전력·신호·역사·용지비 제외</div></div><div class="kpi"><div class="v">5 / 19 / 46</div><div class="l">하천 교차 대 / 중 / 소</div><div class="s">HydroRIVERS 유역 1,000 / 100 / 10 km² 이상</div></div></div>
+<div class="kpis"><div class="kpi"><div class="v">353.9 km</div><div class="l">북측 신설(군사분계선 이북)</div><div class="s">남측 기존선 80.0 km 별도 · 합계 433.9 km</div></div><div class="kpi"><div class="v">96분</div><div class="l">북측 소요시간(모든 역 정차, 최고 350 km/h)</div><div class="s">정차 없이 61분 + 정차 10분 + 가감속 25분 · 남측 기존선 33분 별도</div></div><div class="kpi"><div class="v">30.2 km</div><div class="l">터널·교량 후보</div><div class="s">터널 16.4 km · 교량 13.8 km · 북측 연장의 9%</div></div><div class="kpi"><div class="v">4.87조 원</div><div class="l">노반·궤도 공사비(2019년 가격)</div><div class="s">KDI 복선 공종 단가, 전력·신호·역사·용지비 제외</div></div><div class="kpi"><div class="v">5 / 19 / 46</div><div class="l">하천 교차 대 / 중 / 소</div><div class="s">HydroRIVERS 유역 1,000 / 100 / 10 km² 이상</div></div></div>
 <dl class="std"><dt>설계 기준</dt><dd>여객전용 고속선, 최고 350 km/h</dd><dt>최소 곡선반경</dt><dd>6,100 m(350 km/h, 자갈도상)</dd><dt>최대 기울기</dt><dd>35‰, 연속 10 km 평균 25‰ 이하</dd><dt>근거</dt><dd>「철도의 건설기준에 관한 규정」(국토교통부고시 제2025-244호)</dd></dl>
 <h3>경로 결정</h3>
 <ul><li>역은 최소한으로 둡니다(v0.3.9). 북측 역은 개성, 사리원, 평양, 신안주, 정주, 신의주 6곳이며 그 사이에 역을 더 두지 않습니다. 역 사이 거리는 34~94 km, 평균 68 km입니다.</li><li>해주는 경유하지 않습니다(v0.3.1). 해주를 경유하는 2안(같은 지형 가중)은 북측 386.3 km로 32.4 km 길고 노반·궤도가 0.52조 원 많으며 주행시간이 6분 늡니다. 해주는 기존 황해청년선(사리원–해주)으로 신사리원역과 잇는 방안을 검토합니다.</li><li>안주 일대는 신안주(신안주청년역)에서 꺾습니다(v0.3.2). 선형은 신안주역에서 1.7 km 안을 지나며, 안주역은 신안주역에서 북동쪽으로 약 5 km 떨어져 있습니다. 평양–정주를 곧장 잇는 비교안(신안주 미경유, 같은 지형 가중)은 344.8 km로 9.0 km 짧고 노반·궤도가 0.18조 원 적으며 1.6분 빠르지만, 이 차이를 감수하고 신안주를 경유합니다.</li><li>신사리원·신평양역은 위치가 정해지지 않아 기존 사리원청년역·평양역 좌표를 썼습니다.</li></ul>
+<h3>역과 소요시간</h3>
+<p>모든 역에 서는 열차 기준입니다. 군사분계선을 지나는 시각을 0분으로 잡았습니다.</p>
+<table><thead><tr><th>역</th><th class="n">위치(km)</th><th class="n">앞 역에서(km)</th><th class="n">도착(분)</th><th class="n">출발(분)</th><th>공구</th></tr></thead><tbody><tr><td>개성역</td><td class='n'>14.4</td><td class='n'>14.4</td><td class='n'>4</td><td class='n'>6</td><td><a href='lot-K1-01.html'>K1-01</a></td></tr><tr><td>사리원역</td><td class='n'>108.3</td><td class='n'>93.9</td><td class='n'>27</td><td class='n'>29</td><td><a href='lot-K1-06.html'>K1-06</a></td></tr><tr><td>평양역</td><td class='n'>164.6</td><td class='n'>56.3</td><td class='n'>43</td><td class='n'>45</td><td><a href='lot-K1-09.html'>K1-09</a></td></tr><tr><td>신안주역</td><td class='n'>231.7</td><td class='n'>67.1</td><td class='n'>62</td><td class='n'>64</td><td><a href='lot-K1-12.html'>K1-12</a></td></tr><tr><td>정주역</td><td class='n'>265.9</td><td class='n'>34.2</td><td class='n'>74</td><td class='n'>76</td><td><a href='lot-K1-14.html'>K1-14</a></td></tr><tr><td>신의주역</td><td class='n'>353.9</td><td class='n'>88.0</td><td class='n'>96</td><td class='n'>종착</td><td><a href='lot-K1-18.html'>K1-18</a></td></tr></tbody></table>
+<p class="note">역마다 2분 정차(KTX 시간표의 주요역 정차시간을 따른 가정), 평균 가속도 0.26 m/s², 감속도 0.5 m/s²(가정), 곡선 제한 속도 V = √(R × 260 ÷ 11.8).
+정차 없이 달리면 61분이고, 역 6곳의 정차시간 10분(종착역은 뺌)과 가감속 손실 25분이 더해져 평균 시속 221 km입니다.
+기울기, 열차저항, 여유시분, 열차 교행은 넣지 않았습니다.</p>
 <figure class="fig"><img src="assets/line_west.svg" alt="경의고속철도 채택 선형 상세도: 음영기복, 터널·교량 후보, 대하천 교차, 거리표">
 <figcaption>채택 선형(λ=0.3). 선의 빨간 부분은 터널 후보, 노란 부분은 교량 후보, 마름모는 대하천 교차입니다.
 <a href="map.html#west">대화형 지도에서 크게 보기</a></figcaption></figure>
@@ -195,12 +201,18 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <section class="lp-sec" id="east">
 <h2 style="color:#008f75">동해선 축</h2>
 <p class="lp-sub">제진에서 두만강 국경까지 · 동부축 · 아시안 하이웨이 6호선(AH6) 회랑 · 여객·화물 혼용선 기준</p>
-<div class="route"><span class="st" style=""><span style="color:#191919">제진</span></span><span class="mdl">┆ 군사분계선 ┆</span><span class="st n" style="color:#008f75"><span style="color:#191919">고성(북)</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">원산</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">청진</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">라선(라진)</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">두만강 국경</span></span></div>
+<div class="route"><span class="st" style=""><span style="color:#191919">제진</span></span><span class="mdl">┆ 군사분계선 ┆</span><span class="st n" style="color:#008f75"><span style="color:#191919">고성(북)</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">원산</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">함흥</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">단천</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">청진</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">라선(라진)</span></span><i>–</i><span class="st n" style="color:#008f75"><span style="color:#191919">두만강 국경</span></span></div>
 <p>공사 중인 동해북부선(강릉–제진)의 북쪽 끝 제진에서 군사분계선을 넘어 고성–원산–청진–라선을 거쳐 두만강 국경까지 동해안을 따라갑니다. 아시안 하이웨이 6호선(UNESCAP 협정 부속서 I: 간성–고성–원산(–평양)–청진–선봉–하산)과 같은 회랑입니다.</p>
-<div class="kpis"><div class="kpi"><div class="v">638.3 km</div><div class="l">북측 신설(군사분계선 이북)</div><div class="s">남측 기존선 6.2 km 별도 · 합계 644.5 km</div></div><div class="kpi"><div class="v">194분</div><div class="l">곡선 제한 주행시간(최고 200 km/h)</div><div class="s">북측 192분 + 남측 기존선 3분, 정차·가감속 제외</div></div><div class="kpi"><div class="v">214.1 km</div><div class="l">터널·교량 후보</div><div class="s">터널 131.8 km · 교량 82.2 km · 북측 연장의 34%</div></div><div class="kpi"><div class="v">10.90조 원</div><div class="l">노반·궤도 공사비(2019년 가격)</div><div class="s">KDI 복선 공종 단가, 전력·신호·역사·용지비 제외</div></div><div class="kpi"><div class="v">10 / 33 / 96</div><div class="l">하천 교차 대 / 중 / 소</div><div class="s">HydroRIVERS 유역 1,000 / 100 / 10 km² 이상</div></div></div>
+<div class="kpis"><div class="kpi"><div class="v">638.3 km</div><div class="l">북측 신설(군사분계선 이북)</div><div class="s">남측 기존선 6.2 km 별도 · 합계 644.5 km</div></div><div class="kpi"><div class="v">217분</div><div class="l">북측 소요시간(모든 역 정차, 최고 200 km/h)</div><div class="s">정차 없이 192분 + 정차 12분 + 가감속 13분 · 남측 기존선 3분 별도</div></div><div class="kpi"><div class="v">214.1 km</div><div class="l">터널·교량 후보</div><div class="s">터널 131.8 km · 교량 82.2 km · 북측 연장의 34%</div></div><div class="kpi"><div class="v">10.90조 원</div><div class="l">노반·궤도 공사비(2019년 가격)</div><div class="s">KDI 복선 공종 단가, 전력·신호·역사·용지비 제외</div></div><div class="kpi"><div class="v">10 / 33 / 96</div><div class="l">하천 교차 대 / 중 / 소</div><div class="s">HydroRIVERS 유역 1,000 / 100 / 10 km² 이상</div></div></div>
 <dl class="std"><dt>설계 기준</dt><dd>여객·화물 혼용선, 최고 200 km/h로 주행시간 평가</dd><dt>최소 곡선반경</dt><dd>2,900 m(250 km/h급, 자갈도상)</dd><dt>최대 기울기</dt><dd>12.5‰ 기본(화물 고려), 법정 최대 25‰는 민감도</dd><dt>근거</dt><dd>「철도의 건설기준에 관한 규정」(국토교통부고시 제2025-244호)</dd></dl>
 <h3>경로 결정</h3>
-<ul><li>역은 최소한으로 둡니다(v0.3.9). 북측 역은 고성, 원산, 청진, 라선 4곳이며 그 사이에 역을 더 두지 않습니다. 원산–청진 422 km에는 역이 없습니다. 열차 교행·대피용 신호장과 보수기지는 역 수에 넣지 않으며 설계에서 따로 정합니다.</li><li>함흥역은 경유하지 않습니다(v0.3.1). 선형은 함흥역에서 남남동쪽으로 약 7.9 km 떨어진 곳을 지나며, 함흥 부근에 역을 두지 않습니다. 함흥 시가지와 잇는 방식은 V02에서 정합니다.</li><li>재확정(v0.3.3): 바다 위 선형을 고친 자료로 다시 계산하니, 원산·함흥역을 모두 경유하는 직선화(같은 지형 가중)는 643.5 km로 5.2 km 길지만 노반·궤도는 0.16조 원 적고 주행시간은 1.6분 늡니다. v0.3.1에서 함흥을 비켜 가면 9 km 짧고 0.35조 원 적다고 한 수치는 바다 위를 지나던 선형에서 나온 값이었습니다. 고친 수치를 보고 함흥 미경유를 다시 확정했습니다.</li><li>원산은 지형상 통과점입니다. 경유 조건을 풀어도 모든 직선화 선형이 원산역 1.1 km 안을 지납니다.</li><li>선형은 DEM상 바다(0 m) 화소가 섞인 해안 칸을 지나지 않도록 만들었습니다(v0.3.2 수정).</li></ul>
+<ul><li>북측 역은 고성, 원산, 함흥, 단천, 청진, 라선 6곳입니다(v0.3.12). 원산–청진 422 km가 너무 멀어 함흥역과 단천역을 더했습니다. 역 사이 거리는 원산–함흥 93 km, 함흥–단천 150 km, 단천–청진 178 km입니다. 열차 교행·대피용 신호장과 보수기지는 역 수에 넣지 않으며 설계에서 따로 정합니다.</li><li>노선은 바꾸지 않았습니다. 함흥역과 단천역은 채택 선형 위의 직선 토공 구간에 둔 새 역입니다. 함흥역은 함흥 시가지 중심에서 약 8.9 km, 단천역은 단천 시가지 중심에서 약 2.7 km 떨어져 있습니다. 시가지와 잇는 방식은 V02에서 정합니다.</li><li>기존 함흥역은 경유하지 않습니다(v0.3.1). 선형은 기존 함흥역에서 남남동쪽으로 약 7.9 km 떨어진 곳을 지납니다.</li><li>재확정(v0.3.3): 바다 위 선형을 고친 자료로 다시 계산하니, 원산·함흥역을 모두 경유하는 직선화(같은 지형 가중)는 643.5 km로 5.2 km 길지만 노반·궤도는 0.16조 원 적고 주행시간은 1.6분 늡니다. v0.3.1에서 함흥을 비켜 가면 9 km 짧고 0.35조 원 적다고 한 수치는 바다 위를 지나던 선형에서 나온 값이었습니다. 고친 수치를 보고 함흥 미경유를 다시 확정했습니다.</li><li>원산은 지형상 통과점입니다. 경유 조건을 풀어도 모든 직선화 선형이 원산역 1.1 km 안을 지납니다.</li><li>선형은 DEM상 바다(0 m) 화소가 섞인 해안 칸을 지나지 않도록 만들었습니다(v0.3.2 수정).</li></ul>
+<h3>역과 소요시간</h3>
+<p>모든 역에 서는 열차 기준입니다. 군사분계선을 지나는 시각을 0분으로 잡았습니다. 마지막 역을 떠난 뒤 국경까지 더해 북측 전 구간은 217분입니다.</p>
+<table><thead><tr><th>역</th><th class="n">위치(km)</th><th class="n">앞 역에서(km)</th><th class="n">도착(분)</th><th class="n">출발(분)</th><th>공구</th></tr></thead><tbody><tr><td>고성역</td><td class='n'>22.3</td><td class='n'>22.3</td><td class='n'>8</td><td class='n'>10</td><td><a href='lot-K3-01.html'>K3-01</a></td></tr><tr><td>원산역</td><td class='n'>108.8</td><td class='n'>86.6</td><td class='n'>38</td><td class='n'>40</td><td><a href='lot-K3-05.html'>K3-05</a></td></tr><tr><td>함흥역 <small>(중간역)</small></td><td class='n'>202.2</td><td class='n'>93.3</td><td class='n'>70</td><td class='n'>72</td><td><a href='lot-K3-10.html'>K3-10</a></td></tr><tr><td>단천역 <small>(중간역)</small></td><td class='n'>352.2</td><td class='n'>150.0</td><td class='n'>119</td><td class='n'>121</td><td><a href='lot-K3-18.html'>K3-18</a></td></tr><tr><td>청진역</td><td class='n'>530.6</td><td class='n'>178.4</td><td class='n'>177</td><td class='n'>179</td><td><a href='lot-K3-26.html'>K3-26</a></td></tr><tr><td>라선역</td><td class='n'>600.7</td><td class='n'>70.1</td><td class='n'>202</td><td class='n'>204</td><td><a href='lot-K3-30.html'>K3-30</a></td></tr></tbody></table>
+<p class="note">역마다 2분 정차(KTX 시간표의 주요역 정차시간을 따른 가정), 평균 가속도 0.35 m/s², 감속도 0.5 m/s²(가정), 곡선 제한 속도 V = √(R × 260 ÷ 11.8).
+정차 없이 달리면 192분이고, 역 6곳의 정차시간 12분과 가감속 손실 13분이 더해져 평균 시속 177 km입니다.
+기울기, 열차저항, 여유시분, 열차 교행은 넣지 않았습니다.</p>
 <figure class="fig"><img src="assets/line_east.svg" alt="동해선 축 채택 선형 상세도: 음영기복, 터널·교량 후보, 대하천 교차, 거리표">
 <figcaption>채택 선형(λ=1). 선의 빨간 부분은 터널 후보, 노란 부분은 교량 후보, 마름모는 대하천 교차입니다.
 <a href="map.html#east">대화형 지도에서 크게 보기</a></figcaption></figure>
@@ -230,7 +242,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <p class="note">모든 대안을 같은 종단 기준(혼용 12.5‰)과 최고 200 km/h로 다시 계산한 값입니다. 기존 철도·도로 회랑은 현재 선형 그대로 평가했습니다.
 λ는 지형 가중치(0=지형 무시 최대 직선화)이며 각 계열에서 공사비가 가장 낮은 값을 대표로 보였습니다.</p>
 <h3>남은 과제</h3>
-<ul><li>함흥 시가지·흥남항과 잇는 방식(V02, 본선에 역을 더 두지 않는 전제)</li><li>원산–청진 422 km의 신호장·대피선·보수기지 배치(혼용선 운전 계획)</li><li>동해북부선(강릉–제진, 2021–2029) 완공 시점과 운행 계획 연계</li><li>두만강 국경 교량 개량과 궤간 접속(1,435/1,520 mm), 국경 시설</li><li>해안 구간의 파랑·해일 등 재해 검토와 고해상 지형·지질로 재평가(V03)</li><li>산지 구간(원산–청진)의 장대터널 방재·환기 검토</li></ul>
+<ul><li>함흥역·단천역과 시가지·흥남항을 잇는 방식(V02)</li><li>함흥–단천 150 km, 단천–청진 178 km 구간의 신호장·대피선·보수기지 배치(혼용선 운전 계획)</li><li>동해북부선(강릉–제진, 2021–2029) 완공 시점과 운행 계획 연계</li><li>두만강 국경 교량 개량과 궤간 접속(1,435/1,520 mm), 국경 시설</li><li>해안 구간의 파랑·해일 등 재해 검토와 고해상 지형·지질로 재평가(V03)</li><li>산지 구간(원산–청진)의 장대터널 방재·환기 검토</li></ul>
 </section>
 <section class="lp-sec">
 <h2>방법과 출처</h2>
@@ -326,6 +338,6 @@ document.querySelectorAll('.prof').forEach(box=>{
 })();
 </script>
 </main>
-<footer><div class="in">개념계획 v0.3.11 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.12 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>
