@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.20</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.21</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -442,7 +442,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.20)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.21)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -600,11 +600,11 @@ function styleRx(){const z=map.getZoom();rx.eachLayer(l=>{const k=l.feature.prop
   l.setStyle({opacity:hide?0:1,fillOpacity:hide?0:.95});l.setRadius(hide?0:(z<8?Math.max(2.5,r*.6):r));});}
 map.on('zoomend',styleRx);
 map.fitBounds((REFM?rail:lotLine).getBounds(),{padding:[20,20],animate:false});styleRx();
-// 2단계(장기계획) 구상선(v0.3.20): 기본은 꺼 둔다. map.html#phase2로 열면 켜고 그쪽으로 확대
+// 2단계(장기계획) 기존선 직선화(v0.3.21): 기본은 꺼 둔다. map.html#phase2로 열면 켜고 그쪽으로 확대
 if(PH2){const g=L.geoJSON(PH2,{filter:f=>f.properties.adopted!==false,
-  style:f=>({color:f.properties.kind.startsWith('기존선')?'#7a5b12':'#b4451f',weight:4,dashArray:'9 6',opacity:.95}),
+  style:f=>({color:f.properties.use==='일반열차'?'#7a5b12':'#b4451f',weight:4,dashArray:'9 6',opacity:.95}),
   pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:f.properties.kind==='분기점'?6:4.5,color:'#191919',weight:1.5,fillColor:f.properties.kind==='분기점'?'#b4451f':'#fff',fillOpacity:1}),
-  onEachFeature:(f,l)=>{const p=f.properties;l.bindPopup(`<b>${esc(p.name)}</b><br>2단계 장기계획 · ${esc(p.kind)}`+(p.length_km?`<br>${p.length_km} km`:'')+(p.tunnel_km!==undefined?` · 터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km`:'')+`<br><a href="phase2.html" target="_top">2단계 장기계획</a>`);}}).addTo(ph2);
+  onEachFeature:(f,l)=>{const p=f.properties;l.bindPopup(`<b>${esc(p.name)}</b><br>2단계 장기계획 · ${esc(p.kind)}`+(p.lines?`<br>${esc(p.lines)}`:'')+(p.length_km?`<br>기존 ${p.exist_km} km → ${p.length_km} km · 새 노반 ${p.new_km} km<br>터널 후보 ${p.tunnel_km} km · 교량 후보 ${p.bridge_km} km`:'')+`<br><a href="phase2.html" target="_top">2단계 장기계획</a>`);}}).addTo(ph2);
   if(location.hash==='#phase2'){ph2.addTo(map);map.fitBounds(g.getBounds().extend(lotLine.getBounds()),{padding:[20,20],animate:false});}}
 // 노선 상세 페이지에서 map.html#west, #east로 오면 채택 경로로 확대
 const HZ={'#west':altK1,'#east':altK3}[location.hash];

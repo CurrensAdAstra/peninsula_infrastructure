@@ -1,34 +1,42 @@
 {
- "grade_permil": 12.5,
- "lam_adopted": 0.0,
- "access": [
+ "adopt": "l",
+ "levels": [
   {
-   "code": "P2-C1",
-   "name": "북부내륙선(만포–혜산)",
-   "length_km": 249.3,
-   "elev_max_m": 905,
-   "link": "중앙 내륙 화물선과 만포에서 만남"
+   "key": "as",
+   "name": "기존선 그대로",
+   "tol_m": null,
+   "radius_m": null
   },
   {
-   "code": "P2-C2",
-   "name": "백두산청년선(혜산–길주)",
-   "length_km": 139.7,
-   "elev_max_m": 1894,
-   "link": "동해선 축·평라선과 길주에서 만남"
+   "key": "s",
+   "name": "작게(허용 폭 100 m, R 600 m)",
+   "tol_m": 100.0,
+   "radius_m": 600.0
+  },
+  {
+   "key": "m",
+   "name": "중간(허용 폭 300 m, R 1,100 m)",
+   "tol_m": 300.0,
+   "radius_m": 1100.0
+  },
+  {
+   "key": "l",
+   "name": "최대(허용 폭 1 km, R 1,100 m)",
+   "tol_m": 1000.0,
+   "radius_m": 1100.0
   }
  ],
- "cross": {
-  "lon": 127.1041,
-  "lat": 39.1063,
-  "a_km": 117.5,
-  "b_km": 89.6,
-  "near": "법동읍",
-  "near_km": 14.5
- },
+ "new_m": 50.0,
+ "south_km": 90.2,
+ "south_gap_km": 9.2,
+ "gap_km": 11.0,
  "mdl": [
   127.2219,
   38.3277
  ],
- "long_tunnel_km": 10.0,
- "v_freight": 100.0
+ "bench_eok_km": 299,
+ "v_max": {
+  "화물": 100.0,
+  "일반열차": 150.0
+ }
 }

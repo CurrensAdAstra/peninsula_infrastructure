@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2단계 장기계획: 화물선과 개마고원 접속 — v0.3.20</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.20: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>2단계 장기계획: 기존선 직선화 — v0.3.21</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.21: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -120,103 +120,131 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .p2k b{display:block;font-size:22px}
 .p2k span{color:var(--mut);font-size:13.5px}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.20</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="on">2단계</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.21</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="on">2단계</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
-<h1>2단계 장기계획: 화물선과 개마고원 접속</h1>
-<p class="lead">1단계(경의고속철도·동해선 축)가 끝난 뒤를 내다본 <b>장기계획</b>입니다. 동서를 잇는 평양–원산 화물선과 가운데를 남북으로 가는 중앙 내륙 화물선을 새로 놓고,
-개마고원은 기존 일반철도를 고쳐 일반열차로 닿게 합니다. 1단계의 기본 사업비·공구·일정에는 들어 있지 않습니다.</p>
-<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#map2">지도</a><a href="#a">평양–원산 화물선</a><a href="#b">중앙 내륙 화물선</a><a href="#straight">직진의 값</a><a href="#kaema">개마고원</a><a href="#limits">한계와 남은 일</a></nav>
+<h1>2단계 장기계획: 기존선 직선화</h1>
+<p class="lead">1단계(경의고속철도·동해선 축)가 끝난 뒤를 내다본 <b>장기계획</b>입니다. 새 노선을 놓지 않고, 지금 있는 일반철도 네 노선의 굽은 곳을 펴는 데까지만 합니다.
+1단계의 기본 사업비·공구·일정에는 들어 있지 않습니다.</p>
+<nav class="subnav" aria-label="이 페이지 안에서 이동"><a href="#decide">정한 것</a><a href="#sum">네 노선</a><a href="#map2">지도</a><a href="#a">평양–원산</a><a href="#b">서울–원산</a><a href="#c">신안주–강계</a><a href="#d">길주–혜산</a><a href="#level">직선화 정도</a><a href="#limits">한계와 남은 일</a></nav>
 
 <div class="p2k">
-<div><b>476 km</b><span>새로 놓는 화물선 2개 노선</span></div>
-<div><b>216 km</b><span>터널 후보(연장의 45%)</span></div>
-<div><b>30.7조 원</b><span>지형 단가로 본 철도 공사비(예비비 포함, 1단계 사업비와 별도)</span></div>
-<div><b>389 km</b><span>개마고원 접속에 쓰는 기존선(개량 대상)</span></div>
+<div><b>759 → 692 km</b><span>네 노선의 연장(기존 → 직선화 뒤)</span></div>
+<div><b>419 km</b><span>기존선을 벗어나 새로 놓는 노반(연장의 60%)</span></div>
+<div><b>8.2 km</b><span>가장 긴 터널 후보. 10 km를 넘는 것은 없습니다</span></div>
+<div><b>8.2조 ~ 21조 원</b><span>공사비 어림(노반·궤도만 ~ 국내 선형개량 사례 단가). 1단계 사업비와 별도</span></div>
 </div>
 
 <h2 id="decide">정한 것</h2>
-<div class="tw"><table><thead><tr><th>항목</th><th>결정(2026-12-26)</th><th>이 계획에서 한 일</th></tr></thead><tbody>
-<tr><td>평양–원산</td><td>화물 위주, 최대한 직진</td><td>두 도시 외곽의 기존선 역을 곧게 잇는 선형을 그렸습니다. 기울기 12.5‰</td></tr>
-<tr><td>중간 세로 축</td><td>화물 위주, 최대한 직진</td><td>군사분계선(경원선)–평강–강계–만포를 곧게 잇는 선형을 그렸습니다. 기울기 12.5‰</td></tr>
-<tr><td>개마고원</td><td>일반열차로 접속할 수 있어야 함</td><td>새 선로 대신 기존 일반철도(만포–혜산, 혜산–길주)를 고쳐 두 화물선·동해선 축과 잇습니다</td></tr>
-<tr><td>시기</td><td>장기계획</td><td>1단계 사업비·공구·3교대 일정에 넣지 않았습니다. 모든 선은 개념 단계(G0)입니다</td></tr>
+<div class="tw"><table><thead><tr><th>항목</th><th>결정</th><th>이 계획에서 한 일</th></tr></thead><tbody>
+<tr><td>범위</td><td>기존 선형을 최대한 직선화하는 수준으로만(2026-12-27)</td><td>새 화물선을 곧게 긋던 v0.3.20의 구상선을 버렸습니다. 기존선에서 크게 벗어나지 않는 범위에서 굽은 곳을 폅니다</td></tr>
+<tr><td>노선</td><td>평양–원산, 서울–원산, 신안주–강계, 길주–혜산(2026-12-27)</td><td>OSM 철도망에서 네 노선의 기존 선형을 뽑아 직선화했습니다</td></tr>
+<tr><td>쓰임</td><td>평양–원산과 가운데 세로 축은 화물 위주, 개마고원은 일반열차(2026-12-26)</td><td>평양–원산, 서울–원산, 신안주–강계는 기울기 12.5‰, 길주–혜산은 25‰로 종단을 그렸습니다</td></tr>
+<tr><td>시기</td><td>장기계획(2026-12-26)</td><td>1단계 사업비·공구·3교대 일정에 넣지 않았습니다. 모두 개념 단계(G0)입니다</td></tr>
 </tbody></table></div>
-<p class="note">경유지는 결정된 것이 아니라 계산을 위해 잡은 가정입니다. 평양–원산은 력포와 세길(도시 바깥의 기존선 역), 중간 세로 축은 평강·강계·만포입니다. 경유지가 바뀌면 다시 계산합니다.</p>
+<p class="note">직선화의 정도는 정해진 것이 아니라 계산을 위해 잡은 가정입니다. "최대한"이라는 말에 따라 세 가지 가운데 가장 큰 것(최대(허용 폭 1 km, R 1,100 m))을 채택했습니다. 신안주–강계를 화물 위주로 본 것, 서울–원산을 북측만 계산한 것도 가정입니다.</p>
+
+<h2 id="sum">네 노선</h2>
+<div class="tw"><table class="p2"><thead><tr><th>노선</th><th>기존선</th><th>쓰임</th><th class="n">기존 연장(km)</th><th class="n">직선화 뒤(km)</th><th class="n">새 노반(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">노반·궤도(조 원)</th><th class="n">사례 단가(조 원)</th></tr></thead><tbody>
+<tr><td><a href="#a">평양–원산</a></td><td>평라선·강원선</td><td>화물</td><td class="n">262.1</td><td class="n">245.4</td><td class="n">128.0</td><td class="n">21.0</td><td class="n">31.6</td><td class="n">2.40</td><td class="n">7.34</td></tr><tr><td><a href="#b">서울–원산</a></td><td>경원선·강원선</td><td>화물</td><td class="n">116.3</td><td class="n">109.6</td><td class="n">72.7</td><td class="n">7.6</td><td class="n">19.5</td><td class="n">1.32</td><td class="n">3.28</td></tr><tr><td><a href="#c">신안주–강계</a></td><td>개천선·만포선</td><td>화물</td><td class="n">240.9</td><td class="n">211.4</td><td class="n">129.8</td><td class="n">25.1</td><td class="n">39.0</td><td class="n">2.51</td><td class="n">6.32</td></tr><tr><td><a href="#d">길주–혜산</a></td><td>백두산청년선</td><td>일반열차</td><td class="n">139.7</td><td class="n">125.9</td><td class="n">88.3</td><td class="n">26.0</td><td class="n">37.4</td><td class="n">2.01</td><td class="n">3.77</td></tr><tr class="on"><td>합계</td><td></td><td></td><td class="n">759.0</td><td class="n">692.3</td><td class="n">418.8</td><td class="n">79.7</td><td class="n">127.5</td><td class="n">8.24</td><td class="n">20.71</td></tr></tbody></table></div>
+<p class="note">새 노반은 기존선에서 50 m 넘게 벗어난 곳입니다. 터널 후보는 깎기 50 m 초과, 교량 후보는 쌓기 12 m 초과 구간이며(1단계와 같은 기준) 기존 터널·교량이 있는 자리도 들어 있습니다.
+노반·궤도는 새 노반의 토공·교량·터널과 전 구간 궤도를 복선 공종 단가로 셈한 값이고 전력·신호·역·용지와 기존 노반 보강이 없습니다.
+사례 단가는 중앙선 도담–영천 복선전철(기존 단선 선형개량, 145.1 km, 4조 3,413억 원)의 km당 299억 원을 연장에 곱한 값입니다.</p>
 
 <h2 id="map2">지도</h2>
-<iframe class="mapframe" src="map.html#phase2" title="2단계 장기계획 구상선" loading="lazy"></iframe>
-<p class="meta mapcap">붉은 점선이 새로 놓는 화물선, 갈색 점선이 개마고원 접속에 쓰는 기존선입니다. 바탕은 고도를 색으로 나타낸 지형도이고 커서를 올리면 그 자리의 고도가 나옵니다. <a href="map.html#phase2">전체 화면으로 열기</a></p>
+<iframe class="mapframe" src="map.html#phase2" title="2단계 장기계획: 기존선 직선화" loading="lazy"></iframe>
+<p class="meta mapcap">붉은 점선이 화물 위주 세 노선, 갈색 점선이 일반열차 노선(길주–혜산)입니다. 바탕은 고도를 색으로 나타낸 지형도이고 커서를 올리면 그 자리의 고도가 나옵니다. <a href="map.html#phase2">전체 화면으로 열기</a></p>
 
-<h2 id="a">평양–원산 화물선</h2>
-<p class="sec-lead">서해안 축과 동해안 축을 잇습니다. 지금은 평양에서 원산까지 평라선·강원선으로 순천·양덕·고원을 돌아가야 합니다.</p>
+<h2 id="a">평양–원산</h2>
+<p class="sec-lead">서해안 축과 동해안 축을 잇는 동서 화물 축입니다. 순천·양덕·고원을 거치는 지금의 길을 그대로 따르되 굽은 곳을 폅니다.</p>
 <div class="tw"><table class="spec"><tbody>
-<tr><th>구간</th><td>력포(평부선, 평양 남동쪽 외곽) – 세길(강원선, 원산 북서쪽 외곽)</td></tr>
-<tr><th>쓰임</th><td>화물 위주 복선 전철. 여객열차도 다닐 수 있습니다</td></tr>
-<tr><th>연장</th><td>142.6 km(두 끝을 곧게 이은 거리 141.9 km)</td></tr>
-<tr><th>최대 기울기</th><td>12.5‰(화물열차 기준)</td></tr>
-<tr><th>최소 곡선반경</th><td>2,900 m</td></tr>
-<tr><th>터널·교량 후보</th><td>터널 61.4 km(23곳) · 교량 40.1 km. 연장의 71%</td></tr>
-<tr><th>가장 긴 터널 후보</th><td>24.4 km. 10 km를 넘는 후보 1곳(24.4 km)</td></tr>
-<tr><th>대·중하천 교차</th><td>1곳 · 6곳</td></tr>
-<tr><th>화물열차 소요시간</th><td>약 86분(평균 100 km/h로 가정)</td></tr>
-<tr><th>공사비(철도만)</th><td>노반·궤도 3.18조 원(공종 단가, 대안 비교용) · 지형 단가로는 9.08조 원(예비비 포함)</td></tr>
-<tr><th>비고</th><td>두 끝은 도시 바깥의 기존선 역이다. 도시 안과 항만은 기존선으로 들어간다.</td></tr>
+<tr><th>기존선</th><td>평라선·강원선 · 평양시 – 평성시 – 순천시 – 은산읍 – 신양읍 – 양덕읍 – 부래산로동자구 – 고원읍 – 천내읍 – 옥평동 – 문천시 – 원산시</td></tr>
+<tr><th>쓰임</th><td>화물 위주. 여객열차도 다닙니다</td></tr>
+<tr><th>연장</th><td>기존 262.1 km → 직선화 뒤 245.4 km(16.7 km 짧아짐)</td></tr>
+<tr><th>새 노반</th><td>128.0 km(연장의 52%). 나머지 117.4 km는 기존 노반 자리입니다</td></tr>
+<tr><th>급한 곡선</th><td>반경 600 m에 못 미치는 길이 40.3 km → 10.2 km. 남는 곳은 대부분 손대지 않은 시가지 안(48.1 km)입니다</td></tr>
+<tr><th>최대 기울기</th><td>12.5‰로 종단을 다시 그렸습니다</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 21.0 km(33곳, 가장 긴 것 2.3 km) · 교량 31.6 km. 이 가운데 새 노반에 있는 것은 터널 18.9 km · 교량 18.4 km</td></tr>
+<tr><th>기울기를 바꾸면</th><td>25‰로 잡으면 터널 14.7 km · 교량 24.2 km</td></tr>
+<tr><th>대·중하천 교차</th><td>9곳 · 30곳</td></tr>
+<tr><th>소요시간</th><td>약 148분(최고 100 km/h, 곡선에서는 감속, 정차 없음). 기존선 그대로 같은 방법으로 재면 158분</td></tr>
+<tr><th>공사비 어림</th><td>새 노반의 노반 공사와 전 구간 궤도 2.40조 원(복선 공종 단가). 국내 선형개량 사례 단가로는 7.34조 원</td></tr>
+</tbody></table></div>
+<h2 id="b">서울–원산(북측: 군사분계선–평강–원산)</h2>
+<p class="sec-lead">가운데 세로 축의 남쪽입니다. 북측 구간(군사분계선–평강–원산)만 계산했습니다.</p>
+<div class="tw"><table class="spec"><tbody>
+<tr><th>기존선</th><td>경원선·강원선 · 평강읍 – 세포읍 – 고산읍 – 앞강로동자구 – 원산시</td></tr>
+<tr><th>쓰임</th><td>화물 위주. 여객열차도 다닙니다</td></tr>
+<tr><th>연장</th><td>기존 116.3 km → 직선화 뒤 109.6 km(6.7 km 짧아짐)</td></tr>
+<tr><th>새 노반</th><td>72.7 km(연장의 66%). 나머지 36.9 km는 기존 노반 자리입니다</td></tr>
+<tr><th>급한 곡선</th><td>반경 600 m에 못 미치는 길이 15.5 km → 2.8 km. 남는 곳은 대부분 손대지 않은 시가지 안(17.8 km)입니다</td></tr>
+<tr><th>최대 기울기</th><td>12.5‰로 종단을 다시 그렸습니다</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 7.6 km(7곳, 가장 긴 것 3.7 km) · 교량 19.5 km. 이 가운데 새 노반에 있는 것은 터널 6.2 km · 교량 13.0 km</td></tr>
+<tr><th>기울기를 바꾸면</th><td>25‰로 잡으면 터널 1.7 km · 교량 8.1 km</td></tr>
+<tr><th>대·중하천 교차</th><td>0곳 · 7곳</td></tr>
+<tr><th>소요시간</th><td>약 66분(최고 100 km/h, 곡선에서는 감속, 정차 없음). 기존선 그대로 같은 방법으로 재면 70분</td></tr>
+<tr><th>공사비 어림</th><td>새 노반의 노반 공사와 전 구간 궤도 1.32조 원(복선 공종 단가). 국내 선형개량 사례 단가로는 3.28조 원</td></tr>
+<tr><th>끊긴 구간</th><td>군사분계선–평강 11.0 km는 지금 선로가 없습니다. 곧은 선으로 이어 새 노반으로 셌습니다(위 연장에 포함). 남측은 서울–백마고지 90.2 km가 운영 중이고(OSM 철도망에서 잰 값), 백마고지–군사분계선 약 9 km도 끊겨 있습니다. 남측 구간은 계산하지 않았습니다</td></tr></tbody></table></div>
+<h2 id="c">신안주–강계</h2>
+<p class="sec-lead">가운데 세로 축의 북쪽입니다. 1단계 경의고속철도의 신안주역에서 갈라져 청천강을 따라 희천을 거쳐 강계로 갑니다.</p>
+<div class="tw"><table class="spec"><tbody>
+<tr><th>기존선</th><td>개천선·만포선 · 신안주 – 안주시 – 개천시 – 구장읍 – 향산읍 – 희천시 – 동신읍 – 송원읍 – 고인로동자구 – 전천읍 – 성간읍 – 강계시</td></tr>
+<tr><th>쓰임</th><td>화물 위주. 여객열차도 다닙니다</td></tr>
+<tr><th>연장</th><td>기존 240.9 km → 직선화 뒤 211.4 km(29.5 km 짧아짐)</td></tr>
+<tr><th>새 노반</th><td>129.8 km(연장의 61%). 나머지 81.6 km는 기존 노반 자리입니다</td></tr>
+<tr><th>급한 곡선</th><td>반경 600 m에 못 미치는 길이 46.2 km → 11.4 km. 남는 곳은 대부분 손대지 않은 시가지 안(39.7 km)입니다</td></tr>
+<tr><th>최대 기울기</th><td>12.5‰로 종단을 다시 그렸습니다</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 25.1 km(29곳, 가장 긴 것 6.0 km) · 교량 39.0 km. 이 가운데 새 노반에 있는 것은 터널 22.5 km · 교량 24.7 km</td></tr>
+<tr><th>기울기를 바꾸면</th><td>25‰로 잡으면 터널 17.2 km · 교량 30.6 km</td></tr>
+<tr><th>대·중하천 교차</th><td>28곳 · 25곳</td></tr>
+<tr><th>소요시간</th><td>약 128분(최고 100 km/h, 곡선에서는 감속, 정차 없음). 기존선 그대로 같은 방법으로 재면 146분</td></tr>
+<tr><th>공사비 어림</th><td>새 노반의 노반 공사와 전 구간 궤도 2.51조 원(복선 공종 단가). 국내 선형개량 사례 단가로는 6.32조 원</td></tr>
+</tbody></table></div>
+<h2 id="d">길주–혜산</h2>
+<p class="sec-lead">개마고원 쪽으로 일반열차가 들어가는 길입니다. 1단계 동해선 축의 길주역에서 갈라져 백암을 거쳐 혜산으로 올라갑니다.</p>
+<div class="tw"><table class="spec"><tbody>
+<tr><th>기존선</th><td>백두산청년선 · 길주읍 – 백암로동자구 – 운흥읍 – 혜산시</td></tr>
+<tr><th>쓰임</th><td>일반열차(여객·화물 혼용)</td></tr>
+<tr><th>연장</th><td>기존 139.7 km → 직선화 뒤 125.9 km(13.8 km 짧아짐)</td></tr>
+<tr><th>새 노반</th><td>88.3 km(연장의 70%). 나머지 37.6 km는 기존 노반 자리입니다</td></tr>
+<tr><th>급한 곡선</th><td>반경 600 m에 못 미치는 길이 36.9 km → 4.1 km. 남는 곳은 대부분 손대지 않은 시가지 안(19.3 km)입니다</td></tr>
+<tr><th>최대 기울기</th><td>25‰로 종단을 다시 그렸습니다</td></tr>
+<tr><th>터널·교량 후보</th><td>터널 26.0 km(24곳, 가장 긴 것 8.2 km) · 교량 37.4 km. 이 가운데 새 노반에 있는 것은 터널 25.8 km · 교량 28.2 km</td></tr>
+<tr><th>기울기를 바꾸면</th><td>12.5‰로 잡으면 터널 67.3 km · 교량 12.5 km</td></tr>
+<tr><th>대·중하천 교차</th><td>0곳 · 34곳</td></tr>
+<tr><th>소요시간</th><td>약 52분(최고 150 km/h, 곡선에서는 감속, 정차 없음). 기존선 그대로 같은 방법으로 재면 66분</td></tr>
+<tr><th>공사비 어림</th><td>새 노반의 노반 공사와 전 구간 궤도 2.01조 원(복선 공종 단가). 국내 선형개량 사례 단가로는 3.77조 원</td></tr>
 </tbody></table></div>
 
-<h2 id="b">중앙 내륙 화물선</h2>
-<p class="sec-lead">두 해안 축 사이를 남북으로 지나 압록강의 만포까지 갑니다. 남쪽은 경원선(서울–철원)에 이어집니다.
-평양–원산 화물선과는 법동읍에서 14 km 떨어진 곳(북위 39.106°, 동경 127.104°)에서 만납니다. 원산에서 서쪽으로 약 25 km입니다.</p>
-<div class="tw"><table class="spec"><tbody>
-<tr><th>구간</th><td>군사분계선(경원선 철원–평강) – 평강 – 강계 – 만포(중국 지안 맞은편)</td></tr>
-<tr><th>쓰임</th><td>화물 위주 복선 전철. 여객열차도 다닐 수 있습니다</td></tr>
-<tr><th>연장</th><td>333.5 km(두 끝을 곧게 이은 거리 333.7 km)</td></tr>
-<tr><th>최대 기울기</th><td>12.5‰(화물열차 기준)</td></tr>
-<tr><th>최소 곡선반경</th><td>2,900 m</td></tr>
-<tr><th>터널·교량 후보</th><td>터널 154.7 km(67곳) · 교량 120.2 km. 연장의 82%</td></tr>
-<tr><th>가장 긴 터널 후보</th><td>23.4 km. 10 km를 넘는 후보 2곳(35.8 km)</td></tr>
-<tr><th>대·중하천 교차</th><td>4곳 · 10곳</td></tr>
-<tr><th>화물열차 소요시간</th><td>약 200분(평균 100 km/h로 가정)</td></tr>
-<tr><th>공사비(철도만)</th><td>노반·궤도 8.10조 원(공종 단가, 대안 비교용) · 지형 단가로는 21.65조 원(예비비 포함)</td></tr>
-<tr><th>비고</th><td>남쪽은 경원선(서울–철원)으로 잇는다. 평양–원산 화물선과는 가로지르는 자리에서 만난다.</td></tr>
-</tbody></table></div>
+<h2 id="level">직선화 정도</h2>
+<p class="sec-lead">기존선에서 얼마나 벗어나도 되는지(허용 폭)와 곡선반경을 바꿔 가며 견줬습니다. 많이 펼수록 짧아지고 곡선이 줄지만 새 노반과 터널·교량이 늘어납니다.</p>
+<h3>평양–원산</h3>
+<div class="tw"><table class="p2"><thead><tr><th>직선화 정도</th><th class="n">연장(km)</th><th class="n">새 노반(km)</th><th class="n">가장 멀리 벗어난 곳(km)</th><th class="n">반경 600 m 미만(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">최장 터널(km)</th><th class="n">노반·궤도(조 원)</th></tr></thead><tbody><tr class=""><td>기존선 그대로</td><td class="n">261.6</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">40.3</td><td class="n">6.1</td><td class="n">4.3</td><td class="n">2.6</td><td class="n">0.53</td></tr><tr class=""><td>작게(허용 폭 100 m, R 600 m)</td><td class="n">256.4</td><td class="n">46.5</td><td class="n">0.9</td><td class="n">14.8</td><td class="n">9.2</td><td class="n">12.7</td><td class="n">2.5</td><td class="n">1.15</td></tr><tr class=""><td>중간(허용 폭 300 m, R 1,100 m)</td><td class="n">250.9</td><td class="n">106.2</td><td class="n">0.7</td><td class="n">9.8</td><td class="n">15.0</td><td class="n">23.3</td><td class="n">2.4</td><td class="n">1.94</td></tr><tr class="on"><td>최대(허용 폭 1 km, R 1,100 m) — 채택</td><td class="n">245.4</td><td class="n">128.0</td><td class="n">1.4</td><td class="n">10.2</td><td class="n">21.0</td><td class="n">31.6</td><td class="n">2.3</td><td class="n">2.40</td></tr></tbody></table></div>
+<h3>서울–원산</h3>
+<div class="tw"><table class="p2"><thead><tr><th>직선화 정도</th><th class="n">연장(km)</th><th class="n">새 노반(km)</th><th class="n">가장 멀리 벗어난 곳(km)</th><th class="n">반경 600 m 미만(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">최장 터널(km)</th><th class="n">노반·궤도(조 원)</th></tr></thead><tbody><tr class=""><td>기존선 그대로</td><td class="n">116.1</td><td class="n">11.0</td><td class="n">0.0</td><td class="n">15.5</td><td class="n">3.1</td><td class="n">14.3</td><td class="n">1.1</td><td class="n">0.35</td></tr><tr class=""><td>작게(허용 폭 100 m, R 600 m)</td><td class="n">113.9</td><td class="n">26.0</td><td class="n">0.3</td><td class="n">4.0</td><td class="n">3.7</td><td class="n">16.1</td><td class="n">1.1</td><td class="n">0.56</td></tr><tr class=""><td>중간(허용 폭 300 m, R 1,100 m)</td><td class="n">110.7</td><td class="n">57.1</td><td class="n">1.1</td><td class="n">2.1</td><td class="n">4.6</td><td class="n">16.8</td><td class="n">1.1</td><td class="n">1.02</td></tr><tr class="on"><td>최대(허용 폭 1 km, R 1,100 m) — 채택</td><td class="n">109.6</td><td class="n">72.7</td><td class="n">1.1</td><td class="n">2.8</td><td class="n">7.6</td><td class="n">19.5</td><td class="n">3.7</td><td class="n">1.32</td></tr></tbody></table></div>
+<h3>신안주–강계</h3>
+<div class="tw"><table class="p2"><thead><tr><th>직선화 정도</th><th class="n">연장(km)</th><th class="n">새 노반(km)</th><th class="n">가장 멀리 벗어난 곳(km)</th><th class="n">반경 600 m 미만(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">최장 터널(km)</th><th class="n">노반·궤도(조 원)</th></tr></thead><tbody><tr class=""><td>기존선 그대로</td><td class="n">240.4</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">46.2</td><td class="n">7.2</td><td class="n">11.1</td><td class="n">4.0</td><td class="n">0.48</td></tr><tr class=""><td>작게(허용 폭 100 m, R 600 m)</td><td class="n">225.3</td><td class="n">60.9</td><td class="n">0.8</td><td class="n">19.4</td><td class="n">16.6</td><td class="n">19.4</td><td class="n">7.4</td><td class="n">1.36</td></tr><tr class=""><td>중간(허용 폭 300 m, R 1,100 m)</td><td class="n">218.4</td><td class="n">109.5</td><td class="n">1.5</td><td class="n">11.3</td><td class="n">22.7</td><td class="n">32.5</td><td class="n">6.5</td><td class="n">2.14</td></tr><tr class="on"><td>최대(허용 폭 1 km, R 1,100 m) — 채택</td><td class="n">211.4</td><td class="n">129.8</td><td class="n">1.0</td><td class="n">11.4</td><td class="n">25.1</td><td class="n">39.0</td><td class="n">6.0</td><td class="n">2.51</td></tr></tbody></table></div>
+<h3>길주–혜산</h3>
+<div class="tw"><table class="p2"><thead><tr><th>직선화 정도</th><th class="n">연장(km)</th><th class="n">새 노반(km)</th><th class="n">가장 멀리 벗어난 곳(km)</th><th class="n">반경 600 m 미만(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">최장 터널(km)</th><th class="n">노반·궤도(조 원)</th></tr></thead><tbody><tr class=""><td>기존선 그대로</td><td class="n">139.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">36.9</td><td class="n">5.0</td><td class="n">11.1</td><td class="n">2.1</td><td class="n">0.28</td></tr><tr class=""><td>작게(허용 폭 100 m, R 600 m)</td><td class="n">131.0</td><td class="n">34.1</td><td class="n">0.7</td><td class="n">7.0</td><td class="n">15.6</td><td class="n">15.8</td><td class="n">11.5</td><td class="n">0.75</td></tr><tr class=""><td>중간(허용 폭 300 m, R 1,100 m)</td><td class="n">127.8</td><td class="n">70.2</td><td class="n">1.8</td><td class="n">3.8</td><td class="n">24.9</td><td class="n">30.3</td><td class="n">8.4</td><td class="n">1.56</td></tr><tr class="on"><td>최대(허용 폭 1 km, R 1,100 m) — 채택</td><td class="n">125.9</td><td class="n">88.3</td><td class="n">1.8</td><td class="n">4.1</td><td class="n">26.0</td><td class="n">37.4</td><td class="n">8.2</td><td class="n">2.01</td></tr></tbody></table></div>
 
-<h2 id="straight">직진의 값</h2>
-<p class="sec-lead">"최대한 직진"으로 정했으므로 지형을 따지지 않고 곧게 간 선(λ=0)을 채택했습니다. 산을 돌아가는 선과 견주면 아래와 같습니다.</p>
-<h3>평양–원산 화물선</h3>
-<div class="tw"><table class="p2"><thead><tr><th>선형</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">최장 터널(km)</th><th class="n">10 km 초과</th><th class="n">노반·궤도(조 원)</th><th class="n">지형 단가(조 원)</th></tr></thead><tbody>
-<tr class="on"><td>최대한 직진(λ=0) — 채택</td><td class="n">142.6</td><td class="n">61.4</td><td class="n">40.1</td><td class="n">24.4</td><td class="n">1곳</td><td class="n">3.18</td><td class="n">9.08</td></tr><tr class=""><td>지형을 조금 따름(λ=0.3)</td><td class="n">149.6</td><td class="n">38.2</td><td class="n">49.3</td><td class="n">9.2</td><td class="n">0곳</td><td class="n">3.26</td><td class="n">9.37</td></tr><tr class=""><td>지형을 따름(λ=1)</td><td class="n">151.3</td><td class="n">35.7</td><td class="n">51.8</td><td class="n">7.5</td><td class="n">0곳</td><td class="n">3.31</td><td class="n">9.46</td></tr></tbody></table></div>
-<h3>중앙 내륙 화물선</h3>
-<div class="tw"><table class="p2"><thead><tr><th>선형</th><th class="n">연장(km)</th><th class="n">터널 후보(km)</th><th class="n">교량 후보(km)</th><th class="n">최장 터널(km)</th><th class="n">10 km 초과</th><th class="n">노반·궤도(조 원)</th><th class="n">지형 단가(조 원)</th></tr></thead><tbody>
-<tr class="on"><td>최대한 직진(λ=0) — 채택</td><td class="n">333.5</td><td class="n">154.7</td><td class="n">120.2</td><td class="n">23.4</td><td class="n">2곳</td><td class="n">8.10</td><td class="n">21.65</td></tr><tr class=""><td>지형을 조금 따름(λ=0.3)</td><td class="n">373.7</td><td class="n">104.8</td><td class="n">113.9</td><td class="n">52.4</td><td class="n">1곳</td><td class="n">8.02</td><td class="n">22.85</td></tr><tr class=""><td>지형을 따름(λ=1)</td><td class="n">381.3</td><td class="n">100.4</td><td class="n">104.3</td><td class="n">34.7</td><td class="n">2곳</td><td class="n">7.88</td><td class="n">23.10</td></tr></tbody></table></div>
-<p class="note">터널 후보는 깎기 50 m 초과, 교량 후보는 쌓기 12 m 초과 구간입니다(1단계와 같은 기준). 노반·궤도 공사비에는 전력·신호·역·용지가 없습니다.</p>
-<h3>긴 터널 후보(채택 선형)</h3>
-<div class="tw"><table><thead><tr><th>노선</th><th>구간</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">최대 토피(m)</th></tr></thead><tbody><tr><td>평양–원산 화물선</td><td>력포–세길</td><td class='n'>111.0–135.4</td><td class='n'>24.4</td><td class='n'>718</td></tr><tr><td>중앙 내륙 화물선</td><td>평강–강계</td><td class='n'>259.0–282.4</td><td class='n'>23.4</td><td class='n'>691</td></tr><tr><td>중앙 내륙 화물선</td><td>평강–강계</td><td class='n'>204.2–216.6</td><td class='n'>12.4</td><td class='n'>621</td></tr><tr><td>중앙 내륙 화물선</td><td>평강–강계</td><td class='n'>284.0–292.6</td><td class='n'>8.6</td><td class='n'>795</td></tr><tr><td>중앙 내륙 화물선</td><td>강계–만포</td><td class='n'>311.2–319.3</td><td class='n'>8.1</td><td class='n'>265</td></tr><tr><td>평양–원산 화물선</td><td>력포–세길</td><td class='n'>101.0–108.0</td><td class='n'>7.0</td><td class='n'>666</td></tr></tbody></table></div>
-<div class="gap"><b>곧게 가면 초장대터널이 생깁니다.</b> 채택 선형에는 10 km를 넘는 터널 후보가 3곳 있고 가장 긴 것은 24.4 km입니다.
-1단계에서 쓴 터널 단가(km당 194억 원)는 10 km 미만 터널의 값이라 이런 터널에는 맞지 않고, 위 공사비는 낮게 잡혀 있습니다.
-1단계에서는 TBM을 쓰지 않고 발파 굴착(NATM)만 하기로 했는데, 20 km가 넘는 터널을 그 방식으로 팔 수 있는지는 따로 봐야 합니다.</div>
-
-<h2 id="kaema">개마고원: 일반열차 접속</h2>
-<p class="sec-lead">개마고원에는 새 선로를 놓지 않고, 지금 있는 표준궤 일반철도를 고쳐 씁니다. 두 선이 혜산에서 만나 고원 북쪽을 동서로 잇습니다.</p>
-<div class="tw"><table><thead><tr><th>기존선</th><th class="n">연장(km)</th><th>새 망과 만나는 곳</th></tr></thead><tbody><tr><td>북부내륙선(만포–혜산)</td><td class='n'>249.3</td><td>중앙 내륙 화물선과 만포에서 만남</td></tr><tr><td>백두산청년선(혜산–길주)</td><td class='n'>139.7</td><td>동해선 축·평라선과 길주에서 만남</td></tr></tbody></table></div>
-<ul>
-<li>연장은 OSM 철도망에서 잰 값입니다. 개량 범위와 비용은 계산하지 않았습니다.</li>
-<li>고원 안쪽(장진·부전 방면)으로 들어가는 기존 지선은 조사하지 않았습니다. 궤간과 상태를 확인한 뒤 개량 대상에 넣을지 정합니다.</li>
-<li>강계에서 고원을 가로질러 함흥·단천 쪽으로 가는 새 일반철도는 이번에 그리지 않았습니다.</li>
-</ul>
+<p class="note">"기존선 그대로"는 지금 선형에 같은 종단 기준을 적용한 값입니다. 여기 나오는 터널·교량 후보는 대체로 이미 있는 터널·교량 자리이거나 지금 기울기가 기준보다 급한 곳입니다.
+곡선이 들어갈 자리가 모자라면 꼭짓점을 더 줄이므로 실제로 벗어난 거리는 허용 폭보다 클 수 있습니다(표의 "가장 멀리 벗어난 곳"). 서울–원산은 선로가 없는 군사분계선–평강을 빼고 쟀습니다.</p>
+<h3>긴 터널 후보(채택한 정도)</h3>
+<div class="tw"><table><thead><tr><th>노선</th><th class="n">위치(km)</th><th class="n">연장(km)</th><th class="n">최대 토피(m)</th></tr></thead><tbody><tr><td>길주–혜산</td><td class='n'>45.0–53.2</td><td class='n'>8.2</td><td class='n'>413</td></tr><tr><td>신안주–강계</td><td class='n'>126.9–132.9</td><td class='n'>6.0</td><td class='n'>342</td></tr><tr><td>서울–원산</td><td class='n'>42.7–46.4</td><td class='n'>3.7</td><td class='n'>126</td></tr><tr><td>길주–혜산</td><td class='n'>34.5–37.1</td><td class='n'>2.6</td><td class='n'>161</td></tr><tr><td>길주–혜산</td><td class='n'>61.9–64.4</td><td class='n'>2.5</td><td class='n'>376</td></tr><tr><td>평양–원산</td><td class='n'>195.0–197.3</td><td class='n'>2.3</td><td class='n'>238</td></tr></tbody></table></div>
 
 <h2 id="limits">한계와 남은 일</h2>
 <ul>
-<li><b>수요를 보지 않았습니다.</b> 화물 물동량과 여객 수요 추정이 없습니다. 장기계획으로 둔 이유이기도 합니다.</li>
-<li><b>도로는 없습니다.</b> 1단계와 달리 철도만 계산했습니다. 고속도로를 함께 놓을지는 정하지 않았습니다.</li>
-<li><b>도시 구간.</b> 중앙 내륙 화물선은 평강·강계·만포역을 지나며 시가지를 8.2 km 지납니다(평양–원산 화물선 3.6 km). 1단계처럼 도시 안에서 기존 철도 자리를 쓰는 처리를 아직 하지 않았습니다.</li>
-<li><b>수면을 보지 않았습니다.</b> 호수·저수지 자료는 1단계 선형 둘레만 받아 두었습니다. 2단계 선형이 수면을 지나는지는 확인하지 않았습니다.</li>
-<li><b>남쪽 연결.</b> 경원선은 백마고지역에서 끊겨 있습니다. 백마고지–군사분계선 복원과 남측 구간의 화물 수송 능력은 남측 사업으로 따로 봐야 합니다.</li>
-<li><b>국경.</b> 만포의 국경역·통관 시설과 중국 쪽 접속은 들어 있지 않습니다.</li>
-<li><b>기존선.</b> 두 화물선의 끝은 기존선에 붙습니다. 1단계와 마찬가지로 기존선 개량비는 없습니다.</li>
+<li><b>기존선의 상태를 모릅니다.</b> 노반·교량·터널을 그대로 쓸 수 있는지, 단선인지 복선인지, 전철 설비가 어떤지 조사하지 않았습니다. 기존 노반 자리 구간의 보강비는 위 공사비에 없습니다.</li>
+<li><b>기존선 위치는 OSM 자료입니다.</b> 현지 측량이 아닙니다. 연장도 OSM 철도망에서 잰 값입니다.</li>
+<li><b>시가지 안은 손대지 않았습니다.</b> 건물을 헐지 않도록 시가지와 그 둘레 300 m에서는 기존선을 그대로 뒀습니다. 급한 곡선이 남고, 시가지 경계에서 새 선형과 만나는 곳은 다듬지 않았습니다.</li>
+<li><b>중간 역.</b> 시가지 밖 작은 역은 직선화한 선에서 벗어날 수 있습니다. 어느 역을 옮기거나 없앨지 보지 않았습니다.</li>
+<li><b>수요를 보지 않았습니다.</b> 화물 물동량과 여객 수요 추정이 없습니다.</li>
+<li><b>수면을 보지 않았습니다.</b> 호수·저수지 자료는 1단계 선형 둘레만 받아 두었습니다.</li>
+<li><b>서울–원산 남측.</b> 백마고지–군사분계선 복원과 서울–백마고지 구간은 남측 사업으로 따로 봐야 합니다.</li>
+<li><b>이번에 뺀 것.</b> 강계–만포, 만포–혜산(북부내륙선), 개마고원 안쪽(장진·부전) 지선은 이번 네 노선에 없습니다. v0.3.20에 있던 만포–혜산 접속도 뺐습니다.</li>
 </ul>
-<p class="meta">개념계획 v0.3.20 · 2026-12-26 · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
+<p class="meta">개념계획 v0.3.21 · 2026-12-27 · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
 </main>
-<footer><div class="in">개념계획 v0.3.20 · 2026-12-26 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.21 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>
