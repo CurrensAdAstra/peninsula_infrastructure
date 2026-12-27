@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.26</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.26: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.27</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.27: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -128,7 +128,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .xsec .dim{font-size:11.5px;fill:#52606d}
 .gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.26</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="">2단계</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.27</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="">2단계</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <h1>철로 구성: 고속철도·일반철도·고속도로</h1>
@@ -200,8 +200,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr><th>최고속도</th><td>260 km/h(KTX-이음의 최고속도, v0.3.15). 가장 급한 곡선(반경 2,900 m)에서는 약 253 km/h로 줄입니다</td></tr>
 <tr><th>최소 곡선반경</th><td>신설 구간 2,900 m. 시가지의 기존 철도 자리 25.4 km는 기존 곡선을 따릅니다</td></tr>
 <tr><th>최대 기울기</th><td>35‰(여객전용)</td></tr>
-<tr><th>역</th><td>6곳: 고성 · 원산 · 함흥 · 단천 · 청진 · 라선</td></tr>
-<tr><th>소요시간</th><td>모든 역 정차 186분, 정차 없이 155분</td></tr>
+<tr><th>역</th><td>7곳: 고성 · 원산 · 고원 · 함흥 · 단천 · 청진 · 라선</td></tr>
+<tr><th>소요시간</th><td>모든 역 정차 191분, 정차 없이 155분</td></tr>
 <tr><th>터널·교량 후보</th><td>터널 49.6 km · 교량 82.5 km(연장의 20%)</td></tr>
 <tr><th>전력·유지보수</th><td>변전소 17곳 · 관리소 15곳</td></tr>
 <tr><th>철도 사업비</th><td>32.63조 원(예비비 전, km당 496억 원)</td></tr>
@@ -223,7 +223,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <p class="sec-lead">두 축 모두에 있습니다. <b>역 근처에서만 철도와 떨어뜨려 따로 그렸고</b>(v0.3.26), 나머지 구간은 철도와 <a href="#layout">나란히</a> 지납니다.</p>
 <div class="tw"><table class="spec"><thead><tr><th></th><th>서부축</th><th>동부축</th></tr></thead><tbody>
 <tr><th>구간</th><td>군사분계선–개성–평양–신의주</td><td>군사분계선–원산–청진–두만강 국경</td></tr>
-<tr><th>연장(사업비 기준)</th><td>380.8 km</td><td>657.4 km</td></tr><tr><th>도로 선형의 연장</th><td>399.0 km<small>철도보다 +18.2 km</small></td><td>657.8 km<small>철도보다 +0.4 km</small></td></tr><tr><th>철도와 나란한 구간</th><td>300.7 km</td><td>589.3 km</td></tr><tr><th>역 근처 분리 구간</th><td>7곳 · 도로 98.2 km</td><td>6곳 · 도로 68.5 km</td></tr>
+<tr><th>연장(사업비 기준)</th><td>380.8 km</td><td>657.4 km</td></tr><tr><th>도로 선형의 연장</th><td>399.0 km<small>철도보다 +18.2 km</small></td><td>658.6 km<small>철도보다 +1.2 km</small></td></tr><tr><th>철도와 나란한 구간</th><td>300.7 km</td><td>581.9 km</td></tr><tr><th>역 근처 분리 구간</th><td>7곳 · 도로 98.2 km</td><td>7곳 · 도로 76.7 km</td></tr>
 <tr><th>차로</th><td colspan="2">왕복 4차로 기본</td></tr>
 <tr><th>사업비</th><td>19.89조 원(km당 522억 원)</td><td>38.96조 원(km당 593억 원)</td></tr>
 <tr><th>남측 연결</th><td>서울–문산 고속도로(운영), 문산–도라산 고속도로(착공 미확인)</td><td>동해고속도로 속초–고성(건설계획 반영, 예비타당성조사 전)</td></tr>
@@ -231,13 +231,13 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </tbody></table></div>
 <h3>역 근처 분리 구간</h3>
 <p>철도는 역이 있는 도시에서 기존 선로 자리를 따라 시가지 안으로 들어갑니다. 고속도로는 그 앞에서 갈라져 시가지 밖을 돌고, 역을 지난 뒤 다시 철도 옆으로 돌아옵니다. 역마다 나들목을 하나씩 뒀습니다.</p>
-<div class="tw"><table><thead><tr><th>축</th><th>역</th><th class="n">철도 위치(km)</th><th class="n">철도(km)</th><th class="n">도로(km)</th><th class="n">차이(km)</th><th class="n">철도에서 가장 멀리(km)</th><th class="n">나들목–역(km)</th><th>비고</th></tr></thead><tbody><tr><td>서부</td><td><b>개성역</b></td><td class="n">5.0–19.9</td><td class="n">14.9</td><td class="n">15.6</td><td class="n">+0.7</td><td class="n">3.8</td><td class="n">2.2</td><td></td></tr><tr><td>서부</td><td><b>사리원역</b></td><td class="n">105.5–116.9</td><td class="n">11.4</td><td class="n">12.2</td><td class="n">+0.8</td><td class="n">4.2</td><td class="n">3.5</td><td></td></tr><tr><td>서부</td><td><b>평양역</b></td><td class="n">162.3–178.7</td><td class="n">16.4</td><td class="n">33.4</td><td class="n">+17.0</td><td class="n">10.5</td><td class="n">6.5</td><td></td></tr><tr><td>서부</td><td><b>순안(평양국제공항)역</b></td><td class="n">189.8–199.6</td><td class="n">9.8</td><td class="n">8.9</td><td class="n">-0.9</td><td class="n">2.0</td><td class="n">2.0</td><td></td></tr><tr><td>서부</td><td><b>신안주역</b></td><td class="n">240.9–249.4</td><td class="n">8.5</td><td class="n">9.1</td><td class="n">+0.6</td><td class="n">2.9</td><td class="n">1.7</td><td></td></tr><tr><td>서부</td><td><b>정주역</b></td><td class="n">286.5–297.1</td><td class="n">10.6</td><td class="n">9.8</td><td class="n">-0.8</td><td class="n">2.4</td><td class="n">2.4</td><td></td></tr><tr><td>서부</td><td><b>신의주역</b></td><td class="n">372.3–380.6</td><td class="n">8.3</td><td class="n">9.2</td><td class="n">+0.9</td><td class="n">6.4</td><td class="n">7.5</td><td>도로는 신압록강대교 남단으로 갑니다</td></tr><tr><td>동부</td><td><b>고성역</b></td><td class="n">17.0–26.0</td><td class="n">9.0</td><td class="n">9.3</td><td class="n">+0.3</td><td class="n">1.1</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>원산역</b></td><td class="n">99.7–117.3</td><td class="n">17.6</td><td class="n">19.1</td><td class="n">+1.5</td><td class="n">4.3</td><td class="n">4.1</td><td></td></tr><tr><td>동부</td><td><b>함흥역</b></td><td class="n">210.4–218.1</td><td class="n">7.7</td><td class="n">8.1</td><td class="n">+0.4</td><td class="n">1.2</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>단천역</b></td><td class="n">360.2–368.5</td><td class="n">8.3</td><td class="n">8.3</td><td class="n">-0.0</td><td class="n">1.2</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>청진역</b></td><td class="n">535.4–549.9</td><td class="n">14.5</td><td class="n">13.2</td><td class="n">-1.3</td><td class="n">2.9</td><td class="n">3.8</td><td></td></tr><tr><td>동부</td><td><b>라선역</b></td><td class="n">610.5–621.5</td><td class="n">11.0</td><td class="n">10.5</td><td class="n">-0.5</td><td class="n">2.0</td><td class="n">2.1</td><td></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>축</th><th>역</th><th class="n">철도 위치(km)</th><th class="n">철도(km)</th><th class="n">도로(km)</th><th class="n">차이(km)</th><th class="n">철도에서 가장 멀리(km)</th><th class="n">나들목–역(km)</th><th>비고</th></tr></thead><tbody><tr><td>서부</td><td><b>개성역</b></td><td class="n">5.0–19.9</td><td class="n">14.9</td><td class="n">15.6</td><td class="n">+0.7</td><td class="n">3.8</td><td class="n">2.2</td><td></td></tr><tr><td>서부</td><td><b>사리원역</b></td><td class="n">105.5–116.9</td><td class="n">11.4</td><td class="n">12.2</td><td class="n">+0.8</td><td class="n">4.2</td><td class="n">3.5</td><td></td></tr><tr><td>서부</td><td><b>평양역</b></td><td class="n">162.3–178.7</td><td class="n">16.4</td><td class="n">33.4</td><td class="n">+17.0</td><td class="n">10.5</td><td class="n">6.5</td><td></td></tr><tr><td>서부</td><td><b>순안(평양국제공항)역</b></td><td class="n">189.8–199.6</td><td class="n">9.8</td><td class="n">8.9</td><td class="n">-0.9</td><td class="n">2.0</td><td class="n">2.0</td><td></td></tr><tr><td>서부</td><td><b>신안주역</b></td><td class="n">240.9–249.4</td><td class="n">8.5</td><td class="n">9.1</td><td class="n">+0.6</td><td class="n">2.9</td><td class="n">1.7</td><td></td></tr><tr><td>서부</td><td><b>정주역</b></td><td class="n">286.5–297.1</td><td class="n">10.6</td><td class="n">9.8</td><td class="n">-0.8</td><td class="n">2.4</td><td class="n">2.4</td><td></td></tr><tr><td>서부</td><td><b>신의주역</b></td><td class="n">372.3–380.6</td><td class="n">8.3</td><td class="n">9.2</td><td class="n">+0.9</td><td class="n">6.4</td><td class="n">7.5</td><td>도로는 신압록강대교 남단으로 갑니다</td></tr><tr><td>동부</td><td><b>고성역</b></td><td class="n">17.0–26.0</td><td class="n">9.0</td><td class="n">9.3</td><td class="n">+0.3</td><td class="n">1.1</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>원산역</b></td><td class="n">99.7–117.3</td><td class="n">17.6</td><td class="n">19.1</td><td class="n">+1.5</td><td class="n">4.3</td><td class="n">4.1</td><td></td></tr><tr><td>동부</td><td><b>고원역</b></td><td class="n">146.7–154.1</td><td class="n">7.4</td><td class="n">8.2</td><td class="n">+0.8</td><td class="n">1.1</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>함흥역</b></td><td class="n">210.4–218.1</td><td class="n">7.7</td><td class="n">8.1</td><td class="n">+0.4</td><td class="n">1.2</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>단천역</b></td><td class="n">360.2–368.5</td><td class="n">8.3</td><td class="n">8.3</td><td class="n">-0.0</td><td class="n">1.2</td><td class="n">1.1</td><td></td></tr><tr><td>동부</td><td><b>청진역</b></td><td class="n">535.4–549.9</td><td class="n">14.5</td><td class="n">13.2</td><td class="n">-1.3</td><td class="n">2.9</td><td class="n">3.8</td><td></td></tr><tr><td>동부</td><td><b>라선역</b></td><td class="n">610.5–621.5</td><td class="n">11.0</td><td class="n">10.5</td><td class="n">-0.5</td><td class="n">2.0</td><td class="n">2.1</td><td></td></tr></tbody></table></div>
 <ul>
 <li><b>분리 구간을 잡는 법.</b> 역에서 앞뒤로 선로가 시가지(시가지 다각형과 그 둘레 300 m)와 역 둘레 800 m를 벗어나는 곳까지 가고, 거기에 접속 길이 2 km를 더했습니다.</li>
-<li><b>도로 선형.</b> 구간의 양 끝을 시가지와 수면을 피하는 최소비용 경로로 잇고 곡선반경 710 m(설계속도 120 km/h의 최소값)를 맞췄습니다. 분리 구간의 도로가 시가지 다각형을 지나는 길이는 0.2 km입니다(같은 구간의 철도는 60.3 km).</li>
+<li><b>도로 선형.</b> 구간의 양 끝을 시가지와 수면을 피하는 최소비용 경로로 잇고 곡선반경 710 m(설계속도 120 km/h의 최소값)를 맞췄습니다. 분리 구간의 도로가 시가지 다각형을 지나는 길이는 0.8 km입니다(같은 구간의 철도는 60.9 km).</li>
 <li><b>평양.</b> 시가지가 넓어 도로가 서쪽으로 크게 돕니다(철도 16.4 km 구간에 도로 33.4 km). 서부축 차이의 대부분이 여기서 나옵니다.</li>
 <li><b>나들목–역 거리</b>는 곧은 거리입니다. 연결도로는 그리지 않았습니다.</li>
-<li><b>사업비는 바꾸지 않았습니다.</b> 기본 사업비의 고속도로 금액은 여전히 철도와 같은 연장으로 셈한 값입니다. 도로 선형의 연장 차이(+18.6 km)를 공구 도로 단가로 곱하면 약 +1.04조 원(예비비 포함)입니다.</li>
+<li><b>사업비는 바꾸지 않았습니다.</b> 기본 사업비의 고속도로 금액은 여전히 철도와 같은 연장으로 셈한 값입니다. 도로 선형의 연장 차이(+19.4 km)를 공구 도로 단가로 곱하면 약 +1.09조 원(예비비 포함)입니다.</li>
 </ul>
 <p><a href="map.html">지도</a>에서 회색 선이 분리 구간이고 흰 점이 나들목입니다. 자료: <a href="downloads/expressway_sections.csv">expressway_sections.csv</a> · <a href="downloads/expressway.geojson">expressway.geojson</a></p>
 <p class="meta">나들목 형식, 분기점, 휴게소, 도로 터널·교량은 정하지 않았습니다. 도로는 철도보다 급한 기울기와 작은 곡선을 쓸 수 있어 실제 선형과 구조물 비율은 철도와 다릅니다.</p>
@@ -245,13 +245,13 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <h2 id="limit">한계와 남은 일</h2>
 <ul class="caveat">
 <li><b>두 고속철도의 단가가 같은 표에서 나옵니다.</b> 둘 다 '복선전철' 지형별 단가를 썼습니다. 고속선의 궤도·신호·전차선 규격 차이는 금액에 들어 있지 않습니다.</li>
-<li><b>고속도로 선형은 역 근처만 따로 그렸습니다.</b> 나머지 구간은 철도 선형을 그대로 빌렸습니다. 도로의 종단, 터널·교량, 나들목 형식, 기존 도로와의 접속은 다루지 않았습니다. 사업비도 철도와 같은 연장으로 셈한 값 그대로입니다(차이 약 +1.04조 원은 반영하지 않음).</li><li><b>역이 없는 읍·시가지.</b> 철도가 기존 선로 자리를 따라 지나는 곳 가운데 역이 없는 시가지에서는 도로도 철도 옆에 그대로 뒀습니다. 나란한 구간이 시가지 다각형을 지나는 길이는 서부 18.8 km, 동부 2.1 km입니다. 이런 곳에서 도로를 돌릴지는 정하지 않았습니다.</li>
+<li><b>고속도로 선형은 역 근처만 따로 그렸습니다.</b> 나머지 구간은 철도 선형을 그대로 빌렸습니다. 도로의 종단, 터널·교량, 나들목 형식, 기존 도로와의 접속은 다루지 않았습니다. 사업비도 철도와 같은 연장으로 셈한 값 그대로입니다(차이 약 +1.09조 원은 반영하지 않음).</li><li><b>역이 없는 읍·시가지.</b> 철도가 기존 선로 자리를 따라 지나는 곳 가운데 역이 없는 시가지에서는 도로도 철도 옆에 그대로 뒀습니다. 나란한 구간이 시가지 다각형을 지나는 길이는 서부 18.8 km, 동부 1.5 km입니다. 이런 곳에서 도로를 돌릴지는 정하지 않았습니다.</li>
 <li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다.</li>
 <li><b>회랑 배치의 치수는 가정입니다.</b> 고속도로 23.4 m, 고속철도 노반 14.0 m, 완충 10 m는 남한의 일반적인 값을 빌린 것이며 설계기준과 하나씩 대조하지 않았습니다. 도로를 철도의 어느 쪽에 둘지, 나들목과 역이 만나는 곳의 배치는 정하지 않았습니다.</li>
 <li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>
 </ul>
-<p class="meta">개념계획 v0.3.26 · 2026-12-27. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
+<p class="meta">개념계획 v0.3.27 · 2026-12-27. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
 </main>
-<footer><div class="in">개념계획 v0.3.26 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.27 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

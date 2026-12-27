@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>검증 실행계획 — v0.3.26</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.26: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>검증 실행계획 — v0.3.27</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.27: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -112,10 +112,10 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl code{font-size:13px}
 @media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.26</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="">2단계</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="on">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.27</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="">2단계</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="on">검증</a><a href="sources.html" class="">출처</a><a href="index.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main><article class="doc"><h1 id="검증-실행계획">검증 실행계획</h1>
-<p><strong>v0.3.26 | 2026-12-27 | 기본계획 v0.3.26의 수치를 확정 수치로 바꾸기 위한 작업 계획</strong></p>
+<p><strong>v0.3.27 | 2026-12-27 | 기본계획 v0.3.27의 수치를 확정 수치로 바꾸기 위한 작업 계획</strong></p>
 <p>v0.1은 V01~V08 검증 과제의 이름과 산출물만 정했다. v0.2에서는 과제별 세부 작업, 입력 자료, 완료 기준, 선후관계와 계획용 기간을 정하고, 공개 자료로 먼저 수행할 수 있는 데스크 검증을 진행했다. v0.3에서는 V01을 공식 자료와 대조했고, G1 조건인 회랑 대안 비교를 데스크 수준에서 수행했다. v0.3.1에서는 경유 도시를 정했다(해주·함흥 미경유). v0.3.2에서는 바다 위를 지나던 해안 선형 오류를 고치고 신안주 경유로 정했다. v0.3.3에서는 고친 수치로 함흥 미경유를 다시 확정했다. v0.3.4에서는 채택 선형을 공구 50개로 나눴다. v0.3.5에서는 기준 미달 곡선을 고치고, 공구에 이름을 붙이고, 기본 사업비를 채택 선형 공구 기준으로 바꿨다. v0.3.6에서는 라선–두만강 국경 구간과 중국 단둥 국제연결 비용을 기본 사업비에 넣었다. 기간은 착수 여건(접근 허가, 조사 인력, 예산)이 갖춰졌다고 가정한 계획용 값이며 확정 일정이 아니다.</p>
 <h2 id="1-단계-승인-체계">1. 단계 승인 체계</h2>
 <p>모든 공구는 아래 단계를 순서대로 통과해야 다음 단계로 간다. 공구 레지스터(<code>data/package_register.csv</code>)의 <code>gate</code> 열이 현재 단계를 기록한다. v0.3 기준 61개 공구는 모두 G0이다. G1 조건 중 '회랑 대안 2개 이상'은 데스크 수준에서 충족했고, 공식 지형·수문 자료 확보는 남아 있다.</p>
@@ -355,6 +355,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><strong>v0.3.22 변경:</strong> 2단계에 압록강–두만강 국경 철도(선형 유지, 노반 공사·현대화·용량 확대)와 남측 연결(서울역·청량리역·강릉역)을 더했다. 남은 검증: 국경 철도 구간별 상태와 작업 물량, 삼지연–무산 연결 방법, 남측 경원선의 용량과 백마고지–평강 복원.</li>
 <li><strong>v0.3.23 변경:</strong> 평양–원산은 기존 노선을 그대로 이용한다(직선화 제외). 국경 철도에 백무선(백암–무산) 표준궤 개궤를 넣었다. 지도에 국경선, 중국 기존 철도, 북측 기존 철도노선(사용자가 넣은 KOREA RAILROAD DB 2021.04)을 표시했다. 남은 검증: 백무선의 운행 여부와 구조물 치수, 개궤 때 허용할 곡선반경, 기존 철도노선 자료의 이용 조건.</li>
 <li><strong>v0.3.24 변경:</strong> 평양–원산을 추가령구조곡 경유(평양–평산–세포–원산, 319 km)로 바꿨다. 남은 검증: 평산–세포(청년이천선)의 상태, 종전 경로보다 57 km 긴 것을 화물 수송에서 받아들일 수 있는지, 평부선(평양–평산)의 화물 용량.</li>
+<li><strong>v0.3.27 변경:</strong> 동해선 축에 고원역을 더했다(150.7 km, 노선 불변, 모든 역 정차 190.6분). 2단계에서 사리원–평산·평산–세포·개성–평산을 허용 폭 5 km로 더 폈다. 남은 검증: 고원역과 기존 평라선·강원선 고원역의 환승 연결, 고원역 정차 수요, 허용 폭 5 km가 "기존선 직선화"의 범위로 맞는지, 평산–세포 새 노반 90 km의 지질·수면, 평부선(사리원–개성) 직선화가 1단계 경의고속철도 공사와 겹치는 구간.</li>
 <li><strong>v0.3.26 변경:</strong> 고속도로를 역 근처에서만 철도와 분리해 그렸다(도로 선형이 서부에서 약 18 km 길어짐, 사업비 미반영). 함흥–장진 황초령 오르막의 방법 비교(25‰·35‰ 굽이 선형, 톱니궤도)를 검토용으로 더했다. 남은 검증: 도로 연장 차이를 사업비에 넣을지, 역이 없는 시가지의 도로 우회, 나들목 위치와 형식, 도로 종단·구조물; 장진선의 수요, 궤간과 단선·복선, 곡선 보정을 넣은 선형, 지질·적설.</li>
 <li><strong>v0.3.25 변경:</strong> 2단계는 경원선만 고속전철, 나머지는 일반열차. 기준 노선망(기존 간선 10개), 평양–남포–해주, 신의주–만포 연결(청수–만포 신설), 서울–개성 고속전철 표기, 남측 고속전철 지도 표시를 더했다. 남은 검증: 경원선 고속전철의 기준(여객전용 여부, 속도), 청수–만포 신설의 수요와 선형, 신천–해주 지름길, 남측 서울–개성 고속전철 선형, 간선 그림의 출처.</li>
 <li><strong>v0.3.19 변경:</strong> 경의고속철도 일곱 개 공구(군사분계선–개성, 사리원 남쪽, 황주–평양, 순안–신안주, 신안주 서쪽)를 공구 전체가 기존 철도 자리를 따르도록 바꿨다. 기존 철도 자리 73.0 → 191.5 km, 연장 372.3 → 380.8 km, 공구 18 → 19개, 정차 없이 71 → 78분, 모든 역 정차 118 → 142분, 기본 사업비 160.35 → 161.26조 원. 남은 검증: 기존 선로 확폭 폭과 철거 대상, 공사 중 기존 열차 운행, 곡선 개량으로 속도를 올릴 수 있는 구간, 이 구간의 고속도로 배치(V02·V03).</li>
@@ -410,6 +411,6 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 </ul>
 <h2 id="7-사업-범위">7. 사업 범위</h2>
 <p>민간 재건 및 생활 서비스 사업만 포함한다. 강제노동, 무보상 수용, 군용 장비 재고 및 배치 계획은 제외한다. OSM 수집 단계에서도 군용 선로(<code>usage=military</code>)는 경로 탐색에서 제외했다.</p></article></main>
-<footer><div class="in">개념계획 v0.3.26 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.27 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

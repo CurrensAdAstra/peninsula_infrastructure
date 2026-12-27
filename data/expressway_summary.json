@@ -13,14 +13,14 @@
   },
   "동부": {
    "rail_km": 657.4,
-   "road_km": 657.8,
-   "diff_km": 0.4,
-   "split_n": 6,
-   "split_road_km": 68.5,
-   "split_rail_km": 68.1,
-   "parallel_km": 589.3,
-   "diff_cost_eok": 301,
-   "parallel_in_town_km": 2.1
+   "road_km": 658.6,
+   "diff_km": 1.2,
+   "split_n": 7,
+   "split_road_km": 76.7,
+   "split_rail_km": 75.5,
+   "parallel_km": 581.9,
+   "diff_cost_eok": 767,
+   "parallel_in_town_km": 1.5
   }
  },
  "stn_r_m": 800.0,
