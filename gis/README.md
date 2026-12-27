@@ -38,9 +38,9 @@
    - **공구 단위 기존 철도 구간(v0.3.19):** 경의고속철도는 군사분계선–개성, 사리원역 남쪽 18.7 km, 평양역 남쪽 38.9 km(황주)–평양–순안–신안주, 신안주역 서쪽 20.7 km도 OSM 기존 철도 선형을 그대로 따른다(`03b`의 `RAIL_PTS`, `first="rail"`). v0.3.17~18의 순안–신안주 AH1 도로 회랑 구간은 쓰지 않는다.
    - **2단계 기존선 직선화(v0.3.21):** `08_phase2.py`가 OSM 철도망의 기존선 네 노선을 시가지 밖에서 곧게 펴 `gis/phase2_lines.geojson`을 만든다(허용 폭 1 km·R 1,100 m 채택). 대화형 지도에서는 `map.html#phase2`로 켠다.
    - **고속도로 선형(v0.3.26):** `03e_expressway.py`가 채택 철도 선형에서 역 14곳 둘레만 떼어 시가지 밖으로 도는 도로 선형을 만들어 `gis/expressway.geojson`(나란히·분리·나들목)에 쓴다. 대화형 지도의 `고속도로(역 근처 분리)` 층.
-   - **KMZ 뷰어(v0.3.28):** `gis/kmz_viewer.html`(사이트에서는 `kmz.html`). KMZ·KML 파일을 브라우저 안에서 풀어(서버 전송 없음) 폴더 트리, 선·점·면, 이름 찾기로 보여 준다. `kmz.html?src=주소`로 같은 사이트나 CORS가 열린 주소의 파일을 바로 열 수 있다. 원본 KMZ는 저장소와 사이트에 올리지 않는다.
+   - **KMZ 뷰어(v0.3.28):** `gis/kmz_viewer.html`(사이트에서는 `kmz.html`). KMZ·KML 파일을 브라우저 안에서 풀어(서버 전송 없음) 폴더 트리, 선·점·면, 이름 찾기로 보여 준다. `kmz.html?src=주소`로 같은 사이트나 CORS가 열린 주소의 파일을 바로 열 수 있다. v0.3.29부터 주소 없이 열면 사이트에 함께 올린 한국 철도 자료(`downloads/KoreaRailroad_Ver2021.04.kmz`)를 연다.
    - **함흥–장진 검토(v0.3.26):** `10_jangjin.py`가 표고 격자 위에서 기울기 제한 최소비용 탐색으로 황초령 오르막 선형 셋(25‰, 35‰, 톱니궤도)을 찾아 `gis/jangjin_options.geojson`에 쓴다. `map.html#jangjin`으로 연다. 검토용이며 채택한 선형이 아니다.
-   - **기존 철도노선(v0.3.23):** `09_existing_rail.py`가 사용자가 넣은 `data/KoreaRailroad_Ver2021.04.kmz`(KOREA RAILROAD DB, Zermoth; 저장소에 올리지 않음)에서 북측 영업선을 뽑아 `gis/existing_rail_kp.geojson`(표시용)을 만든다. 국경선은 Natural Earth, 중국 기존 철도는 OSM에서 `04_maps.py`가 뽑는다.
+   - **기존 철도노선(v0.3.23):** `09_existing_rail.py`가 사용자가 넣은 `data/KoreaRailroad_Ver2021.04.kmz`(KOREA RAILROAD DB, Zermoth; 커뮤니티 자료, v0.3.29부터 저장소에 올림)에서 북측 영업선을 뽑아 `gis/existing_rail_kp.geojson`(표시용)을 만든다. 국경선은 Natural Earth, 중국 기존 철도는 OSM에서 `04_maps.py`가 뽑는다.
    - **지형도 배경(v0.3.20):** `04_maps.py`의 `terrain_files()`가 Copernicus GLO-90을 1°당 400화소로 줄여 고도 채색·음영 그림 `map_terrain.jpg`(웹 메르카토르, 124–131°E·37–43°N)와 약 1 km 고도 격자 `map_terrain.js`를 만든다. 두 파일이 있으면 다시 만들지 않는다.
    - 남측 구간(경로안)과 라선–두만강 기존선은 OSM 철도망 최단경로다. 도로 회랑은 AH1·AH6 노선번호 도로를 우선했다.
 

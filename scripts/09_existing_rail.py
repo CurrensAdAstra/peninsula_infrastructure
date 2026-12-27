@@ -1,7 +1,7 @@
 """기존 철도노선(북측)을 지도 표시용 GeoJSON으로 바꾼다(v0.3.23).
 
 입력  data/KoreaRailroad_Ver2021.04.kmz — "KOREA RAILROAD DB Ver 2021.04", Zermoth(https://zermoth.net/).
-      사용자가 넣은 자료다. 원본은 저장소에 올리지 않는다(.gitignore). 이용 조건은 확인하지 않았다.
+      사용자가 넣은 자료다. 커뮤니티 자료이고 올려도 된다는 사용자 확인에 따라 v0.3.29부터 원본을 저장소와 사이트에 올린다.
 출력  gis/existing_rail_kp.geojson — DPRK 영업선의 국철·전용선을 노선 이름별로 묶고 단순화한 선(표시용, 계산에는 쓰지 않는다)
       gis/south_hsr.geojson — ROK 국철 가운데 고속선(경부고속선·호남고속선·수서평택선), 표시용(v0.3.25)
 """

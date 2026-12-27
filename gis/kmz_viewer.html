@@ -48,6 +48,7 @@ label.opt{display:block;font-size:13px;margin:2px 0}
 <div id="drop" tabindex="0" role="button" aria-label="KMZ 또는 KML 파일 열기"><b>KMZ·KML 파일을 여기에 끌어다 놓기</b>또는 눌러서 고르기</div>
 <input type="file" id="file" accept=".kmz,.kml,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml" hidden>
 <div id="status" aria-live="polite">아직 연 파일이 없습니다.</div>
+<p class="note" id="dflt" hidden>처음에는 한국 철도 자료 <a href="downloads/KoreaRailroad_Ver2021.04.kmz" download>KOREA RAILROAD DB Ver 2021.04</a>(Zermoth, 커뮤니티 자료, 6.6 MB)를 엽니다. 다른 파일을 놓으면 그 파일로 바뀝니다.</p>
 </div>
 <div class="pane">
 <label class="opt"><input type="checkbox" id="oPlan"> 이 계획의 1단계 선형(경의고속철도·동해선 축) 겹쳐 보기</label>
@@ -232,7 +233,10 @@ fi.onchange=()=>fi.files[0]&&openFile(fi.files[0]);
 document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)openFile(f);});
 
 // kmz.html?src=주소 로 열면 그 파일을 받아 연다(같은 사이트이거나 CORS가 열린 주소만)
-const SRC=new URLSearchParams(location.search).get('src');
+// 주소가 없으면 사이트에 함께 올린 한국 철도 자료를 연다(v0.3.29). 로컬 파일로 열었을 때는 하지 않는다
+const DEFAULT='downloads/KoreaRailroad_Ver2021.04.kmz';
+const SRC=new URLSearchParams(location.search).get('src')||(location.protocol==='file:'?null:DEFAULT);
+if(SRC===DEFAULT){$('dflt').hidden=false;$('status').textContent='한국 철도 자료를 받는 중입니다(6.6 MB)…';}
 if(SRC)fetch(SRC).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(b=>openFile(new File([b],SRC.split('/').pop()||'file.kmz')))
   .catch(e=>{$('status').className='err';$('status').textContent='주소에서 받지 못했습니다: '+e.message;});
 

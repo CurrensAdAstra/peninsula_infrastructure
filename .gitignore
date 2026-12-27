@@ -8,5 +8,3 @@ __pycache__/
 ~$*.xlsx
 .~lock.*
 
-# 사용자가 넣은 외부 원본(재배포하지 않음)
-data/*.kmz

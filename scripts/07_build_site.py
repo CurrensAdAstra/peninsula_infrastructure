@@ -194,6 +194,7 @@ def index():
         ("downloads/phase2_border.csv", "압록강–두만강 국경 철도 현황", "강계–만포–혜산–삼지연, 무산–회령–두만강: 기존 선형의 연장, 급한 곡선, 지형"),
         ("downloads/expressway_sections.csv", "고속도로: 역 근처 분리 구간", "역 14곳 둘레에서 철도와 떨어뜨린 도로 선형의 연장, 철도와의 차이, 나들목–역 거리"),
         ("downloads/expressway.geojson", "고속도로 선형(GeoJSON)", "철도와 나란한 구간, 역 근처 분리 구간, 나들목(구상) — QGIS에서 열기"),
+        ("downloads/KoreaRailroad_Ver2021.04.kmz", "한국 철도 자료(KMZ)", "KOREA RAILROAD DB Ver 2021.04(Zermoth, 커뮤니티 자료): 남북한 철도 노선과 역. 구글 어스나 이 사이트의 KMZ 뷰어로 열기"),
         ("downloads/roadmap_sections.csv", "단계별 개발계획: 개통 구간 일정", "1단계 개통 구간 6개의 준비·노반·궤도·시운전 기간과 개통 시점(착수 뒤 개월)"),
         ("downloads/roadmap_phase1.csv", "단계별 개발계획: 공구별 일정", "공구 52개의 노반 공기와 그것을 정하는 공종(토공·교량·터널)"),
         ("downloads/roadmap_phase2.csv", "단계별 개발계획: 2단계 순서", "2단계 사업 16개의 순서, 착수·완료 연차, 공사비 범위, 순서의 근거"),
@@ -329,7 +330,7 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <a class="card" href="tunnels.html"><b>터널</b><span>터널 후보의 길이·토피·기울기·입출구 좌표, 설계 가정, 방재 기준</span></a>
 <a class="card" href="facilities.html"><b>변전소·관리소</b><span>전철 변전소·구분소와 유지보수 관리소의 배치 후보, 좌표, 배치 기준</span></a>
 <a class="card" href="roadmap.html"><b>단계별 개발계획</b><span>경의선, 동해선, 2단계의 진행 순서. 1단계 개통 시점, 2단계 20년 일정, 연차별 투자</span></a>
-<a class="card" href="kmz.html"><b>KMZ 뷰어</b><span>가지고 있는 KMZ·KML 파일을 지도에 열어 보고 이 계획의 선형과 겹쳐 봅니다</span></a>
+<a class="card" href="kmz.html"><b>KMZ 뷰어</b><span>한국 철도 자료(KMZ)나 가지고 있는 KMZ·KML 파일을 지도에 열어 보고 이 계획의 선형과 겹쳐 봅니다</span></a>
 <a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증</span></a>
 <a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5)과 검증 과제 V01~V08</span></a>
 <a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준, 공종 단가, 남측 시설 현황</span></a>
@@ -421,7 +422,7 @@ def main():
         (SITE / name).write_text(htmltext, encoding="utf-8")
     for f in ("map.html", "map_data.js", "map_basemap.js", "map_terrain.js", "map_terrain.jpg"):
         shutil.copy(GIS / f, SITE / f)
-    shutil.copy(GIS / "kmz_viewer.html", SITE / "kmz.html")   # KMZ 뷰어(v0.3.28): 방문자가 자기 파일을 연다. 원본 KMZ는 올리지 않는다
+    shutil.copy(GIS / "kmz_viewer.html", SITE / "kmz.html")   # KMZ 뷰어(v0.3.28). v0.3.29부터 원본 KMZ도 올려 처음에 연다
     shutil.copytree(GIS / "vendor", SITE / "vendor")
     for f in GIS.glob("*.svg"):
         shutil.copy(f, SITE / "assets" / f.name)
@@ -432,7 +433,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "roadmap_sections.csv", DATA / "roadmap_phase1.csv", DATA / "roadmap_phase2.csv", DATA / "roadmap_annual.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", DATA / "phase2_border.csv", GIS / "phase2_lines.geojson", DATA / "expressway_sections.csv", GIS / "expressway.geojson", DATA / "jangjin_options.csv", GIS / "jangjin_options.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "KoreaRailroad_Ver2021.04.kmz", DATA / "roadmap_sections.csv", DATA / "roadmap_phase1.csv", DATA / "roadmap_phase2.csv", DATA / "roadmap_annual.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", DATA / "phase2_border.csv", GIS / "phase2_lines.geojson", DATA / "expressway_sections.csv", GIS / "expressway.geojson", DATA / "jangjin_options.csv", GIS / "jangjin_options.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())
