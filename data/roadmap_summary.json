@@ -1,0 +1,43 @@
+{
+ "west_open_month": 57.0,
+ "east_open_month": 75.0,
+ "first_open_month": 54.0,
+ "p1_years": 7,
+ "p2_years": 20,
+ "total_years": 27,
+ "p1_total_tn": 161.26,
+ "p1_peak_tn": 55.86,
+ "p1_peak_year": 3,
+ "p2_low_tn": 14.26,
+ "p2_high_tn": 67.62,
+ "p2_high_wo_border_tn": 38.49,
+ "p2_border_km": 974.5,
+ "p2_km": 2080.9,
+ "p2_annual_mean_tn": 3.38,
+ "p2_annual_max_tn": 5.6,
+ "p2_annual_min_tn": 1.19,
+ "model_period": {
+  "서부": 5,
+  "동부": 7
+ },
+ "model_peak_tn": 26.26,
+ "assume": {
+  "earth_m": 24.0,
+  "bridge_base_m": 12.0,
+  "bridge_per_km": 6.0,
+  "bridge_river_m": 6.0,
+  "tun_portal_m": 6.0,
+  "tun_finish_m": 6.0,
+  "tun_rate": 100.0,
+  "adit_km": 2.0,
+  "system_m": 12.0,
+  "test_m": 6.0,
+  "road_after_m": 6.0,
+  "share": {
+   "prep": 0.08,
+   "civil": 0.72,
+   "system": 0.2
+  },
+  "bench_tn_km": 0.0299
+ }
+}

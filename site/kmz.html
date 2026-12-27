@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMZ 뷰어</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="map_data.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#191919}
+body{display:flex;flex-direction:column}
+header{background:#17324d;color:#fff;padding:8px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+header a{color:#cfe3f5;font-size:13px}
+.wrap{flex:1;display:flex;min-height:0}
+aside{width:320px;max-width:45vw;border-right:1px solid #d9dee4;display:flex;flex-direction:column;min-height:0;background:#fff}
+.pane{padding:10px 12px;border-bottom:1px solid #e6eaee}
+#drop{border:2px dashed #9aa5b1;border-radius:8px;padding:14px 10px;text-align:center;color:#4a5560;cursor:pointer;background:#f7f9fb}
+#drop.over{border-color:#17324d;background:#e8f0f7}
+#drop b{display:block;color:#191919;margin-bottom:2px}
+#status{font-size:13px;color:#4a5560;margin-top:8px;min-height:1.4em}
+#status.err{color:#b4451f}
+label.opt{display:block;font-size:13px;margin:2px 0}
+#q{width:100%;padding:5px 8px;border:1px solid #c3cad2;border-radius:6px;font:inherit}
+#hits{max-height:150px;overflow:auto;font-size:13px;margin-top:4px}
+#hits a{display:block;padding:2px 4px;color:#17324d;text-decoration:none;border-radius:4px}
+#hits a:hover{background:#eef3f8}
+#tree{flex:1;overflow:auto;padding:8px 10px;font-size:13px}
+#tree details{margin-left:12px}
+#tree>details{margin-left:0}
+#tree summary{cursor:pointer;white-space:nowrap}
+#tree summary small{color:#6b7480}
+#tree .sw{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:4px;border-radius:2px}
+#map{flex:1;min-width:0;background:#dfe8ef}
+.pp{max-width:320px;max-height:260px;overflow:auto;font-size:13px;white-space:pre-line}
+.pp b{font-size:14px}
+.note{font-size:12.5px;color:#6b7480;margin:6px 0 0}
+@media(max-width:700px){.wrap{flex-direction:column}aside{width:auto;max-width:none;max-height:45vh;border-right:0;border-bottom:1px solid #d9dee4}}
+</style>
+</head>
+<body>
+<header><h1>KMZ 뷰어</h1><a href="index.html">← 개요로</a><a href="map.html">계획 지도</a><span style="font-size:13px;opacity:.85">KMZ·KML 파일을 이 브라우저 안에서만 읽습니다. 서버로 보내지 않습니다.</span></header>
+<div class="wrap">
+<aside>
+<div class="pane">
+<div id="drop" tabindex="0" role="button" aria-label="KMZ 또는 KML 파일 열기"><b>KMZ·KML 파일을 여기에 끌어다 놓기</b>또는 눌러서 고르기</div>
+<input type="file" id="file" accept=".kmz,.kml,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml" hidden>
+<div id="status" aria-live="polite">아직 연 파일이 없습니다.</div>
+</div>
+<div class="pane">
+<label class="opt"><input type="checkbox" id="oPlan"> 이 계획의 1단계 선형(경의고속철도·동해선 축) 겹쳐 보기</label>
+<label class="opt"><input type="checkbox" id="oPh2"> 2단계 노선 겹쳐 보기</label>
+<label class="opt"><input type="checkbox" id="oLod" checked> 점(역·시설)은 확대했을 때만 표시</label>
+</div>
+<div class="pane">
+<input id="q" type="search" placeholder="이름 찾기(예: 고원, 평라선)" aria-label="이름 찾기" disabled>
+<div id="hits"></div>
+</div>
+<div id="tree" aria-label="폴더"></div>
+</aside>
+<div id="map"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const map=L.map('map',{preferCanvas:true}).setView([38.5,127.5],7);
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; OpenStreetMap 기여자'});
+const terr=L.imageOverlay('map_terrain.jpg',[[37,124],[43,131]],{attribution:'지형: Copernicus GLO-90 DEM'});
+(location.protocol==='file:'?terr:osm).addTo(map);
+L.control.layers({'OSM 타일':osm,'지형도(북측, 고도)':terr,'바탕 없음':L.layerGroup()},null,{collapsed:true}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const canvas=L.canvas({padding:.3});
+
+// 이 계획의 선형(겹쳐 보기)
+const MD=window.MAPDATA||{};
+const AX={'서부':'#5b3fd1','동부':'#008f75'};
+const plan=MD.LOTS?L.geoJSON(MD.LOTS,{style:f=>({color:AX[f.properties.axis]||'#5b3fd1',weight:4,opacity:.9}),
+  onEachFeature:(f,l)=>l.bindPopup(`<b>${esc(f.properties.lot_id)} ${esc(f.properties.lot_name||'')}</b><br>${esc(f.properties.line||'')}`)}):null;
+const ph2=MD.PH2?L.geoJSON(MD.PH2,{filter:f=>f.properties.adopted!==false&&f.geometry.type!=='Point',style:f=>({color:f.properties.use==='고속전철'||f.properties.use==='남측고속'?'#5b3fd1':(f.properties.use==='국경'?'#1f5f8b':'#e8590c'),weight:3.5,opacity:.9,dashArray:'9 6'}),
+  onEachFeature:(f,l)=>l.bindPopup(`<b>${esc(f.properties.name)}</b><br>2단계 · ${esc(f.properties.kind||'')}`)}):null;
+$('oPlan').onchange=e=>plan&&(e.target.checked?plan.addTo(map):map.removeLayer(plan));
+$('oPh2').onchange=e=>ph2&&(e.target.checked?ph2.addTo(map):map.removeLayer(ph2));
+
+// ---- ZIP(KMZ) 읽기: 중앙 디렉터리를 읽고 DecompressionStream으로 푼다
+async function unzipKml(buf){
+  const dv=new DataView(buf),n=buf.byteLength;let i=n-22;
+  while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;
+  if(i<0)throw new Error('ZIP 형식이 아닙니다');
+  const cnt=dv.getUint16(i+10,true);let off=dv.getUint32(i+16,true);
+  if(off===0xFFFFFFFF)throw new Error('ZIP64 형식은 지원하지 않습니다');
+  const ents=[];
+  for(let k=0;k<cnt;k++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    const flag=dv.getUint16(off+8,true),method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true),lho=dv.getUint32(off+42,true);
+    const name=new TextDecoder(flag&0x800?'utf-8':'utf-8',{fatal:false}).decode(new Uint8Array(buf,off+46,nl));
+    ents.push({name,method,csize,lho});off+=46+nl+el+cl;}
+  const kmls=ents.filter(e=>/\.kml$/i.test(e.name));
+  const e=kmls.find(x=>/(^|\/)doc\.kml$/i.test(x.name))||kmls.sort((a,b)=>b.csize-a.csize)[0];
+  if(!e)throw new Error('KMZ 안에 KML 파일이 없습니다');
+  const nl=dv.getUint16(e.lho+26,true),el=dv.getUint16(e.lho+28,true),start=e.lho+30+nl+el;
+  const raw=new Uint8Array(buf,start,e.csize);
+  if(e.method===0)return new TextDecoder().decode(raw);
+  if(e.method!==8)throw new Error('지원하지 않는 압축 방식입니다('+e.method+')');
+  if(typeof DecompressionStream==='undefined')throw new Error('이 브라우저는 압축 풀기를 지원하지 않습니다. 최신 브라우저에서 열어 주세요');
+  const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return await new Response(st).text();
+}
+
+// ---- KML 해석
+const kids=(el,name)=>{const o=[];for(let c=el.firstElementChild;c;c=c.nextElementSibling)if(c.localName===name)o.push(c);return o;};
+const kid=(el,name)=>{for(let c=el.firstElementChild;c;c=c.nextElementSibling)if(c.localName===name)return c;return null;};
+const txt=(el,name)=>{const c=kid(el,name);return c?c.textContent.trim():'';};
+function kmlColor(c){if(!/^[0-9a-f]{8}$/i.test(c||''))return null;return {color:'#'+c.slice(6,8)+c.slice(4,6)+c.slice(2,4),opacity:Math.max(.25,parseInt(c.slice(0,2),16)/255)};}
+function readStyles(doc){
+  const S={},M={};
+  for(const s of doc.getElementsByTagNameNS('*','Style')){const id=s.getAttribute('id');if(!id)continue;const o={};
+    const ls=kid(s,'LineStyle'),ps=kid(s,'PolyStyle');
+    if(ls){const c=kmlColor(txt(ls,'color'));if(c)o.line=c;const w=parseFloat(txt(ls,'width'));if(w>0)o.width=w;}
+    if(ps){const c=kmlColor(txt(ps,'color'));if(c)o.poly=c;}
+    S['#'+id]=o;}
+  for(const m of doc.getElementsByTagNameNS('*','StyleMap')){const id=m.getAttribute('id');if(!id)continue;
+    const p=kids(m,'Pair').find(p=>txt(p,'key')==='normal')||kid(m,'Pair');if(p)M['#'+id]=txt(p,'styleUrl');}
+  return u=>{let k=u,n=0;while(M[k]&&n++<4)k=M[k];return S[k]||{};};
+}
+function coords(s){const o=[];for(const t of s.trim().split(/\s+/)){const a=t.split(',');const x=+a[0],y=+a[1];if(isFinite(x)&&isFinite(y)&&Math.abs(y)<=90)o.push([y,x]);}return o;}
+// 설명(HTML)은 그대로 넣지 않는다: 글자만 뽑고, http(s) 링크만 따로 살린다
+function safeDesc(html){
+  if(!html)return '';
+  const d=new DOMParser().parseFromString(html,'text/html');
+  d.querySelectorAll('script,style').forEach(e=>e.remove());
+  d.querySelectorAll('br').forEach(e=>e.replaceWith('\n'));
+  d.querySelectorAll('tr,p,div,li').forEach(e=>e.append('\n'));
+  const links=[...d.querySelectorAll('a[href]')].map(a=>({h:a.getAttribute('href'),t:a.textContent.trim()})).filter(a=>/^https?:\/\//i.test(a.h)).slice(0,5);
+  const t=(d.body.textContent||'').replace(/ /g,' ').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30).join('\n');
+  return esc(t)+links.map(a=>`\n<a href="${esc(a.h)}" target="_blank" rel="noopener noreferrer">${esc(a.t||a.h)}</a>`).join('');
+}
+// Region의 Lod를 웹 지도의 확대 단계로 어림한다
+function minZoom(pm){
+  const r=kid(pm,'Region');if(!r)return 0;
+  const b=kid(r,'LatLonAltBox'),l=kid(r,'Lod');if(!b||!l)return 0;
+  const d=Math.abs(parseFloat(txt(b,'east'))-parseFloat(txt(b,'west'))),px=parseFloat(txt(l,'minLodPixels'));
+  if(!(d>0)||!(px>0))return 0;
+  return Math.max(0,Math.min(14,Math.round(Math.log2(px*360/(256*d)))));
+}
+
+let ROOT=null,POINTS=[],INDEX=[],BOUNDS=null,N={f:0,l:0,p:0,g:0};
+function clearAll(){if(ROOT)(function rm(n){map.removeLayer(n.group);n.ch.forEach(rm);})(ROOT);ROOT=null;POINTS=[];INDEX=[];BOUNDS=null;N={f:0,l:0,p:0,g:0};$('tree').textContent='';$('hits').textContent='';}
+function addGeom(g,pm,node,style,name,path){
+  const pop=()=>`<div class="pp"><b>${esc(name||'(이름 없음)')}</b>\n<small>${esc(path)}</small>\n${safeDesc(txt(pm,'description'))}</div>`;
+  const ext=ll=>{if(ll.length){BOUNDS=BOUNDS||L.latLngBounds(ll[0],ll[0]);ll.forEach(p=>BOUNDS.extend(p));}};
+  if(g.localName==='MultiGeometry'){for(let c=g.firstElementChild;c;c=c.nextElementSibling)addGeom(c,pm,node,style,name,path);return;}
+  if(g.localName==='LineString'||g.localName==='LinearRing'){
+    const ll=coords(txt(g,'coordinates'));if(ll.length<2)return;
+    const c=style.line||{color:'#c0392b',opacity:.9};
+    const ly=L.polyline(ll,{renderer:canvas,color:c.color,opacity:c.opacity,weight:Math.max(1.5,Math.min(6,style.width||2.5)),smoothFactor:1.5}).bindPopup(pop);
+    node.group.addLayer(ly);node.color=node.color||c.color;N.l++;ext(ll);INDEX.push({name,path,ly,at:ll[Math.floor(ll.length/2)]});
+  }else if(g.localName==='Polygon'){
+    const ob=kid(g,'outerBoundaryIs'),rg=ob&&kid(ob,'LinearRing');if(!rg)return;
+    const ll=coords(txt(rg,'coordinates'));if(ll.length<3)return;
+    const c=style.line||{color:'#c0392b',opacity:.9},f=style.poly||{color:c.color,opacity:.25};
+    const ly=L.polygon(ll,{renderer:canvas,color:c.color,opacity:c.opacity,weight:1.5,fillColor:f.color,fillOpacity:Math.min(.5,f.opacity)}).bindPopup(pop);
+    node.group.addLayer(ly);N.g++;ext(ll);INDEX.push({name,path,ly,at:ll[0]});
+  }else if(g.localName==='Point'){
+    const ll=coords(txt(g,'coordinates'));if(!ll.length)return;
+    const ly=L.circleMarker(ll[0],{renderer:canvas,radius:4,color:'#17324d',weight:1.5,fillColor:'#fff',fillOpacity:1}).bindPopup(pop);
+    if(name)ly.bindTooltip(name,{direction:'top',offset:[0,-4]});
+    const z=minZoom(pm);POINTS.push({ly,node,z:Math.max(9,z)});N.p++;ext(ll);INDEX.push({name,path,ly,at:ll[0]});
+  }
+}
+function walk(el,parent,styleOf,path,depth){
+  const name=txt(el,'name')||(el.localName==='Document'?'문서':'(이름 없는 폴더)');
+  const node={name,group:L.layerGroup(),ch:[],on:true,parent,color:null};
+  const p=path?path+' › '+name:name;
+  for(let c=el.firstElementChild;c;c=c.nextElementSibling){
+    if(c.localName==='Folder'||c.localName==='Document'){node.ch.push(walk(c,node,styleOf,p,depth+1));N.f++;}
+    else if(c.localName==='Placemark'){
+      const st=styleOf(txt(c,'styleUrl')),nm=txt(c,'name');
+      for(let g=c.firstElementChild;g;g=g.nextElementSibling)if(['Point','LineString','LinearRing','Polygon','MultiGeometry'].includes(g.localName))addGeom(g,c,node,st,nm,p);
+    }
+  }
+  return node;
+}
+function count(n){n.n=n.group.getLayers().length+POINTS.filter(q=>q.node===n).length;n.ch.forEach(c=>{n.n+=count(c);n.color=n.color||c.color;});return n.n;}
+function setOn(n,v){n.on=v;if(n.cb)n.cb.checked=v;v?map.addLayer(n.group):map.removeLayer(n.group);n.ch.forEach(c=>setOn(c,v));}
+function tree(n,host,depth){
+  if(!n.n)return;
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.onclick=e=>{e.stopPropagation();setOn(n,cb.checked);syncPoints();};n.cb=cb;
+  const lab=document.createElement('span');lab.innerHTML=(n.color?`<span class="sw" style="background:${esc(n.color)}"></span>`:'')+esc(n.name)+` <small>${n.n.toLocaleString()}</small>`;
+  const kidsWith=n.ch.filter(c=>c.n);
+  if(kidsWith.length){const d=document.createElement('details');d.open=depth<2;const s=document.createElement('summary');s.append(cb,' ',lab);d.append(s);host.append(d);
+    let built=false;const build=()=>{if(built)return;built=true;kidsWith.forEach(c=>tree(c,d,depth+1));};
+    if(d.open)build();else d.addEventListener('toggle',build,{once:true});
+  }else{const d=document.createElement('div');d.style.marginLeft='26px';d.style.whiteSpace='nowrap';const l=document.createElement('label');l.append(cb,' ',lab);d.append(l);host.append(d);}
+}
+// 펼치지 않은 폴더는 체크박스가 아직 없다: 상태는 node.on에 두고, 만들 때 맞춘다
+function syncPoints(){
+  const z=map.getZoom(),lod=$('oLod').checked;
+  for(const q of POINTS){const show=q.node.on&&(!lod||z>=q.z);const has=q.node.group.hasLayer(q.ly);
+    if(show&&!has)q.node.group.addLayer(q.ly);else if(!show&&has)q.node.group.removeLayer(q.ly);}
+}
+map.on('zoomend',syncPoints);$('oLod').onchange=syncPoints;
+
+async function openFile(file){
+  const st=$('status');st.className='';st.textContent=`${file.name} 읽는 중…`;
+  try{
+    clearAll();
+    const buf=await file.arrayBuffer();
+    const isZip=new DataView(buf).getUint32(0,true)===0x04034b50;
+    const text=isZip?await unzipKml(buf):new TextDecoder().decode(buf);
+    st.textContent=`${file.name} 해석 중…`;await new Promise(r=>setTimeout(r,30));
+    const doc=new DOMParser().parseFromString(text,'application/xml');
+    if(doc.getElementsByTagName('parsererror').length)throw new Error('KML을 해석하지 못했습니다');
+    const top=doc.documentElement.localName==='kml'?(kid(doc.documentElement,'Document')||kid(doc.documentElement,'Folder')||doc.documentElement):doc.documentElement;
+    ROOT=walk(top,null,readStyles(doc),'',0);count(ROOT);
+    if(!ROOT.n)throw new Error('표시할 선·점·면이 없습니다');
+    tree(ROOT,$('tree'),0);setOn(ROOT,true);syncPoints();
+    // 나중에 펼쳐 만든 체크박스가 꺼진 상위 폴더와 어긋나지 않게 한다
+    $('tree').addEventListener('toggle',e=>{(function fix(n){if(n.cb)n.cb.checked=n.on;n.ch.forEach(fix);})(ROOT);},true);
+    if(BOUNDS)map.fitBounds(BOUNDS,{padding:[20,20]});
+    $('q').disabled=false;
+    st.textContent=`${file.name}: 폴더 ${N.f.toLocaleString()}개, 선 ${N.l.toLocaleString()}개, 점 ${N.p.toLocaleString()}개`+(N.g?`, 면 ${N.g.toLocaleString()}개`:'')+'. 점은 확대하면 나옵니다.';
+  }catch(e){st.className='err';st.textContent='열지 못했습니다: '+e.message;console.error(e);}
+}
+const drop=$('drop'),fi=$('file');
+drop.onclick=()=>fi.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}};
+fi.onchange=()=>fi.files[0]&&openFile(fi.files[0]);
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over');}));
+document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)openFile(f);});
+
+// kmz.html?src=주소 로 열면 그 파일을 받아 연다(같은 사이트이거나 CORS가 열린 주소만)
+const SRC=new URLSearchParams(location.search).get('src');
+if(SRC)fetch(SRC).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(b=>openFile(new File([b],SRC.split('/').pop()||'file.kmz')))
+  .catch(e=>{$('status').className='err';$('status').textContent='주소에서 받지 못했습니다: '+e.message;});
+
+// 이름 찾기
+let qt=0;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{
+  const v=$('q').value.trim(),h=$('hits');h.textContent='';if(v.length<1)return;
+  const seen=new Set();let n=0;
+  for(const it of INDEX){if(n>=40)break;if(!(it.name.includes(v)||it.path.includes(v)))continue;
+    const key=it.name+'|'+it.path;if(seen.has(key))continue;seen.add(key);n++;
+    const a=document.createElement('a');a.href='#';a.innerHTML=`${esc(it.name||'(이름 없음)')} <small style="color:#6b7480">${esc(it.path)}</small>`;
+    a.onclick=e=>{e.preventDefault();let m=it.ly;const p=POINTS.find(q=>q.ly===m);const node=p?p.node:null;
+      if(it.ly.getBounds)map.fitBounds(it.ly.getBounds(),{maxZoom:13,padding:[30,30]});else map.setView(it.at,Math.max(13,p?p.z:13));
+      setTimeout(()=>{if(node&&!node.group.hasLayer(m)&&node.on)node.group.addLayer(m);if(map.hasLayer(m))m.openPopup(it.ly.getBounds?it.at:undefined);},350);};
+    h.append(a);}
+  if(!n)h.textContent='찾는 이름이 없습니다.';},180);};
+</script>
+</body>
+</html>

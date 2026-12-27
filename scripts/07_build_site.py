@@ -19,13 +19,14 @@ import tunnels_page
 import facilities_page
 import composition_page
 import phase2_page
+import roadmap_page
 import compare_page
 
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("phase2.html", "2단계"), ("compare2013.html", "2013 비교"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
-       ("validation.html", "검증"), ("sources.html", "출처"), ("index.html#data", "데이터")]
+NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("phase2.html", "2단계"), ("roadmap.html", "개발계획"), ("compare2013.html", "2013 비교"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
+       ("validation.html", "검증"), ("sources.html", "출처"), ("kmz.html", "KMZ 뷰어"), ("index.html#data", "데이터")]
 
 SITE_CSS = """
 *{box-sizing:border-box}
@@ -193,6 +194,10 @@ def index():
         ("downloads/phase2_border.csv", "압록강–두만강 국경 철도 현황", "강계–만포–혜산–삼지연, 무산–회령–두만강: 기존 선형의 연장, 급한 곡선, 지형"),
         ("downloads/expressway_sections.csv", "고속도로: 역 근처 분리 구간", "역 14곳 둘레에서 철도와 떨어뜨린 도로 선형의 연장, 철도와의 차이, 나들목–역 거리"),
         ("downloads/expressway.geojson", "고속도로 선형(GeoJSON)", "철도와 나란한 구간, 역 근처 분리 구간, 나들목(구상) — QGIS에서 열기"),
+        ("downloads/roadmap_sections.csv", "단계별 개발계획: 개통 구간 일정", "1단계 개통 구간 6개의 준비·노반·궤도·시운전 기간과 개통 시점(착수 뒤 개월)"),
+        ("downloads/roadmap_phase1.csv", "단계별 개발계획: 공구별 일정", "공구 52개의 노반 공기와 그것을 정하는 공종(토공·교량·터널)"),
+        ("downloads/roadmap_phase2.csv", "단계별 개발계획: 2단계 순서", "2단계 사업 16개의 순서, 착수·완료 연차, 공사비 범위, 순서의 근거"),
+        ("downloads/roadmap_annual.csv", "단계별 개발계획: 연차별 투자", "착수 뒤 연차별 투자액(조 원): 경의고속철도, 동해선 축, 2단계"),
         ("downloads/jangjin_options.csv", "함흥–장진 황초령 오르막 비교(검토)", "점착식 25‰·35‰ 굽이 선형, 톱니궤도: 연장, 터널·교량 후보, 공사비 어림"),
         ("downloads/jangjin_options.geojson", "함흥–장진 검토 선형(GeoJSON)", "세 가지 검토 선형과 기존 장진선 — QGIS에서 열기"),
         ("downloads/phase2_lines.geojson", "2단계 직선화 선형(GeoJSON)", "기존선 네 노선을 직선화한 선형 — QGIS에서 열기"),
@@ -323,6 +328,8 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <a class="card" href="lots.html"><b>공구 {len(lot)}개</b><span>공구마다 위치도, 좌표, 종단면도, 개략 사업비, 공종 구성, 터널·교량 후보, 하천 교차</span></a>
 <a class="card" href="tunnels.html"><b>터널</b><span>터널 후보의 길이·토피·기울기·입출구 좌표, 설계 가정, 방재 기준</span></a>
 <a class="card" href="facilities.html"><b>변전소·관리소</b><span>전철 변전소·구분소와 유지보수 관리소의 배치 후보, 좌표, 배치 기준</span></a>
+<a class="card" href="roadmap.html"><b>단계별 개발계획</b><span>경의선, 동해선, 2단계의 진행 순서. 1단계 개통 시점, 2단계 20년 일정, 연차별 투자</span></a>
+<a class="card" href="kmz.html"><b>KMZ 뷰어</b><span>가지고 있는 KMZ·KML 파일을 지도에 열어 보고 이 계획의 선형과 겹쳐 봅니다</span></a>
 <a class="card" href="plan.html"><b>기본계획 {VERSION}</b><span>노선, 선형 대안, 통합 설계, 구조물, 물류, 일정, 사업비, 검증</span></a>
 <a class="card" href="validation.html"><b>검증 실행계획</b><span>단계 승인(G0~G5)과 검증 과제 V01~V08</span></a>
 <a class="card" href="sources.html"><b>출처</b><span>공간 데이터 라이선스, 선형 기준, 공종 단가, 남측 시설 현황</span></a>
@@ -392,6 +399,9 @@ def main():
     if (DATA / "phase2_lines.csv").exists():
         pb_, ph_ = phase2_page.build(VERSION, DATE)
         (SITE / "phase2.html").write_text(page(f"2단계 장기계획: 기존선 직선화 — {VERSION}", pb_, "phase2.html", ph_), encoding="utf-8")
+    if (DATA / "roadmap_sections.csv").exists():
+        rb_, rh_ = roadmap_page.build(VERSION, DATE)
+        (SITE / "roadmap.html").write_text(page(f"단계별 개발계획: 경의선, 동해선, 2단계 — {VERSION}", rb_, "roadmap.html", rh_), encoding="utf-8")
     qa_ = pd.read_csv(DATA / "alignment_alternatives.csv")
     qk1 = qa_[(qa_.axis == "서부") & (qa_.decision == "채택") & qa_.rep.astype(bool)].iloc[0]
     qk2 = qa_[(qa_.axis == "서부") & (qa_.alt == f"K2-S{[0.0, 0.1, 0.3, 1.0].index(float(qk1.lam))}")].iloc[0]
@@ -411,6 +421,7 @@ def main():
         (SITE / name).write_text(htmltext, encoding="utf-8")
     for f in ("map.html", "map_data.js", "map_basemap.js", "map_terrain.js", "map_terrain.jpg"):
         shutil.copy(GIS / f, SITE / f)
+    shutil.copy(GIS / "kmz_viewer.html", SITE / "kmz.html")   # KMZ 뷰어(v0.3.28): 방문자가 자기 파일을 연다. 원본 KMZ는 올리지 않는다
     shutil.copytree(GIS / "vendor", SITE / "vendor")
     for f in GIS.glob("*.svg"):
         shutil.copy(f, SITE / "assets" / f.name)
@@ -421,7 +432,7 @@ def main():
               DATA / "alignment_alternatives.csv", DATA / "alignment_alternatives_legs.csv",
               DATA / "alignment_structures.csv", DATA / "alignment_crossings.csv",
               GIS / "alignment_alternatives.geojson", DATA / "lot_register.csv", DATA / "lot_structures.csv",
-              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", DATA / "phase2_border.csv", GIS / "phase2_lines.geojson", DATA / "expressway_sections.csv", GIS / "expressway.geojson", DATA / "jangjin_options.csv", GIS / "jangjin_options.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
+              DATA / "lot_crossings.csv", DATA / "tunnel_register.csv", DATA / "facility_register.csv", DATA / "station_register.csv", DATA / "roadmap_sections.csv", DATA / "roadmap_phase1.csv", DATA / "roadmap_phase2.csv", DATA / "roadmap_annual.csv", DATA / "corridor_sections.csv", DATA / "timetable_summary.json", DATA / "phase2_lines.csv", DATA / "phase2_tunnels.csv", DATA / "phase2_border.csv", GIS / "phase2_lines.geojson", DATA / "expressway_sections.csv", GIS / "expressway.geojson", DATA / "jangjin_options.csv", GIS / "jangjin_options.geojson", GIS / "facilities.geojson", GIS / "water_corridor.geojson", DATA / "adopted_points_100m.csv", GIS / "lots.geojson"]:
         shutil.copy(f, SITE / "downloads" / f.name)
     (SITE / ".nojekyll").write_text("")
     n = sum(1 for _ in SITE.rglob("*") if _.is_file())
