@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2단계 장기계획: 기존선 직선화 — v0.3.29</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.29: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>2단계 장기계획: 기존선 직선화 — v0.3.30</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.30: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -111,7 +111,29 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
 @media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
-</style><style>
+
+.emb .top,.emb footer{display:none}
+.emb{scroll-padding-top:48px}
+.emb body{font-size:15px}
+.emb main{padding:14px 16px 40px;max-width:none}
+.emb .hero h1{font-size:24px}.emb .lead{font-size:16px}
+.emb main h2{font-size:20px}.emb main h3{font-size:16.5px}
+.emb .subnav{margin:10px -16px 6px;padding:7px 16px}
+.emb main table{display:block;overflow-x:auto;max-width:100%}
+</style><script>
+(function(){if(window.parent===window||window.name!=='plan')return;
+document.documentElement.classList.add('emb');
+const say=m=>window.parent.postMessage(m,'*');
+const here=()=>say({t:'nav',href:location.pathname.split('/').pop()+location.hash});
+addEventListener('hashchange',here);here();
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('iframe.mapframe').forEach(f=>{
+  const a=document.createElement('a');a.className='btn';a.href=f.getAttribute('src');a.textContent='왼쪽 지도에서 보기';f.replaceWith(a);}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(/^map\.html/.test(h)){e.preventDefault();say({t:'map',href:h});}
+  else if(/^(kmz|index)\.html/.test(h)){e.preventDefault();say({t:'open',href:h});}
+  else if(/^https?:|\.pdf$/.test(h))a.target='_blank';});
+})();
+</script><style>
 .p2 td,.p2 th{vertical-align:top}
 .p2 tr.on td{background:#fdf4ef;font-weight:600}
 .gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
@@ -127,7 +149,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .jj .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12.5px;line-height:1.5;box-shadow:0 1px 4px rgba(0,0,0,.15);display:none;white-space:nowrap}
 .jj .tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.29</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="on">2단계</a><a href="roadmap.html" class="">개발계획</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="kmz.html" class="">KMZ 뷰어</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.30</a><a href="index.html" class="">지도</a><a href="overview.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="phase2.html" class="on">2단계</a><a href="roadmap.html" class="">개발계획</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="kmz.html" class="">KMZ 뷰어</a><a href="overview.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <h1>2단계 장기계획: 기존선 직선화</h1>
@@ -422,8 +444,8 @@ svg.addEventListener('mouseleave',()=>{tip.style.display='none';cur.setAttribute
 <li><b>서울–원산 남측.</b> 백마고지–군사분계선 복원과 서울–백마고지 구간은 남측 사업으로 따로 봐야 합니다.</li>
 <li><b>이번에 없는 것.</b> 개마고원 안쪽(장진·부전) 지선은 방법만 비교했고(<a href="#jangjin">함흥–장진</a>) 사업에 넣지 않았습니다. 삼지연–무산 직접 연결, 신천–해주 지름길, 평양–원산의 지름길은 없습니다. 평라선(평양–순천–고원)은 2단계에서 손대지 않습니다.</li>
 </ul>
-<p class="meta">개념계획 v0.3.29 · 2026-12-27 · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_border.csv">phase2_border.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
+<p class="meta">개념계획 v0.3.30 · 2026-12-28 · 자료: <a href="downloads/phase2_lines.csv">phase2_lines.csv</a> · <a href="downloads/phase2_tunnels.csv">phase2_tunnels.csv</a> · <a href="downloads/phase2_border.csv">phase2_border.csv</a> · <a href="downloads/phase2_lines.geojson">phase2_lines.geojson</a></p>
 </main>
-<footer><div class="in">개념계획 v0.3.29 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.30 · 2026-12-28 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

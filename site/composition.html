@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.29</title>
-<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.29: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
+<title>철로 구성: 고속철도·일반철도·고속도로 — v0.3.30</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 v0.3.30: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
 <style>
 :root{--ink:#191919;--ink2:#5f6b76;--line:#dce2e7;--head:#142f43;--th:#21445b;--soft:#f6f8fa;
       --west:#5b3fd1;--east:#008f75}
@@ -111,7 +111,29 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
 @media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
-</style><style>
+
+.emb .top,.emb footer{display:none}
+.emb{scroll-padding-top:48px}
+.emb body{font-size:15px}
+.emb main{padding:14px 16px 40px;max-width:none}
+.emb .hero h1{font-size:24px}.emb .lead{font-size:16px}
+.emb main h2{font-size:20px}.emb main h3{font-size:16.5px}
+.emb .subnav{margin:10px -16px 6px;padding:7px 16px}
+.emb main table{display:block;overflow-x:auto;max-width:100%}
+</style><script>
+(function(){if(window.parent===window||window.name!=='plan')return;
+document.documentElement.classList.add('emb');
+const say=m=>window.parent.postMessage(m,'*');
+const here=()=>say({t:'nav',href:location.pathname.split('/').pop()+location.hash});
+addEventListener('hashchange',here);here();
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('iframe.mapframe').forEach(f=>{
+  const a=document.createElement('a');a.className='btn';a.href=f.getAttribute('src');a.textContent='왼쪽 지도에서 보기';f.replaceWith(a);}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(/^map\.html/.test(h)){e.preventDefault();say({t:'map',href:h});}
+  else if(/^(kmz|index)\.html/.test(h)){e.preventDefault();say({t:'open',href:h});}
+  else if(/^https?:|\.pdf$/.test(h))a.target='_blank';});
+})();
+</script><style>
 .cmx td,.cmx th{vertical-align:top}
 .cmx td b{font-size:17px}
 .cmx td small{display:block;color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:2px}
@@ -128,7 +150,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .xsec .dim{font-size:11.5px;fill:#52606d}
 .gap{border-left:4px solid #b4451f;background:#fdf4ef;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
 </style></head><body>
-<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.29</a><a href="index.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="map.html" class="">지도</a><a href="phase2.html" class="">2단계</a><a href="roadmap.html" class="">개발계획</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="kmz.html" class="">KMZ 뷰어</a><a href="index.html#data" class="">데이터</a>
+<div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 v0.3.30</a><a href="index.html" class="">지도</a><a href="overview.html" class="">개요</a><a href="lines.html" class="">노선</a><a href="composition.html" class="on">철로 구성</a><a href="lots.html" class="">공구</a><a href="tunnels.html" class="">터널</a><a href="facilities.html" class="">변전소·관리소</a><a href="phase2.html" class="">2단계</a><a href="roadmap.html" class="">개발계획</a><a href="compare2013.html" class="">2013 비교</a><a href="alternatives.html" class="">대체 계획</a><a href="plan.html" class="">기본계획</a><a href="validation.html" class="">검증</a><a href="sources.html" class="">출처</a><a href="kmz.html" class="">KMZ 뷰어</a><a href="overview.html#data" class="">데이터</a>
 <a href="https://github.com/CurrensAdAstra/peninsula_infrastructure">GitHub</a></div></div>
 <main>
 <h1>철로 구성: 고속철도·일반철도·고속도로</h1>
@@ -216,7 +238,7 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <tr><td><b>여객전용, 화물은 기존선</b>(채택)</td><td>35‰</td><td class="n">7.1 · 14.6 km</td><td class="n">49.6 · 82.5 km</td><td class="n">15.56조 원</td></tr>
 <tr><td>화물과 함께 쓰기(종전)</td><td>12.5‰</td><td class="n">11.0 · 23.2 km</td><td class="n">93.1 · 104.3 km</td><td class="n">16.62조 원</td></tr>
 </tbody></table></div>
-<div class="gap"><b>이 결정이 기대는 것.</b> 기존선이 화물을 실어 나를 수 있어야 합니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>).
+<div class="gap"><b>이 결정이 기대는 것.</b> 기존선이 화물을 실어 나를 수 있어야 합니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="overview.html#premise">근거</a>).
 기존선 개량비는 이 계획의 사업비에 없습니다. 기본 사업비는 km당 단가 방식이라 기울기를 바꿔도 달라지지 않고, 위 표의 노반·궤도 공사비(대안 비교용)만 줄어듭니다.</div>
 
 <h2 id="road" style="color:#5f6b78">고속도로</h2>
@@ -248,10 +270,10 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 <li><b>고속도로 선형은 역 근처만 따로 그렸습니다.</b> 나머지 구간은 철도 선형을 그대로 빌렸습니다. 도로의 종단, 터널·교량, 나들목 형식, 기존 도로와의 접속은 다루지 않았습니다. 사업비도 철도와 같은 연장으로 셈한 값 그대로입니다(차이 약 +1.09조 원은 반영하지 않음).</li><li><b>역이 없는 읍·시가지.</b> 철도가 기존 선로 자리를 따라 지나는 곳 가운데 역이 없는 시가지에서는 도로도 철도 옆에 그대로 뒀습니다. 나란한 구간이 시가지 다각형을 지나는 길이는 서부 18.8 km, 동부 1.5 km입니다. 이런 곳에서 도로를 돌릴지는 정하지 않았습니다.</li>
 <li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다.</li>
 <li><b>회랑 배치의 치수는 가정입니다.</b> 고속도로 23.4 m, 고속철도 노반 14.0 m, 완충 10 m는 남한의 일반적인 값을 빌린 것이며 설계기준과 하나씩 대조하지 않았습니다. 도로를 철도의 어느 쪽에 둘지, 나들목과 역이 만나는 곳의 배치는 정하지 않았습니다.</li>
-<li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>
+<li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="overview.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>
 </ul>
-<p class="meta">개념계획 v0.3.29 · 2026-12-27. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
+<p class="meta">개념계획 v0.3.30 · 2026-12-28. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
 </main>
-<footer><div class="in">개념계획 v0.3.29 · 2026-12-27 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
+<footer><div class="in">개념계획 v0.3.30 · 2026-12-28 · 민간 재건 목적의 기획 자료이며 예산 승인·시공 설계·투자 약정이 아닙니다.
 참조선·공구·교차점: © OpenStreetMap contributors(ODbL 1.0) · 하천: HydroRIVERS v1.0 · 지형: Copernicus DEM GLO-90 · 배경: Natural Earth.</div></footer>
 </body></html>

@@ -1,6 +1,6 @@
 """GitHub Pages용 정적 사이트(site/) 생성.
 
-index.html(개요·지표·지도·다운로드), lines.html(노선 상세), lots.html·lot-*.html(선형 공구), plan/validation/sources.html(문서), map.html(대화형 지도)
+index.html(지도 + 오른쪽 사이드바), overview.html(개요·지표·다운로드), lines.html(노선 상세), lots.html·lot-*.html(선형 공구), plan/validation/sources.html(문서), map.html(대화형 지도)
 수치는 data/model_summary.json, data/segments.csv에서 읽는다.
 """
 from __future__ import annotations
@@ -25,8 +25,8 @@ import compare_page
 SITE = ROOT / "site"
 REPO = "https://github.com/CurrensAdAstra/peninsula_infrastructure"
 
-NAV = [("index.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("map.html", "지도"), ("phase2.html", "2단계"), ("roadmap.html", "개발계획"), ("compare2013.html", "2013 비교"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
-       ("validation.html", "검증"), ("sources.html", "출처"), ("kmz.html", "KMZ 뷰어"), ("index.html#data", "데이터")]
+NAV = [("index.html", "지도"), ("overview.html", "개요"), ("lines.html", "노선"), ("composition.html", "철로 구성"), ("lots.html", "공구"), ("tunnels.html", "터널"), ("facilities.html", "변전소·관리소"), ("phase2.html", "2단계"), ("roadmap.html", "개발계획"), ("compare2013.html", "2013 비교"), ("alternatives.html", "대체 계획"), ("plan.html", "기본계획"),
+       ("validation.html", "검증"), ("sources.html", "출처"), ("kmz.html", "KMZ 뷰어"), ("overview.html#data", "데이터")]
 
 SITE_CSS = """
 *{box-sizing:border-box}
@@ -122,7 +122,115 @@ footer .in{max-width:1080px;margin:0 auto;padding:16px 20px}
 .dl li{margin:.35em 0}
 .dl code{font-size:13px}
 @media(max-width:640px){.hero h1{font-size:25px}.lead{font-size:16.5px}.big3 b{font-size:28px}.top .brand{width:100%}}
+
+.emb .top,.emb footer{display:none}
+.emb{scroll-padding-top:48px}
+.emb body{font-size:15px}
+.emb main{padding:14px 16px 40px;max-width:none}
+.emb .hero h1{font-size:24px}.emb .lead{font-size:16px}
+.emb main h2{font-size:20px}.emb main h3{font-size:16.5px}
+.emb .subnav{margin:10px -16px 6px;padding:7px 16px}
+.emb main table{display:block;overflow-x:auto;max-width:100%}
 """
+
+
+SHELL_CSS = """
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;background:#fff;font-size:15px}
+#mapf{flex:1;min-width:0;border:0;height:100%;display:block;background:#dbe7f0}
+#grip{flex:0 0 7px;cursor:col-resize;background:var(--line);border:0;padding:0;touch-action:none}
+#grip:hover,#grip:focus-visible,#grip.drag{background:#9fb2c3;outline:0}
+#side{flex:0 0 var(--w,46vw);min-width:320px;max-width:calc(100vw - 180px);display:flex;flex-direction:column;height:100%;background:#fff}
+#side .hd{background:var(--head);color:#fff;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:8px}
+#side .hd b{font-size:15px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side .hd a,#side .hd button{font:inherit;font-size:13px;color:#dfe8ef;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;text-decoration:none;cursor:pointer;white-space:nowrap}
+#side .hd a:hover,#side .hd button:hover{background:rgba(255,255,255,.14);color:#fff}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}
+#tabs a{font-size:13.5px;text-decoration:none;color:var(--head);border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:#fff;white-space:nowrap}
+#tabs a:hover{border-color:#9fb2c3}
+#tabs a.on{background:var(--head);color:#fff;border-color:var(--head);font-weight:700}
+#planf{flex:1;min-height:0;border:0;width:100%;display:block}
+#show{position:fixed;top:10px;right:10px;z-index:5;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--head);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.3);display:none}
+body.closed #side,body.closed #grip{display:none}
+body.closed #show{display:block}
+#veil{position:fixed;inset:0;z-index:9;display:none;cursor:col-resize}
+@media(max-width:760px){body{flex-direction:column}#mapf{flex:0 0 42vh;width:100%}#grip{display:none}
+  #side{flex:1;min-height:0;max-width:none;width:100%;min-width:0;border-top:1px solid var(--line)}
+  #tabs{flex-wrap:nowrap;overflow-x:auto}body.closed #mapf{flex:1}}
+"""
+
+SHELL_JS = r"""
+'use strict';
+const mapf=document.getElementById('mapf'),planf=document.getElementById('planf'),tabs=[...document.querySelectorAll('#tabs a[data-p]')];
+const PAGE=/^[\w.-]+\.html(#.*)?$/;       // 이 사이트 안의 페이지만 연다
+let mapSearch='';
+function showMap(href){const m=/^map\.html(\?[^#]*)?(#.*)?$/.exec(href);if(!m)return;const q=m[1]||'',h=m[2]||'';
+  if(q!==mapSearch){mapSearch=q;mapf.src='map.html'+q+h;}else mapf.contentWindow.postMessage({t:'hash',hash:h},'*');}
+function openPlan(href){if(!PAGE.test(href))return;if(/^map\.html/.test(href))return showMap(href);
+  if(/^kmz\.html/.test(href)){location.href=href;return;}
+  document.body.classList.remove('closed');planf.src=href.replace(/^index\.html/,'overview.html');}
+function mark(href){const p=href.split('#')[0],k=/^lot-/.test(p)?'lots.html':p;
+  const exact=tabs.some(a=>a.dataset.p===href);tabs.forEach(a=>a.classList.toggle('on',exact?a.dataset.p===href:a.dataset.p===k));
+  try{history.replaceState(null,'','#p='+encodeURIComponent(href));}catch(e){}}
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d.href!=='string')return;
+  if(e.source===planf.contentWindow){if(d.t==='nav'&&PAGE.test(d.href))mark(d.href);else if(d.t==='map')showMap(d.href);else if(d.t==='open')openPlan(d.href);}
+  else if(e.source===mapf.contentWindow&&d.t==='open')openPlan(d.href);});
+tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPlan(a.dataset.p);}));
+// 주소: index.html#p=lines.html%23east 처럼 사이드바에 열 페이지를 적는다. 예전 주소 index.html#data도 받는다
+(function(){let h=location.hash.slice(1),p='overview.html';
+  if(h.startsWith('p=')){try{const v=decodeURIComponent(h.slice(2));if(PAGE.test(v)&&!/^(index|map|kmz)\.html/.test(v))p=v;}catch(e){}}
+  else if(/^[\w-]+$/.test(h))p='overview.html#'+h;
+  planf.src=p;})();
+// 사이드바 접기·펴기, 너비 조절
+document.getElementById('hide').onclick=()=>document.body.classList.add('closed');
+document.getElementById('show').onclick=()=>document.body.classList.remove('closed');
+const grip=document.getElementById('grip'),veil=document.getElementById('veil'),side=document.getElementById('side');
+function setW(px){const w=Math.max(320,Math.min(innerWidth-180,px));side.style.setProperty('--w',w+'px');grip.setAttribute('aria-valuenow',Math.round(w));try{localStorage.setItem('sideW',w);}catch(e){}}
+try{const w=+localStorage.getItem('sideW');if(w)setW(w);}catch(e){}
+grip.addEventListener('pointerdown',e=>{e.preventDefault();veil.style.display='block';grip.classList.add('drag');
+  const mv=ev=>setW(innerWidth-ev.clientX-3),up=()=>{veil.style.display='none';grip.classList.remove('drag');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);});
+grip.addEventListener('keydown',e=>{const w=side.getBoundingClientRect().width;if(e.key==='ArrowLeft'){e.preventDefault();setW(w+40);}if(e.key==='ArrowRight'){e.preventDefault();setW(w-40);}});
+"""
+
+# 사이드바 안에 열린 페이지가 하는 일: 머리말을 숨기고, 지도 링크는 왼쪽 지도로 보내고, 지금 주소를 틀에 알린다
+EMB_JS = r"""
+(function(){if(window.parent===window||window.name!=='plan')return;
+document.documentElement.classList.add('emb');
+const say=m=>window.parent.postMessage(m,'*');
+const here=()=>say({t:'nav',href:location.pathname.split('/').pop()+location.hash});
+addEventListener('hashchange',here);here();
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('iframe.mapframe').forEach(f=>{
+  const a=document.createElement('a');a.className='btn';a.href=f.getAttribute('src');a.textContent='왼쪽 지도에서 보기';f.replaceWith(a);}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(/^map\.html/.test(h)){e.preventDefault();say({t:'map',href:h});}
+  else if(/^(kmz|index)\.html/.test(h)){e.preventDefault();say({t:'open',href:h});}
+  else if(/^https?:|\.pdf$/.test(h))a.target='_blank';});
+})();
+"""
+
+
+def shell():
+    """첫 화면(v0.3.30, 사용자 결정): 지도를 앞에 두고 계획은 오른쪽 사이드바에서 본다."""
+    tabs = "".join(f'<a href="{h}" data-p="{h}">{t}</a>' for h, t in NAV if h not in ("index.html", "kmz.html"))
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국가 기간 인프라 개념계획 {VERSION}: 계획 지도</title>
+<meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: 계획 지도와 노선, 공구, 2단계, 단계별 개발계획.">
+<style>{BASE_CSS}{SHELL_CSS}</style></head><body>
+<iframe id="mapf" name="map" src="map.html" title="계획 지도: 채택 선형, 역, 변전소·관리소, 2단계 노선"></iframe>
+<button id="grip" role="separator" aria-orientation="vertical" aria-label="사이드바 너비 조절(좌우 화살표)" aria-valuenow="0"></button>
+<div id="side">
+<div class="hd"><b>국가 기간 인프라 개념계획 {VERSION}</b><a href="kmz.html">KMZ 뷰어</a><a href="{REPO}">GitHub</a><button id="hide" type="button" aria-label="계획 사이드바 접기">접기 ›</button></div>
+<nav id="tabs" aria-label="계획 내용">{tabs}</nav>
+<iframe id="planf" name="plan" title="계획 내용"></iframe>
+</div>
+<button id="show" type="button">‹ 계획 보기</button>
+<div id="veil"></div>
+<script>{SHELL_JS}</script>
+<noscript><p style="padding:20px">스크립트가 꺼져 있습니다. <a href="overview.html">개요</a>와 <a href="map.html">지도</a>를 따로 열어 주세요.</p></noscript>
+</body></html>"""
 
 
 def page(title, body, active, extra_head=""):
@@ -131,7 +239,7 @@ def page(title, body, active, extra_head=""):
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(title)}</title>
 <meta name="description" content="북한 지역 국가 기간 인프라(교통·전력·통신) 개념계획 {VERSION}: 선형 대안(경의고속철도·동해선 축), 채택 선형 52개 공구, 하천 교차·지형 선별, 사업비 시나리오.">
-<style>{BASE_CSS}{SITE_CSS}</style>{extra_head}</head><body>
+<style>{BASE_CSS}{SITE_CSS}</style><script>{EMB_JS}</script>{extra_head}</head><body>
 <div class="top"><div class="in"><a class="brand" href="index.html">국가 기간 인프라 개념계획 {VERSION}</a>{nav}
 <a href="{REPO}">GitHub</a></div></div>
 <main>{body}</main>
@@ -346,7 +454,7 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
     alt_body = f"""
 <h1>대체 계획: 채택하지 않은 선형과 참조선</h1>
 <p class="lead">최종 계획을 정하면서 견주어 본 선형과, 기존 철도·도로를 따른 참조선을 모은 페이지입니다.
-여기 있는 것은 <b>최종 계획이 아닙니다</b>. 최종 계획은 <a href="index.html">개요</a>와 <a href="map.html">지도</a>에 있습니다.</p>
+여기 있는 것은 <b>최종 계획이 아닙니다</b>. 최종 계획은 <a href="overview.html">개요</a>와 <a href="map.html">지도</a>에 있습니다.</p>
 <nav class="subnav"><a href="#alt">선형 대안</a><a href="#altmap">대안 지도</a><a href="#ref">참조선 구간</a><a href="#refmap">참조 지도</a></nav>
 
 <h2 id="alt">선형 대안 비교: 얼마나 곧게 펼 수 있나</h2>
@@ -373,7 +481,7 @@ v0.1의 단일 단가 계산은 {sm['v01_total']:,.2f}조 원이었습니다.</p
 <p class="sec-lead">기존 철도·도로 참조선, 61개 개념 공구, 하천 교차 후보, 선형 대안을 모두 켠 지도입니다. 오른쪽 위 목록에서 최대 직선화와 도로 회랑 대안을 켤 수 있습니다. <a href="map.html?ref">전체 화면으로 열기</a></p>
 <iframe class="mapframe" src="map.html?ref" title="참조 지도: 참조선·개념 공구·선형 대안" loading="lazy"></iframe>
 """
-    return (page(f"국가 기간 인프라 개념계획 {VERSION}", body, "index.html"),
+    return (page(f"국가 기간 인프라 개념계획 {VERSION}", body, "overview.html"),
             page(f"대체 계획: 선형 대안과 참조선 — {VERSION}", alt_body, "alternatives.html"))
 
 
@@ -389,7 +497,8 @@ def main():
     (SITE / "assets").mkdir(parents=True)
     (SITE / "downloads").mkdir()
     ix, alt_page = index()
-    (SITE / "index.html").write_text(ix, encoding="utf-8")
+    (SITE / "overview.html").write_text(ix, encoding="utf-8")   # v0.3.30: 예전 첫 화면은 개요 페이지로
+    (SITE / "index.html").write_text(shell(), encoding="utf-8")
     (SITE / "alternatives.html").write_text(alt_page, encoding="utf-8")
     lb, lh = lines_page.build(VERSION, DATE)
     (SITE / "lines.html").write_text(page(f"노선 상세: 경의고속철도·동해선 축 — {VERSION}", lb, "lines.html", lh), encoding="utf-8")

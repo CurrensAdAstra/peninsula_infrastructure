@@ -217,7 +217,7 @@ def build(version, date):
 <tr><td><b>여객전용, 화물은 기존선</b>(채택)</td><td>35‰</td><td class="n">{k1.tunnel_km_h:,.1f} · {k1.bridge_km_h:,.1f} km</td><td class="n">{k3.tunnel_km_h:,.1f} · {k3.bridge_km_h:,.1f} km</td><td class="n">{k1.cost_civil_h_tn + k3.cost_civil_h_tn:,.2f}조 원</td></tr>
 <tr><td>화물과 함께 쓰기(종전)</td><td>12.5‰</td><td class="n">{k1.tunnel_km_f:,.1f} · {k1.bridge_km_f:,.1f} km</td><td class="n">{k3.tunnel_km_f:,.1f} · {k3.bridge_km_f:,.1f} km</td><td class="n">{k1.cost_civil_f_tn + k3.cost_civil_f_tn:,.2f}조 원</td></tr>
 </tbody></table></div>
-<div class="gap"><b>이 결정이 기대는 것.</b> 기존선이 화물을 실어 나를 수 있어야 합니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>).
+<div class="gap"><b>이 결정이 기대는 것.</b> 기존선이 화물을 실어 나를 수 있어야 합니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="overview.html#premise">근거</a>).
 기존선 개량비는 이 계획의 사업비에 없습니다. 기본 사업비는 km당 단가 방식이라 기울기를 바꿔도 달라지지 않고, 위 표의 노반·궤도 공사비(대안 비교용)만 줄어듭니다.</div>
 
 <h2 id="road" style="color:{COL['고속도로']}">고속도로</h2>
@@ -238,7 +238,7 @@ def build(version, date):
 {xlimit}
 <li><b>동부축 속도는 차량 기준입니다.</b> 부산–강릉을 달리는 KTX-이음의 최고속도 260 km/h를 썼습니다. 곡선은 250 km/h급(반경 2,900 m)이라 일부 곡선에서 속도를 조금 줄입니다.</li>
 <li><b>회랑 배치의 치수는 가정입니다.</b> 고속도로 23.4 m, 고속철도 노반 14.0 m, 완충 10 m는 남한의 일반적인 값을 빌린 것이며 설계기준과 하나씩 대조하지 않았습니다. 도로를 철도의 어느 쪽에 둘지, 나들목과 역이 만나는 곳의 배치는 정하지 않았습니다.</li>
-<li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="index.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>
+<li><b>기존 일반철도의 상태를 모릅니다.</b> 화물열차와 일반열차를 기존선이 맡는다고 했지만 궤도·교량 상태와 개량비는 조사하지 않았고 사업비에도 없습니다. 2018년 남북 철도 공동조사 결과보고서는 경의선·동해선 북측 구간의 운행 속도를 시속 30~50 km로 적었습니다(<a href="overview.html#premise">근거</a>). 화물 수송을 기존선에 맡기려면 개량이 필요할 가능성이 큽니다.</li>
 </ul>
 <p class="meta">개념계획 {version} · {date}. 수치는 <a href="lots.html">공구</a> 합계에서 계산했습니다.</p>
 """

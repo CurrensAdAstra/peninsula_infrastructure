@@ -410,7 +410,7 @@ def alt_tradeoff():
 HTML = r"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국가 기간망 개념 회랑 지도 v0.3.29</title>
+<title>국가 기간망 개념 회랑 지도 v0.3.30</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="map_basemap.js"></script>
@@ -434,6 +434,9 @@ HTML = r"""<!DOCTYPE html>
   .wrap{padding:10px 16px}
   .final .wrap{display:none}
   .final #map{height:calc(100vh - 62px)}
+  .emb header{display:none}
+  .emb #map,.emb.final #map{height:100vh;border-bottom:0}
+  @media(max-height:520px){.emb .legend,.emb .notice{display:none}}
   table{border-collapse:collapse;font-size:12px;width:100%}
   th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
   th{background:#f6f8fa;position:sticky;top:0}
@@ -442,7 +445,7 @@ HTML = r"""<!DOCTYPE html>
   .note{font-size:11px;color:var(--ink2)}
   .filters{display:flex;gap:12px;align-items:center;margin:6px 0 8px;font-size:12px}
 </style></head><body>
-<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.29)</h1>
+<header><h1>북한 지역 국가 기간망 — 개념 회랑 지도 (v0.3.30)</h1>
 <p>기존 OSM 선로·도로를 따른 참조선, 61개 개념 공구(균등 등분), 선형 대안(경의고속철도·동해선 축 채택 경로안, 직선화), 채택 경로의 선형 공구. 시공선형·공구 경계·교량 수량이 아닙니다.</p></header>
 <div id="map"></div>
 <div class="wrap">
@@ -631,6 +634,18 @@ if(HZ&&HZ.getLayers().length)map.fitBounds(HZ.getBounds(),{padding:[24,24],anima
 // 공구 상세 페이지에서 map.html#K1-05처럼 오면 그 공구로 확대
 const HL=lotIdx[decodeURIComponent(location.hash.slice(1))];
 if(HL){map.fitBounds(HL.getBounds(),{padding:[60,60],animate:false});HL.openPopup();}
+// 첫 화면(index.html)의 틀 안에 있을 때(v0.3.30): 머리말을 숨기고, 틀이 보내는 위치로 옮기고, 상세 링크는 오른쪽 사이드바에 연다
+function goHash(h){const k=decodeURIComponent(String(h||'').replace(/^#/,''));
+  if(k==='jangjin'){ph2.addTo(map);map.fitBounds([[40.0,127.2],[40.42,127.55]]);}
+  else if(k==='phase2'){ph2.addTo(map);let b=L.latLngBounds(lotLine.getBounds());ph2.eachLayer(l=>{if(l.getBounds)b=b.extend(l.getBounds());});map.fitBounds(b,{padding:[20,20]});}
+  else if(k==='west'||k==='east'){const z=k==='west'?altK1:altK3;if(z.getLayers().length)map.fitBounds(z.getBounds(),{padding:[24,24]});}
+  else if(lotIdx[k]){map.fitBounds(lotIdx[k].getBounds(),{padding:[60,60]});lotIdx[k].openPopup();}
+  else if(!k){map.closePopup();map.fitBounds((REFM?rail:lotLine).getBounds(),{padding:[20,20]});}}
+if(window.parent!==window&&window.name==='map'){document.body.classList.add('emb');map.invalidateSize();
+  if(!location.hash)map.fitBounds((REFM?rail:lotLine).getBounds(),{padding:[20,20],animate:false});
+  window.addEventListener('message',e=>{if(e.source===window.parent&&e.data&&e.data.t==='hash')goHash(e.data.hash);});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target="_top"]');if(!a)return;
+    e.preventDefault();window.parent.postMessage({t:'open',href:a.getAttribute('href')},'*');});}
 // 표
 const rows=PK.features.map(f=>f.properties);
 function render(){const a=fAxis.value,t=fTer.value,lc=fLoc.value;const tb=document.querySelector('#tbl tbody');tb.innerHTML='';let n=0;
